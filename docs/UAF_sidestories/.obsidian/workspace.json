@@ -11,12 +11,32 @@
             "id": "9e56909787d6c170",
             "type": "leaf",
             "state": {
+              "type": "markdown",
+              "state": {
+                "file": "uaf-compendium/quests/13-lingering-echoes/lyora-main/README.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "README"
+            }
+          }
+        ]
+      },
+      {
+        "id": "c3280ad61a9af3b9",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ee814b6c065ceefc",
+            "type": "leaf",
+            "state": {
               "type": "canvas",
               "state": {
                 "file": "uaf-compendium/dialogue/dialgue-canvas.canvas",
                 "viewState": {
-                  "x": 0,
-                  "y": 0,
+                  "x": -414,
+                  "y": -385,
                   "zoom": 0
                 }
               },
@@ -102,6 +122,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "uaf-compendium/dialogue/dialgue-canvas.canvas",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -120,6 +141,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "uaf-compendium/dialogue/dialgue-canvas.canvas",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -162,6 +184,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "uaf-compendium/dialogue/dialgue-canvas.canvas",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -174,8 +197,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -188,10 +210,22 @@
       "bases:Create new base": false
     }
   },
-  "active": "9e03d523e8cc5c4a",
+  "active": "ee814b6c065ceefc",
   "lastOpenFiles": [
-    "uaf-compendium/dialogue/rules-transcript.md",
+    "uaf-compendium/quests/13-lingering-echoes/lyora-main/README.md",
     "uaf-compendium/dialogue/dialgue-canvas.canvas",
+    "uaf-compendium/quests/13-lingering-echoes/lyora-main/UAFBarLingeringEchoesBarAfterReady.md",
+    "uaf-compendium/quests/13-lingering-echoes/black-sorceress/README.md",
+    "uaf-compendium/quests/13-lingering-echoes/davos-the-crow/README.md",
+    "uaf-compendium/quests/05-nia-vnsector-hub/chat-and-questions/README.md",
+    "uaf-compendium/quests/README.md",
+    "uaf-compendium/quests/13-lingering-echoes/README.md",
+    "uaf-compendium/quests/13-lingering-echoes/black-sorceress/UAFLingeringEchoesPostMissionBlackSorceressFleetIntercept.md",
+    "uaf-compendium/quests/13-lingering-echoes/black-sorceress/UAFLingeringEchoesPostMissionBlackSorceressLeave.md",
+    "uaf-compendium/quests/13-lingering-echoes/black-sorceress/UAFLingeringEchoesPostMissionBlackSorceressFleetEncounter.md",
+    "uaf-compendium/quests/01-greetings-commission-keycard-turnin/README.md",
+    "uaf-compendium/quests/01-greetings-commission-keycard-turnin/cmsn_meetsCriteria_uaf.md",
+    "uaf-compendium/dialogue/rules-transcript.md",
     "Faction Research/04a Mod - United Aurora Federation (UAF) - fixed.md",
     "uaf-compendium/09-ship-systems.md",
     "uaf-compendium/README.md",
@@ -205,18 +239,6 @@
     "uaf-compendium/12-tips-chatter-strings.md",
     "uaf-compendium/10-items-commodities-industries.md",
     "uaf-compendium/08-hullmods.md",
-    "uaf-compendium/07-fighters.md",
-    "uaf-compendium/06-weapons.md",
-    "uaf-compendium/05-ship-variants.md",
-    "uaf-compendium/04-ships.md",
-    "uaf-compendium/03-characters.md",
-    "uaf-compendium/02-factions.md",
-    "uaf-compendium/01-lore-overview.md",
-    "uaf-compendium",
-    "Faction Research/02g Vanilla - Pirates and Independents.md",
-    "Faction Research/02f Vanilla - Sindrian Diktat.md",
-    "Faction Research/02d Vanilla - Luddic Path.md",
-    "Faction Research/02a Vanilla - Hegemony.md",
-    "Faction Research/01 Starsector Lore and Theme.md"
+    "uaf-compendium"
   ]
 }

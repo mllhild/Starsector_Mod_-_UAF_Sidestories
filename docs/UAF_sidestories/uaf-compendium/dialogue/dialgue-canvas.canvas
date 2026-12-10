@@ -1,4 +1,13 @@
 {
-	"nodes":[],
-	"edges":[]
+	"nodes":[
+		{"id":"6537bb5367660896","type":"text","text":"[UAFBarLingeringEchoes - BarVarA](UAFBarLingeringEchoesBarVarA.md)","x":-760,"y":-340,"width":360,"height":60},
+		{"id":"171d2fee86e0f3a6","type":"text","text":"[UAFBarLingeringEchoes - BarPrelude](UAFBarLingeringEchoesBarPrelude.md)","x":-760,"y":-160,"width":360,"height":50},
+		{"id":"b7aeb21f51a351a9","x":-740,"y":-520,"width":320,"height":60,"type":"text","text":"▶ Trigger: AddBarEvents "},
+		{"id":"e929a28ede37066f","x":-740,"y":-660,"width":320,"height":60,"type":"text","text":" Go to the bar in [[New Aurora]]"}
+	],
+	"edges":[
+		{"id":"607223ff554dc24b","fromNode":"6537bb5367660896","fromSide":"bottom","toNode":"171d2fee86e0f3a6","toSide":"top","label":"Enter the VIP Section"},
+		{"id":"b5c6e9ca8a826389","fromNode":"b7aeb21f51a351a9","fromSide":"bottom","toNode":"6537bb5367660896","toSide":"top"},
+		{"id":"377a8060c5540a37","fromNode":"e929a28ede37066f","fromSide":"bottom","toNode":"b7aeb21f51a351a9","toSide":"top"}
+	]
 }
