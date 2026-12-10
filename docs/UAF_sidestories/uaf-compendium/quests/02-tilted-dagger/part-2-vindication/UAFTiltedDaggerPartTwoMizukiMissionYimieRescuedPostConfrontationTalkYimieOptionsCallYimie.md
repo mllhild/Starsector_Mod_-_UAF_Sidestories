@@ -1,0 +1,48 @@
+# UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie
+
+_Quest line: Tilted Dagger (Yimie & Mizuki quest) / Part 2: Vindication · rules.csv row 287 · [back to chart](README.md)_
+
+## Event name (rules.csv id)
+
+`UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie`
+
+## How it starts / trigger
+
+- **Trigger:** `DialogOptionSelected`
+- Fires when the player picks option `UAFTiltedDaggerPartTwo_YimiePostRescueOperationPostConfrontationTalkToYimieCallYimie`.
+- **Reached from:**
+  - [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptions](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptions.md) (option: ""Yimie."")
+
+## Conditions and variables checked
+
+```
+$option == UAFTiltedDaggerPartTwo_YimiePostRescueOperationPostConfrontationTalkToYimieCallYimie
+```
+
+Variables / flags checked: `$option`
+
+Variables / flags set:
+
+```
+$player.UAFTiltedDaggerPartTwoYimiePostRescueOperationPostConfrontationCallYimieName = true
+```
+
+## Text shown
+
+> She turns to you, meeting your gaze, eyes filled with complex thoughts. "I…" Her mouth opens and closes a few times, unable to find the words.
+
+## Images shown
+
+_No image change._
+
+## Player options
+
+- **""...""** (`UAFTiltedDaggerPartTwo_YimiePostRescueOperationPostConfrontationTalkToYimieCallYimieCont`)
+  - Leads to: [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimieCont](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimieCont.md)
+  - Availability: always shown
+
+## Full script
+
+```
+$player.UAFTiltedDaggerPartTwoYimiePostRescueOperationPostConfrontationCallYimieName = true
+```

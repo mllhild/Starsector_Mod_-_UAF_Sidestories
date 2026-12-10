@@ -1,0 +1,51 @@
+# UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptions
+
+_Quest line: Tilted Dagger (Yimie & Mizuki quest) / Part 2: Vindication · rules.csv row 284 · [back to chart](README.md)_
+
+## Event name (rules.csv id)
+
+`UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptions`
+
+## How it starts / trigger
+
+- **Trigger:** `UAFTiltedDaggerPartTwoYimiePostRescueOperationPostConfrontationTalkYimieOptions`
+- **Reached from:**
+  - [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimie](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimie.md) (script: "FireAll UAFTiltedDaggerPartTwoYimiePostRescueOperationPostConfrontationTalkYimieOptions")
+  - [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieWith5PlusRep](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieWith5PlusRep.md) (script: "FireAll UAFTiltedDaggerPartTwoYimiePostRescueOperationPostConfrontationTalkYimieOptions")
+  - [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieWith10PlusRep](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieWith10PlusRep.md) (script: "FireAll UAFTiltedDaggerPartTwoYimiePostRescueOperationPostConfrontationTalkYimieOptions")
+  - [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimieCont](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimieCont.md) (script: "FireAll UAFTiltedDaggerPartTwoYimiePostRescueOperationPostConfrontationTalkYimieOptions")
+  - [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie10Cont](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie10Cont.md) (script: "FireAll UAFTiltedDaggerPartTwoYimiePostRescueOperationPostConfrontationTalkYimieOptions")
+  - [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie15Cont](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie15Cont.md) (script: "FireAll UAFTiltedDaggerPartTwoYimiePostRescueOperationPostConfrontationTalkYimieOptions")
+  - [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie15Cont4](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie15Cont4.md) (script: "FireAll UAFTiltedDaggerPartTwoYimiePostRescueOperationPostConfrontationTalkYimieOptions")
+
+## Conditions and variables checked
+
+```
+!$player.UAFTiltedDaggerPartTwo_YimiePostRescueOperationPostConfrontationCallYimieName
+```
+
+Variables / flags checked: `$player.UAFTiltedDaggerPartTwo_YimiePostRescueOperationPostConfrontationCallYimieName`
+
+## Text shown
+
+_No text._
+
+## Images shown
+
+_No image change._
+
+## Player options
+
+- **""Yimie.""** (`UAFTiltedDaggerPartTwo_YimiePostRescueOperationPostConfrontationTalkToYimieCallYimie`)
+  - Leads to: [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie.md), [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie10](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie10.md), [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie15](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimie15.md)
+  - Availability:
+    - set disabled by [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimieDisableIfNeeded](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimieDisableIfNeeded.md) when `$player.UAFTiltedDaggerPartTwoYimiePostRescueOperationPostConfrontationCallYimieName`
+    - tooltip: "You already called her name. She might want a space and time for herself."
+
+Also runs: `FireBest UAFTiltedDaggerPartTwoYimiePostRescueOperationPostConfrontationTalkYimieOptionsDisableIfNeeded` → [UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimieDisableIfNeeded](UAFTiltedDaggerPartTwoMizukiMissionYimieRescuedPostConfrontationTalkYimieOptionsCallYimieDisableIfNeeded.md)
+
+## Full script
+
+```
+FireBest UAFTiltedDaggerPartTwoYimiePostRescueOperationPostConfrontationTalkYimieOptionsDisableIfNeeded
+```
