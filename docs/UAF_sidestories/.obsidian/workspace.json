@@ -11,10 +11,17 @@
             "id": "9e56909787d6c170",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
+              "type": "canvas",
+              "state": {
+                "file": "uaf-compendium/dialogue/dialgue-canvas.canvas",
+                "viewState": {
+                  "x": 0,
+                  "y": 0,
+                  "zoom": 0
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "dialgue-canvas"
             }
           }
         ]
@@ -181,8 +188,35 @@
       "bases:Create new base": false
     }
   },
-  "active": "9e56909787d6c170",
+  "active": "9e03d523e8cc5c4a",
   "lastOpenFiles": [
-    "Welcome.md"
+    "uaf-compendium/dialogue/rules-transcript.md",
+    "uaf-compendium/dialogue/dialgue-canvas.canvas",
+    "Faction Research/04a Mod - United Aurora Federation (UAF) - fixed.md",
+    "uaf-compendium/09-ship-systems.md",
+    "uaf-compendium/README.md",
+    "uaf-compendium/dialogue",
+    "uaf-compendium/17-changelog-in-mod.md",
+    "uaf-compendium/16-web-sources-and-retcons.md",
+    "uaf-compendium/15-quests-and-events.md",
+    "uaf-compendium/14-star-systems-and-markets.md",
+    "uaf-compendium/13-keycard-exchange.md",
+    "uaf-compendium/11-skills.md",
+    "uaf-compendium/12-tips-chatter-strings.md",
+    "uaf-compendium/10-items-commodities-industries.md",
+    "uaf-compendium/08-hullmods.md",
+    "uaf-compendium/07-fighters.md",
+    "uaf-compendium/06-weapons.md",
+    "uaf-compendium/05-ship-variants.md",
+    "uaf-compendium/04-ships.md",
+    "uaf-compendium/03-characters.md",
+    "uaf-compendium/02-factions.md",
+    "uaf-compendium/01-lore-overview.md",
+    "uaf-compendium",
+    "Faction Research/02g Vanilla - Pirates and Independents.md",
+    "Faction Research/02f Vanilla - Sindrian Diktat.md",
+    "Faction Research/02d Vanilla - Luddic Path.md",
+    "Faction Research/02a Vanilla - Hegemony.md",
+    "Faction Research/01 Starsector Lore and Theme.md"
   ]
 }
