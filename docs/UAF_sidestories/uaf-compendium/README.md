@@ -51,3 +51,7 @@ The full register with dates is in [16-web-sources-and-retcons.md](16-web-source
 - Star systems, markets and named people are created in the mod's Java code (`jars/UAF.jar`). The jar was **not decompiled**. That data was read from a save played on 0.8.5. Anything created only under conditions the save never met may be missing.
 - The live forum thread could not be opened (blocked by Cloudflare and the network proxy). Only cached pages were used, and the version history may have gaps.
 - Many Patreon posts are images. For those only the title and date are listed.
+
+## Quest lines (split dialogue)
+
+[quests/README.md](quests/README.md): `rules.csv` split into one folder per quest line and one file per event (trigger, conditions, flags, text, images, options), with Mermaid flow charts. Easier to follow than `dialogue/rules-transcript.md`.
