@@ -424,3 +424,344 @@ Would you like to design the specific missions for Upgrade Chain 1 & 2 (raising 
 
 
 ------------------------------------------------------------------
+
+
+
+Yes design me specific missions for the upgrade chain 1 & 2.
+
+Upgrade chain 1 will be more towards the black market and desperate gable route. 
+Black market smuggling, escaping UAF patrols, trading with pirates or fighting to steal their cargo. Hunting down someone who stole cargo he was supposed to transport.
+
+Upgrade chain 2 will be more towards her returning from being irrelevant in Auroran military politics, so should include some military trade contracts and also fighting hired Auroran mercenaries. 
+
+
+
+--------------------------------------------------------------------
+
+
+Here are specific mission designs for Upgrade Chain 1 and Upgrade Chain 2 to move Inari Masoko LaFayette along her variable contact importance track (Very Low \rightarrow Low \rightarrow Medium, before Entaris can elevate her to High).
+
+Upgrade Chain 1: The Black-Market & Desperate Gamble Route
+
+⚬ Tone & Theme: Scrappy, high-risk, off-the-books hustle. Inari is short on cash, dodging official scrutiny, and willing to cut corners—using pirate markets, shadow runs, and hot cargo—to claw back capital and prove she still knows how to move goods when official channels are closed to her.
+⚬ Entry & Progression: Available once Inari is a contact (starting from Very Low or Low). Completing Chain 1 raises her to Low (if starting at Very Low) or advances her toward Medium alongside Chain 2.
+
+Mission 1A: "No Customs, No Questions" (Black-Market Smuggling & Evading UAF Patrols)
+
+⚬ Briefing: Inari slides a burner slate across the booth. A batch of misrouted UAF surplus components and luxury spirits needs to reach an off-grid/black-market buyer without triggering naval customs audits—and if UAF patrols are on high alert, you'll need to slip past them or run dark.
+⚬ Objectives:
+  1. Pick up the contraband/unregistered cargo from Inari's designated drop or UAF port contact.
+  2. Deliver it to the black-market destination while avoiding (or slipping past) active UAF patrols/inspections.
+⚬ Completion & Rewards: Payout in credits + +Rep with Inari; Inari remarks that keeping the navy in the dark saves her from another administrative reprimand.
+
+Mission 1B: "Red Ledger Bargain" (Pirate Trade or Pirate Cargo Raid)
+
+⚬ Briefing: Desperate for liquidity, Inari needs either high-margin illicit goods sourced from a pirate outpost or a specific shipment that pirates intercepted from one of her gray-market contacts.
+⚬ Player Choice / Objectives:
+  ⚬ Trade Route: Dock with the target pirate market/station and buy/exchange the requested illicit goods or contraband cargo, then return to complete the handoff.
+  ⚬ Raid Route: Intercept the pirate fleet carrying the shipment, defeat them, and recover the cargo (plus any bonus salvage/loot from the fight).
+⚬ Completion & Rewards: Bonus profit margin or recovered cargo value + +Rep with Inari; if raided, Inari laughs darkly that taking back what's hers without paying dock fees feels almost like old times.
+
+Mission 1C: "The Runner Who Vanished" (Hunting Down a Cargo Thief)
+
+⚬ Briefing: A courier/freelancer Inari hired to transport her cargo bolted with the shipment—taking a chunk of what she had left to rebuild her stake. She wants the rogue captain tracked down and the stolen goods recovered before word spreads that Inari LaFayette is an easy mark.
+⚬ Objectives:
+  1. Track the thief's last known route/system and locate the rogue fleet.
+  2. Confront the thief (negotiate/intimidate for return or defeat them in combat) and reclaim the stolen cargo.
+  3. Return the recovered goods (or settle accounts with Inari).
+⚬ Completion & Rewards: Solid credit payout + recovered cargo + +Rep with Inari; advances her contact importance tier (Very Low \rightarrow Low, or sets up Medium once Chain 2 is also progressed).
+
+Upgrade Chain 2: Climbing Back Into Auroran Politics
+
+⚬ Tone & Theme: Calculated, politically sharp, and combative. Rather than hiding in shadows forever, Inari uses military supply contracts to rebuild leverage inside the UAF while fending off hired Auroran mercenaries sent by rival factions/cliques to keep her sidelined.
+⚬ Entry & Progression: Unlocks as Inari stabilizes from her initial bar/black-market footing and begins pushing back against political irrelevance; completing Chain 2 (alongside Chain 1 milestones) elevates her to Medium contact importance.
+
+Mission 2A: "Quiet Requisition" (Military Trade Contracts)
+
+⚬ Briefing: Rival factions blocked Inari's formal command billets, but sympathetic quartermasters and outer-garrison officers still need reliable military supplies, munitions, or specialized naval provisions delivered quietly without drawing political heat from her enemies in high command.
+⚬ Objectives:
+  1. Acquire the requested military goods/supplies (from UAF markets, industrial worlds, or designated suppliers).
+  2. Deliver the shipment to the specified UAF military/garrison drop point or contact within the contract window.
+⚬ Completion & Rewards: Reliable military contract payout + +Rep with Inari; Inari notes that every fulfilled military requisition reminds the navy she still knows how to keep fleets running.
+
+Mission 2B: "Contracted Deniability" (Fighting Hired Auroran Mercenaries)
+
+⚬ Briefing: Someone inside the UAF's rival cliques—who doesn't want Inari regaining political traction or reputation—has hired Auroran mercenaries to harass her shipping lanes, intercept her couriers, or ambush a meeting tied to her logistics network.
+⚬ Objectives:
+  1. Travel to the ambush/interdiction site or intercept the hired Auroran mercenary fleet.
+  2. Defeat the mercenary force (and optionally recover intel/manifest logs proving who bankrolled them).
+⚬ Completion & Rewards: Bounty/combat payout + salvage + +Rep with Inari; Inari's teasing demeanor hardens into sharp resolve as she realizes her rivals are spending real money just to keep her down.
+
+Mission 2C: "Ledger of Rivals" (High-Stakes Military Supply Run + Mercenary Ambush)
+
+⚬ Briefing: A high-value military supply delivery meant to cement Inari's renewed standing with mid-tier UAF commanders—except her enemies tip off hired Auroran mercenaries to hit the convoy along the route.
+⚬ Objectives:
+  1. Load/carry the priority military cargo to the target UAF destination.
+  2. Survive or defeat the hired Auroran mercenary ambush force along the way and complete the delivery.
+⚬ Completion & Rewards: High payout + significant +Rep with Inari + Contact Importance rises to Medium (unlocking stronger trade/smuggling/military contracts and positioning her for the Entaris governorship arc if conquered).
+
+Summary of Contact Importance Flow
+
+⚬ Fail/Abandon Quest 1 \rightarrow Succeed Second Chance: Very Low
+⚬ Succeed Quest 1 (or complete Upgrade Chain 1 from Very Low): Low
+⚬ Complete Upgrade Chain 1 & 2: Medium
+⚬ Entaris Conquered & Inari Instated as Governor: High (and unlocks the 80+ Rep colony administrator offer with Accessibility +10, Production +1, Stability +1).
+
+Would you like to write out the specific dialogue scenes for the Upgrade Chain 1 & 2 hand-ins, or map out how her bar/contract pool changes at Medium importance?
+
+
+-------------------------------------------------------------------
+
+
+Draft the cases where the player fails the Upgrade Chain:
+
+Fail upgrade chain 1 —> Player loses Inari as a contact. —> Inari ends up in Prison in the UAF or stranded on Entiaris —> after some time player can meet Inari in the bar of the place again where she got stuck —> Ruin Spiral ”Final Mercy Option” offered
+
+Fail upgrade chain 2 once —> Inari contact importance gets downgraded to ”very low” —> Inari in downtrodden state —> has to build back up and then try Upgrade Chain 1
+
+Fail upgrade chain 2 second time —> Inari breaks down and gives up on being a contact —> begs player to let her be part of his crew and take her away —> 
+player gets the options:
+1. to recruit her as a lvl 1 captain —> Inari happily accepts the second chance 
+2. Offer a place in his crew —> Inari accepts defeated, she had hoped for a better offer
+3. Ask her to become yours (only possible if relationship with her was 80+) —> Inari joins as a lvl 1 captain with no salary cost and a bonus skill “sultry fox” that raises crew combat readiness by 15 %
+
+
+-----------------------------------------------------------------
+
+Here is a complete narrative and mechanical draft for the failure branches of Upgrade Chain 1 and Upgrade Chain 2, tying seamlessly into your established lore and Ruin Spiral progression.
+
+Case 1: Failing Upgrade Chain 1 (The Black-Market & Gamble Collapse)
+
+Trigger & Immediate Fallout
+
+⚬ Trigger: The player fails or abandons a mission in Upgrade Chain 1 (No Customs, No Questions, Red Ledger Bargain, or The Runner Who Vanished).
+⚬ Immediate Effect:
+  ⚬ Inari is permanently removed as a contact.
+  ⚬ Her desperate off-the-books gamble implodes without your backing—leaving her exposed to UAF customs/naval auditors or stranded with unpaid debts to local syndicates.
+
+Branching Destination (Where Inari Ends Up)
+
+Depending on the mission/state when the chain fails, Inari disappears from normal UAF bar rotations and ends up stuck in one of two places:
+
+⚬ Sub-Branch 1A — UAF Naval Stockade / Prison World (e.g., New Aurora / Aoi detention port): Caught holding unmanifested contraband or defaulted naval accounts after the run goes south, Inari is stripped of her remaining rank, hits rock bottom in a UAF prison facility, and is eventually dumped out onto the local spaceport streets once her final assets are seized to pay restitution.
+⚬ Sub-Branch 1B — Stranded on Entaris: Out on the fringe trying to salvage the deal herself, her transport and funds are impounded on Entaris, leaving her penniless, out of uniform, and trapped without passage home.
+
+Cooldown & Ruin Spiral Re-Encounter
+
+⚬ Cooldown Timer (45–60 Days): Time passes while Inari's remaining savings and dignity evaporate.
+⚬ Bar Scene (Locked Location): When the player visits the bar at the specific location where she got stuck (the UAF detention port or Entaris), they find her in the final Ruin Spiral state—no longer in her UAFNV uniform, wearing worn civilian clothes, visibly exhausted and hollowed out after selling everything (and implied to have sold herself) just to survive and pay off her debts.
+⚬ Ruin Spiral — "Final Mercy Option":
+  ⚬ Dialogue: "You don't belong in this gutter, Inari. Come aboard my ship—I always have room for another set of hands."
+  ⚬ Effect: Inari quietly accepts and joins the player's fleet roster as +1 Crew (standard crew member, her officer career and contact role permanently over).
+
+Case 2: Failing Upgrade Chain 2 — First Time (Political Setback)
+
+Trigger & Immediate Fallout
+
+⚬ Trigger: The player fails or abandons Upgrade Chain 2 (Quiet Requisition, Contracted Deniability, or Ledger of Rivals) for the first time.
+⚬ Immediate Effect:
+  ⚬ Inari’s political comeback stalls out publicly. Her rivals in the UAF seize on the botched military requisition or mercenary ambush to mock her competence and freeze out her remaining sympathizers in the Admiralty.
+  ⚬ Inari’s Contact Importance is downgraded to Very Low.
+  ⚬ Upgrade Chain 2 is temporarily locked.
+
+Downtrodden State & Recovery Path
+
+⚬ Visual & Dialogue Shift: Next time you meet Inari in a UAF bar, she is back in her downtrodden state—slumped over cheap liquor, her teasing confidence replaced by bitter exhaustion and self-doubt.
+  "I actually thought I had them on the ropes, Captain... Now the admirals are laughing over their tea, and I'm back to counting pocket change. Looks like polite military channels are dead to me again."
+⚬ Required Recovery Path:
+  1. Complete standard Very Low bar/smuggling tasks to rebuild trust and capital.
+  2. Complete Upgrade Chain 1 (the black-market/gamble route) to raise her back up from Very Low to Low and prove she can still operate independently before she dares attempt Upgrade Chain 2 again.
+
+Case 3: Failing Upgrade Chain 2 — Second Time (Total Breakdown & Capitulation)
+
+Trigger & Immediate Fallout
+
+⚬ Trigger: After rebuilding and re-attempting Upgrade Chain 2, the player fails or abandons it a second time.
+⚬ Immediate Effect:
+  ⚬ Inari’s career inside the United Aurora Federation is irreparably shattered. Her rivals move in for the kill—blacklisting her from every naval bureau, dockyard, and officer billet in Auroran space.
+  ⚬ Inari breaks down and permanently gives up on being a contact.
+
+Bar Breakdown Scene
+
+When you next enter the UAF bar, Inari isn't working the room or reviewing manifests. Her datapad lies cracked beside an empty bottle, her ears drooping, her voice trembling as she drops all pride the moment she sees you.
+
+"It's over, Captain. All of it. They blacklisted my name from New Aurora to the outer rim—not even a dockmaster will take my calls anymore. If I stay in UAF space another week, my enemies will pick my bones clean. Please... just get me out of here. Put me on your ship, anywhere, as anything—just don't leave me here to rot."
+
+Player Recruitment Choices
+
+⚬ Option 1: Recruit Her as a Level 1 Captain (Officer)
+  ⚬ Dialogue: "You're still an officer, Inari—even if the UAF is too blind to see it. Take a bridge commission in my fleet and we'll start fresh."
+  ⚬ Reaction: Inari’s ears perk up in disbelief before a relieved, radiant smile breaks through her tears. She straightens her uniform jacket and salutes crisply. "You won't regret giving me a second chance, Captain. I'll make sure your ships run tighter than any Auroran flagship."
+  ⚬ Mechanical Effect: Inari joins the player's fleet as a Level 1 Officer (Captain) with standard officer salary and progression.
+⚬ Option 2: Offer Her a Place in Your Crew
+  ⚬ Dialogue: "I don't have an officer billet open, Inari—but if you just need a berth off-world, you can sign on with the regular crew."
+  ⚬ Reaction: Her shoulders slump and the brief spark in her eyes fades, though she forces a tired nod—clearly having hoped for a command post rather than being relegated to the lower decks. "I... see. Well, a bunk on a flying ship beats a gutter on New Aurora. Thank you, Captain."
+  ⚬ Mechanical Effect: Inari joins the player's fleet roster as +1 Crew (standard crew member).
+⚬ Option 3: Ask Her to Become Yours (Requires Relationship 80+)
+  ⚬ Dialogue: "Forget the UAF, forget contracts, and forget rank. Stay with me—belong to me, Inari, and I'll never let anyone touch you again."
+  ⚬ Reaction: Inari freezes, a deep crimson blush spreading across her cheeks beneath her whisker markings. Slowly, her old teasing, sultry smile returns—softer and more genuine than ever before—as she leans in close against your shoulder. "Mmm... possessive, aren't you, Captain? Very well. My name, my ledger, and my tail are all yours now."
+  ⚬ Mechanical Effect:
+    ⚬ Inari joins the player's fleet as a Level 1 Officer (Captain) with 0 monthly salary cost.
+    ⚬ Gains the unique special officer skill "Sultry Fox": Raises ship/crew Combat Readiness (CR) by +15%.
+
+Summary Flowchart of Upgrade Chain Failures
+
+⚬ Fail Upgrade Chain 1 \rightarrow Lose Contact \rightarrow Stranded in UAF Prison or Entaris \rightarrow Bar Ruin Spiral \rightarrow Final Mercy (+1 Crew)
+⚬ Fail Upgrade Chain 2 (1st Time) \rightarrow Downgraded to Very Low (Downtrodden State) \rightarrow Must rebuild & complete Upgrade Chain 1 before retrying Chain 2
+⚬ Fail Upgrade Chain 2 (2nd Time) \rightarrow Contact permanently lost; Inari breaks down & begs to leave UAF space \rightarrow
+  1. Recruit as Level 1 Officer (Happily accepts second chance)
+  2. Offer Crew Berth (+1 Crew) (Accepts defeated)
+  3. Ask Her to Become Yours (80+ Rep) (Level 1 Officer, 0 salary, "Sultry Fox" +15% CR bonus skill)
+
+Would you like to flesh out the exact dialogue and stats for her "Sultry Fox" skill tooltip or map out how the Entaris conquest branch interacts if she was already recruited via the Upgrade Chain 2 breakdown?
+
+
+---------------------------------------------------------
+
+
+Regarding how the Entaris conquest branch interacts if she was already recruited via the Upgrade Chain 2 breakdown:
+
+If Inari has been recruited as a captain via “Ask Her to Become Yours” or “Offer Crew Berth”, she has given up on becoming an Administrator and is already too disgraced in UAF society to be ever given the chance to any public posting ever again. (From an outsiders perspective Inari is technically at that point a fallen Auroran noble women clinging to a dirty spacer trash captain. Everyone will just assume the player keeps her around for her body)
+
+If Inari has been recruited via the “Recruit as Level 1 Officer” option, then there are two options:
+1. If she is not yet a level 6 officer, then she will say that she lacks the confidence and would rather stay in the fleet as a captain.
+2. If she is a level 6 officer, then she will say that she would like to take over the colony administration, but only if the colony is under the players command. (Basically saying she wants to be an administrator  for the player, not the UAF)
+
+
+Regarding Failing to Upgrade Chain 3 (Conquest of Entiaris)
+
+1. If the player fought and failed, then he will still gain standing with Inari, but lose standing with the UAF, due to Inari’s enemies sabotage. (Inari will support the player, having experienced failure herself and only able to have second chance thanks to the player) 
+
+2. If the player didn’t fight, then he will lose standing with both.
+
+
+—————————————————————————
+
+Due to how the base game and the Nexrelin mod work, it is rather easy for Entiaris to fall back into Pirate hands.
+
+In that case Inari ends up in a prison on Entiaris (and vanishes from the list of administrators if she was an administrator of the player).
+
+The player has several options:
+
+1. If Entiaris was under Player control 
+
+1.1. Raid Entiaris to recover Inari —> you get Inari back as an Administrator
+1.2 Storypoint + Bribes on Entiaris to recover Inari —> you get Inari back as an Administrator
+1.3 Conquer Entiaris again —> you get Inari back as an Administrator and Inari gets automatically reassigned to Entiaris as administrator 
+
+2. If Entiaris was under UAF control 
+
+2.1. Raid Entiaris to recover Inari —> Inari becomes a medium contact on New Aurora
+2.2 Storypoint + Bribes on Entiaris to recover Inari —> Inari becomes a medium contact on New Aurora
+2.3 Conquer Entiaris again —> Inari gets automatically reassigned to Entiaris as administrator 
+
+———————————————————————————————
+If Inari is already Administrator of Entiaris and you obtain the colony via
+
+1. Buying it from the UAF —> You get Inari as an Administrator and from then on in dialogue she teasingly call you “Owner”. (Entiaris is a useless colony that would be quite expensive to buy, so the only reason a player would buy it is to get Inari as an Administrator to put on another colony)
+
+2. Conquest
+Given that this means you are Hostile to the UAF, Inari ends up in the colonies prison.
+The player has a market option to visit her and decide her fate. Options depend the players relationship status with Inari.
+
+1. Swap sides option
+Requires 90+
+Player can try to convince Inari at the cost of story points to join his side, telling her how badly the people in the UAF treated her —> player gets Inari as Administrator
+
+2. Release Option
+Always available
+Player lets Inari go with a ship, she goes to New Aurora. A few weeks later, notification of the execution of the former administrator of Entiaris circulates, Inari got convicted for High treason under false pretense that she had sold out the colony to the player
+
+3. Randsom Option,
+Always available
+Player exchanges Inari for a certain quantity of cash from the UAF and UAF troops come get her. A few weeks later, notification of the execution of the former administrator of Entiaris circulates, Inari got convicted for High treason under false pretense that she had sold out the colony to the player
+
+4. Fox Pelt mantle
+Requires Player to have either Pather or Pirate Commission
+Player obtains a high quality fox fur mantle. The player now has two options:
+
+A. As a message to the UAF, you send their monarch a most exquisite fox fur mantle. One might wonder where on Entiaris you have found such high quality fox pelts.
+
+B. Send the mantle to Kanta and receive Kantas protection 
+
+
+---------------------------------------------------------------------
+
+
+This ties together the mechanics of Starsector (and Nexerelin) with a grim, reactive narrative web. Here is the structured design document covering the Entaris Conquest / Upgrade Chain 3, the Recruited Officer Overlap, Pirate Recapture Scenarios, and Player Acquisition of Entaris (including the political/dark outcomes).
+
+1. Entaris Conquest Interaction (If Inari Was Already Recruited)
+
+If the player already triggered the Upgrade Chain 2 Breakdown and took Inari aboard their fleet before Entaris is conquered, her career path depends entirely on how she was recruited:
+
+⚬ Recruited via "Ask Her to Become Yours" or "Offer Crew Berth":
+  ⚬ State: Irrevocably disgraced in Auroran society. To any UAF bureaucrat or noble, Inari Masoko LaFayette is a fallen aristocrat clinging to an independent spacer captain—with the widespread assumption that the player only keeps her around for her body.
+  ⚬ Conquest Effect: She has completely abandoned any ambition of public office. Even if Entaris is conquered, the UAF will never offer her a governorship, and she will not ask for one.
+⚬ Recruited via "Recruit as Level 1 Officer":
+  ⚬ If Officer Level < 6: When Entaris is conquered, Inari briefly considers the administrative posting before shaking her head. She admits she still lacks the seasoning and confidence to govern a turbulent frontier colony, preferring to stay on the bridge of your ship and prove herself in fleet combat first.
+  ⚬ If Officer Level >= 6: Having proven herself as a capable fleet commander, Inari approaches you after Entaris falls. She states plainly that she has no interest in working for the UAF bureaucrats who ruined her—but if you take control of Entaris (or assign her to one of your colonies), she is ready to step into the role of Colony Administrator under your banner (Accessibility +10, Production +1, Stability +1).
+
+2. Upgrade Chain 3: The Conquest of Entaris (Failure States)
+
+When Inari is still an active contact working toward the Entaris governorship (Medium importance) and the conquest operation fails:
+
+⚬ Case A — Player Fought in the Invasion and Failed:
+  ⚬ Narrative: Inari’s rivals inside the UAF Admiralty immediately blame the failed operation on her faulty logistics projections, sabotaging her promotion and publicly mocking the setback. However, having survived political ruin herself—and knowing you actually bled for her—Inari stands firmly by you.
+  ⚬ Mechanical Effect: - Standing with the UAF (due to her enemies' political spin), + Standing with Inari (grateful for your genuine effort).
+⚬ Case B — Player Accepted / Triggered the Operation but Did Not Fight:
+  ⚬ Narrative: Leaving the invasion force to collapse without showing up burns both political capital with the UAF and Inari's personal trust, making her look like a naive fool who backed an unreliable spacer.
+  ⚬ Mechanical Effect: - Standing with the UAF and - Standing with Inari.
+
+3. Pirate Recapture of Entaris (Nexerelin / Raid Dynamics)
+
+Because Entaris is an isolated fringe colony prone to flipping back to Pirates in Nexerelin, losing the world triggers a capture state:
+
+⚬ Immediate Effect: Inari is captured by Pirate forces and locked inside the Entaris Colony Prison. If she was currently serving as one of the Player's Administrators, she is immediately removed from your active administrator roster until rescued.
+
+Recovery Paths (If Entaris Was Under Player Control)
+
+1. Tactical Ground Raid (Rescue Operation): Launch a marine raid targeting the prison facility on Entaris. Upon success, you break her out and immediately restore Inari as an Administrator in your roster.
+2. Story Point + Bribes (Bar / Market Contact): Pay a substantial credit bribe to corrupt pirate wardens alongside a Story Point to smuggle her out quietly. Restores Inari as an Administrator in your roster.
+3. Re-Conquer Entaris: Invade and retake Entaris for your faction. Inari is freed from the prison cells and automatically reassigned as Administrator of Entaris.
+
+Recovery Paths (If Entaris Was Under UAF Control)
+
+1. Tactical Ground Raid (Rescue Operation): Raid the pirate-held prison on Entaris to extract her. Once returned to UAF space, Inari resumes her role as a Medium Importance Contact on New Aurora (since the UAF lost the colony she was governing).
+2. Story Point + Bribes: Buy her freedom from the pirate captors using a Story Point and credits. Inari relocates to New Aurora as a Medium Importance Contact.
+3. Re-Conquer Entaris (For UAF / Allied Transfer): Retaking Entaris for the UAF frees her and automatically reinstates her as Governor/Administrator of Entaris (High Importance).
+
+4. Player Acquires Entaris Directly (While Inari Is Governor)
+
+If Inari is already installed as the UAF Governor of Entaris and the player takes ownership of the colony directly, two distinct branches trigger:
+
+Path A: Buying Entaris from the UAF (Nexerelin Governorship / Market Purchase)
+
+⚬ Context: Entaris is a poor, low-value fringe world with a steep purchase price—meaning a player only buys it to acquire Inari without going to war with the UAF.
+⚬ Effect:
+  ⚬ Upon transfer of ownership, Inari remains on the colony and seamlessly joins your roster as a Colony Administrator (free to be reassigned to any of your profitable core worlds).
+  ⚬ Dialogue Shift: Because you effectively bought an entire planet just to acquire her contract, Inari drops her formal officer demeanor and teasingly addresses you as "Owner" in all subsequent interactions.
+
+Path B: Conquering Entaris by Force (Hostile to UAF)
+
+Because taking Entaris by invasion means you are at war with the UAF, Inari refuses to simply hand over the keys and is captured when the planetary command bunker falls—placing her in Entaris's Colony Prison with a special market interaction (Visit Former Governor Inari).
+
+1. Option 1: Convince Her to Swap Sides (Requires 90+ Relationship + Story Points)
+  ⚬ Dialogue: You visit her cell and lay out the cold truth—reminding her how the UAF's cliques bankrupted her family, left Hem Fayette to rot in New Aurora's orbit, and threw her onto a worthless rock to die. You spend Story Points to persuade her to abandon the faction that never wanted her and serve under your banner instead.
+  ⚬ Effect: Inari breaks ties with the UAF permanently and joins you as a Colony Administrator (Accessibility +10, Production +1, Stability +1).
+2. Option 2: Release Her (Always Available)
+  ⚬ Dialogue: You unlock her cell, provide an unarmed shuttle, and allow her safe passage back to New Aurora.
+  ⚬ Delayed Consequence (2–3 Weeks Later): A sector-wide newsfeed bulletin announces the execution of the former Governor of Entaris. Inari’s enemies in the UAF seized on her survival as proof of collusion—convicting her of High Treason under the fabricated charge that she deliberately sold out Entaris to the player's fleet.
+3. Option 3: Ransom Her to the UAF (Always Available)
+  ⚬ Dialogue: You broker a prisoner exchange with UAF naval intelligence, trading Inari for a hefty credit ransom. UAF dropships arrive under truce flag to take her into custody.
+  ⚬ Delayed Consequence (2–3 Weeks Later): The same grim bulletin circulates across the sector: Inari Masoko LaFayette has been executed for High Treason, framed by her rivals for conspiring with the player to surrender Entaris.
+4. Option 4: The Fox Pelt Mantle (Requires Luddic Path OR Pirate Commission)
+  ⚬ Event: Acting under a Pirate or Pather commission, you treat the captured noblewoman as war spoils—executing her and having master furriers craft an exquisite, luxurious fox-fur mantle from her pelt.
+  ⚬ Item Obtained: Exquisite Fox Pelt Mantle (Special Commodity / Trophy Item).
+  ⚬ Follow-Up Choices:
+    ⚬ 4A — Send to the Monarch of the UAF: You dispatch a diplomatic courier to New Aurora bearing the pristine fox-fur mantle as a "gift" to the Auroran Monarch—a chilling message leaving little doubt where on Entaris such a rare pelt was harvested. (Causes severe permanent reputation collapse with the UAF and triggers relentless vengeance/retaliation fleets).
+    ⚬ 4B — Send to Warlord Kanta: You present the luxury mantle to Kanta at Kanta's Den as a tribute fit for a pirate queen. Delighted by the ruthless trophy, Kanta grants you Kanta's Protection (permanently neutralizing pirate raids and commerce disruption against your colonies).
+
+Would you like to compile all of Inari's states, triggers, skill modifiers, and branch outcomes into a master state-machine table or JSON/CSV reference sheet for implementation?
+
+
+-------------------------------------------------------------------------------
