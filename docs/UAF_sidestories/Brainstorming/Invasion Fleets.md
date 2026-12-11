@@ -1,0 +1,1 @@
+fighting vs invasion fleets that attack the UAF gets you bonus relationship and commendations (points to buy stuff or stacks of pastry)
