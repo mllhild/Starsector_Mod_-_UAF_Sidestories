@@ -293,3 +293,133 @@ Would you like to write the follow-up bar dialogue scene where the player recogn
 
 
 ---------------------------------------------------------------
+
+
+Bar event 1:
+1. If player has civilian cargo ships in fleet, Inari approaches them to offer a trade mission.
+2. If player fleet is small, Inari approaches them to offer a smuggling mission.
+
+Draft the first bar event without the player character noticing the emblem at the start (it will be visible in the illustration, but not spoken about). Only once the quest contract signed does the player notice the similar emblem.
+
+Upon completion of the quest and returning, if the player has the shuttle in his fleet, Inari will be angry and demand it back.
+ 1. If the player resolved the quest with success he can argue to take the shuttle as payment instead.
+2. If the player claims the shuttle by right of salvage, -20 Relation with Inari. 30% debut to relationship gains in the future.
+3. If the player returns the shuttle to Inari, she pays half its market value as bonus on top of the quest reward.
+ 
+If the player does not have Inures shuttle in the fleet, then the quest completes with him noticing her emblem (a bonus text appears if the player was in the abandoned stations before). 
+
+After the completed quest, even if Inari is angry at the player, Inari becomes a viable contact for trade and smuggling. Sadly her contact importance is set to “low”.
+
+
+—————————————
+On a failed quest, there is a down timer until the player meets Inari again.  She will be more down trodden and offer a worse quest. 
+
+If the player completes that quest Inari becomes a viable contact for trade and smuggling. Sadly her contact importance is set to “very low” then.
+
+If the player abandons or fails the quest, Inari can not become a contact anymore. The player still can have some run ins with her at the bars, but Inari is not in uniform anymore and is every time in worse condition implied to have sold everything to cover her debts at the end even including her body. 
+
+After this last run-in, the player can offer her a place in his crew. (Fleet gets +1 crew)
+——————————————————————————————
+
+One part of the quest line with Inari is about raising her contact importance level. (Will be the first npc in the game to be able to have variable contact importance)
+very low —> low —> medium —> high (reached if she becomes the admin of Entiaris)
+
+So there will be 1 or 2 upgrade quest chains.
+
+
+
+
+-------------------------------------------------------------------------
+
+
+Here is a structured draft for Bar Event 1, covering the initial encounter, the contract signing reveal, all completion/shuttle branches, the failure spiral, and the variable contact importance progression.
+
+Bar Event 1: Initial Encounter (Any UAF Bar)
+
+Setup & Visual Hook
+
+You push through the frosted glass doors of the spaceport lounge and spot a striking figure occupying a corner booth—a tall, curvaceous fox-eared naval officer in a half-unbuttoned UAFNV uniform jacket, a fur-trimmed coat draped loosely over her shoulders, and an empty crystal decanter beside a pair of glasses. Her cheeks are flushed from drink, her expression warm and dangerously inviting as she sizes up your spacer's coat and docking pass.
+
+[Visual / Illustration Hook]: Inari leaning forward across the booth table with a teasing smile, one gloved hand resting near a stack of datapads and a heavy brass signet stamp—on which the fox-and-star House LaFayette emblem is clearly visible to the viewer, though unmentioned in text.
+
+Branch A: Player Has Civilian Cargo Ships in Fleet (Trade Contract)
+
+She waves a gloved hand, beckoning you over with a slow, amused smile.
+
+"Now that's the stride of a captain with actual cargo bays instead of just gunports. Buy a poor, neglected logistics officer a drink, Captain? I have a surplus manifest sitting in customs limbo—completely legitimate, terribly profitable, and far too big for the local puddle-jumpers."
+
+Branch B: Player Fleet Is Small / Low-Profile (Smuggling Contract)
+
+She studies your light transponder profile on her wrist-slate, one fox ear twitching with interest before she motions you into the seat across from her.
+
+"Small signature, fast engines, and you don't look like the type to ask awkward questions at customs checkpoints. Sit down, darling—let me pour you something strong. I have a delicate little shipment that needs to slip past a few overly curious inspectors, and you look like just the captain to handle it."
+
+Signing the Contract (The Emblem Reveal)
+
+After haggling over rates—with Inari leaning close enough that you catch the scent of spiced liquor and expensive perfume—you agree to the terms. She reaches for a heavy brass signet stamp beside her glass and presses her personal authorization seal onto the digital transfer chit.
+
+As she slides the datapad across the table, the bar's neon light catches the stamped crest next to her signature: Inari Masoko LaFayette—and directly beneath it, a stylized fox-ear silhouette intertwined with an aristocratic naval star.
+
+⚬ Conditional Check (Explored_Hem_Fayette_Station == True):
+  You pause for a fraction of a second. You have seen that exact emblem before—stenciled across the dust-covered cargo bulkheads and scuffed onto the hangar deck of the half-built Abandoned Space Station drifting in orbit above New Aurora.
+⚬ Conditional Check (Explored_Hem_Fayette_Station == False):
+  The crest looks distinctly noble—the sort of old-money UAF family seal you'd expect to see on a flagship bulkhead rather than a barroom freight contract.
+
+She notices your gaze linger on the datapad, raises her glass with a wry, slightly bitter smirk, and winks. "Don't mind the fancy crest, Captain. Just make sure the cargo arrives intact."
+
+Quest Resolution & Shuttle Confrontation Branches
+
+Outcome 1: Quest Succeeded — Player Has Inari's Shuttle in Fleet
+
+When you return to collect your pay, Inari’s tipsy, flirtatious demeanor vanishes the instant her datapad pulls your docking manifest. Her eyes lock onto the hull registration of the recovered UAF military shuttle sitting in your fleet roster. Her ears flatten back, and her voice drops into a cold, razor-sharp officer's register.
+
+"You have some nerve docking here with that hull, Captain. That shuttle isn't salvage—it's private family property, and its last flight log was mine. Explain yourself before I call port security."
+
+⚬ Option 1A — Argue to Keep the Shuttle as Payment (Requires Successful Quest):
+  ⚬ Dialogue: You calmly point out that you fulfilled her contract to the letter—and that the shuttle was abandoned in an unguarded, unstaffed derelict with wiped transponders. You offer to waive your credit payout and call the shuttle even.
+  ⚬ Result: Inari stares at you in silence before letting out a sharp, humorless laugh, swirling the last of her drink. "Cold-blooded, aren't you? Fine. Keep it—consider the debt settled. Just don't expect me to smile when I see it on the dock."
+  ⚬ Effects: Quest credit reward forfeited; player keeps the shuttle; 0 relationship penalty; Inari unlocks as a Low importance contact (Trade / Smuggling).
+⚬ Option 1B — Claim the Shuttle by Right of Salvage:
+  ⚬ Dialogue: "Abandoned hardware in an unmonitored hull is fair salvage under sector law, Lieutenant. Finders keepers."
+  ⚬ Result: Her jaw tightens, a flash of genuine hurt and anger crossing her face before she masks it with icy disdain. "Spoken like every other vulture in this sector. Take your credits and get out of my sight."
+  ⚬ Effects: Player keeps shuttle + receives normal quest payout; -20 Relationship with Inari; permanent -30% penalty to all future relationship gains with Inari; Inari unlocks as a Low importance contact (Trade / Smuggling, strictly business dialogue).
+⚬ Option 1C — Return the Shuttle to Inari:
+  ⚬ Dialogue: You transfer the shuttle’s docking keys back across the table without hesitation. "It looked like it belonged to someone who wasn't finished with it yet."
+  ⚬ Result: Inari freezes, staring at the transfer key before her posture softens completely. For a second, the barroom bravado slips away, replaced by quiet, genuine gratitude. "I... didn't think anyone in this sector still knew the meaning of decency. Here—take this on top of your fee. I insist."
+  ⚬ Effects: Shuttle removed from player fleet; player receives normal quest payout + 50% of the shuttle's market value as a bonus; +15 Relationship with Inari; Inari unlocks as a Low importance contact (Trade / Smuggling).
+
+Outcome 2: Quest Succeeded — Player Does NOT Have the Shuttle in Fleet
+
+Inari reviews the delivery confirmation, visibly relieved, and slides your payout across the table along with a fresh drink. As she stamps the completion receipt with her brass signet, the fox-and-star crest gleams under the lounge lights.
+
+⚬ Bonus Text (Explored_Hem_Fayette_Station == True):
+  Looking at the emblem again—and then at the sidelined officer nursing cheap liquor in a corner booth—the pieces fall into place. The half-built orbital skeleton above New Aurora, the abrupt halt in construction, and the private family dedication plaque on its hangar floor all belong to the woman sitting across from you.
+⚬ Effects: Normal quest payout; +10 Relationship; Inari unlocks as a Low importance contact (Trade / Smuggling).
+
+Failure & Ruin Spiral (If Bar Event 1 Is Failed or Abandoned)
+
+1. Cooldown Timer (30–60 Days): After failing or abandoning the first contract, Inari disappears from UAF bars while she scrambles to cover the financial loss out of her own shrinking stipend.
+2. Second Chance Encounter (Downtrodden State):
+  ⚬ When you next encounter her in a UAF bar, the confident, teasing veneer is frayed. Her coat is rumpled, her drink is the cheapest rotgut on the menu, and she offers a desperate, low-margin recovery/smuggling run to plug a hole in her ledgers.
+  ⚬ If Succeeded: She quietly thanks you for pulling her back from the brink. Inari unlocks as a viable Trade/Smuggling contact, but with her Contact Importance permanently starting at Very Low.
+3. Final Spiral (If Second Quest Is Also Failed or Abandoned):
+  ⚬ Inari is permanently disqualified from becoming a contact.
+  ⚬ On subsequent visits to UAF bars, you catch brief, bleak glimpses of her: first stripped of her UAFNV uniform and wearing worn civilian clothes as debt collectors hound her; later looking hollow-eyed and exhausted in the darkest corner of the lounge, having sold off her family heirlooms, her commission, and—by the grim implication of her bruised, hollowed-out state—even her own dignity and body just to clear her final debts.
+  ⚬ Final Mercy Option: Approaching her after this final encounter unlocks a quiet dialogue prompt: "You don't belong in this gutter. Come aboard my ship—I always have room for another set of hands."
+  ⚬ Effect: Inari joins your fleet roster as +1 Crew (standard crew member, having left her old life behind completely).
+
+Variable Contact Importance Progression (Very Low \rightarrow High)
+
+Inari acts as a dynamic contact whose institutional reach grows as you help her rebuild her standing—or drops if you ruin her:
+
+
+Importance Tier	How It Is Reached	Unlocks & Mechanical Effect
+Very Low	Succeed on her Second Chance recovery quest after failing Quest 1.	Small local trade/smuggling runs; low credit payouts and limited cargo volume.
+Low	Succeed on Bar Event 1 (default starting tier), OR complete Upgrade Chain 1 from Very Low.	Standard barroom freight and smuggling contracts; unlocks conversation options about New Aurora's abandoned station.
+Medium	Complete Upgrade Chain 1 / 2 (helping her clear old Hem Fayette contractor debts and outmaneuver rival UAF bureaucrats).	Larger fleet logistics contracts, occasional UAF surplus/black-market access, and higher credit/rep rewards.
+High	UAF conquers Entaris and Inari is instated as planetary Governor (following her emergency recall).	High-value faction supply/stabilization contracts; unlocks the 80+ Rep recruitment path to hire her as a Colony Administrator (Accessibility +10, Production +1, Stability +1).
+
+Would you like to design the specific missions for Upgrade Chain 1 & 2 (raising her from Very Low / Low up to Medium before Entaris is conquered)?
+
+
+------------------------------------------------------------------
