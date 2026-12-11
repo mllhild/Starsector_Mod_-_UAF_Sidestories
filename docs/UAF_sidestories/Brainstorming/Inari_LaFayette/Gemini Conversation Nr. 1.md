@@ -413,11 +413,12 @@ Variable Contact Importance Progression (Very Low \rightarrow High)
 Inari acts as a dynamic contact whose institutional reach grows as you help her rebuild her standing—or drops if you ruin her:
 
 
-Importance Tier	| How It Is Reached	| Unlocks & Mechanical Effect
-Very Low |	Succeed on her Second Chance recovery quest after failing Quest 1. |	Small local trade/smuggling runs; low credit payouts and limited cargo volume.
-Low |	Succeed on Bar Event 1 (default starting tier), OR complete Upgrade Chain 1 from Very Low. |	Standard barroom freight and smuggling contracts; unlocks conversation options about New Aurora's abandoned station.
-Medium |	Complete Upgrade Chain 1 / 2 (helping her clear old Hem Fayette contractor debts and outmaneuver rival UAF bureaucrats). |	Larger fleet logistics contracts, occasional UAF surplus/black-market access, and higher credit/rep rewards.
-High |	UAF conquers Entaris and Inari is instated as planetary Governor (following her emergency recall). |	High-value faction supply/stabilization contracts; unlocks the 80+ Rep recruitment path to hire her as a Colony Administrator (Accessibility +10, Production +1, Stability +1).
+|Importance Tier	| How It Is Reached	| Unlocks & Mechanical Effect|
+|---|---|---|
+|Very Low |	Succeed on her Second Chance recovery quest after failing Quest 1. |	Small local trade/smuggling runs; low credit payouts and limited cargo volume.|
+|Low |	Succeed on Bar Event 1 (default starting tier), OR complete Upgrade Chain 1 from Very Low. |	Standard barroom freight and smuggling contracts; unlocks conversation options about New Aurora's abandoned station.|
+|Medium |	Complete Upgrade Chain 1 / 2 (helping her clear old Hem Fayette contractor debts and outmaneuver rival UAF bureaucrats). |	Larger fleet logistics contracts, occasional UAF surplus/black-market access, and higher credit/rep rewards.|
+|High |	UAF conquers Entaris and Inari is instated as planetary Governor (following her emergency recall). |	High-value faction supply/stabilization contracts; unlocks the 80+ Rep recruitment path to hire her as a Colony Administrator (Accessibility +10, Production +1, Stability +1).|
 
 Would you like to design the specific missions for Upgrade Chain 1 & 2 (raising her from Very Low / Low up to Medium before Entaris is conquered)?
 
