@@ -1,316 +1,3813 @@
 {
-	"nodes":[
-		{"id":"777662745b95a3fe","type":"group","x":2900,"y":2135,"width":1980,"height":1485,"color":"2","label":"06 · Upgrade Chain 2: back into Auroran politics"},
-		{"id":"8bb9baa197cf718f","type":"group","x":1060,"y":0,"width":1200,"height":1835,"color":"4","label":"02 · Bar Event 1: the first contract"},
-		{"id":"33acd819ca2a2230","type":"group","x":1060,"y":2135,"width":1590,"height":1235,"color":"2","label":"05 · Upgrade Chain 1: black-market gamble"},
-		{"id":"daffed346e29c565","type":"group","x":0,"y":3920,"width":1200,"height":1405,"color":"6","label":"07 · Upgrade Chain 3: Entiaris governorship"},
-		{"id":"aeebd1980c666267","type":"group","x":2900,"y":3920,"width":1590,"height":1060,"color":"1","label":"09 · The player takes Entiaris"},
-		{"id":"f79d4ab46ae52104","type":"group","x":1840,"y":5625,"width":1200,"height":1280,"color":"3","label":"11 · Charter of the Outer Veil (Limen Abyssi)"},
-		{"id":"35b07568e5ebfb4f","type":"group","x":3290,"y":5625,"width":1200,"height":1260,"color":"3","label":"12 · Finishing Hem Fayette"},
-		{"id":"a1ca50b49044afbe","type":"group","x":2510,"y":0,"width":810,"height":1390,"color":"1","label":"03 · The ruin spiral"},
-		{"id":"00c9749255b322f7","type":"group","x":1450,"y":3920,"width":1200,"height":890,"color":"1","label":"08 · Entiaris falls to pirates"},
-		{"id":"5f00708ad522f584","type":"group","x":0,"y":0,"width":810,"height":1285,"color":"4","label":"01 · Exploring the abandoned station"},
-		{"id":"365f939403a7e615","type":"group","x":0,"y":5625,"width":1590,"height":635,"color":"6","label":"10 · Recruiting Inari"},
-		{"id":"72a81f485273eed7","type":"group","x":0,"y":2135,"width":810,"height":905,"color":"5","label":"04 · Contact importance track"},
-		{"id":"37050c2b74dc82d3","type":"text","text":"**VERY LOW**\nSmall local trade and smuggling runs","x":50,"y":2360,"width":320,"height":80,"color":"5"},
-		{"id":"badda797c1dab03e","type":"text","text":"**LOW**\nStandard bar freight and smuggling; station talk","x":50,"y":2535,"width":320,"height":105,"color":"5"},
-		{"id":"7c913e757e40b090","type":"text","text":"**MEDIUM**\nFleet logistics, UAF surplus, black-market access","x":50,"y":2710,"width":320,"height":105,"color":"5"},
-		{"id":"3f55b88ea7b65a7a","type":"text","text":"**HIGH**\nGovernor of Entiaris; supply and stabilisation contracts","x":50,"y":2885,"width":320,"height":105,"color":"5"},
-		{"id":"12757d5ceb17035b","type":"text","text":"**Stage 4 · Hangar**\nIntact UAF shuttle, wiped logs, last entry an admin clearance code. Deck: 'Funded by House LaFayette'","x":440,"y":825,"width":320,"height":130},
-		{"id":"9524a0dacc1303b3","type":"text","text":"Take the shuttle?","x":440,"y":1025,"width":320,"height":60,"color":"2"},
-		{"id":"2ed178ae20975575","type":"text","text":"⚙ Player owns Inari's shuttle","x":440,"y":1155,"width":320,"height":60,"color":"5"},
-		{"id":"e8c09305f12a4b39","type":"text","text":"⚙ $global.uaf_hemFayette_explored = true","x":440,"y":650,"width":320,"height":80,"color":"5"},
-		{"id":"a86217e63d857758","type":"text","text":"**Stage 1 · Approach**\nBuilt out of order: finished vaults on a bare truss. No lights, no patrols. Emblem on the docking bulkhead (illustration only)","x":50,"y":425,"width":320,"height":155},
-		{"id":"e9e0485b70432089","type":"text","text":"**Stage 2 · Concourse**\nCrest everywhere: PROJECT HEM FAYETTE · PRIVATE CAPITAL VENTURE","x":50,"y":650,"width":320,"height":105},
-		{"id":"3d4dcd6fc8845fa8","type":"text","text":"## Inari LaFayette quest lines\nDraft flowchart · see [[Inari_LaFayette/Quests/README|Quests/README]]\n\n**Node colours**\n- 🟩 green: trigger or entry condition\n- ⬜ none: story beat or scene\n- 🟧 orange: player choice\n- 🟦 cyan: state change (importance, flags)\n- 🟪 purple: Inari joins the player\n- 🟥 red: failure, loss or dark ending\n- 🟨 yellow: gap or open question\n\n**Edges**: cyan = links between quest groups; red = failure path","x":-760,"y":0,"width":560,"height":520},
-		{"id":"bbe42eaa7764c91d","type":"text","text":"## Gaps\nSee [[Missing-quests-and-player-choices]] for missing quests and choices.","x":-760,"y":580,"width":560,"height":130,"color":"3"},
-		{"id":"47b0645f3e9d496b","type":"text","text":"Leave it alone","x":440,"y":425,"width":320,"height":60,"color":"2"},
-		{"id":"21af584962bf8778","type":"text","text":"**Stage 3 · Item storage**\nLuxurious empty vaults, small loot, torn brass nameplate with the crest","x":50,"y":825,"width":320,"height":105},
-		{"id":"fa1fdfd5d4b6498a","type":"text","text":"Player stores ships or cargo here","x":50,"y":1025,"width":320,"height":60,"color":"2"},
-		{"id":"0a2c613cb8b9f150","type":"text","text":"⚙ Unlocks the 'John Starsector' bar banter","x":50,"y":1155,"width":320,"height":80,"color":"5"},
-		{"id":"a628fa4ffda338bc","type":"text","text":"## [[01-exploration-abandoned-station|01 · Abandoned station above New Aurora]]\nFour-stage first visit; plants the House LaFayette emblem","x":50,"y":50,"width":320,"height":155},
-		{"id":"b8aa7e83b549a286","type":"text","text":"▶ Trigger: first approach to the half-built station orbiting New Aurora","x":50,"y":275,"width":320,"height":80,"color":"4"},
-		{"id":"7b6fc59354181b2d","type":"text","text":"Officer: 'You're still an officer, Inari.'","x":3730,"y":3340,"width":320,"height":80,"color":"2"},
-		{"id":"4d7768998d7ebfdc","type":"text","text":"Crew berth","x":4120,"y":3340,"width":320,"height":60,"color":"2"},
-		{"id":"f7b1452c8873804c","type":"text","text":"'Become mine' (rel 80+)","x":4510,"y":3340,"width":320,"height":60,"color":"2"},
-		{"id":"76ac25163c6e5cdf","type":"text","text":"Level 1 officer, normal salary (happy second chance)","x":3730,"y":3490,"width":320,"height":80,"color":"6"},
-		{"id":"e3ae26f110b3d99a","type":"text","text":"+1 crew (accepts, defeated)","x":4120,"y":3490,"width":320,"height":60,"color":"6"},
-		{"id":"44172486519b0c74","type":"text","text":"Level 1 officer, no salary, skill Sultry Fox (+15 % CR)","x":4510,"y":3490,"width":320,"height":80,"color":"6"},
-		{"id":"c844293f1ccd759d","type":"text","text":"## [[04-contact-importance-track|04 · Contact importance]]\nFirst NPC with variable importance","x":50,"y":2185,"width":320,"height":105},
-		{"id":"bbaf0c203bfad4b0","type":"text","text":"VERY HIGH: unused\nIdea: Hem Fayette finished or family name cleared","x":440,"y":2885,"width":320,"height":105,"color":"3"},
-		{"id":"7d9048b20c5cd183","type":"text","text":"Bar loop: drinks, flirting, gifts (pretzels and croissants, spirits, Choco Lava Cakes)","x":440,"y":2360,"width":320,"height":105},
-		{"id":"0cd349403316a2d0","type":"text","text":"## [[09-player-takes-entiaris|09 · The player takes Entiaris]]","x":3340,"y":3970,"width":320,"height":80},
-		{"id":"cf7ee950cf61a600","type":"text","text":"▶ Inari is UAF governor; the player takes the colony","x":3340,"y":4120,"width":320,"height":80,"color":"4"},
-		{"id":"bf0993bc68985d3f","type":"text","text":"Buy it (Nexerelin)","x":2950,"y":4270,"width":320,"height":60,"color":"2"},
-		{"id":"f6d64ac4bfa4d473","type":"text","text":"Administrator who calls you 'Owner'","x":2950,"y":4400,"width":320,"height":60,"color":"6"},
-		{"id":"90a2bccf267116ec","type":"text","text":"Conquer it (hostile to UAF)","x":3730,"y":4270,"width":320,"height":60,"color":"2"},
-		{"id":"023339afcc2abaf0","type":"text","text":"Captured · market option 'Visit the former governor'","x":3730,"y":4400,"width":320,"height":80},
-		{"id":"ee5d67f6fbb99fe6","type":"text","text":"Fox Pelt Mantle (Pirate or Luddic Path commission)","x":4120,"y":4550,"width":320,"height":80,"color":"2"},
-		{"id":"3a478be0a3487efa","type":"text","text":"✖ Inari killed; Exquisite Fox Pelt Mantle obtained","x":4120,"y":4700,"width":320,"height":80,"color":"1"},
-		{"id":"0595eb842875a864","type":"text","text":"Send to the Permaisuri → UAF rep collapse, vengeance fleets","x":3730,"y":4850,"width":320,"height":80,"color":"1"},
-		{"id":"7d3fac3cf164a832","type":"text","text":"Send to Kanta → Kanta's Protection","x":4120,"y":4850,"width":320,"height":60,"color":"5"},
-		{"id":"7010ed38dc6e1c7a","type":"text","text":"Story point + bribes","x":1890,"y":4420,"width":320,"height":60,"color":"2"},
-		{"id":"18e352ce4a6b9366","type":"text","text":"Re-conquer Entiaris","x":2280,"y":4420,"width":320,"height":60,"color":"2"},
-		{"id":"be8b7503aa3d9211","type":"text","text":"Was UAF's → MEDIUM contact on New Aurora","x":1890,"y":4550,"width":320,"height":80,"color":"5"},
-		{"id":"f08a8d1266d7b899","type":"text","text":"Was yours → administrator, reassigned to Entiaris","x":2280,"y":4550,"width":320,"height":80,"color":"6"},
-		{"id":"aeae41e5a967792b","type":"text","text":"Was UAF's → governor again (HIGH)","x":2280,"y":4700,"width":320,"height":60,"color":"5"},
-		{"id":"77badcd8a5d7b4fd","type":"text","text":"Swap sides (rel 90+, story points)","x":2950,"y":4550,"width":320,"height":60,"color":"2"},
-		{"id":"0d677cce7287905e","type":"text","text":"Administrator: Access +10, Prod +1, Stab +1","x":2950,"y":4700,"width":320,"height":80,"color":"6"},
-		{"id":"cd3d2de304906604","type":"text","text":"Release her","x":3340,"y":4550,"width":320,"height":60,"color":"2"},
-		{"id":"3d5efa8ac07a1a60","type":"text","text":"Ransom her to the UAF","x":3730,"y":4550,"width":320,"height":60,"color":"2"},
-		{"id":"09913ffc06d9b01d","type":"text","text":"✖ 2–3 weeks later: executed for high treason on a framed charge","x":3340,"y":4700,"width":320,"height":80,"color":"1"},
-		{"id":"acf31b7fa7f7b831","type":"text","text":"## [[12-hem-fayette-reconstruction|12 · Finishing Hem Fayette]]","x":3730,"y":5675,"width":320,"height":80},
-		{"id":"0c9d422b42426987","type":"text","text":"Buy the charter: rel 60+, pay her 2,000,000 debt","x":3340,"y":5825,"width":320,"height":80,"color":"2"},
-		{"id":"aece4d6d5c7069b4","type":"text","text":"Inherit it as her partner: the debt becomes yours","x":4120,"y":5825,"width":320,"height":80,"color":"2"},
-		{"id":"e070d6d4266e902f","type":"text","text":"✖ Debt collector fleets hunt you","x":4120,"y":5975,"width":320,"height":60,"color":"1"},
-		{"id":"c2ad8c07ccadc16c","type":"text","text":"Defeat enough fleets, or pay the envoy","x":4120,"y":6105,"width":320,"height":80,"color":"2"},
-		{"id":"de8465d723217241","type":"text","text":"**Phase 1 · Filling the vaults**\nStore materials in the station · 'Blueprints in the Dust'","x":3730,"y":6105,"width":320,"height":105},
-		{"id":"096cb9d94c653880","type":"text","text":"**Phase 2 · Resuming the weld**\nPay 1.5–2.5M to engineers","x":3730,"y":6280,"width":320,"height":80},
-		{"id":"90f7a1a01a0e9227","type":"text","text":"⚙ Station colony above New Aurora · size cap 4 · no claim penalty","x":3730,"y":6430,"width":320,"height":80,"color":"5"},
-		{"id":"0aa76d57a120ade3","type":"text","text":"**Lore 1 · Ghosts of the Ledger**\nFalsified audit; clear the family name","x":3340,"y":6580,"width":320,"height":105},
-		{"id":"095569695465c32a","type":"text","text":"▶ Recruited as officer, then the UAF takes Entiaris","x":830,"y":5825,"width":320,"height":80,"color":"4"},
-		{"id":"aaa9a8ee66b81c0d","type":"text","text":"Officer level ≥ 6?","x":830,"y":6000,"width":320,"height":60,"color":"2"},
-		{"id":"fbf668c989f4c01f","type":"text","text":"**Step 2 · Court backing**\nNia presents it at Vermilion Station","x":1890,"y":6325,"width":320,"height":80},
-		{"id":"fd110be00b0260dd","type":"text","text":"**Step 3 · Royal audience**\nThe Queen ratifies the charter","x":1890,"y":6475,"width":320,"height":80},
-		{"id":"817bbfc65b696ac5","type":"text","text":"⚙ Limen Abyssi claim-free; Inari can be administrator","x":2280,"y":6625,"width":320,"height":80,"color":"5"},
-		{"id":"9ceace58bec382c5","type":"text","text":"**Asteroid Field Cleanup**\n~500k + machinery → +2 stable points","x":2280,"y":6775,"width":320,"height":80},
-		{"id":"cb74a237a9dc70b5","type":"text","text":"**Lore 2 · Sanctions & Sabotage**\nMercenary blockade; intercept rivals' payment orders","x":3730,"y":6580,"width":320,"height":105},
-		{"id":"6b6e9a29fdbe8ea4","type":"text","text":"**Lore 3 · The Dedication Plaque**\nGrand opening on the hangar deck","x":4120,"y":6580,"width":320,"height":80},
-		{"id":"38531a276799a675","type":"text","text":"Partner: head on your shoulder above New Aurora","x":3730,"y":6755,"width":320,"height":80,"color":"6"},
-		{"id":"905f208e277b06e2","type":"text","text":"Admin or ally: she runs the station (Access +10, Prod +1, Stab +1)","x":4120,"y":6755,"width":320,"height":80,"color":"6"},
-		{"id":"e0aae950b8abadf2","type":"text","text":"▶ Never governed Entiaris: rel 50+ and a colony without admin","x":50,"y":5825,"width":320,"height":80,"color":"4"},
-		{"id":"717c97372c7de999","type":"text","text":"Yes: administrator, but only under your banner","x":830,"y":6130,"width":320,"height":80,"color":"6"},
-		{"id":"844174a60bf6240a","type":"text","text":"Partner or crew: never offered a post; society assumes you keep her for her body","x":1220,"y":5825,"width":320,"height":105},
-		{"id":"7b62c1c90ebc692a","type":"text","text":"## [[11-limen-abyssi-charter|11 · Buying Limen Abyssi]]","x":2280,"y":5675,"width":320,"height":80},
-		{"id":"332f534e6fdf888b","type":"text","text":"Hooks: survey pilots bar event; Nia, Alexandra and Inari dialogue","x":1890,"y":5825,"width":320,"height":80},
-		{"id":"8858567ed93f1c9c","type":"text","text":"▶ UAF commission: settle Caeli, Aoi or Limen Abyssi freely","x":2670,"y":5825,"width":320,"height":80,"color":"4"},
-		{"id":"4a2e28a63931cdf2","type":"text","text":"▶ No commission · Alexa+Inari 100+, Nia 50+, Queen 50+, UAF 90+ · 2,000,000 + 2 SP","x":1890,"y":5975,"width":320,"height":105,"color":"4"},
-		{"id":"e2764e31056bd03a","type":"text","text":"**Step 1 · Deed**\nInari drafts; Alexandra adds the border-security endorsement","x":1890,"y":6150,"width":320,"height":105},
-		{"id":"5e1d83c5294a30ca","type":"text","text":"Invasion result","x":440,"y":4370,"width":320,"height":60,"color":"2"},
-		{"id":"35fc9cb876ed4372","type":"text","text":"✖ Player took part but didn't fight: −UAF, −Inari","x":50,"y":4695,"width":320,"height":80,"color":"1"},
-		{"id":"fc332bd8f31a08bc","type":"text","text":"Rivals' 'promotion': 'Report to Entiaris immediately; bring your own ledger.'","x":440,"y":4520,"width":320,"height":105},
-		{"id":"cd70721401cbf889","type":"text","text":"Acting governor: Accessibility +10, Production +1. Sober, sharp, buried in paperwork","x":440,"y":4695,"width":320,"height":105},
-		{"id":"142c8b9c60ff8162","type":"text","text":"High-tier contracts: relief convoys, pirate and insurgent raids, morale gifts","x":440,"y":4870,"width":320,"height":105},
-		{"id":"ddb65b3cf27d919e","type":"text","text":"Rel 80+ and a colony without admin: resign and join you?","x":440,"y":5045,"width":320,"height":80,"color":"2"},
-		{"id":"99c9d63c507aadba","type":"text","text":"Player administrator: Access +10, Prod +1, Stability +1","x":440,"y":5195,"width":320,"height":80,"color":"6"},
-		{"id":"f0a66fc1f36c7672","type":"text","text":"## [[10-recruitment-administrator-and-officer|10 · Recruitment rules]]","x":440,"y":5675,"width":320,"height":80},
-		{"id":"de274ae20ad9ae56","type":"text","text":"Administrator: Access +10, Prod +1","x":50,"y":6000,"width":320,"height":60,"color":"6"},
-		{"id":"aa3cd7158fd5575f","type":"text","text":"No: lacks confidence, stays on the bridge","x":440,"y":6130,"width":320,"height":80},
-		{"id":"76a67a5d20e155b3","type":"text","text":"## [[07-upgrade-chain-3-entiaris-governorship|07 · Entiaris governorship]]\nCanon: the UAF already lost Entiaris once to a Kanta-backed miners' revolt","x":440,"y":3970,"width":320,"height":180},
-		{"id":"aaa41a1f9be1f902","type":"text","text":"Gap: no quest starts the invasion yet","x":50,"y":4220,"width":320,"height":80,"color":"3"},
-		{"id":"9bf45b94fca53cd8","type":"text","text":"⚙ HIGH · governedEntiaris = true","x":830,"y":4695,"width":320,"height":60,"color":"5"},
-		{"id":"30f0b037fd976005","type":"text","text":"## [[08-entiaris-falls-to-pirates|08 · Entiaris falls to pirates]]","x":1890,"y":3970,"width":320,"height":80},
-		{"id":"011f9f40084dbe61","type":"text","text":"▶ Pirates retake Entiaris while Inari governs or administers it","x":1890,"y":4120,"width":320,"height":80,"color":"4"},
-		{"id":"26b44eec8e5c42bd","type":"text","text":"✖ Inari in the Entiaris prison; removed from your admin roster","x":1890,"y":4270,"width":320,"height":80,"color":"1"},
-		{"id":"45a792a766f17303","type":"text","text":"Raid the prison","x":1500,"y":4420,"width":320,"height":60,"color":"2"},
-		{"id":"3e0fd75f138dd05b","type":"text","text":"Was yours → back as your administrator","x":1500,"y":4550,"width":320,"height":80,"color":"6"},
-		{"id":"a131aa09a034a4d9","type":"text","text":"▶ Contact MEDIUM; the UAF moves on Entiaris","x":440,"y":4220,"width":320,"height":80,"color":"4"},
-		{"id":"8827ce7959ab9009","type":"text","text":"✖ Player fought and lost\nRivals blame her; she stands by you: −UAF, +Inari","x":50,"y":4520,"width":320,"height":105,"color":"1"},
-		{"id":"86e6c89451f9ceee","type":"text","text":"Entiaris never conquered: stays MEDIUM in the bars → 50+ admin route","x":830,"y":4370,"width":320,"height":80},
-		{"id":"84d0db00d10f38f5","type":"text","text":"Not explored: 'distinctly noble crest'","x":1890,"y":775,"width":320,"height":80},
-		{"id":"0e32496ce3c50292","type":"text","text":"Contract mission: delivery or smuggling run","x":1500,"y":925,"width":320,"height":80},
-		{"id":"291027b7a7dc6e2d","type":"text","text":"Glimpse 2: heirlooms and commission sold","x":2560,"y":805,"width":320,"height":80,"color":"1"},
-		{"id":"a65a5dda8597e240","type":"text","text":"Glimpse 3: implied she sold herself to clear the interest on her debt","x":2560,"y":955,"width":320,"height":80,"color":"1"},
-		{"id":"ad2fdd8ee6e6b23d","type":"text","text":"**Final Mercy**\n'You don't belong in this gutter. Come aboard my ship.'","x":2560,"y":1105,"width":320,"height":105,"color":"2"},
-		{"id":"06a01f91c01ba15c","type":"text","text":"Joins as +1 crew","x":2560,"y":1280,"width":320,"height":60,"color":"6"},
-		{"id":"efb280959e535f13","type":"text","text":"Explored station: 'You have seen that exact emblem before'","x":1110,"y":775,"width":320,"height":80},
-		{"id":"9968fc4470c99482","type":"text","text":"**Second-chance contract**\nRumpled coat, cheapest rotgut, a desperate low-margin run","x":2560,"y":350,"width":320,"height":105},
-		{"id":"6d3794bb63d6c890","type":"text","text":"⚙ Contact importance: VERY LOW","x":2950,"y":525,"width":320,"height":60,"color":"5"},
-		{"id":"c8b3c7427b35c675","type":"text","text":"✖ Failed again → contact impossible","x":2560,"y":525,"width":320,"height":60,"color":"1"},
-		{"id":"46c6576037003cce","type":"text","text":"Glimpse 1: out of uniform, debt collectors","x":2560,"y":655,"width":320,"height":80,"color":"1"},
-		{"id":"a901e336cf5addb7","type":"text","text":"## [[02-bar-event-1-first-contract|02 · Bar Event 1]]\nFirst meeting; emblem in the art but not in the text","x":1500,"y":50,"width":320,"height":130},
-		{"id":"7964c4fa3481b0fe","type":"text","text":"## [[03-ruin-spiral|03 · The ruin spiral]]","x":2560,"y":50,"width":320,"height":80},
-		{"id":"2f468395f32a0def","type":"text","text":"Cooldown 30–60 days; she vanishes from bars","x":2560,"y":200,"width":320,"height":80},
-		{"id":"f4a8d99ee95010f8","type":"text","text":"⚙ Contact importance: LOW","x":1500,"y":1725,"width":320,"height":60,"color":"5"},
-		{"id":"a5f83cd3b4c95675","type":"text","text":"**Branch B · Smuggling**\nSmall, fast fleet\n'Sit down, darling, let me pour you something strong.'","x":1890,"y":400,"width":320,"height":130},
-		{"id":"93e98dfb4357a894","type":"text","text":"**Signing**\nBrass signet stamp; the crest is noticed for the first time","x":1500,"y":600,"width":320,"height":105},
-		{"id":"dd089beb0254317e","type":"text","text":"▶ Any UAF bar, Inari unmet, player not hostile to UAF","x":1500,"y":250,"width":320,"height":80,"color":"4"},
-		{"id":"2ba1af61833b2417","type":"text","text":"**Branch A · Trade**\nFleet has civilian cargo ships\n'Buy a poor, neglected logistics officer a drink?'","x":1110,"y":400,"width":320,"height":130},
-		{"id":"e0cddf6866b5ce1d","type":"text","text":"Trade at the pirate market","x":1110,"y":2790,"width":320,"height":60,"color":"2"},
-		{"id":"557da4f2177f9422","type":"text","text":"Raid the pirate fleet","x":1890,"y":2790,"width":320,"height":60,"color":"2"},
-		{"id":"11dc9ed01443916d","type":"text","text":"1A failed: UAF stockade, stripped of rank","x":2280,"y":2790,"width":320,"height":80,"color":"1"},
-		{"id":"cc7e4eeeeeec304b","type":"text","text":"**1C · The Runner Who Vanished**\nHunt the courier who stole her cargo","x":1500,"y":2940,"width":320,"height":80},
-		{"id":"fa29b7f8ef16534c","type":"text","text":"1B / 1C failed: stranded on Entiaris, funds impounded","x":2280,"y":2940,"width":320,"height":80,"color":"1"},
-		{"id":"ed2730bc0a4ba0d9","type":"text","text":"▶ Contact VERY LOW or LOW","x":1500,"y":2335,"width":320,"height":60,"color":"4"},
-		{"id":"4055751b79f3620f","type":"text","text":"▶ Contact LOW and Chain 1 done","x":3340,"y":2335,"width":320,"height":60,"color":"4"},
-		{"id":"474686b9f32fb941","type":"text","text":"**1A · No Customs, No Questions**\nSmuggle UAF surplus and spirits past naval customs","x":1500,"y":2465,"width":320,"height":105},
-		{"id":"ce298eb2fdce7d97","type":"text","text":"**2A · Quiet Requisition**\nMilitary supplies to sympathetic garrisons","x":3340,"y":2465,"width":320,"height":105},
-		{"id":"8e4d9f62e1871e08","type":"text","text":"✖ First failure: rivals mock her, sympathisers frozen out","x":4120,"y":2465,"width":320,"height":80,"color":"1"},
-		{"id":"30b11519e60deb03","type":"text","text":"Optional: recover logs naming who paid (not used yet)","x":2950,"y":2640,"width":320,"height":80,"color":"3"},
-		{"id":"02589aaebce9b17b","type":"text","text":"⚙ VERY LOW, downtrodden, Chain 2 locked\n'Polite military channels are dead to me again.'","x":4120,"y":2640,"width":320,"height":130,"color":"5"},
-		{"id":"25004caf9124b4b1","type":"text","text":"✖ Second failure: blacklisted everywhere","x":4120,"y":3015,"width":320,"height":80,"color":"1"},
-		{"id":"f06fcc4a064d34e4","type":"text","text":"**Breakdown**\n'Put me on your ship, anywhere, as anything.'","x":4120,"y":3165,"width":320,"height":105},
-		{"id":"2500d67c6b78191a","type":"text","text":"Success + shuttle in fleet\n'That shuttle isn't salvage. Its last flight log was mine.'","x":1110,"y":1075,"width":320,"height":105},
-		{"id":"45fedba53e119814","type":"text","text":"Success, no shuttle\nRelief, payout, a fresh drink. Recognition text if explored","x":1500,"y":1075,"width":320,"height":105},
-		{"id":"dd0a37b02b788fff","type":"text","text":"1A · Take it as payment\n→ no pay, keep shuttle, rel ±0","x":1110,"y":1250,"width":320,"height":80,"color":"2"},
-		{"id":"caa16595b1fd835a","type":"text","text":"1B · Right of salvage\n→ full pay, −20 rel, −30 % future gains","x":1110,"y":1400,"width":320,"height":105,"color":"2"},
-		{"id":"02e1acac4e141b0c","type":"text","text":"1C · Return it\n→ pay + 50 % shuttle value, +15 rel","x":1110,"y":1575,"width":320,"height":80,"color":"2"},
-		{"id":"8b05874d92bb9413","type":"text","text":"⚙ +10 relationship","x":1500,"y":1250,"width":320,"height":60,"color":"5"},
-		{"id":"f68931cee7546a64","type":"text","text":"## [[06-upgrade-chain-2-auroran-politics|06 · Upgrade Chain 2]]","x":3340,"y":2185,"width":320,"height":80},
-		{"id":"39aba1021cc3aa13","type":"text","text":"**2B · Contracted Deniability**\nDefeat hired Auroran mercenaries","x":3340,"y":2640,"width":320,"height":80},
-		{"id":"891eab552640131c","type":"text","text":"**2C · Ledger of Rivals**\nPriority supply run + mercenary ambush","x":3340,"y":2840,"width":320,"height":105},
-		{"id":"6a9ff9c9d714e2a4","type":"text","text":"⚙ Contact importance: MEDIUM","x":3340,"y":3015,"width":320,"height":60,"color":"5"},
-		{"id":"b1d5882e0ffe4d76","type":"text","text":"✖ Failed or abandoned","x":1890,"y":1075,"width":320,"height":60,"color":"1"},
-		{"id":"3c6b6fa9737ecc3b","type":"text","text":"## [[05-upgrade-chain-1-black-market|05 · Upgrade Chain 1]]","x":1500,"y":2185,"width":320,"height":80},
-		{"id":"9f87566daea25009","type":"text","text":"**1B · Red Ledger Bargain**\nIllicit goods from pirates","x":1500,"y":2640,"width":320,"height":80},
-		{"id":"3923322c9adc8993","type":"text","text":"✖ Any mission failed → contact lost for good","x":2280,"y":2640,"width":320,"height":80,"color":"1"},
-		{"id":"5265db362856529f","type":"text","text":"Negotiate, intimidate or fight","x":1500,"y":3090,"width":320,"height":60,"color":"2"},
-		{"id":"365958ee2edcaedf","type":"text","text":"45–60 days later: find her in that bar, final-spiral state","x":2280,"y":3090,"width":320,"height":80,"color":"1"},
-		{"id":"02422b32237cff53","type":"text","text":"⚙ Chain 1 complete: VERY LOW → LOW (or toward MEDIUM)","x":1500,"y":3240,"width":320,"height":80,"color":"5"}
+	"nodes": [
+		{
+			"id": "bbe42eaa7764c91d",
+			"type": "text",
+			"text": "## Gaps\nSee [[Missing-quests-and-player-choices]] for the reviewed list.",
+			"x": -760,
+			"y": 1550,
+			"width": 560,
+			"height": 115,
+			"color": "3"
+		},
+		{
+			"id": "31c13f47ad87dd7b",
+			"type": "text",
+			"text": "## Design decisions\n- Player character: assume a male captain for now; a portrait → gender and race table will come later (4 genders, 3 races in UAF lore)\n- Officer level 6 for the admin offer is hard to reach on purpose\n- Sultry Fox only affects her own ship\n- Limen Abyssi starts with 0 stable points\n- Upgrade Chains need 5 quest points; a LOW contact may skip Chain 1",
+			"x": -760,
+			"y": 1200,
+			"width": 560,
+			"height": 290
+		},
+		{
+			"id": "31c392473637538a",
+			"type": "text",
+			"text": "## Named endings\n- Betraying Snitch (report her to customs, Chain 1)\n- Betrayer (side with the rivals, Chain 2)\n- Fox 177013 (ignore her in the ruin spiral)\n- Fox between feral dogs (released on Entiaris)\n- Defeated Fox (sent back to New Aurora)\n- Independent Fox (escapes via Vermilion)\n- Fox Pelt Mantle (pirate or Path commission)",
+			"x": -760,
+			"y": 900,
+			"width": 560,
+			"height": 240,
+			"color": "1"
+		},
+		{
+			"id": "54c280558263a67e",
+			"type": "text",
+			"text": "## Cast\n- **Inari \"Masoko\" LaFayette**: own NPC instance with a separate id and assets, so it never clashes with the UAF mod's old Inari rows\n- **Admiral Count Zor Jac-Kal**: shipyard admiral who blocked Hem Fayette's funding\n- **Countess Jac-Kal**: court lady who leads the social clique against Inari\n- **\"Jackal\"**: their estranged child, governor of Favonius\n- Nia Aurora, Alexandra Yamato, Queen Aeria Charlotte (Permaisuri), Kanta",
+			"x": -760,
+			"y": 500,
+			"width": 560,
+			"height": 340
+		},
+		{
+			"id": "3d4dcd6fc8845fa8",
+			"type": "text",
+			"text": "## Inari LaFayette quest lines\nDraft flowchart · see [[Inari_LaFayette/Quests/README|Quests/README]]\n\n**Node colours**\n- 🟩 green: trigger or entry condition\n- ⬜ none: story beat or scene\n- 🟧 orange: player choice\n- 🟦 cyan: state change (importance, flags)\n- 🟪 purple: Inari joins the player\n- 🟥 red: failure, loss or dark ending\n- 🟨 yellow: gap or open question\n\n**Edges**: cyan = links between quest groups; red = failure path\n🏁 = a named end of the quest line",
+			"x": -760,
+			"y": 0,
+			"width": 560,
+			"height": 440
+		},
+		{
+			"id": "5f00708ad522f584",
+			"type": "group",
+			"label": "01 · Exploring the abandoned station",
+			"x": 0,
+			"y": 0,
+			"width": 1200,
+			"height": 1585,
+			"color": "4"
+		},
+		{
+			"id": "a628fa4ffda338bc",
+			"type": "text",
+			"text": "## [[01-exploration-abandoned-station|01 · Abandoned station above New Aurora]]\nFour-stage first visit; plants the House LaFayette emblem",
+			"x": 50,
+			"y": 50,
+			"width": 320,
+			"height": 155
+		},
+		{
+			"id": "b8aa7e83b549a286",
+			"type": "text",
+			"text": "▶ Trigger: first approach to the half-built station orbiting New Aurora\n(On game start the mod deletes the UAF Decommissioned Space Habitat and spawns its own station)",
+			"x": 50,
+			"y": 275,
+			"width": 320,
+			"height": 155,
+			"color": "4"
+		},
+		{
+			"id": "a86217e63d857758",
+			"type": "text",
+			"text": "**Stage 1 · Approach**\nBuilt out of order: finished vaults on a bare truss. No lights, no patrols. Emblem on the docking bulkhead (illustration only)",
+			"x": 50,
+			"y": 500,
+			"width": 320,
+			"height": 155
+		},
+		{
+			"id": "47b0645f3e9d496b",
+			"type": "text",
+			"text": "Leave it alone",
+			"x": 440,
+			"y": 500,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "e9e0485b70432089",
+			"type": "text",
+			"text": "**Stage 2 · Concourse**\nCrest everywhere: PROJECT HEM FAYETTE · PRIVATE CAPITAL VENTURE",
+			"x": 50,
+			"y": 725,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "e8c09305f12a4b39",
+			"type": "text",
+			"text": "⚙ $global.uaf_hemFayette_explored = true",
+			"x": 440,
+			"y": 725,
+			"width": 320,
+			"height": 80,
+			"color": "5"
+		},
+		{
+			"id": "21af584962bf8778",
+			"type": "text",
+			"text": "**Stage 3 · Item storage**\nLuxurious empty vaults, small loot, torn brass nameplate with the crest",
+			"x": 50,
+			"y": 900,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "7d341e920e3749b1",
+			"type": "text",
+			"text": "Take the brass nameplate?",
+			"x": 50,
+			"y": 1100,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "923992fa2dd33893",
+			"type": "text",
+			"text": "⚙ Player carries the nameplate (used in the ruin-spiral pep talk)",
+			"x": 50,
+			"y": 1230,
+			"width": 320,
+			"height": 80,
+			"color": "5"
+		},
+		{
+			"id": "12757d5ceb17035b",
+			"type": "text",
+			"text": "**Stage 4 · Hangar**\nIntact UAF shuttle, wiped logs, last entry an admin clearance code. Deck: 'Funded by House LaFayette'",
+			"x": 440,
+			"y": 900,
+			"width": 320,
+			"height": 130
+		},
+		{
+			"id": "9524a0dacc1303b3",
+			"type": "text",
+			"text": "Take the shuttle?",
+			"x": 440,
+			"y": 1100,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "2ed178ae20975575",
+			"type": "text",
+			"text": "⚙ Player owns Inari's shuttle",
+			"x": 440,
+			"y": 1230,
+			"width": 320,
+			"height": 60,
+			"color": "5"
+		},
+		{
+			"id": "12fd93d3330e2c0d",
+			"type": "text",
+			"text": "Shuttle left behind → floats beside the station as a derelict",
+			"x": 830,
+			"y": 1230,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "49f8d86406f15ff5",
+			"type": "text",
+			"text": "⚙ After the first visit the station **can no longer store anything**. Cargo stored during the first visit drifts beside it as a derelict, like the shuttle",
+			"x": 440,
+			"y": 1380,
+			"width": 320,
+			"height": 155,
+			"color": "5"
+		},
+		{
+			"id": "8bb9baa197cf718f",
+			"type": "group",
+			"label": "02 · Bar Event 1: the first contract",
+			"x": 1450,
+			"y": 0,
+			"width": 1590,
+			"height": 2285,
+			"color": "4"
+		},
+		{
+			"id": "a901e336cf5addb7",
+			"type": "text",
+			"text": "## [[02-bar-event-1-first-contract|02 · Bar Event 1]]\nFirst meeting; emblem in the art but not in the text",
+			"x": 1890,
+			"y": 50,
+			"width": 320,
+			"height": 130
+		},
+		{
+			"id": "dd089beb0254317e",
+			"type": "text",
+			"text": "▶ Any UAF bar, Inari unmet, player not hostile to UAF",
+			"x": 1890,
+			"y": 250,
+			"width": 320,
+			"height": 80,
+			"color": "4"
+		},
+		{
+			"id": "2ba1af61833b2417",
+			"type": "text",
+			"text": "**Branch A · Trade**\nFleet has civilian cargo ships\n'Buy a poor, neglected logistics officer a drink?'",
+			"x": 1500,
+			"y": 400,
+			"width": 320,
+			"height": 130
+		},
+		{
+			"id": "a5f83cd3b4c95675",
+			"type": "text",
+			"text": "**Branch B · Smuggling**\nSmall, fast fleet\n'Sit down, darling, let me pour you something strong.'",
+			"x": 1890,
+			"y": 400,
+			"width": 320,
+			"height": 130
+		},
+		{
+			"id": "9ccade7d2f96b4cf",
+			"type": "text",
+			"text": "**Neither fits** (big combat fleet, no freighters)\nInari suggests you talk to Nia or Alexandra if you are looking for work",
+			"x": 2280,
+			"y": 400,
+			"width": 320,
+			"height": 130
+		},
+		{
+			"id": "6942e6aad976b4f6",
+			"type": "text",
+			"text": "Decline the contract",
+			"x": 2670,
+			"y": 400,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "3ac4a751993f32da",
+			"type": "text",
+			"text": "First decline: 60-day cooldown, then she offers again",
+			"x": 2670,
+			"y": 600,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "9f3179f151fdd8d1",
+			"type": "text",
+			"text": "✖ Second decline: treated as a failed quest",
+			"x": 2670,
+			"y": 775,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "93e98dfb4357a894",
+			"type": "text",
+			"text": "**Signing**\nBrass signet stamp; the crest is noticed for the first time",
+			"x": 1890,
+			"y": 600,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "efb280959e535f13",
+			"type": "text",
+			"text": "Explored station: 'You have seen that exact emblem before'",
+			"x": 1500,
+			"y": 775,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "84d0db00d10f38f5",
+			"type": "text",
+			"text": "Not explored: 'distinctly noble crest'",
+			"x": 2280,
+			"y": 775,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "ae2a9ce52f3007e6",
+			"type": "text",
+			"text": "UAF-commissioned + explored + has shuttle: you recognise a recently fallen noble house and offer the shuttle back now, as an investment in UAF inside access",
+			"x": 1500,
+			"y": 925,
+			"width": 320,
+			"height": 155,
+			"color": "2"
+		},
+		{
+			"id": "194bc556cdd27522",
+			"type": "text",
+			"text": "⚙ Shuttle returned at signing: bigger relationship gain than 1C (amount TBD)",
+			"x": 1500,
+			"y": 1150,
+			"width": 320,
+			"height": 105,
+			"color": "5"
+		},
+		{
+			"id": "0e32496ce3c50292",
+			"type": "text",
+			"text": "Contract mission: delivery or smuggling run",
+			"x": 1890,
+			"y": 925,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "b1d5882e0ffe4d76",
+			"type": "text",
+			"text": "✖ Failed or abandoned",
+			"x": 2280,
+			"y": 1150,
+			"width": 320,
+			"height": 60,
+			"color": "1"
+		},
+		{
+			"id": "2500d67c6b78191a",
+			"type": "text",
+			"text": "Success + shuttle in fleet\n'That shuttle isn't salvage. Its last flight log was mine.'",
+			"x": 1500,
+			"y": 1325,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "45fedba53e119814",
+			"type": "text",
+			"text": "Success, no shuttle in fleet\nRelief, payout, a fresh drink. Recognition text if explored",
+			"x": 1890,
+			"y": 1325,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "dd0a37b02b788fff",
+			"type": "text",
+			"text": "1A · Take it as payment\n→ no pay, keep shuttle, rel ±0",
+			"x": 1500,
+			"y": 1500,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "caa16595b1fd835a",
+			"type": "text",
+			"text": "1B · Right of salvage\n→ full pay, −20 rel, −30 % future gains",
+			"x": 1500,
+			"y": 1650,
+			"width": 320,
+			"height": 105,
+			"color": "2"
+		},
+		{
+			"id": "02e1acac4e141b0c",
+			"type": "text",
+			"text": "1C · Return it\n→ pay + 50 % shuttle value, +15 rel",
+			"x": 1500,
+			"y": 1825,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "92187b1b769a663a",
+			"type": "text",
+			"text": "Afterwards: a short notice when you dock at a station where Inari is in the bar",
+			"x": 1500,
+			"y": 2000,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "8b05874d92bb9413",
+			"type": "text",
+			"text": "⚙ +10 relationship",
+			"x": 1890,
+			"y": 1500,
+			"width": 320,
+			"height": 60,
+			"color": "5"
+		},
+		{
+			"id": "7e18e65e019b8d6a",
+			"type": "text",
+			"text": "Shuttle was sold or lost earlier: she doesn't know yet",
+			"x": 2280,
+			"y": 1500,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "2b4ae06a918ac9bb",
+			"type": "text",
+			"text": "After 3 quests with you she finds out and confronts you",
+			"x": 2280,
+			"y": 1650,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "e448a1e948a1b1bf",
+			"type": "text",
+			"text": "Right of salvage",
+			"x": 2280,
+			"y": 1825,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "3a54ad825438e7b7",
+			"type": "text",
+			"text": "Take it as payment: ship price deducted from the quest reward (if the reward is higher)",
+			"x": 2670,
+			"y": 1825,
+			"width": 320,
+			"height": 105,
+			"color": "2"
+		},
+		{
+			"id": "54442cbc940dee98",
+			"type": "text",
+			"text": "She accepts the loss as long as you keep working with her",
+			"x": 2280,
+			"y": 2000,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "f4a8d99ee95010f8",
+			"type": "text",
+			"text": "⚙ Contact importance: LOW",
+			"x": 1890,
+			"y": 2175,
+			"width": 320,
+			"height": 60,
+			"color": "5"
+		},
+		{
+			"id": "a1ca50b49044afbe",
+			"type": "group",
+			"label": "03 · The ruin spiral",
+			"x": 3290,
+			"y": 0,
+			"width": 1200,
+			"height": 2015,
+			"color": "1"
+		},
+		{
+			"id": "7964c4fa3481b0fe",
+			"type": "text",
+			"text": "## [[03-ruin-spiral|03 · The ruin spiral]]",
+			"x": 3340,
+			"y": 50,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "2f468395f32a0def",
+			"type": "text",
+			"text": "Cooldown 30–60 days; she vanishes from bars",
+			"x": 3340,
+			"y": 200,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "9968fc4470c99482",
+			"type": "text",
+			"text": "**Second-chance contract**\nRumpled coat, cheapest rotgut, a desperate low-margin run",
+			"x": 3340,
+			"y": 350,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "6d3794bb63d6c890",
+			"type": "text",
+			"text": "⚙ Contact importance: VERY LOW",
+			"x": 3730,
+			"y": 525,
+			"width": 320,
+			"height": 60,
+			"color": "5"
+		},
+		{
+			"id": "c8b3c7427b35c675",
+			"type": "text",
+			"text": "✖ Failed again → contact impossible",
+			"x": 3340,
+			"y": 525,
+			"width": 320,
+			"height": 60,
+			"color": "1"
+		},
+		{
+			"id": "46c6576037003cce",
+			"type": "text",
+			"text": "Glimpse 1: out of uniform, debt collectors",
+			"x": 3340,
+			"y": 655,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "291027b7a7dc6e2d",
+			"type": "text",
+			"text": "Glimpse 2: heirlooms and commission sold",
+			"x": 3340,
+			"y": 805,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "a65a5dda8597e240",
+			"type": "text",
+			"text": "Glimpse 3: implied she sold herself to clear the interest on her debt",
+			"x": 3340,
+			"y": 955,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "dd1a8ac7ccef359e",
+			"type": "text",
+			"text": "**Pay her debts**: 500,000 credits + 5 story points",
+			"x": 3730,
+			"y": 1105,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "4ab6ba5fe55aa667",
+			"type": "text",
+			"text": "Pep talk: she breaks down and cries on your shoulder",
+			"x": 3730,
+			"y": 1280,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "03987e0bf1b8ae2f",
+			"type": "text",
+			"text": "If you carry the brass nameplate: give it back during the pep talk (+relationship)",
+			"x": 4120,
+			"y": 1280,
+			"width": 320,
+			"height": 105,
+			"color": "2"
+		},
+		{
+			"id": "cb0c7933ebaceeb2",
+			"type": "text",
+			"text": "⚙ Back to VERY LOW contact\nLater, Nia thanks you for helping a friend who hid her problems (+10 Nia)",
+			"x": 3730,
+			"y": 1455,
+			"width": 320,
+			"height": 130,
+			"color": "5"
+		},
+		{
+			"id": "ad2fdd8ee6e6b23d",
+			"type": "text",
+			"text": "**Final Mercy**\n'You don't belong in this gutter. Come aboard my ship.'",
+			"x": 3340,
+			"y": 1105,
+			"width": 320,
+			"height": 105,
+			"color": "2"
+		},
+		{
+			"id": "06a01f91c01ba15c",
+			"type": "text",
+			"text": "Joins as +1 crew",
+			"x": 3340,
+			"y": 1280,
+			"width": 320,
+			"height": 60,
+			"color": "6"
+		},
+		{
+			"id": "f4a3bd4cf3896fd3",
+			"type": "text",
+			"text": "Crew Inari: Nia is surprised to see her as a simple crew member (she left Nia a farewell message); Alexandra: 'Oh, so there the Fox ended up.' Inari gets options in the **Ship Crew** contact",
+			"x": 3340,
+			"y": 1455,
+			"width": 320,
+			"height": 180
+		},
+		{
+			"id": "98d6756b92fa07e9",
+			"type": "text",
+			"text": "Do nothing: Glimpse 3 is the last time you see her",
+			"x": 4120,
+			"y": 1105,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "a0d8772de67820fc",
+			"type": "text",
+			"text": "60 days later: Nia mentions a friend of hers has gone missing",
+			"x": 4120,
+			"y": 1455,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "bb4c4b4bc5b94186",
+			"type": "text",
+			"text": "1 year later: a UAF bar display reports a former noblewoman of a fallen, indebted house found dead of an overdose in a slum station bathroom",
+			"x": 4120,
+			"y": 1705,
+			"width": 320,
+			"height": 130,
+			"color": "1"
+		},
+		{
+			"id": "abfb27cf29e81591",
+			"type": "text",
+			"text": "🏁 End: \"Fox 177013\"",
+			"x": 4120,
+			"y": 1905,
+			"width": 320,
+			"height": 60,
+			"color": "1"
+		},
+		{
+			"id": "72a81f485273eed7",
+			"type": "group",
+			"label": "04 · Contact importance track",
+			"x": 0,
+			"y": 2585,
+			"width": 1200,
+			"height": 1030,
+			"color": "5"
+		},
+		{
+			"id": "c844293f1ccd759d",
+			"type": "text",
+			"text": "## [[04-contact-importance-track|04 · Contact importance]]\nFirst NPC with variable importance",
+			"x": 50,
+			"y": 2635,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "37050c2b74dc82d3",
+			"type": "text",
+			"text": "**VERY LOW**\nSmall local trade and smuggling runs",
+			"x": 50,
+			"y": 2810,
+			"width": 320,
+			"height": 80,
+			"color": "5"
+		},
+		{
+			"id": "badda797c1dab03e",
+			"type": "text",
+			"text": "**LOW**\nStandard bar freight and smuggling; station talk",
+			"x": 50,
+			"y": 3010,
+			"width": 320,
+			"height": 105,
+			"color": "5"
+		},
+		{
+			"id": "7c913e757e40b090",
+			"type": "text",
+			"text": "**MEDIUM**\nFleet logistics, UAF surplus, black-market access\nIf Entiaris is never conquered she stays MEDIUM forever: no time pressure",
+			"x": 50,
+			"y": 3210,
+			"width": 320,
+			"height": 180,
+			"color": "5"
+		},
+		{
+			"id": "3f55b88ea7b65a7a",
+			"type": "text",
+			"text": "**HIGH**\nGovernor of Entiaris; supply and stabilisation contracts",
+			"x": 50,
+			"y": 3460,
+			"width": 320,
+			"height": 105,
+			"color": "5"
+		},
+		{
+			"id": "bbaf0c203bfad4b0",
+			"type": "text",
+			"text": "VERY HIGH: not for Inari\nThe top tiers are for faction leaders (for the UAF, the two Queens)",
+			"x": 440,
+			"y": 3460,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "7d9048b20c5cd183",
+			"type": "text",
+			"text": "Bar loop: drinks, flirting, gifts (pretzels and croissants, spirits, Choco Lava Cakes)",
+			"x": 440,
+			"y": 2810,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "5b07ff77e04933b6",
+			"type": "text",
+			"text": "**Contact quests**: normal Inari quests, offered by your fleet type, stay up for 30 days. Each success = 1 quest point",
+			"x": 440,
+			"y": 3010,
+			"width": 320,
+			"height": 130
+		},
+		{
+			"id": "c9238cd138dd4a10",
+			"type": "text",
+			"text": "5 quest points? → may start an Upgrade Chain (starting one resets the counter to 0)",
+			"x": 440,
+			"y": 3210,
+			"width": 320,
+			"height": 105,
+			"color": "2"
+		},
+		{
+			"id": "0fbddad0b596ad2d",
+			"type": "text",
+			"text": "Nia chat options react when Inari becomes your contact, when you delete her as a contact, and when her importance goes up or down",
+			"x": 830,
+			"y": 2810,
+			"width": 320,
+			"height": 130
+		},
+		{
+			"id": "33acd819ca2a2230",
+			"type": "group",
+			"label": "05 · Upgrade Chain 1: black-market gamble",
+			"x": 1450,
+			"y": 2585,
+			"width": 1590,
+			"height": 1530,
+			"color": "2"
+		},
+		{
+			"id": "3c6b6fa9737ecc3b",
+			"type": "text",
+			"text": "## [[05-upgrade-chain-1-black-market|05 · Upgrade Chain 1]]",
+			"x": 1890,
+			"y": 2635,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "ed2730bc0a4ba0d9",
+			"type": "text",
+			"text": "▶ Contact VERY LOW or LOW + 5 quest points (counter resets)",
+			"x": 1890,
+			"y": 2785,
+			"width": 320,
+			"height": 80,
+			"color": "4"
+		},
+		{
+			"id": "474686b9f32fb941",
+			"type": "text",
+			"text": "**1A · No Customs, No Questions**\nSmuggle UAF surplus and spirits past naval customs",
+			"x": 1890,
+			"y": 2935,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "15d426a318a3016e",
+			"type": "text",
+			"text": "Report her to UAF customs",
+			"x": 1500,
+			"y": 2935,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "f296ae2f08c64f14",
+			"type": "text",
+			"text": "Customs only notes the complaint (station bars are lawless). −20 Inari, −5 UAF, −5 Independents, −50 Nia, −50 Alexandra. You lose Inari, Nia and Alexandra as contacts; Nia later gives you an earful",
+			"x": 1500,
+			"y": 3110,
+			"width": 320,
+			"height": 180,
+			"color": "1"
+		},
+		{
+			"id": "bafb4ee99a64326b",
+			"type": "text",
+			"text": "🏁 End: \"Betraying Snitch\"",
+			"x": 1500,
+			"y": 3360,
+			"width": 320,
+			"height": 60,
+			"color": "1"
+		},
+		{
+			"id": "9f87566daea25009",
+			"type": "text",
+			"text": "**1B · Red Ledger Bargain**\nIllicit goods from pirates",
+			"x": 1890,
+			"y": 3110,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "e0cddf6866b5ce1d",
+			"type": "text",
+			"text": "Trade at the pirate market",
+			"x": 1890,
+			"y": 3360,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "557da4f2177f9422",
+			"type": "text",
+			"text": "Raid the pirate fleet",
+			"x": 2280,
+			"y": 3360,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "cc7e4eeeeeec304b",
+			"type": "text",
+			"text": "**1C · The Runner Who Vanished**\nHunt the courier who stole her cargo",
+			"x": 1890,
+			"y": 3510,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "11df631539acf792",
+			"type": "text",
+			"text": "Negotiate: pay him off",
+			"x": 1500,
+			"y": 3660,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "d394f2a372f1e1b2",
+			"type": "text",
+			"text": "Intimidate: works if your fleet is larger",
+			"x": 1890,
+			"y": 3660,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "6636ade072288e04",
+			"type": "text",
+			"text": "Fight: destroy his fleet; bonus loot cargo ship with the cargo",
+			"x": 2280,
+			"y": 3660,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "1038df8959a78d32",
+			"type": "text",
+			"text": "His fleet disengages and runs for the nearest pirate colony. You can still stop it and fight",
+			"x": 1500,
+			"y": 3810,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "02422b32237cff53",
+			"type": "text",
+			"text": "⚙ Chain 1 complete: VERY LOW → LOW (or toward MEDIUM)",
+			"x": 1890,
+			"y": 3985,
+			"width": 320,
+			"height": 80,
+			"color": "5"
+		},
+		{
+			"id": "3923322c9adc8993",
+			"type": "text",
+			"text": "✖ Any mission failed → contact lost for good",
+			"x": 2670,
+			"y": 3110,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "11dc9ed01443916d",
+			"type": "text",
+			"text": "1A failed: UAF stockade, stripped of rank",
+			"x": 2670,
+			"y": 3360,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "fa29b7f8ef16534c",
+			"type": "text",
+			"text": "1B / 1C failed: stranded on Entiaris, funds impounded",
+			"x": 2670,
+			"y": 3510,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "365958ee2edcaedf",
+			"type": "text",
+			"text": "45–60 days later: find her in that bar, final-spiral state",
+			"x": 2670,
+			"y": 3660,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "777662745b95a3fe",
+			"type": "group",
+			"label": "06 · Upgrade Chain 2: back into Auroran politics",
+			"x": 3290,
+			"y": 2585,
+			"width": 1980,
+			"height": 1655,
+			"color": "2"
+		},
+		{
+			"id": "f68931cee7546a64",
+			"type": "text",
+			"text": "## [[06-upgrade-chain-2-auroran-politics|06 · Upgrade Chain 2]]\nRivals: Admiral Count Zor Jac-Kal and Countess Jac-Kal",
+			"x": 3730,
+			"y": 2635,
+			"width": 320,
+			"height": 130
+		},
+		{
+			"id": "4055751b79f3620f",
+			"type": "text",
+			"text": "▶ Contact LOW (Chain 1 done, or skipped) + 5 quest points (counter resets)",
+			"x": 3730,
+			"y": 2835,
+			"width": 320,
+			"height": 105,
+			"color": "4"
+		},
+		{
+			"id": "ce298eb2fdce7d97",
+			"type": "text",
+			"text": "**2A · Quiet Requisition**\nMilitary supplies to sympathetic garrisons",
+			"x": 3730,
+			"y": 3010,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "39aba1021cc3aa13",
+			"type": "text",
+			"text": "**2B · Contracted Deniability**\nDefeat the Auroran mercenaries the Jac-Kals hired",
+			"x": 3730,
+			"y": 3185,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "30b11519e60deb03",
+			"type": "text",
+			"text": "Recover the logs naming who paid and give them to Inari",
+			"x": 3340,
+			"y": 3185,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "6e9dd5dda6969601",
+			"type": "text",
+			"text": "**Optional mission**: intercept and destroy the rivals' smuggling convoy (heavy weapons and drugs)",
+			"x": 3340,
+			"y": 3385,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "891eab552640131c",
+			"type": "text",
+			"text": "**2C · Ledger of Rivals**\nPriority supply run + mercenary ambush",
+			"x": 3730,
+			"y": 3385,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "6a9ff9c9d714e2a4",
+			"type": "text",
+			"text": "⚙ Contact importance: MEDIUM",
+			"x": 3730,
+			"y": 3560,
+			"width": 320,
+			"height": 60,
+			"color": "5"
+		},
+		{
+			"id": "2f915661630a0573",
+			"type": "text",
+			"text": "The rivals offer you money to make a delivery fail on purpose",
+			"x": 4120,
+			"y": 3010,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "cc8d5a402592b5a9",
+			"type": "text",
+			"text": "−50 Inari, −20 UAF, −5 Independents, −50 Nia, −50 Alexandra. You lose Inari, Nia and Alexandra as contacts; Nia later gives you an earful",
+			"x": 4120,
+			"y": 3185,
+			"width": 320,
+			"height": 130,
+			"color": "1"
+		},
+		{
+			"id": "501f9ba9ff10a102",
+			"type": "text",
+			"text": "🏁 End: \"Betrayer\"",
+			"x": 4120,
+			"y": 3385,
+			"width": 320,
+			"height": 60,
+			"color": "1"
+		},
+		{
+			"id": "8e4d9f62e1871e08",
+			"type": "text",
+			"text": "✖ First failure: rivals mock her, sympathisers frozen out",
+			"x": 4510,
+			"y": 3010,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "02589aaebce9b17b",
+			"type": "text",
+			"text": "⚙ VERY LOW, downtrodden, Chain 2 locked\n'Polite military channels are dead to me again.'",
+			"x": 4510,
+			"y": 3185,
+			"width": 320,
+			"height": 130,
+			"color": "5"
+		},
+		{
+			"id": "25004caf9124b4b1",
+			"type": "text",
+			"text": "✖ Second failure: blacklisted everywhere",
+			"x": 4510,
+			"y": 3560,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "f06fcc4a064d34e4",
+			"type": "text",
+			"text": "**Breakdown** (her ambition is broken)\n'Put me on your ship, anywhere, as anything.'",
+			"x": 4510,
+			"y": 3710,
+			"width": 320,
+			"height": 130
+		},
+		{
+			"id": "7b6fc59354181b2d",
+			"type": "text",
+			"text": "Officer: 'You're still an officer, Inari.'",
+			"x": 4120,
+			"y": 3910,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "4d7768998d7ebfdc",
+			"type": "text",
+			"text": "Crew berth",
+			"x": 4510,
+			"y": 3910,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "f7b1452c8873804c",
+			"type": "text",
+			"text": "'Become mine' (rel 80+). Hidden on purpose: only reachable once her ambition is broken",
+			"x": 4900,
+			"y": 3910,
+			"width": 320,
+			"height": 105,
+			"color": "2"
+		},
+		{
+			"id": "76ac25163c6e5cdf",
+			"type": "text",
+			"text": "Level 1 officer, normal salary (happy second chance)",
+			"x": 4120,
+			"y": 4085,
+			"width": 320,
+			"height": 80,
+			"color": "6"
+		},
+		{
+			"id": "e3ae26f110b3d99a",
+			"type": "text",
+			"text": "+1 crew (accepts, defeated)",
+			"x": 4510,
+			"y": 4085,
+			"width": 320,
+			"height": 60,
+			"color": "6"
+		},
+		{
+			"id": "44172486519b0c74",
+			"type": "text",
+			"text": "Level 1 officer, no salary, skill Sultry Fox: +15 % CR on her ship only (flavour, CR caps at 100 %)",
+			"x": 4900,
+			"y": 4085,
+			"width": 320,
+			"height": 105,
+			"color": "6"
+		},
+		{
+			"id": "daffed346e29c565",
+			"type": "group",
+			"label": "07 · Upgrade Chain 3: Entiaris governorship",
+			"x": 0,
+			"y": 4540,
+			"width": 1200,
+			"height": 1680,
+			"color": "6"
+		},
+		{
+			"id": "76a67a5d20e155b3",
+			"type": "text",
+			"text": "## [[07-upgrade-chain-3-entiaris-governorship|07 · Entiaris governorship]]\nCanon: the UAF already lost Entiaris once to a Kanta-backed miners' revolt",
+			"x": 440,
+			"y": 4590,
+			"width": 320,
+			"height": 180
+		},
+		{
+			"id": "a131aa09a034a4d9",
+			"type": "text",
+			"text": "▶ Contact MEDIUM: Inari lobbies the Admiralty for a strike on Entiaris",
+			"x": 440,
+			"y": 4840,
+			"width": 320,
+			"height": 80,
+			"color": "4"
+		},
+		{
+			"id": "6191b8f051939355",
+			"type": "text",
+			"text": "Nexerelin enabled: she asks you to **lead the invasion**",
+			"x": 50,
+			"y": 4990,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "7ffbf525802b66cd",
+			"type": "text",
+			"text": "No Nexerelin: **destroy the orbital station and raid the spaceport**; the colony then switches hands (to the UAF; your note was cut off here)",
+			"x": 830,
+			"y": 4990,
+			"width": 320,
+			"height": 130,
+			"color": "2"
+		},
+		{
+			"id": "5e1d83c5294a30ca",
+			"type": "text",
+			"text": "Result",
+			"x": 440,
+			"y": 5190,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "8827ce7959ab9009",
+			"type": "text",
+			"text": "✖ Player fought and lost\nRivals blame her; she stands by you: −UAF, +Inari",
+			"x": 50,
+			"y": 5340,
+			"width": 320,
+			"height": 105,
+			"color": "1"
+		},
+		{
+			"id": "35fc9cb876ed4372",
+			"type": "text",
+			"text": "✖ Player took part but didn't fight: −UAF, −Inari",
+			"x": 50,
+			"y": 5515,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "fc332bd8f31a08bc",
+			"type": "text",
+			"text": "Rivals' 'promotion': 'Report to Entiaris immediately; bring your own ledger.'",
+			"x": 440,
+			"y": 5340,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "cd70721401cbf889",
+			"type": "text",
+			"text": "Acting governor: Accessibility +10, Production +1. Sober, sharp, buried in paperwork",
+			"x": 440,
+			"y": 5515,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "9bf45b94fca53cd8",
+			"type": "text",
+			"text": "⚙ HIGH · governedEntiaris = true",
+			"x": 830,
+			"y": 5515,
+			"width": 320,
+			"height": 60,
+			"color": "5"
+		},
+		{
+			"id": "142c8b9c60ff8162",
+			"type": "text",
+			"text": "**Governing missions**: trade runs for resources the colony lacks; bounties on pirate fleets that escaped Entiaris. Each adds Entiaris stability and accessibility (capped at +2 and +20)",
+			"x": 440,
+			"y": 5690,
+			"width": 320,
+			"height": 180
+		},
+		{
+			"id": "716983b1dbc5d115",
+			"type": "text",
+			"text": "Optional: deliver 500 marines + 500 heavy weapons",
+			"x": 830,
+			"y": 5690,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "69619163d8181c96",
+			"type": "text",
+			"text": "⚙ Inari gains an admin skill: +1 stability on the colony she administers",
+			"x": 830,
+			"y": 5940,
+			"width": 320,
+			"height": 80,
+			"color": "5"
+		},
+		{
+			"id": "ddb65b3cf27d919e",
+			"type": "text",
+			"text": "Rel 80+ and a colony without admin: resign and join you?",
+			"x": 440,
+			"y": 5940,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "99c9d63c507aadba",
+			"type": "text",
+			"text": "Player administrator: Access +10, Prod +1, Stability +1",
+			"x": 440,
+			"y": 6090,
+			"width": 320,
+			"height": 80,
+			"color": "6"
+		},
+		{
+			"id": "86e6c89451f9ceee",
+			"type": "text",
+			"text": "Entiaris never conquered: she stays MEDIUM forever → 50+ admin route",
+			"x": 830,
+			"y": 5190,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "00c9749255b322f7",
+			"type": "group",
+			"label": "08 · Entiaris falls to pirates",
+			"x": 1450,
+			"y": 4540,
+			"width": 1200,
+			"height": 890,
+			"color": "1"
+		},
+		{
+			"id": "30f0b037fd976005",
+			"type": "text",
+			"text": "## [[08-entiaris-falls-to-pirates|08 · Entiaris falls to pirates]]",
+			"x": 1890,
+			"y": 4590,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "011f9f40084dbe61",
+			"type": "text",
+			"text": "▶ Pirates retake Entiaris while Inari governs or administers it",
+			"x": 1890,
+			"y": 4740,
+			"width": 320,
+			"height": 80,
+			"color": "4"
+		},
+		{
+			"id": "26b44eec8e5c42bd",
+			"type": "text",
+			"text": "✖ Inari in the Entiaris prison; removed from your admin roster",
+			"x": 1890,
+			"y": 4890,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "45a792a766f17303",
+			"type": "text",
+			"text": "Raid the prison",
+			"x": 1500,
+			"y": 5040,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "7010ed38dc6e1c7a",
+			"type": "text",
+			"text": "Story point + bribes",
+			"x": 1890,
+			"y": 5040,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "18e352ce4a6b9366",
+			"type": "text",
+			"text": "Re-conquer Entiaris",
+			"x": 2280,
+			"y": 5040,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "3e0fd75f138dd05b",
+			"type": "text",
+			"text": "Was yours → back as your administrator",
+			"x": 1500,
+			"y": 5170,
+			"width": 320,
+			"height": 80,
+			"color": "6"
+		},
+		{
+			"id": "be8b7503aa3d9211",
+			"type": "text",
+			"text": "Was UAF's → MEDIUM contact on New Aurora",
+			"x": 1890,
+			"y": 5170,
+			"width": 320,
+			"height": 80,
+			"color": "5"
+		},
+		{
+			"id": "f08a8d1266d7b899",
+			"type": "text",
+			"text": "Was yours → administrator, reassigned to Entiaris",
+			"x": 2280,
+			"y": 5170,
+			"width": 320,
+			"height": 80,
+			"color": "6"
+		},
+		{
+			"id": "aeae41e5a967792b",
+			"type": "text",
+			"text": "Was UAF's → governor again (HIGH)",
+			"x": 2280,
+			"y": 5320,
+			"width": 320,
+			"height": 60,
+			"color": "5"
+		},
+		{
+			"id": "aeebd1980c666267",
+			"type": "group",
+			"label": "09 · The player takes Entiaris",
+			"x": 2900,
+			"y": 4540,
+			"width": 1980,
+			"height": 1590,
+			"color": "1"
+		},
+		{
+			"id": "0cd349403316a2d0",
+			"type": "text",
+			"text": "## [[09-player-takes-entiaris|09 · The player takes Entiaris]]",
+			"x": 3340,
+			"y": 4590,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "cf7ee950cf61a600",
+			"type": "text",
+			"text": "▶ Inari is UAF governor; the player takes the colony",
+			"x": 3340,
+			"y": 4740,
+			"width": 320,
+			"height": 80,
+			"color": "4"
+		},
+		{
+			"id": "bf0993bc68985d3f",
+			"type": "text",
+			"text": "Buy it (Nexerelin)",
+			"x": 2950,
+			"y": 4890,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "f6d64ac4bfa4d473",
+			"type": "text",
+			"text": "Administrator who calls you 'Owner'",
+			"x": 2950,
+			"y": 5020,
+			"width": 320,
+			"height": 60,
+			"color": "6"
+		},
+		{
+			"id": "90a2bccf267116ec",
+			"type": "text",
+			"text": "Conquer it (hostile to UAF)",
+			"x": 3730,
+			"y": 4890,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "023339afcc2abaf0",
+			"type": "text",
+			"text": "Captured · market option 'Visit the former governor'",
+			"x": 3730,
+			"y": 5020,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "77badcd8a5d7b4fd",
+			"type": "text",
+			"text": "Swap sides (rel 90+, story points)",
+			"x": 2950,
+			"y": 5170,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "0d677cce7287905e",
+			"type": "text",
+			"text": "Administrator: Access +10, Prod +1, Stab +1",
+			"x": 2950,
+			"y": 5320,
+			"width": 320,
+			"height": 80,
+			"color": "6"
+		},
+		{
+			"id": "cd3d2de304906604",
+			"type": "text",
+			"text": "Release her: where?",
+			"x": 3340,
+			"y": 5170,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "7bcb5e0357d97ac3",
+			"type": "text",
+			"text": "On Entiaris: the local pirates hate her; she doesn't get far",
+			"x": 2950,
+			"y": 5470,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "0162dba2a5f5abca",
+			"type": "text",
+			"text": "🏁 End: \"Fox between feral dogs\"",
+			"x": 2950,
+			"y": 5670,
+			"width": 320,
+			"height": 60,
+			"color": "1"
+		},
+		{
+			"id": "37f09599ca3e5b1f",
+			"type": "text",
+			"text": "Shuttle with UAF crew to New Aurora",
+			"x": 3340,
+			"y": 5470,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "4a749944281f29c4",
+			"type": "text",
+			"text": "Was ever your contact → framed for treason and executed",
+			"x": 3340,
+			"y": 5670,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "857ee6d72e9afba0",
+			"type": "text",
+			"text": "Never your contact → vanishes into an obscure UAF bureaucratic post",
+			"x": 3340,
+			"y": 5870,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "bf29b91a6ed768bd",
+			"type": "text",
+			"text": "🏁 End: \"Defeated Fox\"",
+			"x": 3340,
+			"y": 6020,
+			"width": 320,
+			"height": 60,
+			"color": "1"
+		},
+		{
+			"id": "62cfe85058321e6e",
+			"type": "text",
+			"text": "Frigate with independent crew: she heads for Vermilion and vanishes with Nia's help to start a life outside the UAF",
+			"x": 3730,
+			"y": 5470,
+			"width": 320,
+			"height": 130,
+			"color": "2"
+		},
+		{
+			"id": "cb3c9bc7dbb1002f",
+			"type": "text",
+			"text": "🏁 End: \"Independent Fox\"",
+			"x": 3730,
+			"y": 5670,
+			"width": 320,
+			"height": 60,
+			"color": "5"
+		},
+		{
+			"id": "3d5efa8ac07a1a60",
+			"type": "text",
+			"text": "Ransom her to the UAF",
+			"x": 3730,
+			"y": 5170,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "09913ffc06d9b01d",
+			"type": "text",
+			"text": "✖ 2–3 weeks later: executed for high treason on a framed charge",
+			"x": 3730,
+			"y": 5320,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "ee5d67f6fbb99fe6",
+			"type": "text",
+			"text": "Fox Pelt Mantle (Pirate or Luddic Path commission)",
+			"x": 4120,
+			"y": 5170,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "3a478be0a3487efa",
+			"type": "text",
+			"text": "✖ Inari killed; Exquisite Fox Pelt Mantle obtained",
+			"x": 4120,
+			"y": 5320,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "0595eb842875a864",
+			"type": "text",
+			"text": "4A · Send it to the Queen: she attacks you in her flagship uaf_yrn_aeria_charlotte (as a level 1 captain) with her royal guard fleet",
+			"x": 4120,
+			"y": 5470,
+			"width": 320,
+			"height": 130,
+			"color": "1"
+		},
+		{
+			"id": "7d3fac3cf164a832",
+			"type": "text",
+			"text": "4B · Send it to Kanta: Kanta's Protection",
+			"x": 4510,
+			"y": 5470,
+			"width": 320,
+			"height": 80,
+			"color": "1"
+		},
+		{
+			"id": "5ae0872d4f4dfa2b",
+			"type": "text",
+			"text": "Either way: UAF fleets saturation-bombard every one of your colonies; permanent hostility with the UAF; all UAF contacts lost",
+			"x": 4120,
+			"y": 5670,
+			"width": 320,
+			"height": 130,
+			"color": "1"
+		},
+		{
+			"id": "a4e05eff19b346ba",
+			"type": "text",
+			"text": "🏁 End: \"Fox Pelt Mantle\"",
+			"x": 4120,
+			"y": 5870,
+			"width": 320,
+			"height": 60,
+			"color": "1"
+		},
+		{
+			"id": "365f939403a7e615",
+			"type": "group",
+			"label": "10 · Recruiting Inari",
+			"x": 0,
+			"y": 6520,
+			"width": 1590,
+			"height": 780,
+			"color": "6"
+		},
+		{
+			"id": "f0a66fc1f36c7672",
+			"type": "text",
+			"text": "## [[10-recruitment-administrator-and-officer|10 · Recruitment rules]]\nYou can assign her to any colony; as governor of Hem Fayette her salary is halved",
+			"x": 440,
+			"y": 6570,
+			"width": 320,
+			"height": 155
+		},
+		{
+			"id": "e0aae950b8abadf2",
+			"type": "text",
+			"text": "▶ Never governed Entiaris: rel 50+ and a colony without admin",
+			"x": 50,
+			"y": 6795,
+			"width": 320,
+			"height": 80,
+			"color": "4"
+		},
+		{
+			"id": "de274ae20ad9ae56",
+			"type": "text",
+			"text": "Administrator: Access +10, Prod +1",
+			"x": 50,
+			"y": 6970,
+			"width": 320,
+			"height": 60,
+			"color": "6"
+		},
+		{
+			"id": "095569695465c32a",
+			"type": "text",
+			"text": "▶ Recruited as officer, then the UAF takes Entiaris",
+			"x": 830,
+			"y": 6795,
+			"width": 320,
+			"height": 80,
+			"color": "4"
+		},
+		{
+			"id": "aaa9a8ee66b81c0d",
+			"type": "text",
+			"text": "Officer level ≥ 6? (hard to reach on purpose: you invested in your officers until she regained her confidence)",
+			"x": 830,
+			"y": 6970,
+			"width": 320,
+			"height": 130,
+			"color": "2"
+		},
+		{
+			"id": "aa3cd7158fd5575f",
+			"type": "text",
+			"text": "No: lacks confidence, stays on the bridge",
+			"x": 440,
+			"y": 7170,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "717c97372c7de999",
+			"type": "text",
+			"text": "Yes: administrator, but only under your banner",
+			"x": 830,
+			"y": 7170,
+			"width": 320,
+			"height": 80,
+			"color": "6"
+		},
+		{
+			"id": "844174a60bf6240a",
+			"type": "text",
+			"text": "Partner or crew: never offered a post; society assumes you keep her for her body",
+			"x": 1220,
+			"y": 6795,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "f2a7e899b5af7365",
+			"type": "group",
+			"label": "New mechanic · Fleet dialogue contacts",
+			"x": 1840,
+			"y": 6520,
+			"width": 1200,
+			"height": 655,
+			"color": "5"
+		},
+		{
+			"id": "95b2407d34caf307",
+			"type": "text",
+			"text": "## Fleet dialogue contacts\nThe mod adds three contacts at game start, used to talk to people in your fleet",
+			"x": 2280,
+			"y": 6570,
+			"width": 320,
+			"height": 130
+		},
+		{
+			"id": "6e261ed492350a47",
+			"type": "text",
+			"text": "**Officers**\nLists all your officers; basic hello and bye as placeholders",
+			"x": 1890,
+			"y": 6770,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "95990603a05fac88",
+			"type": "text",
+			"text": "**Ship Crew**\nNo options at start; gains options when special crew members join",
+			"x": 2280,
+			"y": 6770,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "a4f9def588b12ebb",
+			"type": "text",
+			"text": "**Passengers**\nNo options at start; gains options when special passengers join",
+			"x": 2670,
+			"y": 6770,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "68d80392c765f132",
+			"type": "text",
+			"text": "Talk to officer or partner Inari (like the talking AI core in Secrets of the Frontier). Answers depend on her level, your relationship with her, your UAF standing, and whether she joined as officer or partner",
+			"x": 1890,
+			"y": 6945,
+			"width": 320,
+			"height": 180
+		},
+		{
+			"id": "f8fc61095e1f0125",
+			"type": "text",
+			"text": "Talk to crew-member Inari",
+			"x": 2280,
+			"y": 6945,
+			"width": 320,
+			"height": 60
+		},
+		{
+			"id": "f79d4ab46ae52104",
+			"type": "group",
+			"label": "11 · Charter of the Outer Veil (Limen Abyssi)",
+			"x": 3290,
+			"y": 6520,
+			"width": 1200,
+			"height": 1330,
+			"color": "3"
+		},
+		{
+			"id": "7b62c1c90ebc692a",
+			"type": "text",
+			"text": "## [[11-limen-abyssi-charter|11 · Buying Limen Abyssi]]",
+			"x": 3730,
+			"y": 6570,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "332f534e6fdf888b",
+			"type": "text",
+			"text": "Hooks: survey pilots bar event; Nia, Alexandra and Inari dialogue",
+			"x": 3340,
+			"y": 6720,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "8858567ed93f1c9c",
+			"type": "text",
+			"text": "▶ UAF commission: settle Caeli, Aoi or Limen Abyssi freely",
+			"x": 4120,
+			"y": 6720,
+			"width": 320,
+			"height": 80,
+			"color": "4"
+		},
+		{
+			"id": "4a2e28a63931cdf2",
+			"type": "text",
+			"text": "▶ No commission · Alexa+Inari 100+, Nia 50+, Queen 50+, UAF 90+ · 2,000,000 + 2 SP",
+			"x": 3340,
+			"y": 6870,
+			"width": 320,
+			"height": 105,
+			"color": "4"
+		},
+		{
+			"id": "e2764e31056bd03a",
+			"type": "text",
+			"text": "**Step 1 · Deed**\nInari drafts; Alexandra adds the border-security endorsement",
+			"x": 3340,
+			"y": 7045,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "fbf668c989f4c01f",
+			"type": "text",
+			"text": "**Step 2 · Court backing**\nNia presents it at Vermilion Station",
+			"x": 3340,
+			"y": 7220,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "fd110be00b0260dd",
+			"type": "text",
+			"text": "**Step 3 · Royal audience**\nQueen Aeria Charlotte (the Permaisuri) ratifies the charter",
+			"x": 3340,
+			"y": 7370,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "817bbfc65b696ac5",
+			"type": "text",
+			"text": "⚙ Limen Abyssi claim-free; Inari can be administrator",
+			"x": 3730,
+			"y": 7545,
+			"width": 320,
+			"height": 80,
+			"color": "5"
+		},
+		{
+			"id": "9ceace58bec382c5",
+			"type": "text",
+			"text": "**Asteroid Field Cleanup**\n~500k + machinery → stable points 0 → 2",
+			"x": 3730,
+			"y": 7695,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "35b07568e5ebfb4f",
+			"type": "group",
+			"label": "12 · Finishing Hem Fayette",
+			"x": 4740,
+			"y": 6520,
+			"width": 1200,
+			"height": 1590,
+			"color": "3"
+		},
+		{
+			"id": "acf31b7fa7f7b831",
+			"type": "text",
+			"text": "## [[12-hem-fayette-reconstruction|12 · Finishing Hem Fayette]]",
+			"x": 5180,
+			"y": 6570,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "0c9d422b42426987",
+			"type": "text",
+			"text": "Buy the charter: rel 60+, pay her 2,000,000 debt",
+			"x": 4790,
+			"y": 6720,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "aece4d6d5c7069b4",
+			"type": "text",
+			"text": "Inherit it as her partner: the debt becomes yours",
+			"x": 5570,
+			"y": 6720,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "e070d6d4266e902f",
+			"type": "text",
+			"text": "✖ Debt collector fleets hunt you",
+			"x": 5570,
+			"y": 6870,
+			"width": 320,
+			"height": 60,
+			"color": "1"
+		},
+		{
+			"id": "c2ad8c07ccadc16c",
+			"type": "text",
+			"text": "Defeat enough fleets, or pay the envoy",
+			"x": 5570,
+			"y": 7000,
+			"width": 320,
+			"height": 80,
+			"color": "2"
+		},
+		{
+			"id": "de8465d723217241",
+			"type": "text",
+			"text": "**Phase 1 · Filling the vaults**\nStore materials in the station · 'Blueprints in the Dust'",
+			"x": 5180,
+			"y": 7000,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "096cb9d94c653880",
+			"type": "text",
+			"text": "**Phase 2 · Resuming the weld**\nPay 1.5–2.5M to engineers",
+			"x": 5180,
+			"y": 7175,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "90f7a1a01a0e9227",
+			"type": "text",
+			"text": "⚙ Station colony above New Aurora · size cap 4 · no claim penalty",
+			"x": 5180,
+			"y": 7325,
+			"width": 320,
+			"height": 80,
+			"color": "5"
+		},
+		{
+			"id": "0aa76d57a120ade3",
+			"type": "text",
+			"text": "**Lore 1 · Ghosts of the Ledger**\nFalsified audit; clear the family name",
+			"x": 4790,
+			"y": 7475,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "cb74a237a9dc70b5",
+			"type": "text",
+			"text": "**Lore 2 · Sanctions & Sabotage**\nThe Jac-Kals' mercenary blockade; intercept their payment orders",
+			"x": 5180,
+			"y": 7475,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "6b6e9a29fdbe8ea4",
+			"type": "text",
+			"text": "**Lore 3 · The Dedication Plaque**\nGrand opening on the hangar deck",
+			"x": 5570,
+			"y": 7475,
+			"width": 320,
+			"height": 80
+		},
+		{
+			"id": "38531a276799a675",
+			"type": "text",
+			"text": "Partner: head on your shoulder above New Aurora",
+			"x": 5180,
+			"y": 7650,
+			"width": 320,
+			"height": 80,
+			"color": "6"
+		},
+		{
+			"id": "905f208e277b06e2",
+			"type": "text",
+			"text": "Admin or ally: she runs the station (Access +10, Prod +1, Stab +1)",
+			"x": 5570,
+			"y": 7650,
+			"width": 320,
+			"height": 80,
+			"color": "6"
+		},
+		{
+			"id": "4ba41cabdf45c886",
+			"type": "text",
+			"text": "Who governs the station?",
+			"x": 4790,
+			"y": 7800,
+			"width": 320,
+			"height": 60,
+			"color": "2"
+		},
+		{
+			"id": "6494cfe5451a1ee1",
+			"type": "text",
+			"text": "Inari dead, crew, or governing elsewhere: a random NPC with a UAF portrait",
+			"x": 4790,
+			"y": 7930,
+			"width": 320,
+			"height": 105
+		},
+		{
+			"id": "0745c87f24dc21e3",
+			"type": "text",
+			"text": "Inari is your administrator: ask her to take the station. She says yes, and that she will obey whatever orders you give (salary halved there)",
+			"x": 5180,
+			"y": 7930,
+			"width": 320,
+			"height": 130,
+			"color": "6"
+		},
+		{
+			"id": "2c574aa398027786",
+			"type": "text",
+			"text": "Inari is a UAF governor: talk to her; she is happy to see her family's dream brought to life (+10 Inari)",
+			"x": 5570,
+			"y": 7930,
+			"width": 320,
+			"height": 105,
+			"color": "5"
+		}
 	],
-	"edges":[
-		{"id":"56802e62ca119a52","fromNode":"b8aa7e83b549a286","fromSide":"bottom","toNode":"a86217e63d857758","toSide":"top"},
-		{"id":"80b2133c084f17ab","fromNode":"a86217e63d857758","fromSide":"bottom","toNode":"e9e0485b70432089","toSide":"top","label":"Dock and explore"},
-		{"id":"be5f3e523921050e","fromNode":"a86217e63d857758","fromSide":"right","toNode":"47b0645f3e9d496b","toSide":"left"},
-		{"id":"0f3433dc6ddd3cc0","fromNode":"e9e0485b70432089","fromSide":"right","toNode":"e8c09305f12a4b39","toSide":"left"},
-		{"id":"3976f3bff22d98f5","fromNode":"e9e0485b70432089","fromSide":"bottom","toNode":"21af584962bf8778","toSide":"top","label":"Inspect the vaults"},
-		{"id":"6dd2762a6f16237f","fromNode":"21af584962bf8778","fromSide":"right","toNode":"12757d5ceb17035b","toSide":"left","label":"Head to the hangar"},
-		{"id":"2a5c906ba485dc9f","fromNode":"12757d5ceb17035b","fromSide":"bottom","toNode":"9524a0dacc1303b3","toSide":"top"},
-		{"id":"f857e32f2646088f","fromNode":"9524a0dacc1303b3","fromSide":"bottom","toNode":"2ed178ae20975575","toSide":"top","label":"Take it"},
-		{"id":"a875a42791f4e426","fromNode":"21af584962bf8778","fromSide":"bottom","toNode":"fa1fdfd5d4b6498a","toSide":"top"},
-		{"id":"8274d0248617ecd0","fromNode":"fa1fdfd5d4b6498a","fromSide":"bottom","toNode":"0a2c613cb8b9f150","toSide":"top"},
-		{"id":"a7bfbf1c000f53a7","fromNode":"dd089beb0254317e","fromSide":"left","toNode":"2ba1af61833b2417","toSide":"right","label":"Civilian cargo ships"},
-		{"id":"7b1b9953f51f30f9","fromNode":"dd089beb0254317e","fromSide":"right","toNode":"a5f83cd3b4c95675","toSide":"left","label":"Small fleet"},
-		{"id":"fa541b125b07f119","fromNode":"2ba1af61833b2417","fromSide":"right","toNode":"93e98dfb4357a894","toSide":"left"},
-		{"id":"6533f52cb3b9d55e","fromNode":"a5f83cd3b4c95675","fromSide":"left","toNode":"93e98dfb4357a894","toSide":"right"},
-		{"id":"e547e45e17ad2d25","fromNode":"93e98dfb4357a894","fromSide":"left","toNode":"efb280959e535f13","toSide":"right"},
-		{"id":"4989429826c43dce","fromNode":"93e98dfb4357a894","fromSide":"right","toNode":"84d0db00d10f38f5","toSide":"left"},
-		{"id":"a90e88f02521b854","fromNode":"efb280959e535f13","fromSide":"right","toNode":"0e32496ce3c50292","toSide":"left"},
-		{"id":"3021446ded529110","fromNode":"84d0db00d10f38f5","fromSide":"left","toNode":"0e32496ce3c50292","toSide":"right"},
-		{"id":"eb055c68fe9ca69c","fromNode":"0e32496ce3c50292","fromSide":"left","toNode":"2500d67c6b78191a","toSide":"right"},
-		{"id":"3b21e28532eb1a45","fromNode":"0e32496ce3c50292","fromSide":"bottom","toNode":"45fedba53e119814","toSide":"top"},
-		{"id":"9596f215034206c6","fromNode":"0e32496ce3c50292","fromSide":"right","toNode":"b1d5882e0ffe4d76","toSide":"left","color":"1"},
-		{"id":"858288d98aa0b669","fromNode":"2500d67c6b78191a","fromSide":"bottom","toNode":"dd0a37b02b788fff","toSide":"top"},
-		{"id":"fcb667b5db7e3c78","fromNode":"2500d67c6b78191a","fromSide":"bottom","toNode":"caa16595b1fd835a","toSide":"top"},
-		{"id":"f85d9bb26046a344","fromNode":"2500d67c6b78191a","fromSide":"bottom","toNode":"02e1acac4e141b0c","toSide":"top"},
-		{"id":"deaea66b00db39e8","fromNode":"45fedba53e119814","fromSide":"bottom","toNode":"8b05874d92bb9413","toSide":"top"},
-		{"id":"955255a8d4dd7585","fromNode":"8b05874d92bb9413","fromSide":"bottom","toNode":"f4a8d99ee95010f8","toSide":"top"},
-		{"id":"3633e8e75fc3bae9","fromNode":"dd0a37b02b788fff","fromSide":"bottom","toNode":"f4a8d99ee95010f8","toSide":"top"},
-		{"id":"b3215253410a62dd","fromNode":"caa16595b1fd835a","fromSide":"bottom","toNode":"f4a8d99ee95010f8","toSide":"top"},
-		{"id":"d60f041b1d314bae","fromNode":"02e1acac4e141b0c","fromSide":"right","toNode":"f4a8d99ee95010f8","toSide":"left"},
-		{"id":"243d6555f78d52b6","fromNode":"2f468395f32a0def","fromSide":"bottom","toNode":"9968fc4470c99482","toSide":"top"},
-		{"id":"b346e37e8f444cbc","fromNode":"9968fc4470c99482","fromSide":"right","toNode":"6d3794bb63d6c890","toSide":"left","label":"Success"},
-		{"id":"6da1bdfa3576f1d5","fromNode":"9968fc4470c99482","fromSide":"bottom","toNode":"c8b3c7427b35c675","toSide":"top","color":"1","label":"Fail"},
-		{"id":"ad00aaea8fd48a15","fromNode":"c8b3c7427b35c675","fromSide":"bottom","toNode":"46c6576037003cce","toSide":"top"},
-		{"id":"2bbcbfa9cacb204b","fromNode":"46c6576037003cce","fromSide":"bottom","toNode":"291027b7a7dc6e2d","toSide":"top"},
-		{"id":"ff23cb285b829f9c","fromNode":"291027b7a7dc6e2d","fromSide":"bottom","toNode":"a65a5dda8597e240","toSide":"top"},
-		{"id":"98aa08b5a6513e0c","fromNode":"a65a5dda8597e240","fromSide":"bottom","toNode":"ad2fdd8ee6e6b23d","toSide":"top"},
-		{"id":"856019a129acd77b","fromNode":"ad2fdd8ee6e6b23d","fromSide":"bottom","toNode":"06a01f91c01ba15c","toSide":"top"},
-		{"id":"460f80942af3fe82","fromNode":"37050c2b74dc82d3","fromSide":"bottom","toNode":"badda797c1dab03e","toSide":"top","label":"Chain 1 done"},
-		{"id":"5d862c0da06a07b4","fromNode":"badda797c1dab03e","fromSide":"bottom","toNode":"7c913e757e40b090","toSide":"top","label":"Chains 1 + 2 done"},
-		{"id":"b5b92b8c082b5206","fromNode":"7c913e757e40b090","fromSide":"bottom","toNode":"3f55b88ea7b65a7a","toSide":"top","label":"Governor of Entiaris"},
-		{"id":"7fbc205478b0f492","fromNode":"3f55b88ea7b65a7a","fromSide":"right","toNode":"bbaf0c203bfad4b0","toSide":"left","color":"3"},
-		{"id":"1d459c775c5e1a52","fromNode":"ed2730bc0a4ba0d9","fromSide":"bottom","toNode":"474686b9f32fb941","toSide":"top"},
-		{"id":"590dd7162d83a230","fromNode":"474686b9f32fb941","fromSide":"bottom","toNode":"9f87566daea25009","toSide":"top"},
-		{"id":"40ec811f4d5ac803","fromNode":"9f87566daea25009","fromSide":"left","toNode":"e0cddf6866b5ce1d","toSide":"right"},
-		{"id":"b4c4794be598073b","fromNode":"9f87566daea25009","fromSide":"right","toNode":"557da4f2177f9422","toSide":"left"},
-		{"id":"4fdf9b5534a2f1dc","fromNode":"e0cddf6866b5ce1d","fromSide":"right","toNode":"cc7e4eeeeeec304b","toSide":"left"},
-		{"id":"ed4140936b9d3fc8","fromNode":"557da4f2177f9422","fromSide":"left","toNode":"cc7e4eeeeeec304b","toSide":"right"},
-		{"id":"232e260a6c261029","fromNode":"cc7e4eeeeeec304b","fromSide":"bottom","toNode":"5265db362856529f","toSide":"top"},
-		{"id":"2e2935ee7a17c275","fromNode":"5265db362856529f","fromSide":"bottom","toNode":"02422b32237cff53","toSide":"top"},
-		{"id":"d54b28037412c712","fromNode":"474686b9f32fb941","fromSide":"right","toNode":"3923322c9adc8993","toSide":"left","color":"1","label":"Fail"},
-		{"id":"09e7306789e0849f","fromNode":"9f87566daea25009","fromSide":"right","toNode":"3923322c9adc8993","toSide":"left","color":"1","label":"Fail"},
-		{"id":"d13434a210ec160b","fromNode":"cc7e4eeeeeec304b","fromSide":"right","toNode":"3923322c9adc8993","toSide":"left","color":"1","label":"Fail"},
-		{"id":"7e6baf1b91eefccb","fromNode":"3923322c9adc8993","fromSide":"bottom","toNode":"11dc9ed01443916d","toSide":"top"},
-		{"id":"fd0bdf1148fba858","fromNode":"3923322c9adc8993","fromSide":"bottom","toNode":"fa29b7f8ef16534c","toSide":"top"},
-		{"id":"d3557e2fc16a55fc","fromNode":"11dc9ed01443916d","fromSide":"bottom","toNode":"365958ee2edcaedf","toSide":"top"},
-		{"id":"1e414e260a9007a7","fromNode":"fa29b7f8ef16534c","fromSide":"bottom","toNode":"365958ee2edcaedf","toSide":"top"},
-		{"id":"16c4d28bd0da10ff","fromNode":"4055751b79f3620f","fromSide":"bottom","toNode":"ce298eb2fdce7d97","toSide":"top"},
-		{"id":"127fc0b286a80f21","fromNode":"ce298eb2fdce7d97","fromSide":"bottom","toNode":"39aba1021cc3aa13","toSide":"top"},
-		{"id":"7e0014748575a0d8","fromNode":"39aba1021cc3aa13","fromSide":"bottom","toNode":"891eab552640131c","toSide":"top"},
-		{"id":"2a1cbf6b8ceeff60","fromNode":"891eab552640131c","fromSide":"bottom","toNode":"6a9ff9c9d714e2a4","toSide":"top"},
-		{"id":"3041c180434b1e2a","fromNode":"39aba1021cc3aa13","fromSide":"left","toNode":"30b11519e60deb03","toSide":"right","color":"3"},
-		{"id":"8cc57cc49c4870f6","fromNode":"ce298eb2fdce7d97","fromSide":"right","toNode":"8e4d9f62e1871e08","toSide":"left","color":"1","label":"Fail (1st)"},
-		{"id":"9c1013f7a0480172","fromNode":"39aba1021cc3aa13","fromSide":"right","toNode":"8e4d9f62e1871e08","toSide":"left","color":"1","label":"Fail (1st)"},
-		{"id":"c4e843fdd749b830","fromNode":"891eab552640131c","fromSide":"right","toNode":"8e4d9f62e1871e08","toSide":"left","color":"1","label":"Fail (1st)"},
-		{"id":"77c3403e588181bd","fromNode":"8e4d9f62e1871e08","fromSide":"bottom","toNode":"02589aaebce9b17b","toSide":"top"},
-		{"id":"ab158187885f4208","fromNode":"02589aaebce9b17b","fromSide":"bottom","toNode":"25004caf9124b4b1","toSide":"top","color":"1","label":"Fail again after recovery"},
-		{"id":"81572d226db9fd50","fromNode":"25004caf9124b4b1","fromSide":"bottom","toNode":"f06fcc4a064d34e4","toSide":"top"},
-		{"id":"431a29c85977a53c","fromNode":"f06fcc4a064d34e4","fromSide":"left","toNode":"7b6fc59354181b2d","toSide":"right"},
-		{"id":"2ce6f654dfb09495","fromNode":"f06fcc4a064d34e4","fromSide":"bottom","toNode":"4d7768998d7ebfdc","toSide":"top"},
-		{"id":"59a42fa35ba1da6f","fromNode":"f06fcc4a064d34e4","fromSide":"right","toNode":"f7b1452c8873804c","toSide":"left"},
-		{"id":"6c125da840aba042","fromNode":"7b6fc59354181b2d","fromSide":"bottom","toNode":"76ac25163c6e5cdf","toSide":"top"},
-		{"id":"9f93b235126cebe2","fromNode":"4d7768998d7ebfdc","fromSide":"bottom","toNode":"e3ae26f110b3d99a","toSide":"top"},
-		{"id":"d4be529597fff06f","fromNode":"f7b1452c8873804c","fromSide":"bottom","toNode":"44172486519b0c74","toSide":"top"},
-		{"id":"03a5ebd19add13f3","fromNode":"a131aa09a034a4d9","fromSide":"bottom","toNode":"5e1d83c5294a30ca","toSide":"top"},
-		{"id":"ec26e90ee9328679","fromNode":"5e1d83c5294a30ca","fromSide":"bottom","toNode":"fc332bd8f31a08bc","toSide":"top","label":"UAF wins"},
-		{"id":"47309ef9f84db903","fromNode":"5e1d83c5294a30ca","fromSide":"left","toNode":"8827ce7959ab9009","toSide":"right","color":"1","label":"Lost"},
-		{"id":"b394298eb3558899","fromNode":"8827ce7959ab9009","fromSide":"bottom","toNode":"35fc9cb876ed4372","toSide":"top","color":"1"},
-		{"id":"8327d5885d04e19c","fromNode":"5e1d83c5294a30ca","fromSide":"right","toNode":"86e6c89451f9ceee","toSide":"left","label":"Never happens"},
-		{"id":"7e5ae6e05c1d9687","fromNode":"fc332bd8f31a08bc","fromSide":"bottom","toNode":"cd70721401cbf889","toSide":"top"},
-		{"id":"48090b6bfe152726","fromNode":"cd70721401cbf889","fromSide":"right","toNode":"9bf45b94fca53cd8","toSide":"left"},
-		{"id":"9eb246f2ca4c1917","fromNode":"cd70721401cbf889","fromSide":"bottom","toNode":"142c8b9c60ff8162","toSide":"top"},
-		{"id":"23508a685094cda7","fromNode":"142c8b9c60ff8162","fromSide":"bottom","toNode":"ddb65b3cf27d919e","toSide":"top"},
-		{"id":"456137af3a39941a","fromNode":"ddb65b3cf27d919e","fromSide":"bottom","toNode":"99c9d63c507aadba","toSide":"top","label":"Yes"},
-		{"id":"23a2be5219cccb19","fromNode":"011f9f40084dbe61","fromSide":"bottom","toNode":"26b44eec8e5c42bd","toSide":"top"},
-		{"id":"f0b859d20a167ed7","fromNode":"26b44eec8e5c42bd","fromSide":"left","toNode":"45a792a766f17303","toSide":"right"},
-		{"id":"b2955b012e46b84c","fromNode":"26b44eec8e5c42bd","fromSide":"bottom","toNode":"7010ed38dc6e1c7a","toSide":"top"},
-		{"id":"f8b5902f44b0c0e9","fromNode":"26b44eec8e5c42bd","fromSide":"right","toNode":"18e352ce4a6b9366","toSide":"left"},
-		{"id":"6c31de9f0953c309","fromNode":"45a792a766f17303","fromSide":"bottom","toNode":"3e0fd75f138dd05b","toSide":"top","label":"Player's"},
-		{"id":"a0334e9ade34a4a6","fromNode":"7010ed38dc6e1c7a","fromSide":"left","toNode":"3e0fd75f138dd05b","toSide":"right","label":"Player's"},
-		{"id":"18c5bf31171c5df9","fromNode":"45a792a766f17303","fromSide":"right","toNode":"be8b7503aa3d9211","toSide":"left","label":"UAF's"},
-		{"id":"393adb7749c35ccf","fromNode":"7010ed38dc6e1c7a","fromSide":"bottom","toNode":"be8b7503aa3d9211","toSide":"top","label":"UAF's"},
-		{"id":"c7429a5eb798f7a1","fromNode":"18e352ce4a6b9366","fromSide":"bottom","toNode":"f08a8d1266d7b899","toSide":"top","label":"Player's"},
-		{"id":"cbfe882dc0353e95","fromNode":"18e352ce4a6b9366","fromSide":"bottom","toNode":"aeae41e5a967792b","toSide":"top","label":"UAF's"},
-		{"id":"801f8c943660a83c","fromNode":"cf7ee950cf61a600","fromSide":"left","toNode":"bf0993bc68985d3f","toSide":"right"},
-		{"id":"e7cb9b0508f4362a","fromNode":"cf7ee950cf61a600","fromSide":"right","toNode":"90a2bccf267116ec","toSide":"left"},
-		{"id":"242cabf3df55ee66","fromNode":"bf0993bc68985d3f","fromSide":"bottom","toNode":"f6d64ac4bfa4d473","toSide":"top"},
-		{"id":"4e39bea8c6b6db27","fromNode":"90a2bccf267116ec","fromSide":"bottom","toNode":"023339afcc2abaf0","toSide":"top"},
-		{"id":"48c46f71ed42aa0c","fromNode":"023339afcc2abaf0","fromSide":"left","toNode":"77badcd8a5d7b4fd","toSide":"right"},
-		{"id":"53a21d16fe27d85d","fromNode":"023339afcc2abaf0","fromSide":"left","toNode":"cd3d2de304906604","toSide":"right"},
-		{"id":"25d69e1230f389b0","fromNode":"023339afcc2abaf0","fromSide":"bottom","toNode":"3d5efa8ac07a1a60","toSide":"top"},
-		{"id":"5f77026dd8d5c4bf","fromNode":"023339afcc2abaf0","fromSide":"right","toNode":"ee5d67f6fbb99fe6","toSide":"left"},
-		{"id":"2538069ad6a86e2a","fromNode":"77badcd8a5d7b4fd","fromSide":"bottom","toNode":"0d677cce7287905e","toSide":"top"},
-		{"id":"490f90ad8bd18e9f","fromNode":"cd3d2de304906604","fromSide":"bottom","toNode":"09913ffc06d9b01d","toSide":"top","color":"1"},
-		{"id":"989c8423863f6cd8","fromNode":"3d5efa8ac07a1a60","fromSide":"left","toNode":"09913ffc06d9b01d","toSide":"right","color":"1"},
-		{"id":"7514c5da176b7e69","fromNode":"ee5d67f6fbb99fe6","fromSide":"bottom","toNode":"3a478be0a3487efa","toSide":"top","color":"1"},
-		{"id":"045df942c1b2548f","fromNode":"3a478be0a3487efa","fromSide":"left","toNode":"0595eb842875a864","toSide":"right","label":"4A"},
-		{"id":"7964541eec972956","fromNode":"3a478be0a3487efa","fromSide":"bottom","toNode":"7d3fac3cf164a832","toSide":"top","label":"4B"},
-		{"id":"4bc39d2ae4761399","fromNode":"e0aae950b8abadf2","fromSide":"bottom","toNode":"de274ae20ad9ae56","toSide":"top"},
-		{"id":"6a58ae9297255f6b","fromNode":"095569695465c32a","fromSide":"bottom","toNode":"aaa9a8ee66b81c0d","toSide":"top"},
-		{"id":"9ee56e43c9f1d567","fromNode":"aaa9a8ee66b81c0d","fromSide":"left","toNode":"aa3cd7158fd5575f","toSide":"right","label":"No"},
-		{"id":"f7e9bb86bc1264dd","fromNode":"aaa9a8ee66b81c0d","fromSide":"bottom","toNode":"717c97372c7de999","toSide":"top","label":"Yes"},
-		{"id":"1ac5a18f8ef4cfa8","fromNode":"332f534e6fdf888b","fromSide":"bottom","toNode":"4a2e28a63931cdf2","toSide":"top"},
-		{"id":"a5a8a6d2fd7c1246","fromNode":"4a2e28a63931cdf2","fromSide":"bottom","toNode":"e2764e31056bd03a","toSide":"top"},
-		{"id":"0b25a838ab6deae9","fromNode":"e2764e31056bd03a","fromSide":"bottom","toNode":"fbf668c989f4c01f","toSide":"top"},
-		{"id":"3ca9c39945e36063","fromNode":"fbf668c989f4c01f","fromSide":"bottom","toNode":"fd110be00b0260dd","toSide":"top"},
-		{"id":"7f8c8aa04e189507","fromNode":"fd110be00b0260dd","fromSide":"right","toNode":"817bbfc65b696ac5","toSide":"left"},
-		{"id":"1837ef10430e1464","fromNode":"817bbfc65b696ac5","fromSide":"bottom","toNode":"9ceace58bec382c5","toSide":"top"},
-		{"id":"f5fc146b98432ffb","fromNode":"8858567ed93f1c9c","fromSide":"bottom","toNode":"817bbfc65b696ac5","toSide":"top"},
-		{"id":"9e62084cec222c04","fromNode":"0c9d422b42426987","fromSide":"bottom","toNode":"de8465d723217241","toSide":"top"},
-		{"id":"1555ec8a7453bb1b","fromNode":"aece4d6d5c7069b4","fromSide":"bottom","toNode":"e070d6d4266e902f","toSide":"top","color":"1"},
-		{"id":"f5fe6c0df08595f7","fromNode":"e070d6d4266e902f","fromSide":"bottom","toNode":"c2ad8c07ccadc16c","toSide":"top"},
-		{"id":"aea69491ae4fcef3","fromNode":"c2ad8c07ccadc16c","fromSide":"left","toNode":"de8465d723217241","toSide":"right"},
-		{"id":"0bfa29fffbd94e89","fromNode":"de8465d723217241","fromSide":"bottom","toNode":"096cb9d94c653880","toSide":"top"},
-		{"id":"d205637c22b349cb","fromNode":"096cb9d94c653880","fromSide":"bottom","toNode":"90f7a1a01a0e9227","toSide":"top"},
-		{"id":"fd67522fad5b343f","fromNode":"90f7a1a01a0e9227","fromSide":"left","toNode":"0aa76d57a120ade3","toSide":"right"},
-		{"id":"faa8c8fd2bebcb0c","fromNode":"90f7a1a01a0e9227","fromSide":"bottom","toNode":"cb74a237a9dc70b5","toSide":"top"},
-		{"id":"45d3989d531d291e","fromNode":"90f7a1a01a0e9227","fromSide":"right","toNode":"6b6e9a29fdbe8ea4","toSide":"left"},
-		{"id":"a1c35e003e2b8ed2","fromNode":"6b6e9a29fdbe8ea4","fromSide":"left","toNode":"38531a276799a675","toSide":"right","label":"Partner"},
-		{"id":"7f71c99119dd36f6","fromNode":"6b6e9a29fdbe8ea4","fromSide":"bottom","toNode":"905f208e277b06e2","toSide":"top","label":"Admin / ally"},
-		{"id":"2670543f170613c0","fromNode":"e8c09305f12a4b39","fromSide":"right","toNode":"93e98dfb4357a894","toSide":"left","color":"5","label":"explored flag"},
-		{"id":"46b1542787ca5815","fromNode":"2ed178ae20975575","fromSide":"right","toNode":"2500d67c6b78191a","toSide":"left","color":"5","label":"shuttle flag"},
-		{"id":"66d3bf84e35079ce","fromNode":"f4a8d99ee95010f8","fromSide":"bottom","toNode":"badda797c1dab03e","toSide":"top","color":"5"},
-		{"id":"579d63c83b80fca9","fromNode":"b1d5882e0ffe4d76","fromSide":"top","toNode":"2f468395f32a0def","toSide":"bottom","color":"1"},
-		{"id":"9c13598644b2b185","fromNode":"6d3794bb63d6c890","fromSide":"bottom","toNode":"37050c2b74dc82d3","toSide":"top","color":"5"},
-		{"id":"2c17137bc9b953e2","fromNode":"37050c2b74dc82d3","fromSide":"right","toNode":"ed2730bc0a4ba0d9","toSide":"left","color":"5"},
-		{"id":"50f5060553445a16","fromNode":"badda797c1dab03e","fromSide":"right","toNode":"ed2730bc0a4ba0d9","toSide":"left","color":"5"},
-		{"id":"e2b3dd303943055b","fromNode":"02422b32237cff53","fromSide":"right","toNode":"4055751b79f3620f","toSide":"left","color":"5","label":"Then"},
-		{"id":"2ca39d7d872932a7","fromNode":"365958ee2edcaedf","fromSide":"top","toNode":"ad2fdd8ee6e6b23d","toSide":"bottom","color":"1","label":"Final Mercy"},
-		{"id":"9118e913e8a8be03","fromNode":"6a9ff9c9d714e2a4","fromSide":"left","toNode":"7c913e757e40b090","toSide":"right","color":"5"},
-		{"id":"a7959685f22a6e3f","fromNode":"02589aaebce9b17b","fromSide":"left","toNode":"ed2730bc0a4ba0d9","toSide":"right","color":"5","label":"Redo Chain 1"},
-		{"id":"28f9f7c333e5e96e","fromNode":"7c913e757e40b090","fromSide":"bottom","toNode":"a131aa09a034a4d9","toSide":"top","color":"5"},
-		{"id":"e7b4dbdd11723f4a","fromNode":"9bf45b94fca53cd8","fromSide":"top","toNode":"3f55b88ea7b65a7a","toSide":"bottom","color":"5"},
-		{"id":"a89c60e2d0f3314d","fromNode":"cd70721401cbf889","fromSide":"right","toNode":"011f9f40084dbe61","toSide":"left","color":"1","label":"Pirates retake it"},
-		{"id":"9c21a82a9eb043bf","fromNode":"99c9d63c507aadba","fromSide":"top","toNode":"011f9f40084dbe61","toSide":"bottom","color":"1"},
-		{"id":"8b155b2b92d144de","fromNode":"cd70721401cbf889","fromSide":"right","toNode":"cf7ee950cf61a600","toSide":"left","color":"1","label":"Player takes it"},
-		{"id":"d65347fff2240ab0","fromNode":"86e6c89451f9ceee","fromSide":"bottom","toNode":"e0aae950b8abadf2","toSide":"top","color":"5"},
-		{"id":"6851f4bd766aeb13","fromNode":"76ac25163c6e5cdf","fromSide":"bottom","toNode":"095569695465c32a","toSide":"top","color":"5"},
-		{"id":"2812a87b0b0a3962","fromNode":"44172486519b0c74","fromSide":"bottom","toNode":"aece4d6d5c7069b4","toSide":"top","color":"5","label":"Partner"},
-		{"id":"9607631f380695ca","fromNode":"e3ae26f110b3d99a","fromSide":"bottom","toNode":"844174a60bf6240a","toSide":"top","color":"5"},
-		{"id":"78eb71c5e28a975b","fromNode":"44172486519b0c74","fromSide":"bottom","toNode":"844174a60bf6240a","toSide":"top","color":"5"},
-		{"id":"1a2fc543a22781a5","fromNode":"badda797c1dab03e","fromSide":"bottom","toNode":"0c9d422b42426987","toSide":"top","color":"5","label":"rel 60+"},
-		{"id":"c174a4a262599f59","fromNode":"badda797c1dab03e","fromSide":"bottom","toNode":"4a2e28a63931cdf2","toSide":"top","color":"5","label":"Inari's rel counts"},
-		{"id":"5ec057e42952057f","fromNode":"be8b7503aa3d9211","fromSide":"top","toNode":"7c913e757e40b090","toSide":"bottom","color":"5"}
+	"edges": [
+		{
+			"id": "56802e62ca119a52",
+			"fromNode": "b8aa7e83b549a286",
+			"fromSide": "bottom",
+			"toNode": "a86217e63d857758",
+			"toSide": "top"
+		},
+		{
+			"id": "80b2133c084f17ab",
+			"fromNode": "a86217e63d857758",
+			"fromSide": "bottom",
+			"toNode": "e9e0485b70432089",
+			"toSide": "top",
+			"label": "Dock and explore"
+		},
+		{
+			"id": "be5f3e523921050e",
+			"fromNode": "a86217e63d857758",
+			"fromSide": "right",
+			"toNode": "47b0645f3e9d496b",
+			"toSide": "left"
+		},
+		{
+			"id": "0f3433dc6ddd3cc0",
+			"fromNode": "e9e0485b70432089",
+			"fromSide": "right",
+			"toNode": "e8c09305f12a4b39",
+			"toSide": "left"
+		},
+		{
+			"id": "3976f3bff22d98f5",
+			"fromNode": "e9e0485b70432089",
+			"fromSide": "bottom",
+			"toNode": "21af584962bf8778",
+			"toSide": "top",
+			"label": "Inspect the vaults"
+		},
+		{
+			"id": "6dd2762a6f16237f",
+			"fromNode": "21af584962bf8778",
+			"fromSide": "right",
+			"toNode": "12757d5ceb17035b",
+			"toSide": "left",
+			"label": "Head to the hangar"
+		},
+		{
+			"id": "3ac9baa6725a04d0",
+			"fromNode": "21af584962bf8778",
+			"fromSide": "bottom",
+			"toNode": "7d341e920e3749b1",
+			"toSide": "top"
+		},
+		{
+			"id": "dc68331fbc9f1b78",
+			"fromNode": "7d341e920e3749b1",
+			"fromSide": "bottom",
+			"toNode": "923992fa2dd33893",
+			"toSide": "top",
+			"label": "Take it"
+		},
+		{
+			"id": "5b53f52a7a648075",
+			"fromNode": "12757d5ceb17035b",
+			"fromSide": "bottom",
+			"toNode": "9524a0dacc1303b3",
+			"toSide": "top"
+		},
+		{
+			"id": "e2a7bb81798dfaaa",
+			"fromNode": "9524a0dacc1303b3",
+			"fromSide": "bottom",
+			"toNode": "2ed178ae20975575",
+			"toSide": "top",
+			"label": "Take it"
+		},
+		{
+			"id": "92a18259aed75dd8",
+			"fromNode": "9524a0dacc1303b3",
+			"fromSide": "right",
+			"toNode": "12fd93d3330e2c0d",
+			"toSide": "left",
+			"label": "Leave it"
+		},
+		{
+			"id": "eb7b8a4c9c30ed86",
+			"fromNode": "2ed178ae20975575",
+			"fromSide": "bottom",
+			"toNode": "49f8d86406f15ff5",
+			"toSide": "top"
+		},
+		{
+			"id": "42a61392fbf6a493",
+			"fromNode": "12fd93d3330e2c0d",
+			"fromSide": "left",
+			"toNode": "49f8d86406f15ff5",
+			"toSide": "right"
+		},
+		{
+			"id": "acfdab1b32076e09",
+			"fromNode": "dd089beb0254317e",
+			"fromSide": "left",
+			"toNode": "2ba1af61833b2417",
+			"toSide": "right",
+			"label": "Civilian cargo ships"
+		},
+		{
+			"id": "f98733ed12364d8a",
+			"fromNode": "dd089beb0254317e",
+			"fromSide": "bottom",
+			"toNode": "a5f83cd3b4c95675",
+			"toSide": "top",
+			"label": "Small fleet"
+		},
+		{
+			"id": "1c7a6d9ff485ee05",
+			"fromNode": "dd089beb0254317e",
+			"fromSide": "right",
+			"toNode": "9ccade7d2f96b4cf",
+			"toSide": "left",
+			"label": "Neither"
+		},
+		{
+			"id": "1d3e3d4bc5fc3eae",
+			"fromNode": "2ba1af61833b2417",
+			"fromSide": "right",
+			"toNode": "93e98dfb4357a894",
+			"toSide": "left"
+		},
+		{
+			"id": "71c2b5a05bcb49aa",
+			"fromNode": "a5f83cd3b4c95675",
+			"fromSide": "bottom",
+			"toNode": "93e98dfb4357a894",
+			"toSide": "top"
+		},
+		{
+			"id": "19a41d3c40e901eb",
+			"fromNode": "2ba1af61833b2417",
+			"fromSide": "right",
+			"toNode": "6942e6aad976b4f6",
+			"toSide": "left"
+		},
+		{
+			"id": "7bf8f855722f175d",
+			"fromNode": "a5f83cd3b4c95675",
+			"fromSide": "right",
+			"toNode": "6942e6aad976b4f6",
+			"toSide": "left"
+		},
+		{
+			"id": "e294e19fcfcb3375",
+			"fromNode": "6942e6aad976b4f6",
+			"fromSide": "bottom",
+			"toNode": "3ac4a751993f32da",
+			"toSide": "top",
+			"label": "1st time"
+		},
+		{
+			"id": "da253c3ba870818d",
+			"fromNode": "3ac4a751993f32da",
+			"fromSide": "bottom",
+			"toNode": "9f3179f151fdd8d1",
+			"toSide": "top",
+			"label": "2nd time",
+			"color": "1"
+		},
+		{
+			"id": "a55c419a0f501ae8",
+			"fromNode": "93e98dfb4357a894",
+			"fromSide": "left",
+			"toNode": "efb280959e535f13",
+			"toSide": "right"
+		},
+		{
+			"id": "71a750b017b79b67",
+			"fromNode": "93e98dfb4357a894",
+			"fromSide": "right",
+			"toNode": "84d0db00d10f38f5",
+			"toSide": "left"
+		},
+		{
+			"id": "062568489a8006ac",
+			"fromNode": "efb280959e535f13",
+			"fromSide": "bottom",
+			"toNode": "ae2a9ce52f3007e6",
+			"toSide": "top"
+		},
+		{
+			"id": "af2c2df0bc41368a",
+			"fromNode": "efb280959e535f13",
+			"fromSide": "right",
+			"toNode": "0e32496ce3c50292",
+			"toSide": "left"
+		},
+		{
+			"id": "cbe0520face75c92",
+			"fromNode": "84d0db00d10f38f5",
+			"fromSide": "left",
+			"toNode": "0e32496ce3c50292",
+			"toSide": "right"
+		},
+		{
+			"id": "262117253fffb143",
+			"fromNode": "ae2a9ce52f3007e6",
+			"fromSide": "bottom",
+			"toNode": "194bc556cdd27522",
+			"toSide": "top"
+		},
+		{
+			"id": "82bee6a6e77aaed7",
+			"fromNode": "194bc556cdd27522",
+			"fromSide": "top",
+			"toNode": "0e32496ce3c50292",
+			"toSide": "bottom"
+		},
+		{
+			"id": "231e09a1fcd29147",
+			"fromNode": "0e32496ce3c50292",
+			"fromSide": "bottom",
+			"toNode": "2500d67c6b78191a",
+			"toSide": "top"
+		},
+		{
+			"id": "61c248172859cc6a",
+			"fromNode": "0e32496ce3c50292",
+			"fromSide": "bottom",
+			"toNode": "45fedba53e119814",
+			"toSide": "top"
+		},
+		{
+			"id": "0a8e695a2d6a7025",
+			"fromNode": "0e32496ce3c50292",
+			"fromSide": "bottom",
+			"toNode": "b1d5882e0ffe4d76",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "994382cf12e3a2cf",
+			"fromNode": "2500d67c6b78191a",
+			"fromSide": "bottom",
+			"toNode": "dd0a37b02b788fff",
+			"toSide": "top"
+		},
+		{
+			"id": "b980f4ffc8214fa9",
+			"fromNode": "2500d67c6b78191a",
+			"fromSide": "bottom",
+			"toNode": "caa16595b1fd835a",
+			"toSide": "top"
+		},
+		{
+			"id": "1408679975e4a4fd",
+			"fromNode": "2500d67c6b78191a",
+			"fromSide": "bottom",
+			"toNode": "02e1acac4e141b0c",
+			"toSide": "top"
+		},
+		{
+			"id": "a1334ecad3c0c529",
+			"fromNode": "02e1acac4e141b0c",
+			"fromSide": "bottom",
+			"toNode": "92187b1b769a663a",
+			"toSide": "top"
+		},
+		{
+			"id": "8933d00d438264ff",
+			"fromNode": "45fedba53e119814",
+			"fromSide": "bottom",
+			"toNode": "8b05874d92bb9413",
+			"toSide": "top"
+		},
+		{
+			"id": "ea8aa2430e425a41",
+			"fromNode": "45fedba53e119814",
+			"fromSide": "right",
+			"toNode": "7e18e65e019b8d6a",
+			"toSide": "left",
+			"label": "Shuttle sold or lost"
+		},
+		{
+			"id": "5bc7885917db9b83",
+			"fromNode": "7e18e65e019b8d6a",
+			"fromSide": "bottom",
+			"toNode": "2b4ae06a918ac9bb",
+			"toSide": "top"
+		},
+		{
+			"id": "7e2be2ac943a590a",
+			"fromNode": "2b4ae06a918ac9bb",
+			"fromSide": "bottom",
+			"toNode": "e448a1e948a1b1bf",
+			"toSide": "top"
+		},
+		{
+			"id": "95e2fe54cbdba483",
+			"fromNode": "2b4ae06a918ac9bb",
+			"fromSide": "right",
+			"toNode": "3a54ad825438e7b7",
+			"toSide": "left"
+		},
+		{
+			"id": "fc425861f6cbdf97",
+			"fromNode": "e448a1e948a1b1bf",
+			"fromSide": "bottom",
+			"toNode": "54442cbc940dee98",
+			"toSide": "top"
+		},
+		{
+			"id": "5ef85df7e89e8e65",
+			"fromNode": "3a54ad825438e7b7",
+			"fromSide": "left",
+			"toNode": "54442cbc940dee98",
+			"toSide": "right"
+		},
+		{
+			"id": "8b2098c562ca1650",
+			"fromNode": "8b05874d92bb9413",
+			"fromSide": "bottom",
+			"toNode": "f4a8d99ee95010f8",
+			"toSide": "top"
+		},
+		{
+			"id": "a8d039994d7d7ab4",
+			"fromNode": "dd0a37b02b788fff",
+			"fromSide": "bottom",
+			"toNode": "f4a8d99ee95010f8",
+			"toSide": "top"
+		},
+		{
+			"id": "c67e3d1749b9ef73",
+			"fromNode": "caa16595b1fd835a",
+			"fromSide": "bottom",
+			"toNode": "f4a8d99ee95010f8",
+			"toSide": "top"
+		},
+		{
+			"id": "c7f1abbea450cc85",
+			"fromNode": "92187b1b769a663a",
+			"fromSide": "right",
+			"toNode": "f4a8d99ee95010f8",
+			"toSide": "left"
+		},
+		{
+			"id": "a50c90fd9650e56d",
+			"fromNode": "2f468395f32a0def",
+			"fromSide": "bottom",
+			"toNode": "9968fc4470c99482",
+			"toSide": "top"
+		},
+		{
+			"id": "7e708ce63ec7a23e",
+			"fromNode": "9968fc4470c99482",
+			"fromSide": "right",
+			"toNode": "6d3794bb63d6c890",
+			"toSide": "left",
+			"label": "Success"
+		},
+		{
+			"id": "53f202c5995be7e5",
+			"fromNode": "9968fc4470c99482",
+			"fromSide": "bottom",
+			"toNode": "c8b3c7427b35c675",
+			"toSide": "top",
+			"label": "Fail",
+			"color": "1"
+		},
+		{
+			"id": "99dbf3a15f9cf4ec",
+			"fromNode": "c8b3c7427b35c675",
+			"fromSide": "bottom",
+			"toNode": "46c6576037003cce",
+			"toSide": "top"
+		},
+		{
+			"id": "b83de5dc9af82979",
+			"fromNode": "46c6576037003cce",
+			"fromSide": "bottom",
+			"toNode": "291027b7a7dc6e2d",
+			"toSide": "top"
+		},
+		{
+			"id": "883af32c95a9203e",
+			"fromNode": "291027b7a7dc6e2d",
+			"fromSide": "bottom",
+			"toNode": "a65a5dda8597e240",
+			"toSide": "top"
+		},
+		{
+			"id": "9a62453cefa8766e",
+			"fromNode": "a65a5dda8597e240",
+			"fromSide": "bottom",
+			"toNode": "ad2fdd8ee6e6b23d",
+			"toSide": "top"
+		},
+		{
+			"id": "2afdd7a70f66f26f",
+			"fromNode": "ad2fdd8ee6e6b23d",
+			"fromSide": "bottom",
+			"toNode": "06a01f91c01ba15c",
+			"toSide": "top"
+		},
+		{
+			"id": "2f38f7e3c18536d1",
+			"fromNode": "06a01f91c01ba15c",
+			"fromSide": "bottom",
+			"toNode": "f4a3bd4cf3896fd3",
+			"toSide": "top"
+		},
+		{
+			"id": "fe46930ba43e635c",
+			"fromNode": "a65a5dda8597e240",
+			"fromSide": "right",
+			"toNode": "dd1a8ac7ccef359e",
+			"toSide": "left"
+		},
+		{
+			"id": "6020a7f4c693c5f4",
+			"fromNode": "dd1a8ac7ccef359e",
+			"fromSide": "bottom",
+			"toNode": "4ab6ba5fe55aa667",
+			"toSide": "top"
+		},
+		{
+			"id": "8426bcf0a978bade",
+			"fromNode": "4ab6ba5fe55aa667",
+			"fromSide": "right",
+			"toNode": "03987e0bf1b8ae2f",
+			"toSide": "left"
+		},
+		{
+			"id": "f7c03c66fd8a6dbf",
+			"fromNode": "4ab6ba5fe55aa667",
+			"fromSide": "bottom",
+			"toNode": "cb0c7933ebaceeb2",
+			"toSide": "top"
+		},
+		{
+			"id": "93088609542756e5",
+			"fromNode": "03987e0bf1b8ae2f",
+			"fromSide": "left",
+			"toNode": "cb0c7933ebaceeb2",
+			"toSide": "right"
+		},
+		{
+			"id": "fcb4382709ca737f",
+			"fromNode": "a65a5dda8597e240",
+			"fromSide": "right",
+			"toNode": "98d6756b92fa07e9",
+			"toSide": "left"
+		},
+		{
+			"id": "7c77f119b2e9076e",
+			"fromNode": "98d6756b92fa07e9",
+			"fromSide": "bottom",
+			"toNode": "a0d8772de67820fc",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "7570caf50def5e10",
+			"fromNode": "a0d8772de67820fc",
+			"fromSide": "bottom",
+			"toNode": "bb4c4b4bc5b94186",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "13d5c0198f8ffe0c",
+			"fromNode": "bb4c4b4bc5b94186",
+			"fromSide": "bottom",
+			"toNode": "abfb27cf29e81591",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "ed989b5b815a7b2f",
+			"fromNode": "37050c2b74dc82d3",
+			"fromSide": "bottom",
+			"toNode": "badda797c1dab03e",
+			"toSide": "top",
+			"label": "Chain 1 done"
+		},
+		{
+			"id": "4207681ab14fc057",
+			"fromNode": "badda797c1dab03e",
+			"fromSide": "bottom",
+			"toNode": "7c913e757e40b090",
+			"toSide": "top",
+			"label": "Chain 2 done"
+		},
+		{
+			"id": "4b32f571ac556b4f",
+			"fromNode": "7c913e757e40b090",
+			"fromSide": "bottom",
+			"toNode": "3f55b88ea7b65a7a",
+			"toSide": "top",
+			"label": "Governor of Entiaris"
+		},
+		{
+			"id": "d82e7ebb73fbe784",
+			"fromNode": "5b07ff77e04933b6",
+			"fromSide": "bottom",
+			"toNode": "c9238cd138dd4a10",
+			"toSide": "top"
+		},
+		{
+			"id": "f1154b882ffb91b0",
+			"fromNode": "ed2730bc0a4ba0d9",
+			"fromSide": "bottom",
+			"toNode": "474686b9f32fb941",
+			"toSide": "top"
+		},
+		{
+			"id": "a81310ea54dc95ad",
+			"fromNode": "474686b9f32fb941",
+			"fromSide": "left",
+			"toNode": "15d426a318a3016e",
+			"toSide": "right"
+		},
+		{
+			"id": "6f9d59c494bc16a5",
+			"fromNode": "15d426a318a3016e",
+			"fromSide": "bottom",
+			"toNode": "f296ae2f08c64f14",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "fd529ee5e2a3e1c1",
+			"fromNode": "f296ae2f08c64f14",
+			"fromSide": "bottom",
+			"toNode": "bafb4ee99a64326b",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "548ba45599bc0540",
+			"fromNode": "474686b9f32fb941",
+			"fromSide": "bottom",
+			"toNode": "9f87566daea25009",
+			"toSide": "top"
+		},
+		{
+			"id": "ab37da149ca66239",
+			"fromNode": "9f87566daea25009",
+			"fromSide": "bottom",
+			"toNode": "e0cddf6866b5ce1d",
+			"toSide": "top"
+		},
+		{
+			"id": "0c8dce021164b203",
+			"fromNode": "9f87566daea25009",
+			"fromSide": "bottom",
+			"toNode": "557da4f2177f9422",
+			"toSide": "top"
+		},
+		{
+			"id": "cd8e4bf06101879b",
+			"fromNode": "e0cddf6866b5ce1d",
+			"fromSide": "bottom",
+			"toNode": "cc7e4eeeeeec304b",
+			"toSide": "top"
+		},
+		{
+			"id": "17e7daf465189053",
+			"fromNode": "557da4f2177f9422",
+			"fromSide": "left",
+			"toNode": "cc7e4eeeeeec304b",
+			"toSide": "right"
+		},
+		{
+			"id": "7b2cdd3ae25e56f7",
+			"fromNode": "cc7e4eeeeeec304b",
+			"fromSide": "left",
+			"toNode": "11df631539acf792",
+			"toSide": "right"
+		},
+		{
+			"id": "aad0818ac2b26d86",
+			"fromNode": "cc7e4eeeeeec304b",
+			"fromSide": "bottom",
+			"toNode": "d394f2a372f1e1b2",
+			"toSide": "top"
+		},
+		{
+			"id": "fcb16bdd88efa928",
+			"fromNode": "cc7e4eeeeeec304b",
+			"fromSide": "right",
+			"toNode": "6636ade072288e04",
+			"toSide": "left"
+		},
+		{
+			"id": "4530b4c8bb13a2f4",
+			"fromNode": "11df631539acf792",
+			"fromSide": "bottom",
+			"toNode": "1038df8959a78d32",
+			"toSide": "top"
+		},
+		{
+			"id": "159834a6926fe014",
+			"fromNode": "d394f2a372f1e1b2",
+			"fromSide": "left",
+			"toNode": "1038df8959a78d32",
+			"toSide": "right"
+		},
+		{
+			"id": "84020eeccfd2687e",
+			"fromNode": "1038df8959a78d32",
+			"fromSide": "right",
+			"toNode": "02422b32237cff53",
+			"toSide": "left"
+		},
+		{
+			"id": "f0dcc8115e4c3a80",
+			"fromNode": "6636ade072288e04",
+			"fromSide": "bottom",
+			"toNode": "02422b32237cff53",
+			"toSide": "top"
+		},
+		{
+			"id": "b1be85b82def0d62",
+			"fromNode": "1038df8959a78d32",
+			"fromSide": "right",
+			"toNode": "6636ade072288e04",
+			"toSide": "left",
+			"label": "Attack anyway"
+		},
+		{
+			"id": "53b4c4ef218e842c",
+			"fromNode": "474686b9f32fb941",
+			"fromSide": "right",
+			"toNode": "3923322c9adc8993",
+			"toSide": "left",
+			"label": "Fail",
+			"color": "1"
+		},
+		{
+			"id": "21e89f4b4e3edcc3",
+			"fromNode": "9f87566daea25009",
+			"fromSide": "right",
+			"toNode": "3923322c9adc8993",
+			"toSide": "left",
+			"label": "Fail",
+			"color": "1"
+		},
+		{
+			"id": "0ec4f1daaba0fd18",
+			"fromNode": "cc7e4eeeeeec304b",
+			"fromSide": "top",
+			"toNode": "3923322c9adc8993",
+			"toSide": "bottom",
+			"label": "Fail",
+			"color": "1"
+		},
+		{
+			"id": "d282796fb0e85317",
+			"fromNode": "3923322c9adc8993",
+			"fromSide": "bottom",
+			"toNode": "11dc9ed01443916d",
+			"toSide": "top"
+		},
+		{
+			"id": "aceeda0ad9e49c49",
+			"fromNode": "3923322c9adc8993",
+			"fromSide": "bottom",
+			"toNode": "fa29b7f8ef16534c",
+			"toSide": "top"
+		},
+		{
+			"id": "8c3cf25ffbbc1d48",
+			"fromNode": "11dc9ed01443916d",
+			"fromSide": "bottom",
+			"toNode": "365958ee2edcaedf",
+			"toSide": "top"
+		},
+		{
+			"id": "a2f60b867ed3a16c",
+			"fromNode": "fa29b7f8ef16534c",
+			"fromSide": "bottom",
+			"toNode": "365958ee2edcaedf",
+			"toSide": "top"
+		},
+		{
+			"id": "cc44a39bb22e1ec0",
+			"fromNode": "4055751b79f3620f",
+			"fromSide": "bottom",
+			"toNode": "ce298eb2fdce7d97",
+			"toSide": "top"
+		},
+		{
+			"id": "69400c3cd782d633",
+			"fromNode": "ce298eb2fdce7d97",
+			"fromSide": "bottom",
+			"toNode": "39aba1021cc3aa13",
+			"toSide": "top"
+		},
+		{
+			"id": "73cc318c61516e12",
+			"fromNode": "39aba1021cc3aa13",
+			"fromSide": "bottom",
+			"toNode": "891eab552640131c",
+			"toSide": "top"
+		},
+		{
+			"id": "93e747d596c3dcb1",
+			"fromNode": "891eab552640131c",
+			"fromSide": "bottom",
+			"toNode": "6a9ff9c9d714e2a4",
+			"toSide": "top"
+		},
+		{
+			"id": "aaadeddd4d523eed",
+			"fromNode": "39aba1021cc3aa13",
+			"fromSide": "left",
+			"toNode": "30b11519e60deb03",
+			"toSide": "right"
+		},
+		{
+			"id": "c7226443629187d9",
+			"fromNode": "30b11519e60deb03",
+			"fromSide": "bottom",
+			"toNode": "6e9dd5dda6969601",
+			"toSide": "top"
+		},
+		{
+			"id": "1ce14f2a5694463f",
+			"fromNode": "ce298eb2fdce7d97",
+			"fromSide": "right",
+			"toNode": "2f915661630a0573",
+			"toSide": "left"
+		},
+		{
+			"id": "7337e90d2aac5794",
+			"fromNode": "2f915661630a0573",
+			"fromSide": "bottom",
+			"toNode": "cc8d5a402592b5a9",
+			"toSide": "top",
+			"label": "Accept",
+			"color": "1"
+		},
+		{
+			"id": "c6cb99b6a19b114d",
+			"fromNode": "cc8d5a402592b5a9",
+			"fromSide": "bottom",
+			"toNode": "501f9ba9ff10a102",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "3b8e8f2ed17a806a",
+			"fromNode": "ce298eb2fdce7d97",
+			"fromSide": "right",
+			"toNode": "8e4d9f62e1871e08",
+			"toSide": "left",
+			"label": "Fail (1st)",
+			"color": "1"
+		},
+		{
+			"id": "38015bfcc2bc47db",
+			"fromNode": "39aba1021cc3aa13",
+			"fromSide": "right",
+			"toNode": "8e4d9f62e1871e08",
+			"toSide": "left",
+			"label": "Fail (1st)",
+			"color": "1"
+		},
+		{
+			"id": "0841c7ce3cb17b37",
+			"fromNode": "891eab552640131c",
+			"fromSide": "right",
+			"toNode": "8e4d9f62e1871e08",
+			"toSide": "left",
+			"label": "Fail (1st)",
+			"color": "1"
+		},
+		{
+			"id": "29ea58e7c6fe0e1e",
+			"fromNode": "8e4d9f62e1871e08",
+			"fromSide": "bottom",
+			"toNode": "02589aaebce9b17b",
+			"toSide": "top"
+		},
+		{
+			"id": "43f3a0eecd1229d5",
+			"fromNode": "02589aaebce9b17b",
+			"fromSide": "bottom",
+			"toNode": "25004caf9124b4b1",
+			"toSide": "top",
+			"label": "Fail again after recovery",
+			"color": "1"
+		},
+		{
+			"id": "3c36007fe4e44691",
+			"fromNode": "25004caf9124b4b1",
+			"fromSide": "bottom",
+			"toNode": "f06fcc4a064d34e4",
+			"toSide": "top"
+		},
+		{
+			"id": "a429ec4501f9c358",
+			"fromNode": "f06fcc4a064d34e4",
+			"fromSide": "left",
+			"toNode": "7b6fc59354181b2d",
+			"toSide": "right"
+		},
+		{
+			"id": "c05d39c7e205b1b3",
+			"fromNode": "f06fcc4a064d34e4",
+			"fromSide": "bottom",
+			"toNode": "4d7768998d7ebfdc",
+			"toSide": "top"
+		},
+		{
+			"id": "7460fb88076552b6",
+			"fromNode": "f06fcc4a064d34e4",
+			"fromSide": "right",
+			"toNode": "f7b1452c8873804c",
+			"toSide": "left"
+		},
+		{
+			"id": "939841c84153bfee",
+			"fromNode": "7b6fc59354181b2d",
+			"fromSide": "bottom",
+			"toNode": "76ac25163c6e5cdf",
+			"toSide": "top"
+		},
+		{
+			"id": "a21b0d746b754c89",
+			"fromNode": "4d7768998d7ebfdc",
+			"fromSide": "bottom",
+			"toNode": "e3ae26f110b3d99a",
+			"toSide": "top"
+		},
+		{
+			"id": "3ecbc81ab6e5a44a",
+			"fromNode": "f7b1452c8873804c",
+			"fromSide": "bottom",
+			"toNode": "44172486519b0c74",
+			"toSide": "top"
+		},
+		{
+			"id": "a61754865a4e55af",
+			"fromNode": "a131aa09a034a4d9",
+			"fromSide": "left",
+			"toNode": "6191b8f051939355",
+			"toSide": "right"
+		},
+		{
+			"id": "434a851c687fea67",
+			"fromNode": "a131aa09a034a4d9",
+			"fromSide": "right",
+			"toNode": "7ffbf525802b66cd",
+			"toSide": "left"
+		},
+		{
+			"id": "a21797cdd39d1db0",
+			"fromNode": "6191b8f051939355",
+			"fromSide": "right",
+			"toNode": "5e1d83c5294a30ca",
+			"toSide": "left"
+		},
+		{
+			"id": "de8e9c974d7c5749",
+			"fromNode": "7ffbf525802b66cd",
+			"fromSide": "left",
+			"toNode": "5e1d83c5294a30ca",
+			"toSide": "right"
+		},
+		{
+			"id": "23fb62727d8442da",
+			"fromNode": "5e1d83c5294a30ca",
+			"fromSide": "bottom",
+			"toNode": "fc332bd8f31a08bc",
+			"toSide": "top",
+			"label": "UAF wins"
+		},
+		{
+			"id": "89b578212f240742",
+			"fromNode": "5e1d83c5294a30ca",
+			"fromSide": "left",
+			"toNode": "8827ce7959ab9009",
+			"toSide": "right",
+			"label": "Lost",
+			"color": "1"
+		},
+		{
+			"id": "7d156ce37e6273b2",
+			"fromNode": "8827ce7959ab9009",
+			"fromSide": "bottom",
+			"toNode": "35fc9cb876ed4372",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "2fcd77f511077f39",
+			"fromNode": "a131aa09a034a4d9",
+			"fromSide": "bottom",
+			"toNode": "86e6c89451f9ceee",
+			"toSide": "top",
+			"label": "Never happens"
+		},
+		{
+			"id": "5097cec838c43599",
+			"fromNode": "fc332bd8f31a08bc",
+			"fromSide": "bottom",
+			"toNode": "cd70721401cbf889",
+			"toSide": "top"
+		},
+		{
+			"id": "8dcc48c84f2bd712",
+			"fromNode": "cd70721401cbf889",
+			"fromSide": "right",
+			"toNode": "9bf45b94fca53cd8",
+			"toSide": "left"
+		},
+		{
+			"id": "260cd7c56a858e26",
+			"fromNode": "cd70721401cbf889",
+			"fromSide": "bottom",
+			"toNode": "142c8b9c60ff8162",
+			"toSide": "top"
+		},
+		{
+			"id": "205e1d9891f80ad7",
+			"fromNode": "142c8b9c60ff8162",
+			"fromSide": "bottom",
+			"toNode": "ddb65b3cf27d919e",
+			"toSide": "top"
+		},
+		{
+			"id": "3ae8db2574141c6a",
+			"fromNode": "ddb65b3cf27d919e",
+			"fromSide": "bottom",
+			"toNode": "99c9d63c507aadba",
+			"toSide": "top",
+			"label": "Yes"
+		},
+		{
+			"id": "5e5070f66f2ff4b1",
+			"fromNode": "142c8b9c60ff8162",
+			"fromSide": "right",
+			"toNode": "716983b1dbc5d115",
+			"toSide": "left"
+		},
+		{
+			"id": "25a64de55345f59c",
+			"fromNode": "716983b1dbc5d115",
+			"fromSide": "bottom",
+			"toNode": "69619163d8181c96",
+			"toSide": "top"
+		},
+		{
+			"id": "f7b5ccfd49a06439",
+			"fromNode": "011f9f40084dbe61",
+			"fromSide": "bottom",
+			"toNode": "26b44eec8e5c42bd",
+			"toSide": "top"
+		},
+		{
+			"id": "c8b2048a7fe20966",
+			"fromNode": "26b44eec8e5c42bd",
+			"fromSide": "left",
+			"toNode": "45a792a766f17303",
+			"toSide": "right"
+		},
+		{
+			"id": "6dfd3a23966de0a8",
+			"fromNode": "26b44eec8e5c42bd",
+			"fromSide": "bottom",
+			"toNode": "7010ed38dc6e1c7a",
+			"toSide": "top"
+		},
+		{
+			"id": "debb27806f93892e",
+			"fromNode": "26b44eec8e5c42bd",
+			"fromSide": "right",
+			"toNode": "18e352ce4a6b9366",
+			"toSide": "left"
+		},
+		{
+			"id": "3af7024a2aae4024",
+			"fromNode": "45a792a766f17303",
+			"fromSide": "bottom",
+			"toNode": "3e0fd75f138dd05b",
+			"toSide": "top",
+			"label": "Player's"
+		},
+		{
+			"id": "7f53b2e8aa723f54",
+			"fromNode": "7010ed38dc6e1c7a",
+			"fromSide": "left",
+			"toNode": "3e0fd75f138dd05b",
+			"toSide": "right",
+			"label": "Player's"
+		},
+		{
+			"id": "d444c46557a200d7",
+			"fromNode": "45a792a766f17303",
+			"fromSide": "right",
+			"toNode": "be8b7503aa3d9211",
+			"toSide": "left",
+			"label": "UAF's"
+		},
+		{
+			"id": "c4364abeeead3663",
+			"fromNode": "7010ed38dc6e1c7a",
+			"fromSide": "bottom",
+			"toNode": "be8b7503aa3d9211",
+			"toSide": "top",
+			"label": "UAF's"
+		},
+		{
+			"id": "65d412850bf69861",
+			"fromNode": "18e352ce4a6b9366",
+			"fromSide": "bottom",
+			"toNode": "f08a8d1266d7b899",
+			"toSide": "top",
+			"label": "Player's"
+		},
+		{
+			"id": "c84492b314c71782",
+			"fromNode": "18e352ce4a6b9366",
+			"fromSide": "bottom",
+			"toNode": "aeae41e5a967792b",
+			"toSide": "top",
+			"label": "UAF's"
+		},
+		{
+			"id": "ea2290102f4f4bca",
+			"fromNode": "cf7ee950cf61a600",
+			"fromSide": "left",
+			"toNode": "bf0993bc68985d3f",
+			"toSide": "right"
+		},
+		{
+			"id": "a4a4a3d56f10e789",
+			"fromNode": "cf7ee950cf61a600",
+			"fromSide": "right",
+			"toNode": "90a2bccf267116ec",
+			"toSide": "left"
+		},
+		{
+			"id": "9f07237c54869d37",
+			"fromNode": "bf0993bc68985d3f",
+			"fromSide": "bottom",
+			"toNode": "f6d64ac4bfa4d473",
+			"toSide": "top"
+		},
+		{
+			"id": "b4fd5e8ec5cc186f",
+			"fromNode": "90a2bccf267116ec",
+			"fromSide": "bottom",
+			"toNode": "023339afcc2abaf0",
+			"toSide": "top"
+		},
+		{
+			"id": "67023a159d99bb05",
+			"fromNode": "023339afcc2abaf0",
+			"fromSide": "left",
+			"toNode": "77badcd8a5d7b4fd",
+			"toSide": "right"
+		},
+		{
+			"id": "3fa4908452bb9086",
+			"fromNode": "023339afcc2abaf0",
+			"fromSide": "left",
+			"toNode": "cd3d2de304906604",
+			"toSide": "right"
+		},
+		{
+			"id": "a7583d2e96089373",
+			"fromNode": "023339afcc2abaf0",
+			"fromSide": "bottom",
+			"toNode": "3d5efa8ac07a1a60",
+			"toSide": "top"
+		},
+		{
+			"id": "71d3062f60ee48c8",
+			"fromNode": "023339afcc2abaf0",
+			"fromSide": "right",
+			"toNode": "ee5d67f6fbb99fe6",
+			"toSide": "left"
+		},
+		{
+			"id": "1d47cd558ecc6cfa",
+			"fromNode": "77badcd8a5d7b4fd",
+			"fromSide": "bottom",
+			"toNode": "0d677cce7287905e",
+			"toSide": "top"
+		},
+		{
+			"id": "3cb420fde8005ec3",
+			"fromNode": "3d5efa8ac07a1a60",
+			"fromSide": "bottom",
+			"toNode": "09913ffc06d9b01d",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "c3cabc088cecd480",
+			"fromNode": "ee5d67f6fbb99fe6",
+			"fromSide": "bottom",
+			"toNode": "3a478be0a3487efa",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "4c6f671fccbe92b6",
+			"fromNode": "cd3d2de304906604",
+			"fromSide": "bottom",
+			"toNode": "7bcb5e0357d97ac3",
+			"toSide": "top"
+		},
+		{
+			"id": "2130658c15c695e4",
+			"fromNode": "cd3d2de304906604",
+			"fromSide": "bottom",
+			"toNode": "37f09599ca3e5b1f",
+			"toSide": "top"
+		},
+		{
+			"id": "5146fe9d79dbe1a5",
+			"fromNode": "cd3d2de304906604",
+			"fromSide": "bottom",
+			"toNode": "62cfe85058321e6e",
+			"toSide": "top"
+		},
+		{
+			"id": "224d9e12aee1cc2c",
+			"fromNode": "7bcb5e0357d97ac3",
+			"fromSide": "bottom",
+			"toNode": "0162dba2a5f5abca",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "b6eee0be40c96c5c",
+			"fromNode": "37f09599ca3e5b1f",
+			"fromSide": "bottom",
+			"toNode": "4a749944281f29c4",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "a04fb54493bfbe37",
+			"fromNode": "37f09599ca3e5b1f",
+			"fromSide": "bottom",
+			"toNode": "857ee6d72e9afba0",
+			"toSide": "top"
+		},
+		{
+			"id": "c059fcc0ede5ae17",
+			"fromNode": "4a749944281f29c4",
+			"fromSide": "bottom",
+			"toNode": "bf29b91a6ed768bd",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "e96a7765734c3364",
+			"fromNode": "857ee6d72e9afba0",
+			"fromSide": "bottom",
+			"toNode": "bf29b91a6ed768bd",
+			"toSide": "top"
+		},
+		{
+			"id": "c9602a8efabe9355",
+			"fromNode": "62cfe85058321e6e",
+			"fromSide": "bottom",
+			"toNode": "cb3c9bc7dbb1002f",
+			"toSide": "top"
+		},
+		{
+			"id": "6dc5aff4c033488a",
+			"fromNode": "3a478be0a3487efa",
+			"fromSide": "bottom",
+			"toNode": "0595eb842875a864",
+			"toSide": "top",
+			"label": "4A"
+		},
+		{
+			"id": "86bbc26c4c98d697",
+			"fromNode": "3a478be0a3487efa",
+			"fromSide": "right",
+			"toNode": "7d3fac3cf164a832",
+			"toSide": "left",
+			"label": "4B"
+		},
+		{
+			"id": "66d73360347eac93",
+			"fromNode": "0595eb842875a864",
+			"fromSide": "bottom",
+			"toNode": "5ae0872d4f4dfa2b",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "15cf56df4c38c52c",
+			"fromNode": "7d3fac3cf164a832",
+			"fromSide": "bottom",
+			"toNode": "5ae0872d4f4dfa2b",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "10291a2304aea624",
+			"fromNode": "5ae0872d4f4dfa2b",
+			"fromSide": "bottom",
+			"toNode": "a4e05eff19b346ba",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "4e2a6e7f1c051dbf",
+			"fromNode": "e0aae950b8abadf2",
+			"fromSide": "bottom",
+			"toNode": "de274ae20ad9ae56",
+			"toSide": "top"
+		},
+		{
+			"id": "7be1cf5b9e1b2698",
+			"fromNode": "095569695465c32a",
+			"fromSide": "bottom",
+			"toNode": "aaa9a8ee66b81c0d",
+			"toSide": "top"
+		},
+		{
+			"id": "9045981a167e5b2b",
+			"fromNode": "aaa9a8ee66b81c0d",
+			"fromSide": "left",
+			"toNode": "aa3cd7158fd5575f",
+			"toSide": "right",
+			"label": "No"
+		},
+		{
+			"id": "7c5e686b09687b3b",
+			"fromNode": "aaa9a8ee66b81c0d",
+			"fromSide": "bottom",
+			"toNode": "717c97372c7de999",
+			"toSide": "top",
+			"label": "Yes"
+		},
+		{
+			"id": "0e19c350f6ab2abb",
+			"fromNode": "6e261ed492350a47",
+			"fromSide": "bottom",
+			"toNode": "68d80392c765f132",
+			"toSide": "top"
+		},
+		{
+			"id": "ed008521eaea54a2",
+			"fromNode": "95990603a05fac88",
+			"fromSide": "bottom",
+			"toNode": "f8fc61095e1f0125",
+			"toSide": "top"
+		},
+		{
+			"id": "3b4033c9d7904e94",
+			"fromNode": "332f534e6fdf888b",
+			"fromSide": "bottom",
+			"toNode": "4a2e28a63931cdf2",
+			"toSide": "top"
+		},
+		{
+			"id": "2ee497549f34ec49",
+			"fromNode": "4a2e28a63931cdf2",
+			"fromSide": "bottom",
+			"toNode": "e2764e31056bd03a",
+			"toSide": "top"
+		},
+		{
+			"id": "817e98a1b19e6f66",
+			"fromNode": "e2764e31056bd03a",
+			"fromSide": "bottom",
+			"toNode": "fbf668c989f4c01f",
+			"toSide": "top"
+		},
+		{
+			"id": "12464dfd2621d6fa",
+			"fromNode": "fbf668c989f4c01f",
+			"fromSide": "bottom",
+			"toNode": "fd110be00b0260dd",
+			"toSide": "top"
+		},
+		{
+			"id": "423d566168931f1a",
+			"fromNode": "fd110be00b0260dd",
+			"fromSide": "right",
+			"toNode": "817bbfc65b696ac5",
+			"toSide": "left"
+		},
+		{
+			"id": "f2bff1802b27c2c0",
+			"fromNode": "817bbfc65b696ac5",
+			"fromSide": "bottom",
+			"toNode": "9ceace58bec382c5",
+			"toSide": "top"
+		},
+		{
+			"id": "d690b1650fbaa86d",
+			"fromNode": "8858567ed93f1c9c",
+			"fromSide": "bottom",
+			"toNode": "817bbfc65b696ac5",
+			"toSide": "top"
+		},
+		{
+			"id": "1456492d781a3a6b",
+			"fromNode": "0c9d422b42426987",
+			"fromSide": "bottom",
+			"toNode": "de8465d723217241",
+			"toSide": "top"
+		},
+		{
+			"id": "38f32997431f25b7",
+			"fromNode": "aece4d6d5c7069b4",
+			"fromSide": "bottom",
+			"toNode": "e070d6d4266e902f",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "fb9a7d007673b9a9",
+			"fromNode": "e070d6d4266e902f",
+			"fromSide": "bottom",
+			"toNode": "c2ad8c07ccadc16c",
+			"toSide": "top"
+		},
+		{
+			"id": "7cc5235eb6d3749a",
+			"fromNode": "c2ad8c07ccadc16c",
+			"fromSide": "left",
+			"toNode": "de8465d723217241",
+			"toSide": "right"
+		},
+		{
+			"id": "d5c19c9ad567e88b",
+			"fromNode": "de8465d723217241",
+			"fromSide": "bottom",
+			"toNode": "096cb9d94c653880",
+			"toSide": "top"
+		},
+		{
+			"id": "ea9ae7d7e09cd5ca",
+			"fromNode": "096cb9d94c653880",
+			"fromSide": "bottom",
+			"toNode": "90f7a1a01a0e9227",
+			"toSide": "top"
+		},
+		{
+			"id": "bf6db33b099410b3",
+			"fromNode": "90f7a1a01a0e9227",
+			"fromSide": "left",
+			"toNode": "0aa76d57a120ade3",
+			"toSide": "right"
+		},
+		{
+			"id": "0194c4b5ad1c53d8",
+			"fromNode": "90f7a1a01a0e9227",
+			"fromSide": "bottom",
+			"toNode": "cb74a237a9dc70b5",
+			"toSide": "top"
+		},
+		{
+			"id": "7449b817a39168d8",
+			"fromNode": "90f7a1a01a0e9227",
+			"fromSide": "right",
+			"toNode": "6b6e9a29fdbe8ea4",
+			"toSide": "left"
+		},
+		{
+			"id": "beffaf66b3c2df25",
+			"fromNode": "6b6e9a29fdbe8ea4",
+			"fromSide": "left",
+			"toNode": "38531a276799a675",
+			"toSide": "right",
+			"label": "Partner"
+		},
+		{
+			"id": "5be5cb87df4061ac",
+			"fromNode": "6b6e9a29fdbe8ea4",
+			"fromSide": "bottom",
+			"toNode": "905f208e277b06e2",
+			"toSide": "top",
+			"label": "Admin / ally"
+		},
+		{
+			"id": "331923b5ca7fb1d6",
+			"fromNode": "90f7a1a01a0e9227",
+			"fromSide": "bottom",
+			"toNode": "4ba41cabdf45c886",
+			"toSide": "top"
+		},
+		{
+			"id": "aeed76b46e532c68",
+			"fromNode": "4ba41cabdf45c886",
+			"fromSide": "bottom",
+			"toNode": "6494cfe5451a1ee1",
+			"toSide": "top"
+		},
+		{
+			"id": "06dba96cebe4625b",
+			"fromNode": "4ba41cabdf45c886",
+			"fromSide": "right",
+			"toNode": "0745c87f24dc21e3",
+			"toSide": "left"
+		},
+		{
+			"id": "97303b9b5346cbe9",
+			"fromNode": "4ba41cabdf45c886",
+			"fromSide": "right",
+			"toNode": "2c574aa398027786",
+			"toSide": "left"
+		},
+		{
+			"id": "ebac409485ce9017",
+			"fromNode": "e8c09305f12a4b39",
+			"fromSide": "right",
+			"toNode": "93e98dfb4357a894",
+			"toSide": "left",
+			"label": "explored flag",
+			"color": "5"
+		},
+		{
+			"id": "256634bdce52b878",
+			"fromNode": "2ed178ae20975575",
+			"fromSide": "right",
+			"toNode": "2500d67c6b78191a",
+			"toSide": "left",
+			"label": "shuttle flag",
+			"color": "5"
+		},
+		{
+			"id": "0208cf2850484e31",
+			"fromNode": "2ed178ae20975575",
+			"fromSide": "right",
+			"toNode": "ae2a9ce52f3007e6",
+			"toSide": "left",
+			"label": "shuttle flag",
+			"color": "5"
+		},
+		{
+			"id": "7f64bd7dae53bc12",
+			"fromNode": "923992fa2dd33893",
+			"fromSide": "right",
+			"toNode": "03987e0bf1b8ae2f",
+			"toSide": "left",
+			"label": "nameplate",
+			"color": "5"
+		},
+		{
+			"id": "ce04dc6afba44911",
+			"fromNode": "f4a8d99ee95010f8",
+			"fromSide": "left",
+			"toNode": "badda797c1dab03e",
+			"toSide": "right",
+			"color": "5"
+		},
+		{
+			"id": "62ba06575b616070",
+			"fromNode": "b1d5882e0ffe4d76",
+			"fromSide": "top",
+			"toNode": "2f468395f32a0def",
+			"toSide": "bottom",
+			"color": "1"
+		},
+		{
+			"id": "60c42ff1f68ffa6f",
+			"fromNode": "9f3179f151fdd8d1",
+			"fromSide": "top",
+			"toNode": "2f468395f32a0def",
+			"toSide": "bottom",
+			"color": "1"
+		},
+		{
+			"id": "11db24cf0048f20a",
+			"fromNode": "6d3794bb63d6c890",
+			"fromSide": "bottom",
+			"toNode": "37050c2b74dc82d3",
+			"toSide": "top",
+			"color": "5"
+		},
+		{
+			"id": "d040800ea14d21d1",
+			"fromNode": "cb0c7933ebaceeb2",
+			"fromSide": "left",
+			"toNode": "37050c2b74dc82d3",
+			"toSide": "right",
+			"color": "5"
+		},
+		{
+			"id": "737af64cf42bb864",
+			"fromNode": "c9238cd138dd4a10",
+			"fromSide": "right",
+			"toNode": "ed2730bc0a4ba0d9",
+			"toSide": "left",
+			"color": "5"
+		},
+		{
+			"id": "1b883979e53ec7c4",
+			"fromNode": "c9238cd138dd4a10",
+			"fromSide": "right",
+			"toNode": "4055751b79f3620f",
+			"toSide": "left",
+			"label": "LOW may skip Chain 1",
+			"color": "5"
+		},
+		{
+			"id": "c850882b06e1da5a",
+			"fromNode": "02422b32237cff53",
+			"fromSide": "top",
+			"toNode": "4055751b79f3620f",
+			"toSide": "bottom",
+			"label": "Then",
+			"color": "5"
+		},
+		{
+			"id": "4b389f471d93dd5d",
+			"fromNode": "365958ee2edcaedf",
+			"fromSide": "top",
+			"toNode": "ad2fdd8ee6e6b23d",
+			"toSide": "bottom",
+			"label": "Final Mercy",
+			"color": "1"
+		},
+		{
+			"id": "7cf2aa62fe934924",
+			"fromNode": "6a9ff9c9d714e2a4",
+			"fromSide": "left",
+			"toNode": "7c913e757e40b090",
+			"toSide": "right",
+			"color": "5"
+		},
+		{
+			"id": "3fda24e13ab835de",
+			"fromNode": "02589aaebce9b17b",
+			"fromSide": "left",
+			"toNode": "ed2730bc0a4ba0d9",
+			"toSide": "right",
+			"label": "Redo Chain 1",
+			"color": "5"
+		},
+		{
+			"id": "dea63fd4ef1e758a",
+			"fromNode": "7c913e757e40b090",
+			"fromSide": "bottom",
+			"toNode": "a131aa09a034a4d9",
+			"toSide": "top",
+			"color": "5"
+		},
+		{
+			"id": "69ceb9855b6a7d44",
+			"fromNode": "9bf45b94fca53cd8",
+			"fromSide": "top",
+			"toNode": "3f55b88ea7b65a7a",
+			"toSide": "bottom",
+			"color": "5"
+		},
+		{
+			"id": "5aa2c081522d4362",
+			"fromNode": "cd70721401cbf889",
+			"fromSide": "top",
+			"toNode": "011f9f40084dbe61",
+			"toSide": "bottom",
+			"label": "Pirates retake it",
+			"color": "1"
+		},
+		{
+			"id": "fbf1542dc73ae536",
+			"fromNode": "99c9d63c507aadba",
+			"fromSide": "top",
+			"toNode": "011f9f40084dbe61",
+			"toSide": "bottom",
+			"color": "1"
+		},
+		{
+			"id": "2e59f77b81f12709",
+			"fromNode": "cd70721401cbf889",
+			"fromSide": "right",
+			"toNode": "cf7ee950cf61a600",
+			"toSide": "left",
+			"label": "Player takes it",
+			"color": "1"
+		},
+		{
+			"id": "a0c016871d473ab8",
+			"fromNode": "86e6c89451f9ceee",
+			"fromSide": "bottom",
+			"toNode": "e0aae950b8abadf2",
+			"toSide": "top",
+			"color": "5"
+		},
+		{
+			"id": "4fc10c0da72917fb",
+			"fromNode": "76ac25163c6e5cdf",
+			"fromSide": "bottom",
+			"toNode": "095569695465c32a",
+			"toSide": "top",
+			"color": "5"
+		},
+		{
+			"id": "4b92617d271f7075",
+			"fromNode": "44172486519b0c74",
+			"fromSide": "bottom",
+			"toNode": "aece4d6d5c7069b4",
+			"toSide": "top",
+			"label": "Partner",
+			"color": "5"
+		},
+		{
+			"id": "10f1401f709a0ae1",
+			"fromNode": "e3ae26f110b3d99a",
+			"fromSide": "bottom",
+			"toNode": "844174a60bf6240a",
+			"toSide": "top",
+			"color": "5"
+		},
+		{
+			"id": "36055ad6ac80b008",
+			"fromNode": "44172486519b0c74",
+			"fromSide": "bottom",
+			"toNode": "844174a60bf6240a",
+			"toSide": "top",
+			"color": "5"
+		},
+		{
+			"id": "5c324199b890a6e4",
+			"fromNode": "badda797c1dab03e",
+			"fromSide": "bottom",
+			"toNode": "0c9d422b42426987",
+			"toSide": "top",
+			"label": "rel 60+",
+			"color": "5"
+		},
+		{
+			"id": "c4dbf9d27e4fee3c",
+			"fromNode": "badda797c1dab03e",
+			"fromSide": "bottom",
+			"toNode": "4a2e28a63931cdf2",
+			"toSide": "top",
+			"label": "Inari's rel counts",
+			"color": "5"
+		},
+		{
+			"id": "5ee923e2a54af3ff",
+			"fromNode": "be8b7503aa3d9211",
+			"fromSide": "top",
+			"toNode": "7c913e757e40b090",
+			"toSide": "bottom",
+			"color": "5"
+		},
+		{
+			"id": "ec5402962b7a71b6",
+			"fromNode": "76ac25163c6e5cdf",
+			"fromSide": "bottom",
+			"toNode": "68d80392c765f132",
+			"toSide": "top",
+			"color": "5"
+		},
+		{
+			"id": "26cb0c4fa3893a59",
+			"fromNode": "44172486519b0c74",
+			"fromSide": "bottom",
+			"toNode": "68d80392c765f132",
+			"toSide": "top",
+			"color": "5"
+		},
+		{
+			"id": "9fb6d90351e5a31c",
+			"fromNode": "e3ae26f110b3d99a",
+			"fromSide": "bottom",
+			"toNode": "f8fc61095e1f0125",
+			"toSide": "top",
+			"color": "5"
+		},
+		{
+			"id": "950807a350d82c92",
+			"fromNode": "06a01f91c01ba15c",
+			"fromSide": "bottom",
+			"toNode": "f8fc61095e1f0125",
+			"toSide": "top",
+			"color": "5"
+		}
 	]
 }
