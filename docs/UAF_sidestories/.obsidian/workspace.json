@@ -11,14 +11,17 @@
             "id": "ee814b6c065ceefc",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "Brainstorming/Inari_LaFayette/Missing-quests-and-player-choices.md",
-                "mode": "source",
-                "source": false
+                "file": "Brainstorming/Inari_LaFayette/Inari-questlines.canvas",
+                "viewState": {
+                  "x": 2060,
+                  "y": 3452.5,
+                  "zoom": -2.6623450320335205
+                }
               },
-              "icon": "lucide-file",
-              "title": "Missing-quests-and-player-choices"
+              "icon": "lucide-layout-dashboard",
+              "title": "Inari-questlines"
             }
           }
         ]
@@ -190,8 +193,8 @@
   },
   "active": "ee814b6c065ceefc",
   "lastOpenFiles": [
-    "Brainstorming/Inari_LaFayette/Missing-quests-and-player-choices 1.md",
     "Brainstorming/Inari_LaFayette/Missing-quests-and-player-choices.md",
+    "Brainstorming/Inari_LaFayette/Missing-quests-and-player-choices 1.md",
     "Brainstorming/Inari_LaFayette/Gemini Conversation Nr. 1 - working copy.md",
     "Brainstorming/Inari_LaFayette/Gemini Conversation Nr. 1.md",
     "Brainstorming/Inari_LaFayette/Inari-questlines.canvas",
