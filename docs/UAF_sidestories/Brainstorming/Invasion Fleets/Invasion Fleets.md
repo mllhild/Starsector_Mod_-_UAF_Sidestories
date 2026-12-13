@@ -1,0 +1,6 @@
+- fighting vs invasion fleets that attack the UAF gets you bonus relationship and commendations 
+- commendation points give you access to nanoforge production via talking to administrators of colonies.
+- the weapons/fighters/ships available depend on your commendation level and on the colonies size
+- production time depends on the colonies production capacity (colony size, amount of heavy weapon and ship hull production) and the size of your production request.
+- you can only have one production request active per colony.
+- they are paid for with credits
