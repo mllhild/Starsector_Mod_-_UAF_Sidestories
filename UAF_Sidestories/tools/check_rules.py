@@ -1,0 +1,45 @@
+"""Static checks for rules.csv: run from the mod folder after gen_rules.py."""
+import csv, json, re, sys
+rows = list(csv.DictReader(open('data/campaign/rules.csv', encoding='utf-8')))
+java = open('src/uafss/rulecmd/UAFSS.java', encoding='utf-8').read()
+actions = set(re.findall(r'case "([^"]+)":', java))
+settings = json.load(open('data/config/settings.json'))
+ills = set(settings['graphics']['illustrations'])
+ids_java = open('src/uafss/UAFSS_Ids.java', encoding='utf-8').read()
+people = set(re.findall(r'"(uafss_[a-z_]+)"', ids_java)) | {"uaf_niaauroria", "uaf_alexandra"}
+errors = []
+seen = set()
+selected = set()
+offered = {}
+for r in rows:
+    rid = r['id']
+    if not rid or rid.startswith('#'):
+        continue
+    if rid in seen: errors.append('duplicate id ' + rid)
+    seen.add(rid)
+    for line in (r['conditions'] + '\n' + r['script']).split('\n'):
+        line = line.strip().lstrip('!')
+        if line.startswith('UAFSS '):
+            parts = line.split()
+            if parts[1] not in actions: errors.append('%s: unknown UAFSS action %s' % (rid, parts[1]))
+            if parts[1] == 'image' and 'uafss_' + parts[2] not in ills: errors.append('%s: missing illustration %s' % (rid, parts[2]))
+            if parts[1] in ('personVisual', 'relPerson', 'removeVanillaContact') and parts[2] not in people: errors.append('%s: unknown person %s' % (rid, parts[2]))
+        if line.startswith('BeginConversation') and line.split()[1] not in people: errors.append(rid + ': unknown person in BeginConversation')
+    for b in re.findall(r'AddBarEvent (\S+)', r['script']):
+        offered.setdefault(b, rid)
+    m = re.match(r'\$option == (\S+)', r['conditions'])
+    if r['trigger'] == 'DialogOptionSelected' and m: selected.add(m.group(1))
+    for o in r['options'].split('\n'):
+        if o.strip():
+            parts = o.split(':', 2)
+            if len(parts) < 3: errors.append(rid + ': bad option ' + o)
+            else: offered.setdefault(parts[1], rid)
+vanilla = {'backToBar', 'cutCommLink'}
+for oid, rid in offered.items():
+    if oid not in selected and oid not in vanilla and oid not in ('uafss_deliverBlocked',):
+        errors.append('option %s (offered in %s) has no handler' % (oid, rid))
+for oid in selected:
+    if oid not in offered and not oid.startswith(('uafss_comms_', 'uafss_c_menu')):
+        errors.append('handler for %s but nobody offers it' % oid)
+print('\n'.join(errors) or 'rules.csv OK: %d rules' % len(seen))
+sys.exit(1 if errors else 0)

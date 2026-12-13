@@ -1,0 +1,67 @@
+{
+  "ruleCommandPackages": [
+    "uafss.rulecmd"
+  ],
+  "graphics": {
+    "uafss": {
+      "emblem": "graphics/uafss/icons/house_lafayette_emblem.png",
+      "comms": "graphics/uafss/portraits/comms_officers.png"
+    },
+    "illustrations": {
+      "uafss_commodore_briefing_1": "graphics/uafss/illustrations/commodore_briefing_1.png",
+      "uafss_commodore_briefing_2": "graphics/uafss/illustrations/commodore_briefing_2.png",
+      "uafss_fleet_convoy": "graphics/uafss/illustrations/fleet_convoy.png",
+      "uafss_fleet_interdiction": "graphics/uafss/illustrations/fleet_interdiction.png",
+      "uafss_fleet_mercenaries": "graphics/uafss/illustrations/fleet_mercenaries.png",
+      "uafss_fleet_pirates": "graphics/uafss/illustrations/fleet_pirates.png",
+      "uafss_fleet_uaf_strike": "graphics/uafss/illustrations/fleet_uaf_strike.png",
+      "uafss_hf_completed": "graphics/uafss/illustrations/hf_completed.png",
+      "uafss_hf_hangar": "graphics/uafss/illustrations/hf_hangar.png",
+      "uafss_hf_interior_1": "graphics/uafss/illustrations/hf_interior_1.png",
+      "uafss_hf_interior_2": "graphics/uafss/illustrations/hf_interior_2.png",
+      "uafss_hf_interior_3": "graphics/uafss/illustrations/hf_interior_3.png",
+      "uafss_hf_shuttle": "graphics/uafss/illustrations/hf_shuttle.png",
+      "uafss_hf_shuttle_hangar": "graphics/uafss/illustrations/hf_shuttle_hangar.png",
+      "uafss_hf_unfinished": "graphics/uafss/illustrations/hf_unfinished.png",
+      "uafss_hf_vaults": "graphics/uafss/illustrations/hf_vaults.png",
+      "uafss_inari_bad_end": "graphics/uafss/illustrations/inari_bad_end.png",
+      "uafss_inari_breakdown": "graphics/uafss/illustrations/inari_breakdown.png",
+      "uafss_inari_captain": "graphics/uafss/illustrations/inari_captain.png",
+      "uafss_inari_drunk_low": "graphics/uafss/illustrations/inari_drunk_low.png",
+      "uafss_inari_drunk_very_low": "graphics/uafss/illustrations/inari_drunk_very_low.png",
+      "uafss_inari_sad": "graphics/uafss/illustrations/inari_sad.png",
+      "uafss_inari_sleepy": "graphics/uafss/illustrations/inari_sleepy.png",
+      "uafss_inari_smirk": "graphics/uafss/illustrations/inari_smirk.png",
+      "uafss_entiaris_prison": "graphics/uafss/placeholders/entiaris_prison.jpg",
+      "uafss_entiaris_office": "graphics/uafss/placeholders/entiaris_office.jpg",
+      "uafss_news_display": "graphics/uafss/placeholders/news_display.jpg",
+      "uafss_vermilion_court": "graphics/uafss/placeholders/vermilion_court.jpg",
+      "uafss_royal_audience": "graphics/uafss/placeholders/royal_audience.png",
+      "uafss_construction": "graphics/uafss/placeholders/construction.jpg",
+      "uafss_limen_abyssi": "graphics/uafss/placeholders/limen_abyssi.jpg"
+    },
+    "characters": {
+      "uafss_commodore": "graphics/uafss/portraits/commodore.png",
+      "uafss_comms_crew": "graphics/uafss/portraits/comms_crew.png",
+      "uafss_comms_officers": "graphics/uafss/portraits/comms_officers.png",
+      "uafss_count_jackal": "graphics/uafss/portraits/count_jackal.png",
+      "uafss_countess_jackal": "graphics/uafss/portraits/countess_jackal.png",
+      "uafss_courier_thief": "graphics/uafss/portraits/courier_thief.png",
+      "uafss_creditor_envoy": "graphics/uafss/portraits/creditor_envoy.png",
+      "uafss_customs_officer": "graphics/uafss/portraits/customs_officer.png",
+      "uafss_inari_feisty": "graphics/uafss/portraits/inari_feisty.png",
+      "uafss_inari_normal": "graphics/uafss/portraits/inari_normal.png",
+      "uafss_inari_officer": "graphics/uafss/portraits/inari_officer.png",
+      "uafss_inari_prisoner": "graphics/uafss/portraits/inari_prisoner.png",
+      "uafss_inari_ruined": "graphics/uafss/portraits/inari_ruined.png",
+      "uafss_inari_sad_drunk": "graphics/uafss/portraits/inari_sad_drunk.png",
+      "uafss_inari_yours": "graphics/uafss/portraits/inari_yours.png",
+      "uafss_merc_captain": "graphics/uafss/portraits/merc_captain.png",
+      "uafss_pirate_broker": "graphics/uafss/portraits/pirate_broker.png",
+      "uafss_prison_warden": "graphics/uafss/portraits/prison_warden.png",
+      "uafss_quartermaster": "graphics/uafss/portraits/quartermaster.png",
+      "uafss_survey_pilot": "graphics/uafss/portraits/survey_pilot.png",
+      "uafss_comms_passengers": "graphics/uafss/placeholders/comms_passengers.png"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+id,name,order,tier,reqPoints,reqPointsPerExtraSkill,description,author,combat officer,admiral,admin,tags,icon,
+uafss_inari_logistics,LaFayette Logistics,20001,0,,,Old-money shipping contacts and a logistics officer's instinct for what runs short first.,,,,TRUE,npc_only,graphics/uafss/placeholders/skill_inari_logistics.png,
+uafss_inari_steady_hand,Steady Hand,20002,0,,,A governor who has held a colony together once can do it again.,,,,TRUE,npc_only,graphics/uafss/placeholders/skill_inari_steady_hand.png,
+uafss_sultry_fox,Sultry Fox,20003,0,,,"""My name, my ledger, and my tail are all yours now.""",,TRUE,,,npc_only,graphics/uafss/placeholders/skill_sultry_fox.png,
