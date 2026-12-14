@@ -84,9 +84,10 @@ public final class UAFSS_People {
     public static void placeAt(String personId, MarketAPI market, boolean commDirectory) {
         PersonAPI p = UAFSS_Util.person(personId);
         if (p == null || market == null) return;
-        if (p.getMarket() != null && p.getMarket() != market) {
-            p.getMarket().removePerson(p);
-            if (p.getMarket().getCommDirectory() != null) p.getMarket().getCommDirectory().removePerson(p);
+        MarketAPI old = p.getMarket();
+        if (old != null && old != market) {
+            old.removePerson(p);
+            if (old.getCommDirectory() != null) old.getCommDirectory().removePerson(p);
         }
         if (!market.getPeopleCopy().contains(p)) market.addPerson(p);
         p.setMarket(market);

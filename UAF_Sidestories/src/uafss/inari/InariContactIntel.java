@@ -27,7 +27,10 @@ public class InariContactIntel extends ContactIntel {
         return null;
     }
 
-    /** Adds Inari as a developed contact at a market (no "potential contact" step). */
+    /**
+     * Adds Inari as a contact at a market. The first time she shows up as a potential contact that the
+     * player develops in the Contacts tab, like a vanilla contact; after that she comes back developed.
+     */
     public static InariContactIntel ensure(MarketAPI market, TextPanelAPI text) {
         PersonAPI inari = UAFSS_Util.inari();
         if (inari == null || market == null) return null;
@@ -38,7 +41,8 @@ public class InariContactIntel extends ContactIntel {
         }
         c = new InariContactIntel(inari, market);
         Global.getSector().getIntelManager().addIntel(c, false, text);
-        c.develop(null);
+        if (UAFSS_Util.flag("uafss_inari_everContact")) c.develop(null);
+        else c.ensureIsAddedToMarket();
         UAFSS_Util.setFlag("uafss_inari_everContact", true);
         UAFSS_Util.setFlag("uafss_inari_contactDeleted", false);
         return c;
@@ -64,7 +68,7 @@ public class InariContactIntel extends ContactIntel {
         market = other;
         marketFaction = other.getFaction();
         person.setMarket(other);
-        ensureIsInCommDirectory();
+        if (state != ContactState.POTENTIAL) ensureIsInCommDirectory();
         ensureIsAddedToMarket();
     }
 

@@ -61,7 +61,7 @@ public final class HemFayette {
         station.setInteractionImage("illustrations", "uafss_hf_unfinished");
         station.getMemoryWithoutUpdate().set("$uafss_hemFayette", true);
         station.setDiscoverable(false);
-        station.setSensorProfile(1f);
+        station.setSensorProfile(null);   // no sensor profile: always shown on the map, like other stations
         UAFSS_Util.log.info("UAFSS: Hem Fayette created");
     }
 

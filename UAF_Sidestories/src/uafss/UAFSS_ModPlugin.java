@@ -33,6 +33,30 @@ public class UAFSS_ModPlugin extends BaseModPlugin {
         Global.getSector().addTransientListener(listener);
         Global.getSector().getListenerManager().addListener(listener, true);
         InariStory.updatePortrait();
+        repairSave();
+    }
+
+    /** Fixes saves made with 0.1.0, where finishing a quest crashed half-way. */
+    private void repairSave() {
+        // Hem Fayette had a tiny sensor profile and only showed up on the map at close range.
+        com.fs.starfarer.api.campaign.SectorEntityToken hf = HemFayette.get();
+        if (hf != null && hf.hasSensorProfile()) hf.setSensorProfile(null);
+
+        // A crash while moving her between bars could leave her out of the bar's people list.
+        com.fs.starfarer.api.campaign.econ.MarketAPI bar = InariStory.currentMarket();
+        if (bar != null && InariStory.isInBarAt(bar)) InariStory.moveTo(bar);
+
+        // The first job (or the second chance) completed, but Inari never became a contact.
+        String[][] firstJobs = {{"bar1", "LOW"}, {"second_chance", "VERY_LOW"}};
+        for (String[] job : firstJobs) {
+            if (!InariStory.stateIs(job[0], job[0] + "_job")) continue;
+            if (!uafss.quests.InariQuestIntel.COMPLETE.equals(UAFSS_Util.getStr("uafss_q_" + job[0], ""))) continue;
+            uafss.quests.InariQuestIntel q = uafss.quests.InariQuestIntel.get(job[0]);
+            if (q != null && !q.isEnding() && !q.isEnded()) q.endAfterDelay();
+            UAFSS_Util.adjustPersonRel(UAFSS_Util.inari(), 10, null);
+            InariStory.becomeContact(com.fs.starfarer.api.campaign.PersonImportance.valueOf(job[1]), null, null);
+            UAFSS_Util.log.info("UAFSS: repaired save, Inari is now a contact after " + job[0]);
+        }
     }
 
     private void setup(boolean newGame) {
