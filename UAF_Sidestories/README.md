@@ -1,6 +1,6 @@
 # UAF Sidestories: Inari LaFayette
 
-A Starsector 0.98a mod that adds side stories to the United Aurora Federation (UAF) mod. The first story follows **Inari LaFayette**, a fox-eared UAF logistics officer of a fallen noble house, and **Hem Fayette**, her family's half-built station above New Aurora.
+A Starsector 0.98.5a mod that adds side stories to the United Aurora Federation (UAF) mod. The first story follows **Inari LaFayette**, a fox-eared UAF logistics officer of a fallen noble house, and **Hem Fayette**, her family's half-built station above New Aurora.
 
 Requires the UAF mod (and its own requirements). Nexerelin is optional: with it, the Entiaris strike asks you to invade; without it, you break the station and raid the spaceport and Entiaris surrenders to the UAF.
 
@@ -56,6 +56,16 @@ python tools/check_rules.py
 
 `build.sh` needs a JDK 17 or newer and compiles against the game's own jars with `--release 17`.
 
+## Changes
+
+**0.1.1** (fixes from the first test, issue 7)
+- Finishing a quest crashed (an update message called itself forever), so after the first job Inari never became a contact and was missing from the bar. Fixed; saves from 0.1.0 are repaired on load.
+- Moving Inari between bars could crash the daily tick. Fixed.
+- Inari now arrives as a potential contact that you develop in the Contacts tab, the first time.
+- Hem Fayette shows on the map from anywhere in the system.
+- The brass nameplate can't be sold (storage still works).
+- Game version set to 0.98.5a-RC9.
+
 ## Assumptions to review
 
 - **Missing quest 1.1** was cut off after "the colony automatically switches hands to"; it is implemented as switching to the UAF.
@@ -64,4 +74,4 @@ python tools/check_rules.py
 - The new plaque text ("HEM FAYETTE · AN OPEN PORT · FINISHED BY HOUSE LAFAYETTE AND ITS CAPTAIN") is a placeholder.
 - Hem Fayette starts as a size 4 colony so the UAF's territorial expeditions don't target it.
 - The saturation bombardment of the Fox Pelt Mantle ending is simplified: a vengeance fleet that reaches a colony shrinks it by one size (or decivilises a size 3 colony).
-- Not tested in game yet. The Java compiles against 0.98a and rules.csv passes the static checks; the first in-game run will need a pass for typos in conditions.
+- Not tested in game yet. The Java compiles against 0.98.5a and rules.csv passes the static checks; the first in-game run will need a pass for typos in conditions.

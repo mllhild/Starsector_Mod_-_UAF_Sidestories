@@ -2,9 +2,9 @@
   "id": "uaf_sidestories",
   "name": "UAF Sidestories: Inari LaFayette",
   "author": "mllhild",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Side stories for the United Aurora Federation. First story: Inari LaFayette, a fallen noblewoman of the UAF navy, and the half-built station Hem Fayette above New Aurora.",
-  "gameVersion": "0.98a-RC5",
+  "gameVersion": "0.98.5a-RC9",
   "jars": [
     "jars/UAF_Sidestories.jar"
   ],

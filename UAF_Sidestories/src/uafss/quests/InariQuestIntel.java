@@ -129,7 +129,7 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
         cleanupMarkers();
         if (returnToGiver) {
             setMem(DONE);
-            sendUpdate("objective", text);
+            notifyPlayer("objective", text);
             InariStory.onObjectiveDone(this, text);
         } else {
             complete(text);
@@ -147,7 +147,7 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
             if (text != null) com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity.addCreditsGainText(rewardCredits, text);
         }
         InariStory.onQuestCompleted(this, text);
-        sendUpdate("complete", text);
+        notifyPlayer("complete", text);
         endAfterDelay();
     }
 
@@ -158,7 +158,7 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
         cleanupMarkers();
         despawnTargets();
         removeQuestCargo();
-        sendUpdate("failed", text);
+        notifyPlayer("failed", text);
         InariStory.onQuestFailed(this, text);
         endAfterDelay();
     }
@@ -170,8 +170,9 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
         endImmediately();
     }
 
-    private void sendUpdate(String what, TextPanelAPI text) {
-        if (text != null) sendUpdate(what, text);
+    /** Update message for the player: in the dialog text if one is open, else as a campaign message. */
+    private void notifyPlayer(String what, TextPanelAPI text) {
+        if (text != null) super.sendUpdate((Object) what, text);
         else sendUpdateIfPlayerHasIntel(what, false);
     }
 

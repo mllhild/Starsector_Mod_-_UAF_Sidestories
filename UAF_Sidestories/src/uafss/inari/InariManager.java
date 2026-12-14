@@ -9,6 +9,7 @@ import com.fs.starfarer.api.campaign.listeners.ColonyPlayerHostileActListener;
 import com.fs.starfarer.api.campaign.listeners.EconomyTickListener;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
+import com.fs.starfarer.api.impl.campaign.ids.Submarkets;
 import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
 import com.fs.starfarer.api.impl.campaign.population.CoreImmigrationPluginImpl;
 import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.MarketCMD;
@@ -305,6 +306,19 @@ public class InariManager implements EveryFrameScript {
 
     public static class Listener extends BaseCampaignEventListener implements ColonyPlayerHostileActListener, EconomyTickListener {
         public Listener() { super(false); }
+
+        /** The brass nameplate is a keepsake: anything but storage hands it straight back. */
+        @Override
+        public void reportPlayerMarketTransaction(com.fs.starfarer.api.campaign.PlayerMarketTransaction t) {
+            if (t == null || t.getSubmarket() == null || t.getSold() == null) return;
+            if (Submarkets.SUBMARKET_STORAGE.equals(t.getSubmarket().getSpecId())) return;
+            float n = t.getSold().getCommodityQuantity(UAFSS_Ids.C_NAMEPLATE);
+            if (n <= 0) return;
+            t.getSubmarket().getCargo().removeCommodity(UAFSS_Ids.C_NAMEPLATE, n);
+            Global.getSector().getPlayerFleet().getCargo().addCommodity(UAFSS_Ids.C_NAMEPLATE, n);
+            Global.getSector().getCampaignUI().addMessage("The merchant pushes the brass nameplate back across the counter. Nobody here will buy a LaFayette crest.",
+                    Misc.getHighlightColor());
+        }
 
         @Override
         public void reportPlayerOpenedMarket(MarketAPI market) {
