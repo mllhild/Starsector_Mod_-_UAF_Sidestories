@@ -1,0 +1,22 @@
+{
+  "id": "uafss_inari_logistics",
+  "governingAptitude": "industry",
+  "compressHullmods": false,
+  "scope": "GOVERNED_OUTPOST",
+  "effectGroups": [
+    {
+      "requiredSkillLevel": 1,
+      "effectBasedOnLevel": false,
+      "effects": [
+        {
+          "type": "GOVERNED_OUTPOST",
+          "script": "uafss.skills.InariSkills$Access"
+        },
+        {
+          "type": "CHARACTER_STATS",
+          "script": "uafss.skills.InariSkills$Production"
+        }
+      ]
+    }
+  ]
+}

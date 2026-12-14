@@ -1,0 +1,4 @@
+name,id,tags,planetary,decivRemove,script,desc,icon,order
+Inari's Governance,uafss_inari_governance,,,,uafss.econ.InariConditions$Governance,Inari LaFayette's relief convoys and bounty hunts are steadying the colony.,graphics/uafss/icons/house_lafayette_emblem.png,300
+Hem Fayette Station,uafss_hem_fayette_station,,,,uafss.econ.InariConditions$HemFayetteStation,A private station built by House LaFayette in orbit of the UAF capital. Its frame limits it to size 4.,graphics/uafss/icons/house_lafayette_emblem.png,301
+Rival Blockade,uafss_rival_blockade,,,,uafss.econ.InariConditions$Blockade,Mercenaries and bribed inspectors paid by the Jac-Kals harass shipping to the station.,graphics/icons/markets/blockade.png,302
