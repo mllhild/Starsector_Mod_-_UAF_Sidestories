@@ -49,6 +49,9 @@ public final class UAFSS_People {
                 Ranks.CITIZEN, Ranks.POST_GANGSTER, P + "prison_warden.png", PersonImportance.VERY_LOW);
         make(UAFSS_Ids.CREDITOR_ENVOY, "Ilse", "Vantablack", FullName.Gender.FEMALE, Factions.INDEPENDENT,
                 Ranks.CITIZEN, Ranks.POST_INVESTOR, P + "creditor_envoy.png", PersonImportance.MEDIUM);
+        make(UAFSS_Ids.RENA, "Rena", "Jac-Al", FullName.Gender.FEMALE, UAFSS_Ids.UAF,
+                Ranks.CITIZEN, Ranks.POST_ADMINISTRATOR, P + "rena_jacal.png", PersonImportance.HIGH)
+                .getMemoryWithoutUpdate().set("$uafss_nickname", "Miss Choco Lava");
         make(UAFSS_Ids.SURVEY_PILOT, "Dace", "Morrow", FullName.Gender.FEMALE, UAFSS_Ids.UAF,
                 Ranks.SPACE_ENSIGN, Ranks.POST_SPACER, P + "survey_pilot.png", PersonImportance.VERY_LOW);
 

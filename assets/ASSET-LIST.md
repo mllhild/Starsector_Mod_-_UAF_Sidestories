@@ -90,6 +90,8 @@ Each placeholder is a copy of a base game or UAF file in `graphics/uafss/placeho
 | `skill_inari_steady_hand.png` | base game skill icon `colony_management` | Skill icon "Steady Hand" (Stability +1). | skill icon |
 | `skill_sultry_fox.png` | base game skill icon `combat_endurance3` | Skill icon "Sultry Fox" (+15 % max CR on her ship). | skill icon |
 
+Rena "Miss Choco Lava" Jac-Al uses your `assets/Miss Choco Lava/uaf_miss_cl.png` as her portrait (`graphics/uafss/portraits/rena_jacal.png`). Her scene on Favonius would benefit from an illustration of her sea terrace (480×300), but it works without one.
+
 Not a placeholder file, but worth listing:
 
 | What | Currently | What I need |

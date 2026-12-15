@@ -66,7 +66,7 @@ public class InariManager implements EveryFrameScript {
         // ---------------- timers
         if ("downtrodden".equals(s) && UAFSS_Util.daysSince("spiral") >= UAFSS_Util.getInt("uafss_spiral_days")) {
             InariStory.setState("second_chance");
-            InariStory.moveTo(InariStory.pickBar(null));
+            InariStory.moveTo(InariStory.home());
         }
         if (("stockade".equals(s) || "stranded".equals(s))
                 && UAFSS_Util.daysSince("chain1fail") >= UAFSS_Util.getInt("uafss_chain1fail_days")) {
@@ -113,7 +113,8 @@ public class InariManager implements EveryFrameScript {
 
         // ---------------- whereabouts
         refreshPlacement();
-        if (("unmet".equals(s) || "second_chance".equals(s) || ("ruined".equals(s) && !UAFSS_Util.flag("uafss_inari_pinned")))
+        // At the start of her story she is always on New Aurora; only the ruined Inari drifts from bar to bar.
+        if (("ruined".equals(s) && !UAFSS_Util.flag("uafss_inari_pinned"))
                 && (UAFSS_Util.daysSince("moved") < 0 || UAFSS_Util.daysSince("moved") > 25 + r.nextInt(15))) {
             MarketAPI here = InariStory.currentMarket();
             MarketAPI player = Global.getSector().getCampaignUI().getCurrentInteractionDialog() != null
@@ -165,6 +166,32 @@ public class InariManager implements EveryFrameScript {
             InariStory.news("Ledger of Rivals", "A mercenary fleet drops out of the jump-point, burning straight for your convoy.");
         }
 
+        // ---------------- raiders after her deliveries (more Connections, more often and stronger)
+        for (InariQuestIntel q : InariQuestIntel.active()) {
+            if (!InariStory.isJob(q) || !InariQuestIntel.ACTIVE.equals(q.status) || q.awaitingPickup()) continue;
+            Object fp = q.data.get("raidFP");
+            if (!(fp instanceof Float) || Boolean.TRUE.equals(q.data.get("raided"))) continue;
+            if (pf == null || pf.getStarSystem() == null || q.destMarket() == null
+                    || pf.getContainingLocation() != q.destMarket().getContainingLocation()) continue;
+            q.data.put("raided", true);
+            SectorEntityToken jp = pf.getStarSystem().getJumpPoints().isEmpty() ? q.destEntity() : pf.getStarSystem().getJumpPoints().get(0);
+            boolean big = (Float) fp >= 90f;
+            CampaignFleetAPI f = InariStory.spawnNear(jp, Factions.PIRATES, big ? FleetTypes.PATROL_MEDIUM : FleetTypes.PATROL_SMALL,
+                    "Convoy Raiders", (Float) fp, 0, "raid_" + q.questId);
+            f.clearAssignments();
+            f.addAssignment(FleetAssignment.INTERCEPT, pf, 20f, "going after Inari's cargo");
+            f.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN, jp, 100f);
+            InariStory.news(q.title, "Word of Inari's cargo got around. A raider fleet is closing in on you near " + InariStory.where(jp) + ".", jp);
+        }
+
+        // ---------------- the LaFayette mansion on New Aurora is demolished in cycle 212
+        if (!UAFSS_Util.flag("uafss_mansion_bought") && !UAFSS_Util.flag("uafss_mansion_gone")
+                && Global.getSector().getClock().getCycle() >= Connections.MANSION_DEMOLITION_CYCLE) {
+            UAFSS_Util.setFlag("uafss_mansion_gone", true);
+            InariStory.news("New Aurora", "The old LaFayette mansion on New Aurora was demolished to make room for a shipyard clique's offices.",
+                    UAFSS_Util.newAurora() != null ? UAFSS_Util.newAurora().getPrimaryEntity() : null);
+        }
+
         // ---------------- shuttle found out (missing choice 2.4)
         if (UAFSS_Util.flag("uafss_inari_shuttleHidden") && UAFSS_Util.getInt("uafss_inari_jobsDone") >= 3
                 && !UAFSS_Util.flag("uafss_inari_shuttleConfrontDone")) {
@@ -211,8 +238,10 @@ public class InariManager implements EveryFrameScript {
                 if (ent != null && current != ent) InariStory.moveTo(ent);
                 break;
             }
-            case "unmet": case "second_chance": case "ruined": case "contact": case "breakdown": case "bar1":
-            case "second_chance_job":
+            case "unmet": case "second_chance": case "contact": case "bar1": case "second_chance_job": case "downtrodden":
+                if (current == null) InariStory.moveTo(InariStory.home());
+                break;
+            case "ruined": case "breakdown":
                 if (current == null) InariStory.moveTo(InariStory.pickBar(null));
                 break;
             default:

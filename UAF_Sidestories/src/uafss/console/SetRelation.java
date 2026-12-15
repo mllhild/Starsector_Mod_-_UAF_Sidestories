@@ -21,6 +21,7 @@ public class SetRelation implements BaseCommand {
         m.put("nia", UAFSS_Ids.UAF_NIA);
         m.put("alexandra", UAFSS_Ids.UAF_ALEXANDRA);
         m.put("queen", UAFSS_Ids.UAF_QUEEN);
+        m.put("rena", UAFSS_Ids.RENA);
         m.put("jackal", UAFSS_Ids.COUNT_JACKAL);
         m.put("seraphine", UAFSS_Ids.COUNTESS_JACKAL);
         m.put("vesna", UAFSS_Ids.COMMODORE);

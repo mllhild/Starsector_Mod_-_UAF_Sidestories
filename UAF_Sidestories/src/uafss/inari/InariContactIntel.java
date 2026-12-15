@@ -72,6 +72,15 @@ public class InariContactIntel extends ContactIntel {
         ensureIsAddedToMarket();
     }
 
+    /** The vanilla contact page, plus her Connections. */
+    @Override
+    public void createSmallDescription(com.fs.starfarer.api.ui.TooltipMakerAPI info, float width, float height) {
+        super.createSmallDescription(info, width, height);
+        int c = Connections.get();
+        info.addPara("Connections: %s of 100 (%s). More Connections mean more and bigger jobs at once, and more dangerous raiders.",
+                10f, com.fs.starfarer.api.util.Misc.getHighlightColor(), "" + c, Connections.tier(c));
+    }
+
     /** After she was dismissed as administrator she no longer offers missions. */
     @Override
     protected void ensureHasMissionHub() {

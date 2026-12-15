@@ -50,6 +50,7 @@ public final class UAFSS_Ids {
     public static final String PRISON_WARDEN = "uafss_prison_warden";
     public static final String CREDITOR_ENVOY = "uafss_creditor_envoy";
     public static final String SURVEY_PILOT = "uafss_survey_pilot";
+    public static final String RENA = "uafss_rena_jacal";                   // "Miss Choco Lava", governor of Favonius
     public static final String COMMS_OFFICERS = "uafss_comms_officers";
     public static final String COMMS_CREW = "uafss_comms_crew";
     public static final String COMMS_PASSENGERS = "uafss_comms_passengers";

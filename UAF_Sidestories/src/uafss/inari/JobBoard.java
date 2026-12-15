@@ -6,7 +6,6 @@ import com.fs.starfarer.api.campaign.OptionPanelAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
-import com.fs.starfarer.api.campaign.PersonImportance;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
 import com.fs.starfarer.api.util.Misc;
@@ -17,8 +16,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Inari's normal contact jobs (design question 3.7): offered by the player's fleet type when talking to her,
- * kept for 30 days. Each success is one quest point; five quest points open the next upgrade chain.
+ * Inari's normal contact jobs: offered by the player's fleet type when talking to her, kept for 30 days.
+ * Their size, value and number scale with her Connections (not with her importance or the player's fleet),
+ * and so does the danger: raiders go after her deliveries more often, and harder. A contract negotiation is
+ * on the board as well whenever none is running.
  */
 public final class JobBoard {
     private JobBoard() {}
@@ -27,7 +28,7 @@ public final class JobBoard {
     public static final float OFFER_DAYS = 30f;
 
     public static class Offer {
-        public String type;      // trade, smuggle, smuggle_pickup, bounty
+        public String type;      // trade, smuggle, smuggle_pickup, bounty, nego
         public String marketId;
         public String pickupId;  // smuggle_pickup: where the goods are collected
         public String commodityId, weaponId;
@@ -53,7 +54,8 @@ public final class JobBoard {
                 || Global.getSector().getEconomy().getMarket(o.marketId) == null);
         if (!list.isEmpty()) return;
         float mult = payMult();
-        if (UAFSS_Util.fleetHasCivilianCargo()) {
+        int freightRuns = 1 + (Connections.get() >= 25 ? 1 : 0) + (Connections.get() >= 60 ? 1 : 0);
+        if (UAFSS_Util.fleetHasCivilianCargo()) for (int run = 0; run < freightRuns; run++) {
             MarketAPI dest = InariStory.pickUafMarket(here, true);
             InariQuestIntel probe = new InariQuestIntel("probe", "");
             InariStory.pickFreight(probe, mult);
@@ -65,7 +67,7 @@ public final class JobBoard {
             o.label = "Freight: " + probe.cargoLabel() + " to " + dest.getName() + " (" + Misc.getDGSCredits(o.reward) + ")";
             add(list, o);
         }
-        if (UAFSS_Util.fleetIsSmall() || !UAFSS_Util.fleetHasCivilianCargo()) {
+        if (UAFSS_Util.fleetIsSmall() || !UAFSS_Util.fleetHasCivilianCargo()) for (int run = 0; run < (Connections.get() >= 45 ? 2 : 1); run++) {
             MarketAPI dest = InariStory.pickFreePort(here);
             if (dest != null) {
                 InariQuestIntel probe = new InariQuestIntel("probe", "");
@@ -105,6 +107,19 @@ public final class JobBoard {
                 add(list, o);
             }
         }
+        if (InariQuestIntel.get("nego") == null) {
+            MarketAPI t = Negotiations.pickTarget(here);
+            if (t != null) {
+                Offer o = new Offer();
+                o.type = "nego";
+                o.marketId = t.getId();
+                boolean trade = Negotiations.isTradeContract(t);
+                o.reward = Negotiations.reward(trade);
+                o.label = (trade ? "Negotiate a trade contract" : "Negotiate a back-channel smuggling contract") + " with "
+                        + t.getFaction().getDisplayNameWithArticle() + " at " + t.getName() + " (" + Misc.getDGSCredits(o.reward) + ", raises her Connections)";
+                add(list, o);
+            }
+        }
     }
 
     private static Offer fromProbe(InariQuestIntel probe) {
@@ -130,21 +145,23 @@ public final class JobBoard {
         list.add(o);
     }
 
+    /** Scales pay and amounts with Inari's Connections. */
     static float payMult() {
-        PersonImportance imp = InariStory.importance();
-        switch (imp) {
-            case VERY_LOW: return 0.6f;
-            case LOW: return 1f;
-            case MEDIUM: return 1.8f;
-            case HIGH: return 3f;
-            default: return 1f;
-        }
+        return Connections.scale();
     }
 
     public static void addOptions(OptionPanelAPI options) {
         List<Offer> list = offers();
+        boolean slotFree = InariStory.openJobs() < Connections.jobSlots();
+        boolean negoFree = InariQuestIntel.get("nego") == null;
         for (int i = 0; i < list.size(); i++) {
-            options.addOption(list.get(i).label, "uafss_job_" + i);
+            Offer o = list.get(i);
+            options.addOption(o.label, "uafss_job_" + i);
+            if ("nego".equals(o.type) ? !negoFree : !slotFree) {
+                options.setEnabled("uafss_job_" + i, false);
+                options.setTooltip("uafss_job_" + i, "nego".equals(o.type) ? "You are already negotiating a contract for her."
+                        : "Inari won't give you more jobs at once than her network can cover (" + Connections.jobSlots() + " at her current Connections).");
+            }
         }
     }
 
@@ -157,14 +174,19 @@ public final class JobBoard {
         Offer o = list.remove(idx);
         MarketAPI dest = Global.getSector().getEconomy().getMarket(o.marketId);
         InariQuestIntel q;
+        String id = InariStory.freeJobId();
         switch (o.type) {
+            case "nego": {
+                boolean trade = Negotiations.isTradeContract(dest);
+                return Negotiations.createNego(dest, trade, o.reward);
+            }
             case "smuggle":
-                q = InariStory.deliver("job", "Inari's Quiet Package", dest, true, 40, o.reward, payMult());
+                q = InariStory.deliver(id, "Inari's Quiet Package", dest, true, 40, o.reward, payMult());
                 applyCargo(q, o, dest);
                 q.description = "One of Inari's gray-market favours. Nobody asks, nobody scans.";
                 break;
             case "smuggle_pickup": {
-                q = InariStory.deliver("job", "Inari's Back Door", dest, true, 50, o.reward, payMult());
+                q = InariStory.deliver(id, "Inari's Back Door", dest, true, 50, o.reward, payMult());
                 applyCargo(q, o, dest);
                 MarketAPI from = Global.getSector().getEconomy().getMarket(o.pickupId);
                 if (from != null) {
@@ -176,7 +198,7 @@ public final class JobBoard {
                 break;
             }
             case "bounty": {
-                q = new InariQuestIntel("job", "Pirates on the Auroran Lanes");
+                q = new InariQuestIntel(id, "Pirates on the Auroran Lanes");
                 q.kind = InariQuestIntel.Kind.DESTROY;
                 q.durationDays = 45;
                 q.rewardCredits = o.reward;
@@ -187,17 +209,21 @@ public final class JobBoard {
                 if (sys != null && !sys.getJumpPoints().isEmpty()) anchor = sys.getJumpPoints().get(0);
                 q.objectiveText = "Destroy the pirate raiders near " + InariStory.where(anchor);
                 CampaignFleetAPI f = InariStory.spawnNear(anchor, Factions.PIRATES, FleetTypes.PATROL_SMALL, "Lane Raiders",
-                        40 * payMult(), 0, "job");
+                        40 * payMult(), 0, id);
                 q.addTarget(f);
                 q.data.put("areaEntity", anchor);
                 break;
             }
             default:
-                q = InariStory.deliver("job", "Inari's Freight", dest, false, 45, o.reward, payMult());
+                q = InariStory.deliver(id, "Inari's Freight", dest, false, 45, o.reward, payMult());
                 applyCargo(q, o, dest);
                 q.description = "Standard bar freight: a surplus lot that has to be somewhere else by yesterday.";
         }
         q.data.put("jobType", o.type);
+        // the further her network reaches, the more her cargo is worth stealing
+        if (q.kind == InariQuestIntel.Kind.DELIVER && new java.util.Random().nextFloat() < Connections.raidChance()) {
+            q.data.put("raidFP", Connections.raidStrength());
+        }
         return q;
     }
 }

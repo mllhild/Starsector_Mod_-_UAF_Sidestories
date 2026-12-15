@@ -15,7 +15,9 @@ import com.fs.starfarer.api.campaign.PersonImportance;
 import com.fs.starfarer.api.util.Misc;
 import uafss.UAFSS_Ids;
 import uafss.UAFSS_Util;
+import uafss.inari.Connections;
 import uafss.inari.InariContactIntel;
+import uafss.inari.Negotiations;
 import uafss.inari.InariStory;
 import uafss.inari.JobBoard;
 import uafss.people.UAFSS_People;
@@ -67,6 +69,29 @@ public class UAFSS extends BaseCommandPlugin {
                     return UAFSS_Util.factionRel(a1) >= f(a2);
                 case "qp":                           // qp min : successful contact jobs since the last chain
                     return InariStory.qp() >= f(a1);
+                case "conn":                         // conn min : Inari's Connections >= min
+                    return Connections.get() >= f(a1);
+                case "relTier":                      // relTier adoring|enamored|welcoming|favorable|neutral|suspicious|inhospitable|hostile|vengeful
+                    return a1.equals(Connections.relTier(UAFSS_Util.rel(inari)));
+                case "anyJobDone":                   // a normal job or a negotiation waits for the report
+                    for (InariQuestIntel q : InariQuestIntel.active()) {
+                        if ((InariStory.isJob(q) || "nego".equals(q.questId)) && InariQuestIntel.DONE.equals(q.status)) return true;
+                    }
+                    return false;
+                case "negoMeetHere":                 // the contract meeting is at this market
+                    return Negotiations.meetHere(here);
+                case "negoMeetBlocked":              // ...but it is a smuggling contract and the transponder is on
+                    return Negotiations.meetBlocked();
+                case "aboard":                       // Inari travels with the player
+                    return Negotiations.aboard();
+                case "envoyAt":                      // envoyAt nia|alexandra|rena : the friend she travels to is here
+                    return Negotiations.envoyAt(a1, here);
+                case "envoyHome":                    // back at New Aurora with her aboard
+                    return Negotiations.envoyHome(here);
+                case "introAvailable":               // the player has a trade contact who has not introduced her yet
+                    return !Connections.introCandidates().isEmpty();
+                case "cycleBefore":                  // cycleBefore n : the current cycle is earlier than n
+                    return Global.getSector().getClock().getCycle() < f(a1);
                 case "imp": {                        // imp LOW [MEDIUM ...]
                     String imp = InariStory.importance().name();
                     for (int i = 1; i < params.size(); i++) if (imp.equals(params.get(i).getString(memoryMap))) return true;
@@ -244,7 +269,7 @@ public class UAFSS extends BaseCommandPlugin {
                 case "reportAll":                    // reports every job whose objective is done
                     for (InariQuestIntel q : InariQuestIntel.active()) {
                         if (!InariQuestIntel.DONE.equals(q.status)) continue;
-                        if (!"job".equals(q.questId) && !"convoy".equals(q.questId) && !q.questId.startsWith("gov_")) continue;
+                        if (!InariStory.isJob(q) && !"nego".equals(q.questId) && !"convoy".equals(q.questId) && !q.questId.startsWith("gov_")) continue;
                         int debt = UAFSS_Util.getInt("uafss_inari_shuttleDebt");
                         if (debt > 0) {
                             int cut = Math.min(debt, q.rewardCredits);
@@ -272,6 +297,49 @@ public class UAFSS extends BaseCommandPlugin {
                     InariStory.startQuest("job", opt.substring("uafss_job_".length()), dialog);
                     return true;
                 }
+                // ============================================================ Connections
+                case "addConn":                      // addConn n : raises Inari's Connections
+                    Connections.add((int) f(a1), null, text);
+                    return true;
+                case "connInfo":                     // what her Connections are and what they do
+                    connInfo(text);
+                    return true;
+                case "negoMeet":
+                    Negotiations.meet(dialog);
+                    return true;
+                case "negoFavor":
+                    Negotiations.agreeFavor(text);
+                    return true;
+                case "negoPay":
+                    Negotiations.paySigningBonus(text);
+                    return true;
+                case "startEnvoy":                   // startEnvoy nia|alexandra|rena
+                    Negotiations.startEnvoy(a1, text);
+                    return true;
+                case "envoyMet":
+                    Negotiations.envoyMet(text);
+                    return true;
+                case "envoyDone":
+                    Negotiations.envoyDone(text);
+                    return true;
+                case "introList":                    // the player's trade contacts as options
+                    dialog.getOptionPanel().clearOptions();
+                    Connections.addIntroOptions(dialog.getOptionPanel());
+                    dialog.getOptionPanel().addOption("Never mind", "uafss_c_menu");
+                    return true;
+                case "introduce": {
+                    String opt = String.valueOf(memoryMap.get("local").get("$option"));
+                    Connections.introduce(opt.substring("uafss_intro_".length()), text);
+                    return true;
+                }
+                case "mansionBuy":
+                    UAFSS_Util.pf().getCargo().getCredits().subtract(Connections.MANSION_PRICE);
+                    if (text != null) AddRemoveCommodity.addCreditsLossText(Connections.MANSION_PRICE, text);
+                    UAFSS_Util.setFlag("uafss_mansion_bought", true);
+                    UAFSS_Util.adjustPersonRel(inari, 20, text);
+                    Connections.add(10, "the LaFayette mansion", text);
+                    return true;
+
                 case "buyBroker":                    // 1B trade route: pay Yue Shan
                     UAFSS_Util.pf().getCargo().getCredits().subtract(60000);
                     if (text != null) AddRemoveCommodity.addCreditsLossText(60000, text);
@@ -490,11 +558,13 @@ public class UAFSS extends BaseCommandPlugin {
                         v.removeCommodity(Commodities.CREW, 500);
                     }
                     UAFSS_Util.setStr("uafss_hf_phase", "2");
+                    Connections.add(10, "Hem Fayette Phase 1", text);
                     return true;
                 }
                 case "hfPhase2Done": {
                     MarketAPI m = HemFayette.makeColony();
                     UAFSS_Util.setStr("uafss_hf_phase", "3");
+                    Connections.add(25, "Hem Fayette restored", text);
                     if (m != null && text != null) UAFSS_Util.info(text, "Hem Fayette is now your colony (size 2, it can grow to size 4).");
                     if (m != null && !UAFSS_Util.flag("uafss_hf_sabotageDone")) {
                         m.addCondition(UAFSS_Ids.COND_BLOCKADE);
@@ -798,6 +868,20 @@ public class UAFSS extends BaseCommandPlugin {
                 && Global.getSector().getPlayerStats().getStoryPoints() >= 2;
     }
 
+    static void connInfo(TextPanelAPI text) {
+        if (text == null) return;
+        int c = Connections.get();
+        text.setFontSmallInsignia();
+        text.addPara("Inari's Connections: %s of 100 (%s).", Misc.getHighlightColor(), "" + c, Connections.tier(c));
+        text.addPara("Jobs at once: %s. Job size: %s. Chance of raiders on a delivery: %s.", Misc.getHighlightColor(),
+                "" + Connections.jobSlots(), "x" + String.format("%.1f", Connections.scale()), (int) (Connections.raidChance() * 100) + "%");
+        String next = c < Connections.CHAIN1 ? Connections.CHAIN1 + " opens Upgrade Chain 1"
+                : c < Connections.CHAIN2 ? Connections.CHAIN2 + " opens Upgrade Chain 2"
+                : c < Connections.CHAIN3 ? Connections.CHAIN3 + " opens Upgrade Chain 3" : null;
+        if (next != null) text.addPara("At " + next + ".", Misc.getGrayColor());
+        text.setFontInsignia();
+    }
+
     /** What is still missing for the Limen Abyssi deed, one line each. */
     static String deedMissing() {
         StringBuilder b = new StringBuilder("Still missing:");
@@ -919,6 +1003,9 @@ public class UAFSS extends BaseCommandPlugin {
         } else if ("crew".equals(ch)) {
             t.addPara("The crew channel crackles with a hundred conversations at once, until the bosun calls for quiet.");
             if ("crew".equals(st)) o.addOption("Ask the bosun about the fox-eared spacer on second shift", "uafss_comms_inariCrew");
+        } else if (Negotiations.aboard()) {
+            t.addPara("The passenger deck answers. Your guest cabin has its do-not-disturb light off.");
+            o.addOption("Visit Inari LaFayette in the guest cabin", "uafss_comms_inari");
         } else {
             t.addPara("The passenger deck answers with polite curiosity. Nobody aboard has asked to speak with you yet.");
         }
