@@ -112,7 +112,10 @@ How the blanket ban on buying and selling organs came about, in order:
 - There is no practical way to check whether an ordinary person committed crimes on some far-off Core World.
 - First contact tends to go well, until the Core Worlders see Neukos and open their mouths.
 - **Neukos at spaceport reception** have been a great filter. Visitors who react badly get stuffed back into the shuttle and sent home.
-- New arrivals go first to the official UAF embassy at **Vermilion**.
+- **Path to citizenship** *(your answer to open point 1)*: a Core Worlder can eventually become a citizen with useful skills, a pass on the checks for anti-AI views, and some time served in the military. Few manage it, because most Core Worlders grew up with the Luddic Church.
+- Until then, Core Worlders are **technically illegal residents, tolerated** because there are so few of them and New Aurora is a whole planet for fewer than a million people.
+- The mod's "massive influx of refugees" only existed to justify New Aurora being size 6 (millions of people). With the size-5 cap, it no longer applies.
+- New arrivals go first to the UAF Embassy at **Vermilion** *(your answer to open point 2)*. On paper Vermilion belongs to the **Independents**, but it sits in the middle of UAF space, far from the Core, and hosts the embassy that deals with Persean captains. Technically independent, in truth totally dependent on the UAF.
 
 ### What visitors see (S12)
 - Neukos rarely leave UAF space on trade fleets. They go out with **combat fleets and special-operations fleets**.
@@ -147,8 +150,3 @@ How the blanket ban on buying and selling organs came about, in order:
 - An Iron Shell accountant's export Neuko, and how the Hegemony officials around her react.
 - A legal case from the Long March: a cryo-sleeper who woke up to find their organs were "requisitioned".
 - Pirates hunting Aurorans with animal ears, tails or futanari bodies, and a rescue mission.
-
-## Small open points
-
-1. **Refugee citizenship.** S11 says Core Worlders aren't UAF citizens. The mod says New Aurora "grew through a massive influx of refugees from the core worlds", and the timeline has refugees on the rocky worlds. Are those early refugees permanent non-citizen residents, or did they get citizenship before the ban?
-2. **Vermilion.** You call it an independent colony. In the mod, Vermilion Station is "managed and built by the UAF" but is "a neutral zone" where every ship on official business must register. Is "independent" meant as "neutral ground run by the UAF"?

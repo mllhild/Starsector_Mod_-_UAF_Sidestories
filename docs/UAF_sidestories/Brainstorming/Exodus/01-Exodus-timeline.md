@@ -97,7 +97,7 @@ flowchart LR
 
 30. **Resource worlds.** A metal-rich volcanic world (**Nur**, in Caeli) and the terran world's moon (**Lunamun**) are colonized for their resources. **[You]** (lines 25, 126)
 31. **Refugees arrive.** Early on, refugees from the Core Worlds come to UAF space. **[You ✓ Claude Q8]**
-    - [Mod] New Aurora "grew through a massive influx of refugees from the core worlds".
+    - The refugees were few. The mod's "massive influx of refugees from the core worlds" only justified New Aurora being size 6, and that is dropped with the size-5 cap. Core Worlders are tolerated non-citizens, who can earn citizenship through useful skills, anti-AI-view checks and military service. **[You]** (thread answer)
 32. **The rocky worlds.** Woken cryo-sleepers and Core World refugees are sent together to the rocky mining worlds. The cryo-sleepers were frozen on their homeworld with a promise of survival and wake up on a rocky hellscape. **[You]** (lines 26-27), **[You ✓ Claude Q8]**
 33. **Rebellion.** The cryo-sleepers bring the grievance, the refugees bring Luddic ideas, and outside human factions supply the guns. **[You]** (line 28), **[You ✓ Claude Q8]**
     - **Entiares** rebels and becomes a pirate world (Kanta's pirates' HQ in UAF space, per [Mod]). **[You ✓ Claude Q6]**
