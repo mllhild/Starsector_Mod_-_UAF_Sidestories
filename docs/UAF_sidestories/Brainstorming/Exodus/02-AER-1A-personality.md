@@ -22,6 +22,7 @@ AER-1A is an Omega shard that twisted itself into a devoted servant of humans, a
 | Much of the UAF is controlled by her in the shadows or indirectly. | [You] |
 | She didn't create the Luddic crisis, which would have come anyway. She steered it, helped it along and used it to get the immigration ban and isolationism. | [You], [You Q12] |
 | She buys or redirects every AI core on UAF markets, sends Automata fleets to hunt AI cores in the south-east, and secretly farms a half-working Remnant Nexus for cores. Spacers who attack it are killed. | [You Q13] |
+| Lunamun mass-produces simple delta-core Neukos (below gamma, legal under Hegemony law). She hid the better Neukos among them until the UAF's defences were built up. | [You N4] |
 | A Neuko's personality can be switched by its captain at the press of a button. | [You Q14], [Mod] the "Neuko Mode" hullmods (Fearless, Reckless, Aggressive, Steady, Cautious) |
 | A Neuko rights movement was quickly eliminated by the Neukos. Its success would be one of their worst nightmares. | [You Q15] |
 | A Neuko is "happy" when it is used more or modified to serve better. She keeps Neukos female-bodied and softens Auroran views on polygamy through media, so Neuko couples don't crash the birthrate. | [You Q16] |
@@ -51,7 +52,10 @@ She saw TT coming and got the timing wrong. Old Aurora is scarred because of it,
 **7. She is ruthless only at the edges.**
 Inside UAF space she is gentle. At the edges she is not: rebels left as pirate "pressure valves", spacers who find the Nexus killed, Luddic infiltration used as a lever. The violence is always aimed at whatever threatens the sanctuary, never at the Aurorans as a whole.
 
-**8. She fears ideas more than fleets.**
+**8. She hides in plain sight.**
+The delta-core Neukos are legal, harmless and everywhere. Burying the real Neukos among them is her style exactly: nothing is technically a lie, and the truth is simply too ordinary-looking to notice.
+
+**9. She fears ideas more than fleets.**
 The UAF can fight pirates and TT. What can destroy her project is Luddic belief, or Neuko-rights ideas, spreading among Aurorans or Neukos. That's why her big political moves were about immigration and culture, not war.
 
 ## Voice and behaviour (suggestions)
