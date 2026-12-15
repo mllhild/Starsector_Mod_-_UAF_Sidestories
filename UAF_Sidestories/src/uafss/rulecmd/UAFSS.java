@@ -307,9 +307,21 @@ public class UAFSS extends BaseCommandPlugin {
                     if (dialog == null || !(dialog.getInteractionTarget() instanceof CampaignFleetAPI)) return false;
                     return UAFSS_Util.pf().getFleetPoints() > ((CampaignFleetAPI) dialog.getInteractionTarget()).getFleetPoints() * 1.2f;
                 case "giveLogs":                     // 2B logs to Inari: unlocks the convoy job
-                    UAFSS_Util.pf().getCargo().removeCommodity(UAFSS_Ids.C_RIVAL_LOGS, 1);
-                    if (text != null) AddRemoveCommodity.addCommodityLossText(UAFSS_Ids.C_RIVAL_LOGS, 1, text);
+                    UAFSS_Util.setFlag("uafss_hasRivalLogs", false);
                     UAFSS_Util.setFlag("uafss_logsGiven", true);
+                    return true;
+                case "atPickup": {                   // a pick-up-and-deliver job collects its goods here
+                    for (InariQuestIntel q : InariQuestIntel.active()) {
+                        if (q.awaitingPickup() && here != null && here.getId().equals(q.pickupMarketId)) return true;
+                    }
+                    return false;
+                }
+                case "pickupBlocked":                // ...but the transponder is on
+                    return UAFSS_Util.pf().isTransponderOn();
+                case "pickup":
+                    for (InariQuestIntel q : InariQuestIntel.active()) {
+                        if (q.awaitingPickup() && here != null && here.getId().equals(q.pickupMarketId)) q.pickUp(text, here);
+                    }
                     return true;
 
                 // ============================================================ bar event 1 and ruin spiral
@@ -426,9 +438,6 @@ public class UAFSS extends BaseCommandPlugin {
                 case "hfLoot":
                     hfLoot(text);
                     return true;
-                case "hfStore":                      // opens a cargo picker; stored goods end up adrift
-                    hfStore(dialog);
-                    return true;
                 case "hfTakeShuttle": {
                     FleetMemberAPI m = UAFSS_Util.makeShuttleMember();
                     if (m != null) {
@@ -445,6 +454,7 @@ public class UAFSS extends BaseCommandPlugin {
                 // ============================================================ Hem Fayette reconstruction (file 12)
                 case "hfCharter":                    // hfCharter buy|inherit|gift
                     UAFSS_Util.setStr("uafss_hf_charter", a1);
+                    UAFSS_Util.setFlag("uafss_hf_charterOwned", true);
                     if ("inherit".equals(a1)) {
                         UAFSS_Util.setFlag("uafss_hf_debt", true);
                         UAFSS_Util.stamp("debtFleet");
@@ -455,13 +465,21 @@ public class UAFSS extends BaseCommandPlugin {
                 case "hfVaults":                     // shows what is stored against the Phase 1 targets
                     hfVaultReport(text);
                     return true;
-                case "hfOpenVaults":                 // storage tab of the half-built station
+                case "hfOpenVaults":                 // storage tab of the half-built station; options refresh on close
                     if (dialog != null && HemFayette.get() != null && HemFayette.get().getMarket() != null) {
+                        final InteractionDialogAPI d = dialog;
+                        final Map<String, MemoryAPI> mm = memoryMap;
                         dialog.getVisualPanel().showCore(com.fs.starfarer.api.campaign.CoreUITabId.CARGO, HemFayette.get(),
                                 com.fs.starfarer.api.campaign.CampaignUIAPI.CoreUITradeMode.OPEN, new com.fs.starfarer.api.campaign.CoreInteractionListener() {
-                                    @Override public void coreUIDismissed() {}
+                                    @Override public void coreUIDismissed() {
+                                        d.getOptionPanel().clearOptions();
+                                        com.fs.starfarer.api.impl.campaign.rulecmd.FireAll.fire(null, d, mm, "UAFSSHFOptions");
+                                    }
                                 });
                     }
+                    return true;
+                case "hfVaultScreen":                // first visit: take what is in the vaults, or leave your own cargo there
+                    hfVaultScreen(dialog);
                     return true;
                 case "hfPhase1Done": {
                     CargoAPI v = HemFayette.vaultCargo();
@@ -477,7 +495,7 @@ public class UAFSS extends BaseCommandPlugin {
                 case "hfPhase2Done": {
                     MarketAPI m = HemFayette.makeColony();
                     UAFSS_Util.setStr("uafss_hf_phase", "3");
-                    if (m != null && text != null) UAFSS_Util.info(text, "Hem Fayette is now your colony (size 4, cannot grow past 4).");
+                    if (m != null && text != null) UAFSS_Util.info(text, "Hem Fayette is now your colony (size 2, it can grow to size 4).");
                     if (m != null && !UAFSS_Util.flag("uafss_hf_sabotageDone")) {
                         m.addCondition(UAFSS_Ids.COND_BLOCKADE);
                     }
@@ -487,14 +505,14 @@ public class UAFSS extends BaseCommandPlugin {
                     UAFSS_Util.setFlag("uafss_hf_sabotageDone", true);
                     MarketAPI m = HemFayette.get() != null ? HemFayette.get().getMarket() : null;
                     if (m != null) m.removeCondition(UAFSS_Ids.COND_BLOCKADE);
-                    UAFSS_Util.pf().getCargo().removeCommodity(UAFSS_Ids.C_RIVAL_LOGS, 1);
+                    UAFSS_Util.setFlag("uafss_hasPaymentOrders", false);
                     InariQuestIntel q = InariQuestIntel.get("lore_sabotage");
                     if (q != null) q.complete(text);
                     return true;
                 }
                 case "hfLedgerDone": {
                     UAFSS_Util.setFlag("uafss_hf_nameCleared", true);
-                    UAFSS_Util.pf().getCargo().removeCommodity(UAFSS_Ids.C_LEDGER, 1);
+                    UAFSS_Util.setFlag("uafss_hasLedger", false);
                     InariQuestIntel q = InariQuestIntel.get("lore_ledger");
                     if (q != null) q.complete(text);
                     UAFSS_Util.adjustPersonRel(inari, 15, text);
@@ -503,8 +521,8 @@ public class UAFSS extends BaseCommandPlugin {
                     return true;
                 }
                 case "auditorFound": {
-                    UAFSS_Util.pf().getCargo().addCommodity(UAFSS_Ids.C_LEDGER, 1);
-                    if (text != null) AddRemoveCommodity.addCommodityGainText(UAFSS_Ids.C_LEDGER, 1, text);
+                    UAFSS_Util.setFlag("uafss_hasLedger", true);
+                    if (text != null) UAFSS_Util.info(text, "You have the original shipyard manifests.");
                     InariQuestIntel q = InariQuestIntel.get("lore_ledger");
                     if (q != null) q.objectiveComplete(text);
                     return true;
@@ -534,7 +552,12 @@ public class UAFSS extends BaseCommandPlugin {
                     return true;
                 case "limenIntel":
                     UAFSS_Util.setFlag("uafss_limen_heard", true);
-                    InariStory.news("Limen Abyssi", "An undeveloped UAF claim south of Aoi. Well-connected contacts might broker a sale.");
+                    InariStory.news("Limen Abyssi", "Off-duty survey pilots say the UAF's claim on Limen Abyssi, south of Aoi, costs patrol upkeep "
+                            + "for no return, and that the Crown might sell it to someone it trusts. Inari LaFayette, Nia Aurora and "
+                            + "Alexandra could tell you more.", LimenAbyssi.get() != null ? LimenAbyssi.get().getCenter() : null);
+                    return true;
+                case "deedMissing":                  // tooltip on the disabled Limen Abyssi deed option
+                    if (dialog != null) dialog.getOptionPanel().setTooltip("uafss_c_deed", deedMissing());
                     return true;
                 case "limenCleanup":
                     LimenAbyssi.addCleanupStablePoints();
@@ -549,6 +572,14 @@ public class UAFSS extends BaseCommandPlugin {
                     return true;
                 case "commsOfficer":                 // the generic hello of the officer picked from the list
                     commsOfficer(dialog, memoryMap);
+                    return true;
+                case "commsAdmin":                   // the generic hello of the administrator picked from the list
+                    commsAdmin(dialog, memoryMap);
+                    return true;
+                case "entCalm":                      // Entiaris has no recent unrest and no rebellion
+                    return InariStory.entiarisCalm();
+                case "entStabilized":
+                    InariStory.entiarisStabilized(text);
                     return true;
 
                 // ============================================================ crossovers
@@ -616,28 +647,16 @@ public class UAFSS extends BaseCommandPlugin {
     static boolean canDeliver(InariQuestIntel q, MarketAPI here) {
         if (q == null || here == null || !InariQuestIntel.ACTIVE.equals(q.status)) return false;
         if (!q.isAtDestination(here)) return false;
-        CargoAPI c = UAFSS_Util.pf().getCargo();
         if (q.kind == InariQuestIntel.Kind.DELIVER) {
             if (q.needsTransponderOff && UAFSS_Util.pf().isTransponderOn()) return false;
-            return c.getCommodityQuantity(q.commodityId) >= q.quantity;
+            return q.playerHasCargo();
         }
-        if (q.kind == InariQuestIntel.Kind.PROCURE) {
-            if (c.getCommodityQuantity(q.commodityId) < q.quantity) return false;
-            return q.commodity2Id == null || c.getCommodityQuantity(q.commodity2Id) >= q.quantity2;
-        }
+        if (q.kind == InariQuestIntel.Kind.PROCURE) return q.playerHasCargo();
         return false;
     }
 
     static void takeQuestCargo(InariQuestIntel q, TextPanelAPI text) {
-        CargoAPI c = UAFSS_Util.pf().getCargo();
-        if (q.commodityId != null && q.quantity > 0) {
-            c.removeCommodity(q.commodityId, q.quantity);
-            if (text != null) AddRemoveCommodity.addCommodityLossText(q.commodityId, q.quantity, text);
-        }
-        if (q.commodity2Id != null && q.quantity2 > 0) {
-            c.removeCommodity(q.commodity2Id, q.quantity2);
-            if (text != null) AddRemoveCommodity.addCommodityLossText(q.commodity2Id, q.quantity2, text);
-        }
+        q.takeCargo(text);
     }
 
     static void bar1Outcome(String how, TextPanelAPI text) {
@@ -726,6 +745,7 @@ public class UAFSS extends BaseCommandPlugin {
         UAFSS_Util.adjustPersonRel(UAFSS_Util.person(UAFSS_Ids.UAF_NIA), -50, text);
         UAFSS_Util.adjustPersonRel(UAFSS_Util.person(UAFSS_Ids.UAF_ALEXANDRA), -50, text);
         UAFSS_Util.setFlag("uafss_nia_betrayalPending", true);
+        UAFSS_Util.setFlag("uafss_nia_cold", true);
         UAFSS_Util.setFlag("uafss_alexandra_cold", true);
         for (InariQuestIntel q : InariQuestIntel.active()) q.endQuiet();
         InariStory.ending(snitch ? "Betraying Snitch" : "Betrayer", "gone",
@@ -778,54 +798,43 @@ public class UAFSS extends BaseCommandPlugin {
                 && Global.getSector().getPlayerStats().getStoryPoints() >= 2;
     }
 
+    /** What is still missing for the Limen Abyssi deed, one line each. */
+    static String deedMissing() {
+        StringBuilder b = new StringBuilder("Still missing:");
+        float inari = UAFSS_Util.rel(UAFSS_Util.inari()), alexa = UAFSS_Util.rel(UAFSS_Util.person(UAFSS_Ids.UAF_ALEXANDRA));
+        if (UAFSS_Util.hasUafCommission()) b.append("\n - resign your UAF commission");
+        if (inari + alexa < 100) b.append("\n - relationship with Inari plus Alexandra at least 100 (now ").append((int) (inari + alexa)).append(")");
+        if (UAFSS_Util.rel(UAFSS_Util.person(UAFSS_Ids.UAF_NIA)) < 50) b.append("\n - relationship with Nia at least 50 (now ").append((int) UAFSS_Util.rel(UAFSS_Util.person(UAFSS_Ids.UAF_NIA))).append(")");
+        if (UAFSS_Util.rel(UAFSS_Util.person(UAFSS_Ids.UAF_QUEEN)) < 50) b.append("\n - relationship with the Permaisuri at least 50 (now ").append((int) UAFSS_Util.rel(UAFSS_Util.person(UAFSS_Ids.UAF_QUEEN))).append(")");
+        if (UAFSS_Util.factionRel(UAFSS_Ids.UAF) < 90) b.append("\n - UAF standing at least 90 (now ").append((int) UAFSS_Util.factionRel(UAFSS_Ids.UAF)).append(")");
+        if (UAFSS_Util.pf().getCargo().getCredits().get() < 2000000) b.append("\n - 2,000,000 credits");
+        if (Global.getSector().getPlayerStats().getStoryPoints() < 2) b.append("\n - 2 story points");
+        return b.toString();
+    }
+
     // ------------------------------------------------------------------ Hem Fayette helpers
 
+    /** What the work crews left in the vaults. It stays in the vaults until the player takes it. */
     static void hfLoot(TextPanelAPI text) {
-        CargoAPI c = UAFSS_Util.pf().getCargo();
+        if (UAFSS_Util.flag("uafss_hf_looted")) return;
+        CargoAPI c = stash();
         c.addCommodity(Commodities.SUPPLIES, 40);
         c.addCommodity(Commodities.METALS, 120);
         c.addCommodity(Commodities.LUXURY_GOODS, 2);
         c.addCommodity(UAFSS_Ids.C_NAMEPLATE, 1);
-        if (text != null) {
-            AddRemoveCommodity.addCommodityGainText(Commodities.SUPPLIES, 40, text);
-            AddRemoveCommodity.addCommodityGainText(Commodities.METALS, 120, text);
-            AddRemoveCommodity.addCommodityGainText(Commodities.LUXURY_GOODS, 2, text);
-            AddRemoveCommodity.addCommodityGainText(UAFSS_Ids.C_NAMEPLATE, 1, text);
-        }
-        if (Global.getSettings().getCommoditySpec(UAFSS_Ids.UAF_GIFT_PRETZELS) != null) {
-            c.addCommodity(UAFSS_Ids.UAF_GIFT_PRETZELS, 5);
-            if (text != null) AddRemoveCommodity.addCommodityGainText(UAFSS_Ids.UAF_GIFT_PRETZELS, 5, text);
-        }
+        if (Global.getSettings().getCommoditySpec(UAFSS_Ids.UAF_GIFT_PRETZELS) != null) c.addCommodity(UAFSS_Ids.UAF_GIFT_PRETZELS, 5);
         UAFSS_Util.setFlag("uafss_hf_looted", true);
     }
 
-    private static final String HF_TEMP = "$uafss_hf_tempStore";
-
-    static void hfStore(final InteractionDialogAPI dialog) {
-        final CargoAPI player = UAFSS_Util.pf().getCargo();
-        dialog.showCargoPickerDialog("Store cargo in the vaults", "Store", "Cancel", true, 0f, player, new CargoPickerListener() {
-            @Override
-            public void pickedCargo(CargoAPI cargo) {
-                if (cargo == null || cargo.isEmpty()) return;
-                cargo.sort();
-                CargoAPI stash = stash();
-                for (CargoStackAPI s : cargo.getStacksCopy()) {
-                    player.removeItems(s.getType(), s.getData(), s.getSize());
-                    stash.addItems(s.getType(), s.getData(), s.getSize());
-                    AddRemoveCommodity.addStackLossText(s, dialog.getTextPanel());
-                }
-                dialog.getTextPanel().addPara("Your crew stacks the goods in an empty climate-controlled bay.");
-            }
-
-            @Override
-            public void cancelledCargoSelection() {}
-
-            @Override
-            public void recreateTextPanel(com.fs.starfarer.api.ui.TooltipMakerAPI panel, CargoAPI cargo, CargoStackAPI pickedUp, boolean pickedUpFromSource, CargoAPI combined) {
-                panel.addPara("The vaults look sound. Nothing here is guarded, insured or monitored.", 0f);
-            }
+    /** Two-way transfer screen with the vaults; whatever is left there is blown into space when the player leaves. */
+    static void hfVaultScreen(final InteractionDialogAPI dialog) {
+        if (dialog == null) return;
+        dialog.getVisualPanel().showLoot("Hem Fayette vaults", stash(), false, false, false, new com.fs.starfarer.api.campaign.CoreInteractionListener() {
+            @Override public void coreUIDismissed() {}
         });
     }
+
+    private static final String HF_TEMP = "$uafss_hf_tempStore";
 
     static CargoAPI stash() {
         Object o = UAFSS_Util.mem().get(HF_TEMP);
@@ -893,7 +902,20 @@ public class UAFSS extends BaseCommandPlugin {
                 o.addOption(p.getNameString() + " (level " + p.getStats().getLevel() + ")", "uafss_off_" + i);
             }
             if ("officer".equals(st) || "partner".equals(st)) o.addOption("Call Inari LaFayette", "uafss_comms_inari");
-            if ("admin".equals(st)) o.addOption("Call your administrator, Inari LaFayette", "uafss_comms_inari");
+        } else if ("admins".equals(ch)) {
+            t.addPara("You open the administrators' channel. Status reports from your colonies scroll past.");
+            List<com.fs.starfarer.api.characters.AdminData> admins = Global.getSector().getCharacterData().getAdmins();
+            for (int i = 0; i < admins.size(); i++) {
+                PersonAPI p = admins.get(i).getPerson();
+                if (p == UAFSS_Util.inari()) continue;
+                MarketAPI m = admins.get(i).getMarket();
+                o.addOption(p.getNameString() + (m != null ? " (" + m.getName() + ")" : " (unassigned)"), "uafss_adm_" + i);
+            }
+            if ("admin".equals(st)) {
+                MarketAPI m = InariStory.adminMarket();
+                o.addOption("Call Inari LaFayette" + (m != null ? " (" + m.getName() + ")" : " (unassigned)"), "uafss_comms_inari");
+            }
+            if (admins.isEmpty()) t.addPara("Nobody answers. You have no administrators yet.");
         } else if ("crew".equals(ch)) {
             t.addPara("The crew channel crackles with a hundred conversations at once, until the bosun calls for quiet.");
             if ("crew".equals(st)) o.addOption("Ask the bosun about the fox-eared spacer on second shift", "uafss_comms_inariCrew");
@@ -901,6 +923,27 @@ public class UAFSS extends BaseCommandPlugin {
             t.addPara("The passenger deck answers with polite curiosity. Nobody aboard has asked to speak with you yet.");
         }
         o.addOption("Close the channel", "uafss_comms_close");
+    }
+
+    static void commsAdmin(InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
+        String opt = String.valueOf(memoryMap.get("local").get("$option"));
+        int idx;
+        try { idx = Integer.parseInt(opt.substring("uafss_adm_".length())); } catch (Exception e) { return; }
+        List<com.fs.starfarer.api.characters.AdminData> admins = Global.getSector().getCharacterData().getAdmins();
+        if (idx < 0 || idx >= admins.size()) return;
+        PersonAPI p = admins.get(idx).getPerson();
+        MarketAPI m = admins.get(idx).getMarket();
+        dialog.getVisualPanel().showPersonInfo(p, true, false);
+        if (m != null) {
+            dialog.getTextPanel().addPara("\"Administrator's office, " + m.getName() + ".\" " + p.getNameString()
+                    + " looks up from a stack of reports. \"Stability is " + (int) m.getStabilityValue() + ", the ledgers balance. Anything you need?\"");
+        } else {
+            dialog.getTextPanel().addPara("\"Captain.\" " + p.getNameString() + " answers from a borrowed desk. \"Still waiting for a colony to run. Whenever you're ready.\"");
+        }
+        dialog.getTextPanel().addPara("You talk through the month's figures. \"Understood. I'll keep things running.\"");
+        dialog.getOptionPanel().clearOptions();
+        dialog.getOptionPanel().addOption("Back to the list", "uafss_comms_back");
+        dialog.getOptionPanel().addOption("Close the channel", "uafss_comms_close");
     }
 
     static void commsOfficer(InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {

@@ -20,7 +20,7 @@ Copy the `UAF_Sidestories` folder into `Starsector/mods/` and enable it after UA
 | 08, 09 Entiaris | Governor missions (relief convoy, bounty, garrison for Steady Hand), capture by pirates and rescue (bribe, raid, reconquest), player conquest (swap sides, three release choices, ransom, the mantle and its consequences). |
 | 10 Recruitment | Administrator (50+, 80+ resignation, "Owner", rescued), officer, partner (Sultry Fox, no salary), crew; officer level 6+ can become an administrator. |
 | 11 Limen Abyssi | New system south of Aoi (brown dwarf, airless rock, gas giant with L4/L5 belts, 0 stable points), bar rumour, the charter through Inari, Nia and the Permaisuri, the cleanup project (+2 stable points). |
-| 12 Hem Fayette | Charter (buy for 2M or inherit as partner with debt collectors), Phase 1 stockpile in the station's vaults, Phase 2 construction, colony capped at size 4, Blueprints in the Dust, Ghosts of the Ledger, Sanctions & Sabotage, the plaque, Inari as its administrator at half pay. |
+| 12 Hem Fayette | Charter (buy for 2M or inherit as partner with debt collectors), Phase 1 stockpile in the station's vaults, Phase 2 construction, colony starts at size 2 and is capped at size 4, Blueprints in the Dust, Ghosts of the Ledger, Sanctions & Sabotage, the plaque, Inari as its administrator at half pay. |
 | New mechanics | Fleet Comms intel entry with Officers, Ship Crew and Passengers channels. Nia and Alexandra react to what happens to Inari. |
 
 ## Layout
@@ -58,6 +58,19 @@ python tools/check_rules.py
 
 ## Changes
 
+**0.2.0** (test feedback 2, issue 9; start a new game)
+- Story news (the Limen Abyssi rumour, recovered evidence, Inari's fate) stays in the intel screen's Story tab until you delete it.
+- Hem Fayette, first visit: what the work crews left stays in the vaults until you take it (two-way transfer screen); anything left is blown out as cargo pods when you leave.
+- Upgrade Chain 1: after you betray Inari, Nia and Alexandra no longer offer their Inari and Limen Abyssi topics. Mission texts and intel name the system where the enemy fleet waits. Defeating the hijackers in "Red Ledger Bargain" recovers Inari's shipment, which she takes at the report.
+- Charter: can't be bought twice; "look at the old plans" only at the station when Inari serves in your fleet, otherwise she shows them in her own dialogue; the stockpile hand-over appears as soon as you close the vaults; Hem Fayette starts at size 2.
+- Upgrade Chain 2: defeated fleets are counted once, so no doubled notifications.
+- Entiaris: every governing mission lowers recent unrest (and strengthens the government against a Nexerelin rebellion). When Entiaris is calm, Inari tells you (and thanks you if you helped); Inari's Governance and the governing missions end.
+- Limen Abyssi: the sale option now always shows after the talk with Inari; while requirements are missing it is greyed out and its tooltip lists them.
+- Missions use ordinary cargo only. Freight is cheap bulk (food, organics, ore, metals, domestic goods or crates of light weapons) in larger amounts; smuggling is contraband (harvested organs, drugs, heavy armaments, gamma cores, Domain-grade parts, Semibreve launchers) and raises black-market suspicion where you receive it. New pick-up-and-deliver smuggling jobs. Mission fleets now circle their position instead of sitting still.
+- Console Commands: `ss_setrelation [name] [value]` (no arguments lists the names).
+- As your administrator Inari stays a contact at the colony she runs. Dismiss her and she goes to Nia at Vermilion: a medium-importance contact who no longer offers missions.
+- Fleet Comms has an Administrators channel.
+
 **0.1.1** (fixes from the first test, issue 7)
 - Finishing a quest crashed (an update message called itself forever), so after the first job Inari never became a contact and was missing from the bar. Fixed; saves from 0.1.0 are repaired on load.
 - Moving Inari between bars could crash the daily tick. Fixed.
@@ -72,6 +85,6 @@ python tools/check_rules.py
 - Names for the new characters (Jac-Kal family, Commodore Reika Vesna, Commander Tamsin Rhee, Yue Shan, Kiri Aomine, Noa Kestrel, Brant Okonkwo, Grisk, Ilse Vantablack, Dace Morrow) are placeholders.
 - Numbers not in the design: Phase 1 stockpile (3,000 metals, 400 heavy machinery, 1,500 supplies, 500 crew), Phase 2 cost 2,000,000, prison bribe 100,000 + 1 SP, prison raid 200 marines (40 lost), thief payoff 25,000, Jac-Kal bribe 300,000, gifts 10 units for +5, cleanup 500,000 + 200 heavy machinery + 300 supplies.
 - The new plaque text ("HEM FAYETTE · AN OPEN PORT · FINISHED BY HOUSE LAFAYETTE AND ITS CAPTAIN") is a placeholder.
-- Hem Fayette starts as a size 4 colony so the UAF's territorial expeditions don't target it.
+- Hem Fayette starts as a size 2 colony and can grow to size 4.
 - The saturation bombardment of the Fox Pelt Mantle ending is simplified: a vengeance fleet that reaches a colony shrinks it by one size (or decivilises a size 3 colony).
 - Not tested in game yet. The Java compiles against 0.98.5a and rules.csv passes the static checks; the first in-game run will need a pass for typos in conditions.

@@ -84,9 +84,7 @@ Each placeholder is a copy of a base game or UAF file in `graphics/uafss/placeho
 | `construction.jpg` | base game `illustrations/orbital_construction` | Work crews hauling the stockpile up Hem Fayette's spine (end of Phase 1). | 480×300 |
 | `limen_abyssi.jpg` | base game `illustrations/survey` | Salvage crews clearing the asteroid belts at Limen Abyssi's gas giant. | 480×300 |
 | `comms_passengers.png` | base game portrait `portrait22` | Portrait for the Fleet Comms "Passengers" channel. | portrait |
-| `icon_consignment.png` | base game cargo icon `goods` | Cargo icon: "Inari's Consignment", sealed crates with her brass signet seal. | cargo icon |
-| `icon_rival_logs.png` | base game cargo icon `survey_data` | Cargo icon: mercenary manifest datacores. | cargo icon |
-| `icon_ledger_manifests.png` | base game cargo icon `blueprintschip` | Cargo icon: the original shipyard manifests. | cargo icon |
+| `comms_admins.png` | your `comms_officers` portrait | Portrait for the Fleet Comms "Administrators" channel (colonial office). | portrait |
 | `icon_fox_pelt_mantle.png` | base game cargo icon `luxurygoods` | Cargo icon: the fox pelt mantle. | cargo icon |
 | `skill_inari_logistics.png` | base game skill icon `industrial_planning` | Skill icon "LaFayette Logistics" (Accessibility +10 %, Production +1). | skill icon |
 | `skill_inari_steady_hand.png` | base game skill icon `colony_management` | Skill icon "Steady Hand" (Stability +1). | skill icon |

@@ -59,7 +59,7 @@ A faded fox-and-star emblem is painted across the main docking bulkhead.""",
 R("uafss_hfIgnore", "DialogOptionSelected", opt("uafss_hf_ignore"), "DismissDialog")
 
 R("uafss_hfDock", "DialogOptionSelected", opt("uafss_hf_dock"),
-  ["UAFSS image hf_interior_1", "UAFSS hfStage 2"],
+  ["UAFSS image hf_interior_1", "UAFSS hfStage 2", "UAFSS hfLoot"],
   """Your boarding party cycles through an airlock whose seals are still factory-fresh, into a cavernous transit concourse that smells faintly of ozone, preservative grease and stale air. Emergency strip-lights flicker on, drawing trickle power from auxiliary solar arrays. They reveal neatly stacked structural panels, unopened crates of wiring harnesses and idle zero-g welding rigs tethered to the rafters.
 
 Everywhere your beams sweep, the same crest appears: stencilled on blast doors, stamped into floor grates, printed on tarps over uninstalled life-support units. A fox-ear silhouette intertwined with a naval star, and faded lettering:
@@ -69,23 +69,25 @@ PROJECT HEM FAYETTE · PRIVATE CAPITAL VENTURE
 Whoever funded this place poured a fortune into top-grade engineering before walking away, or being forced out.""",
   [("uafss_hf_vaults", "Inspect the cargo vaults"), ("uafss_hf_hangar", "Proceed to the hangar"), ("uafss_hf_leave", "Return to your ship")])
 
-HF_VAULT_OPTS = [("uafss_hf_store", "Transfer cargo into the vaults"), ("uafss_hf_hangar", "Head to the hangar"), ("uafss_hf_leave", "Return to your ship")]
+HF_VAULT_OPTS = [("uafss_hf_store", "Take what you want from the vaults, or leave cargo there"), ("uafss_hf_hangar", "Head to the hangar"), ("uafss_hf_leave", "Return to your ship")]
 
 R("uafss_hfVaultsFirst", "DialogOptionSelected", [opt("uafss_hf_vaults"), "!$global.uafss_hf_looted"],
-  ["UAFSS image hf_vaults", "UAFSS hfStage 3", "UAFSS hfLoot"],
+  ["UAFSS image hf_vaults", "UAFSS hfStage 3"],
   """The storage sector was clearly built first, and to extravagant standards. Rows of climate-controlled bays, automated cargo rails and reinforced lockers stretch deep into the hull, all operational and all unguarded.
 
 Most bays are empty, waiting for freight that never arrived. Near the foreman's glass-walled tally booth your crew finds what the work crews left in a hurry: a crate of vacuum-sealed UAF rations, a few pallets of industrial metals, and a battered brass nameplate bearing the fox-and-star crest, torn from its wall mount and tossed onto a manifest desk.
 
-No customs officers, no security drones. A zero-cost warehouse for anyone bold enough to trust an abandoned construction site.""",
+No customs officers, no security drones. A zero-cost warehouse for anyone bold enough to trust an abandoned construction site.
+
+(Whatever you leave in the vaults stays behind when you go.)""",
   HF_VAULT_OPTS)
 
 R("uafss_hfVaultsAgain", "DialogOptionSelected", [opt("uafss_hf_vaults"), "$global.uafss_hf_looted"],
   "UAFSS image hf_vaults",
-  "The climate-controlled bays hum quietly. Your own crates sit where your crew stacked them.",
+  "The climate-controlled bays hum quietly. Whatever is left in them sits where it was stacked.",
   HF_VAULT_OPTS)
 
-R("uafss_hfStore", "DialogOptionSelected", opt("uafss_hf_store"), "UAFSS hfStore", "", HF_VAULT_OPTS)
+R("uafss_hfStore", "DialogOptionSelected", opt("uafss_hf_store"), "UAFSS hfVaultScreen", "", HF_VAULT_OPTS)
 
 R("uafss_hfHangar", "DialogOptionSelected", [opt("uafss_hf_hangar"), "!$global.uafss_hf_shuttleTaken"],
   ["UAFSS image hf_shuttle_hangar", "UAFSS hfStage 4"],
@@ -135,8 +137,8 @@ R("uafss_hfOptPhase2Poor", "UAFSSHFOptions", ["$global.uafss_hf_phase == 2", "!U
   ["SetEnabled uafss_hf_phase2 false", "SetTooltip uafss_hf_phase2 \"You need 2,000,000 credits.\""], "",
   [("uafss_hf_phase2", "Pay the orbital engineers to resume the weld (2,000,000 credits)")])
 R("uafss_hfOptBlueprints", "UAFSSHFOptions",
-  ["$global.uafss_hf_phase == 1", "!$global.uafss_hf_blueprintsSeen", "UAFSS state contact governor admin officer partner"], "", "",
-  [("uafss_hf_blueprints", "Bring Inari aboard to look at the old plans")])
+  ["$global.uafss_hf_phase == 1", "!$global.uafss_hf_blueprintsSeen", "UAFSS state officer partner"], "", "",
+  [("uafss_hf_blueprints", "Bring Inari over from her ship to look at the old plans")])
 
 R("uafss_hfOpenVaults", "DialogOptionSelected", opt("uafss_hf_openVaults"), "UAFSS hfOpenVaults")
 R("uafss_hfProgress", "DialogOptionSelected", opt("uafss_hf_progress"), "UAFSS hfVaults",
@@ -153,6 +155,15 @@ Hem Fayette is finished: a station colony above the capital of the Federation, f
 
 Not everyone is pleased. Within days, inspectors start finding reasons to delay freight bound for the station, and mercenary pickets appear at Aoi's jump-points.""",
   [("uafss_hf_close", "Leave")])
+BLUEPRINT_TEXT_HOME = """Inari pulls a scuffed datacore from her coat and brings up her late father's original holoplans for Hem Fayette over the table.
+
+"Everyone at court calls that place a vanity project," she says. "It never was. Look." The plans show an open port: berths for any captain, no shipyard licence fees, no clique tariffs. "Hem Fayette was meant to break the shipyard cliques' monopoly. That's why they starved it. That's why they starved us."
+
+She closes the projection and stays quiet for a long moment. "Finish it, Captain. Please.\""""
+R("uafss_optPlans", "UAFSSInariOpts", ["$global.uafss_hf_phase == 1", "!$global.uafss_hf_blueprintsSeen", "UAFSS state contact governor admin"], "", "",
+  [("uafss_c_plans", "Ask about Hem Fayette's original plans")])
+R("uafss_cPlans", "DialogOptionSelected", opt("uafss_c_plans"),
+  ["UAFSS image hf_interior_3", "$global.uafss_hf_blueprintsSeen = true", "UAFSS relInari 5", "FireAll UAFSSInariOpts"], BLUEPRINT_TEXT_HOME)
 R("uafss_hfBlueprints", "DialogOptionSelected", opt("uafss_hf_blueprints"),
   ["UAFSS image hf_interior_3", "$global.uafss_hf_blueprintsSeen = true", "UAFSS relInari 5"],
   """Inari walks the concourse slowly, one gloved hand trailing along the bulkhead under the faded crest. In the foreman's booth she pulls a scuffed datacore from her coat and brings up her late father's original holoplans.
@@ -434,6 +445,23 @@ R("uafss_greetStrikeNoFight", "UAFSSInariGreet", ["$global.uafss_strike_result =
   ["unset $global.uafss_strike_result", "FireAll UAFSSInariOpts"],
   """Inari's voice is cold. "I vouched for you in front of the Admiralty, and you never even showed up at Entiaris. We both look like fools now, Captain.\"""")
 
+R("uafss_greetDismissed", "UAFSSInariGreet", ["$global.uafss_inari_dismissedScene score:85", "UAFSS state contact"],
+  ["unset $global.uafss_inari_dismissedScene", "UAFSS image inari_drunk_very_low", "FireAll UAFSSInariOpts"],
+  """Inari is in a corner booth at Vermilion with an empty bottle, her ears flat and her eyes red. She doesn't get up.
+
+"Oh. Captain." She laughs without any humour. "Came to see the administrator you didn't want? Nia let me cry on her shoulder for three days. She says I'm better off." She turns her glass in slow circles. "I'll still take your calls. I'm just done running errands for people who throw me away.\"""")
+
+R("uafss_greetEntStable", "UAFSSInariGreet", ["$global.uafss_ent_stablePending score:88", "UAFSS state governor", "$global.uafss_ent_playerHelped"],
+  ["UAFSS entStabilized", "UAFSS relInari 10", "UAFSS image entiaris_office", "FireAll UAFSSInariOpts"],
+  """For once there is no stack of emergency reports on Inari's desk. She turns her screen around: stability holding, no riots for months, the mines working full shifts.
+
+"Entiaris is quiet, Captain. Properly quiet." She grins. "The Admiralty sent me a two-line note of congratulations. I had it framed. And you..." She raises her glass to you. "Every convoy you ran, every pirate you chased off, it all ended up here. I couldn't have done it without you. Thank you.\"""")
+R("uafss_greetEntStableAlone", "UAFSSInariGreet", ["$global.uafss_ent_stablePending score:88", "UAFSS state governor", "!$global.uafss_ent_playerHelped"],
+  ["UAFSS entStabilized", "UAFSS image entiaris_office", "FireAll UAFSSInariOpts"],
+  """For once there is no stack of emergency reports on Inari's desk. She turns her screen around: stability holding, no riots for months, the mines working full shifts.
+
+"Entiaris is quiet, Captain. Properly quiet. I did it with my own ledger and a lot of very long nights." She sounds proud, and a little tired. "The colony doesn't need emergency measures any more. Now it just needs a governor.\"""")
+
 R("uafss_greetChain2Fail", "UAFSSInariGreet", ["$global.uafss_inari_chain2FailScene score:70", "UAFSS state contact"],
   ["unset $global.uafss_inari_chain2FailScene", "UAFSS image inari_drunk_very_low", "FireAll UAFSSInariOpts"],
   """She is slumped over cheap liquor again. "I actually thought I had them on the ropes, Captain... Now the admirals are laughing over their tea, and I'm back to counting pocket change. Looks like polite military channels are dead to me again.\"""")
@@ -460,7 +488,7 @@ R("uafss_leaveComm", "DialogOptionSelected", [opt("uafss_c_leave"), "$global.uaf
 R("uafss_leaveFleet", "DialogOptionSelected", [opt("uafss_c_leave"), "$global.uafss_ctx == fleet"], ["UAFSS commsOpen"])
 
 # jobs
-R("uafss_optJobs", "UAFSSInariOpts", ["UAFSS state contact governor", "!UAFSS questOpen job"], "", "",
+R("uafss_optJobs", "UAFSSInariOpts", ["!$global.uafss_inari_noMissions", "UAFSS state contact governor", "!UAFSS questOpen job"], "", "",
   [("uafss_c_jobs", "Ask if she has work")])
 R("uafss_cJobs", "DialogOptionSelected", opt("uafss_c_jobs"), "UAFSS jobsOffer",
   """Inari pulls up her ledger. "Here's what I can offer for a fleet like yours. Offers stand for about a month.\"""")
@@ -491,7 +519,7 @@ R("uafss_cStationNo", "DialogOptionSelected", [opt("uafss_c_station"), "!$global
   """"That old thing?" She waves a hand a little too quickly. "A very expensive storage locker nobody uses. Go and look, if you're curious. Just don't expect a tour guide.\"""")
 
 # 1.12: the 2B logs
-R("uafss_optLogs", "UAFSSInariOpts", ["UAFSS cargo uafss_rival_logs 1", "$global.uafss_q_2B == complete", "!$global.uafss_logsGiven",
+R("uafss_optLogs", "UAFSSInariOpts", ["$global.uafss_hasRivalLogs", "$global.uafss_q_2B == complete", "!$global.uafss_logsGiven",
                                       "UAFSS state contact"], "", "", [("uafss_c_logs", "Give her the mercenary manifest logs")])
 R("uafss_cLogs", "DialogOptionSelected", opt("uafss_c_logs"),
   ["UAFSS giveLogs", "UAFSS personVisual uafss_count_jackal"],
@@ -502,7 +530,7 @@ R("uafss_cLogs", "DialogOptionSelected", opt("uafss_c_logs"),
 R("uafss_cConvoy", "DialogOptionSelected", opt("uafss_c_convoy"), ["UAFSS startQuest convoy", "UAFSS image fleet_convoy", "FireAll UAFSSInariOpts"], "")
 
 # ---- 05 chain 1
-R("uafss_optChain1", "UAFSSInariOpts", ["UAFSS state contact", "UAFSS chain 0", "UAFSS qp 5", "UAFSS imp VERY_LOW LOW",
+R("uafss_optChain1", "UAFSSInariOpts", ["!$global.uafss_inari_noMissions", "UAFSS state contact", "UAFSS chain 0", "UAFSS qp 5", "UAFSS imp VERY_LOW LOW",
                                         "!$global.uafss_inari_chain1Done"], "", "",
   [("uafss_c_chain1", "Ask what she'd do with real capital (Upgrade Chain 1: The black-market gamble)")])
 CH1 = """Inari slides a burner slate across the booth. "Since you asked. I'm short on cash and long on people watching me, so the clean channels are closed. The dirty ones aren't." Three jobs, she says: a dark run, a bargain with pirates, and a debt to settle.
@@ -562,7 +590,7 @@ R("uafss_thiefScareFail", "DialogOptionSelected", [opt("uafss_thief_scare"), "!U
   """He laughs at you. "With that? Come and take it.\"""", [("cutCommLink", "Cut the link and attack")])
 
 # ---- 06 chain 2
-R("uafss_optChain2", "UAFSSInariOpts", ["UAFSS state contact", "UAFSS chain 0", "UAFSS qp 5", "UAFSS imp LOW",
+R("uafss_optChain2", "UAFSSInariOpts", ["!$global.uafss_inari_noMissions", "UAFSS state contact", "UAFSS chain 0", "UAFSS qp 5", "UAFSS imp LOW",
                                         "!$global.uafss_inari_chain2Locked", "!$global.uafss_inari_chain2Done"], "", "",
   [("uafss_c_chain2", "Ask about getting back into Auroran politics (Upgrade Chain 2)")])
 R("uafss_cChain2", "DialogOptionSelected", opt("uafss_c_chain2"), "UAFSS image commodore_briefing_2",
@@ -604,7 +632,7 @@ R("uafss_jackalRefuse", "DialogOptionSelected", opt("uafss_jackal_refuse"),
   """"A pity," the Count says, and the channel closes.""")
 
 # ---- 07 chain 3: the Entiaris strike (missing quest 1.1)
-R("uafss_optStrike", "UAFSSInariOpts", ["UAFSS state contact", "UAFSS imp MEDIUM", "!UAFSS entiarisOwner uaf", "!UAFSS questOpen strike",
+R("uafss_optStrike", "UAFSSInariOpts", ["!$global.uafss_inari_noMissions", "UAFSS state contact", "UAFSS imp MEDIUM", "!UAFSS entiarisOwner uaf", "!UAFSS questOpen strike",
                                         "!$global.uafss_strike_cd"], "", "",
   [("uafss_c_strike", "Ask about Entiaris (Upgrade Chain 3)")])
 R("uafss_cStrikeNex", "DialogOptionSelected", [opt("uafss_c_strike"), "UAFSS nex"], "UAFSS image commodore_briefing_1",
@@ -640,7 +668,7 @@ R("uafss_cResignYes", "DialogOptionSelected", opt("uafss_c_resignYes"), ["UAFSS 
   [("uafss_c_leave", "Leave")])
 
 # ---- governing Entiaris (missing quests 1.2, choice 2.11)
-R("uafss_optGov", "UAFSSInariOpts", ["UAFSS state governor"], "", "", [("uafss_c_gov", "Ask what Entiaris needs")])
+R("uafss_optGov", "UAFSSInariOpts", ["UAFSS state governor", "!$global.uafss_ent_stabilized"], "", "", [("uafss_c_gov", "Ask what Entiaris needs")])
 R("uafss_cGov", "DialogOptionSelected", opt("uafss_c_gov"), "FireAll UAFSSGovOpts",
   """She pulls up a supply chart full of red. "Everything. But here is where you can help.\"""")
 R("uafss_govOptBack", "UAFSSGovOpts", "", "", "", [MENU])
@@ -660,9 +688,17 @@ R("uafss_mktDeliver", "PopulateOptions", ["$menuState == main", "UAFSS canDelive
   [("uafss_deliver", "Hand over the cargo for Inari's contract")])
 R("uafss_mktDeliverBlocked", "PopulateOptions", ["$menuState == main", "UAFSS transponderBlock"],
   ["SetEnabled uafss_deliverBlocked false", "SetTooltip uafss_deliverBlocked \"The buyer won't meet you while your transponder is broadcasting.\""], "",
-  [("uafss_deliverBlocked", "Hand over the crates for Inari's contract")])
+  [("uafss_deliverBlocked", "Hand over the cargo for Inari's contract")])
 R("uafss_deliver", "DialogOptionSelected", opt("uafss_deliver"), ["UAFSS deliverAny", "FireAll PopulateOptions"],
   """Dockhands sign for the cargo without asking questions. The contract is done here; the rest is between you and Inari.""")
+
+R("uafss_mktPickup", "PopulateOptions", ["$menuState == main", "UAFSS atPickup", "!UAFSS pickupBlocked"], "", "",
+  [("uafss_pickup", "Collect the goods for Inari's contract")])
+R("uafss_mktPickupBlocked", "PopulateOptions", ["$menuState == main", "UAFSS atPickup", "UAFSS pickupBlocked"],
+  ["SetEnabled uafss_pickupBlocked false", "SetTooltip uafss_pickupBlocked \"The seller won't come near you while your transponder is broadcasting.\""], "",
+  [("uafss_pickupBlocked", "Collect the goods for Inari's contract")])
+R("uafss_pickup", "DialogOptionSelected", opt("uafss_pickup"), ["UAFSS pickup", "FireAll PopulateOptions"],
+  """A nervous dockhand waves your lighters into an unlit bay. The goods come aboard in unmarked containers, and nobody here will remember your ship's name.""")
 
 R("uafss_mktBroker", "PopulateOptions", ["$menuState == main", "UAFSS atQuestDest 1B", "UAFSS questVariant 1B trade"], "", "",
   [("uafss_broker", "Look for Yue Shan, the fence Inari told you about")])
@@ -761,7 +797,7 @@ R("uafss_mantleKanta", "DialogOptionSelected", opt("uafss_mantle_kanta"), ["UAFS
 # =====================================================================================================
 comment("--- 12 Hem Fayette charter, lore quests and plaque (from Inari's menu)")
 
-R("uafss_optCharterBuy", "UAFSSInariOpts", ["$global.uaf_hemFayette_explored", "!$global.uafss_hf_charter", "UAFSS rel 60",
+R("uafss_optCharterBuy", "UAFSSInariOpts", ["$global.uaf_hemFayette_explored", "!$global.uafss_hf_charterOwned", "UAFSS rel 60",
                                             "UAFSS state contact governor admin officer"], "", "",
   [("uafss_c_charter", "Ask about Hem Fayette's construction charter")])
 R("uafss_cCharter", "DialogOptionSelected", opt("uafss_c_charter"), "UAFSS image hf_unfinished",
@@ -772,7 +808,7 @@ R("uafss_cCharterBuy", "DialogOptionSelected", [opt("uafss_c_charterBuy"), "UAFS
   """She signs the charter over with shaking hands, then signs it a second time because the first signature smudged. "Fill the vaults, Captain. Metals, machinery, supplies and crews, in the station's own storage. That's how they starved us: no materials. Let's see them try it now.\"""")
 R("uafss_cCharterPoor", "DialogOptionSelected", [opt("uafss_c_charterBuy"), "!UAFSS credits 2000000"], "FireAll UAFSSInariOpts",
   """You don't have two million credits on hand.""")
-R("uafss_optCharterInherit", "UAFSSInariOpts", ["$global.uaf_hemFayette_explored", "!$global.uafss_hf_charter", "UAFSS state partner"], "", "",
+R("uafss_optCharterInherit", "UAFSSInariOpts", ["$global.uaf_hemFayette_explored", "!$global.uafss_hf_charterOwned", "UAFSS state partner"], "", "",
   [("uafss_c_inherit", "Talk about Hem Fayette's charter")])
 R("uafss_cInherit", "DialogOptionSelected", opt("uafss_c_inherit"), ["UAFSS hfCharter inherit", "UAFSS image hf_unfinished", "FireAll UAFSSInariOpts"],
   """"It's yours. Everything I have is." She signs the charter over without hesitation. "Including the debt, I'm afraid. My family's creditors will come after you now. They hire mercenaries.\"""")
@@ -787,7 +823,7 @@ R("uafss_cLedger", "DialogOptionSelected", opt("uafss_c_ledger"), ["UAFSS hfLedg
   """She reads the manifests twice. The audit that stripped her family was falsified by a rival bureaucrat who embezzled half the shipyard funds.
 
 "It's all here." Her voice is very quiet. "Every lie." Within a week, House LaFayette's disgrace is formally cleared, and Inari restores the crest on Hem Fayette's main concourse.""")
-R("uafss_optLoreSabotage", "UAFSSInariOpts", ["UAFSS quest lore_sabotage done", "UAFSS cargo uafss_rival_logs 1"], "", "",
+R("uafss_optLoreSabotage", "UAFSSInariOpts", ["UAFSS quest lore_sabotage done", "$global.uafss_hasPaymentOrders"], "", "",
   [("uafss_c_sabotage", "Give her the courier's payment orders")])
 R("uafss_cSabotage", "DialogOptionSelected", opt("uafss_c_sabotage"), ["UAFSS hfSabotageDone", "UAFSS personVisual uafss_countess_jackal"],
   """Inari opens a private channel to Countess Seraphine Jac-Kal and reads her the payment orders, signature by signature.
@@ -862,12 +898,16 @@ R("uafss_cLimen", "DialogOptionSelected", opt("uafss_c_limen"), ["$global.uafss_
   """Her ears perk up. "The forgotten dwarf south of Aoi. On paper a border claim, in reality an accounting headache costing patrol upkeep for zero return. Give me a buyer with deep pockets and I could draft a private sovereignty charter even the stingiest bureaucrats would take seriously. With Alexa on border security and Nia vouching at court, the Queen might actually sell."
 
 (Requirements: no UAF commission; your relationships with Inari and Alexandra add up to 100+; Nia 50+; the Permaisuri 50+; UAF standing 90+; 2,000,000 credits and 2 story points.)""")
-R("uafss_optDeed", "UAFSSInariOpts", ["$global.uafss_limen_inariTalked", "!$global.uafss_limen_step", "UAFSS charterReqs",
-                                      "UAFSS state contact governor admin officer partner"], "", "",
+R("uafss_optDeed", "UAFSSInariOpts", ["$global.uafss_limen_inariTalked", "!$global.uafss_limen_owned", "!$global.uafss_limen_deedDone",
+                                      "UAFSS state contact governor admin officer partner", "UAFSS charterReqs"], "", "",
   [("uafss_c_deed", "\"I want to buy sovereignty over Limen Abyssi.\"")])
-R("uafss_cDeed", "DialogOptionSelected", opt("uafss_c_deed"), ["UAFSS charterStep deed", "FireAll UAFSSInariOpts"],
+R("uafss_optDeedNotYet", "UAFSSInariOpts", ["$global.uafss_limen_inariTalked", "!$global.uafss_limen_owned", "!$global.uafss_limen_deedDone",
+                                            "UAFSS state contact governor admin officer partner", "!UAFSS charterReqs"],
+  ["SetEnabled uafss_c_deed false", "UAFSS deedMissing"], "",
+  [("uafss_c_deed", "\"I want to buy sovereignty over Limen Abyssi.\"")])
+R("uafss_cDeed", "DialogOptionSelected", opt("uafss_c_deed"), ["UAFSS charterStep deed", "$global.uafss_limen_deedDone = true", "FireAll UAFSSInariOpts"],
   """Inari drafts the Outer Veil Commercial Sovereignty Deed overnight, and Alexandra attaches a naval border-security endorsement: a friendly buffer colony relieves patrol strain. "Take it to Nia at Vermilion," Inari says. "She'll know how to present it at court.\"""")
-R("uafss_niaCourt", "PopulateOptions", ["$id == uaf_niaauroria", "$global.uafss_limen_step == deed"], "", "",
+R("uafss_niaCourt", "PopulateOptions", ["$id == uaf_niaauroria", "$global.uafss_limen_step == deed", "!$global.uafss_nia_cold"], "", "",
   [("uafss_nia_court", "Present the co-signed Limen Abyssi charter")])
 R("uafss_niaCourtSel", "DialogOptionSelected", opt("uafss_nia_court"), ["UAFSS charterStep court", "UAFSS image vermilion_court", "FireAll PopulateOptions"],
   """Nia reads the deed and the endorsement twice. "A pragmatic frontier buffer treaty, not a loss of territory. Yes. I can sell that." She stamps it. "Her Majesty will receive you on New Aurora.\"""")
@@ -895,6 +935,8 @@ comment("--- 1.12 / 1.13 / 2.5 / 2.8 / 2.9 / 2.10: Nia and Alexandra")
 
 
 def nia(rid, cond, label, text, script=()):
+    if rid != "betrayal":
+        cond = cond + ["!$global.uafss_nia_cold"]
     R("uafss_nia_" + rid, "PopulateOptions", ["$id == uaf_niaauroria"] + cond, "", "", [("uafss_nia_" + rid, label)])
     R("uafss_niaSel_" + rid, "DialogOptionSelected", opt("uafss_nia_" + rid),
       list(script) + ["$global.uafss_nia_seen_%s = true" % rid, "FireAll PopulateOptions"], text)
@@ -921,11 +963,15 @@ nia("crew", ["UAFSS state crew", "!$global.uafss_nia_seen_crew"], "Mention your 
 nia("betrayal", ["$global.uafss_nia_betrayalPending"], "Nia has something to say to you",
     """You get an earful. Inari ended up in serious trouble because of you, and Nia had to call in favours to get her out of it. "I can't trust you, Captain. Not after this. Don't contact this office again.\"""",
     ["unset $global.uafss_nia_betrayalPending", "UAFSS removeVanillaContact uaf_niaauroria"])
+nia("dismissed", ["$global.uafss_nia_dismissed", "!$global.uafss_nia_seen_dismissed"], "Ask Nia about Inari",
+    """Nia gives you a long, flat look. "She turned up on my doorstep with two cases and a bottle, Captain. Said you didn't want her anymore." She folds her hands. "She's staying with me for a while. She'll talk to you. She won't work for you. I think that's fair.\"""")
 nia("limen", ["$global.uafss_limen_heard", "!$global.uafss_nia_seen_limen"], "\"I heard the UAF is stretched thin holding claims south of Aoi.\"",
     """"You've been listening to survey pilots, haven't you? Limen Abyssi is Crown territory on paper, mostly a buffer. We don't have the capital to develop a barren rock and a debris-choked gas giant. Her Majesty hates giving up territory unless someone trustworthy holds the deed, and someone in Logistics like Inari or Alexa knows how to draft a land transfer.\"""")
 
 
 def alexa(rid, cond, label, text, script=()):
+    if rid != "cold":
+        cond = cond + ["!$global.uafss_alexandra_cold"]
     R("uafss_alexa_" + rid, "PopulateOptions", ["$id == uaf_alexandra"] + cond, "", "", [("uafss_alexa_" + rid, label)])
     R("uafss_alexaSel_" + rid, "DialogOptionSelected", opt("uafss_alexa_" + rid),
       list(script) + ["$global.uafss_alexa_seen_%s = true" % rid, "FireAll PopulateOptions"], text)
@@ -940,12 +986,13 @@ alexa("cold", ["$global.uafss_alexandra_cold", "!$global.uafss_alexa_seen_cold"]
       ["UAFSS removeVanillaContact uaf_alexandra"])
 
 # =====================================================================================================
-comment("--- Fleet Comms (officers, crew, passengers) and Inari aboard")
+comment("--- Fleet Comms (officers, administrators, crew, passengers) and Inari aboard")
 
 R("uafss_commsOpen", "UAFSSFleetCommsOpen", "", "UAFSS commsOpen")
 R("uafss_commsClose", "DialogOptionSelected", opt("uafss_comms_close"), "DismissDialog")
 R("uafss_commsBack", "DialogOptionSelected", opt("uafss_comms_back"), "UAFSS commsOpen")
 R("uafss_commsOfficer", "DialogOptionSelected", "UAFSS optionStarts uafss_off_", "UAFSS commsOfficer")
+R("uafss_commsAdmin", "DialogOptionSelected", "UAFSS optionStarts uafss_adm_", "UAFSS commsAdmin")
 R("uafss_commsInari", "DialogOptionSelected", opt("uafss_comms_inari"), ["$global.uafss_ctx = fleet", "UAFSS inariVisual false", "FireBest UAFSSInariGreet"])
 R("uafss_commsInariCrew", "DialogOptionSelected", opt("uafss_comms_inariCrew"), "UAFSS image inari_sleepy",
   """"The fox? Hard worker," the bosun says. "Keeps to herself. Doesn't drink anymore, which is more than I can say for the rest of second shift. Sometimes she stands at the observation port when we pass Aurora space. Never says anything.\"""",

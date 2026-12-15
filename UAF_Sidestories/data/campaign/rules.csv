@@ -10,7 +10,8 @@ A faded fox-and-star emblem is painted across the main docking bulkhead.","10:ua
 20:uafss_hf_ignore:Leave the station alone",
 uafss_hfIgnore,DialogOptionSelected,$option == uafss_hf_ignore,DismissDialog,,,
 uafss_hfDock,DialogOptionSelected,$option == uafss_hf_dock,"UAFSS image hf_interior_1
-UAFSS hfStage 2","Your boarding party cycles through an airlock whose seals are still factory-fresh, into a cavernous transit concourse that smells faintly of ozone, preservative grease and stale air. Emergency strip-lights flicker on, drawing trickle power from auxiliary solar arrays. They reveal neatly stacked structural panels, unopened crates of wiring harnesses and idle zero-g welding rigs tethered to the rafters.
+UAFSS hfStage 2
+UAFSS hfLoot","Your boarding party cycles through an airlock whose seals are still factory-fresh, into a cavernous transit concourse that smells faintly of ozone, preservative grease and stale air. Emergency strip-lights flicker on, drawing trickle power from auxiliary solar arrays. They reveal neatly stacked structural panels, unopened crates of wiring harnesses and idle zero-g welding rigs tethered to the rafters.
 
 Everywhere your beams sweep, the same crest appears: stencilled on blast doors, stamped into floor grates, printed on tarps over uninstalled life-support units. A fox-ear silhouette intertwined with a naval star, and faded lettering:
 
@@ -21,19 +22,20 @@ Whoever funded this place poured a fortune into top-grade engineering before wal
 30:uafss_hf_leave:Return to your ship",
 uafss_hfVaultsFirst,DialogOptionSelected,"$option == uafss_hf_vaults
 !$global.uafss_hf_looted","UAFSS image hf_vaults
-UAFSS hfStage 3
-UAFSS hfLoot","The storage sector was clearly built first, and to extravagant standards. Rows of climate-controlled bays, automated cargo rails and reinforced lockers stretch deep into the hull, all operational and all unguarded.
+UAFSS hfStage 3","The storage sector was clearly built first, and to extravagant standards. Rows of climate-controlled bays, automated cargo rails and reinforced lockers stretch deep into the hull, all operational and all unguarded.
 
 Most bays are empty, waiting for freight that never arrived. Near the foreman's glass-walled tally booth your crew finds what the work crews left in a hurry: a crate of vacuum-sealed UAF rations, a few pallets of industrial metals, and a battered brass nameplate bearing the fox-and-star crest, torn from its wall mount and tossed onto a manifest desk.
 
-No customs officers, no security drones. A zero-cost warehouse for anyone bold enough to trust an abandoned construction site.","10:uafss_hf_store:Transfer cargo into the vaults
+No customs officers, no security drones. A zero-cost warehouse for anyone bold enough to trust an abandoned construction site.
+
+(Whatever you leave in the vaults stays behind when you go.)","10:uafss_hf_store:Take what you want from the vaults, or leave cargo there
 20:uafss_hf_hangar:Head to the hangar
 30:uafss_hf_leave:Return to your ship",
 uafss_hfVaultsAgain,DialogOptionSelected,"$option == uafss_hf_vaults
-$global.uafss_hf_looted",UAFSS image hf_vaults,The climate-controlled bays hum quietly. Your own crates sit where your crew stacked them.,"10:uafss_hf_store:Transfer cargo into the vaults
+$global.uafss_hf_looted",UAFSS image hf_vaults,The climate-controlled bays hum quietly. Whatever is left in them sits where it was stacked.,"10:uafss_hf_store:Take what you want from the vaults, or leave cargo there
 20:uafss_hf_hangar:Head to the hangar
 30:uafss_hf_leave:Return to your ship",
-uafss_hfStore,DialogOptionSelected,$option == uafss_hf_store,UAFSS hfStore,,"10:uafss_hf_store:Transfer cargo into the vaults
+uafss_hfStore,DialogOptionSelected,$option == uafss_hf_store,UAFSS hfVaultScreen,,"10:uafss_hf_store:Take what you want from the vaults, or leave cargo there
 20:uafss_hf_hangar:Head to the hangar
 30:uafss_hf_leave:Return to your ship",
 uafss_hfHangar,DialogOptionSelected,"$option == uafss_hf_hangar
@@ -76,7 +78,7 @@ uafss_hfOptPhase2Poor,UAFSSHFOptions,"$global.uafss_hf_phase == 2
 SetTooltip uafss_hf_phase2 ""You need 2,000,000 credits.""",,"10:uafss_hf_phase2:Pay the orbital engineers to resume the weld (2,000,000 credits)",
 uafss_hfOptBlueprints,UAFSSHFOptions,"$global.uafss_hf_phase == 1
 !$global.uafss_hf_blueprintsSeen
-UAFSS state contact governor admin officer partner",,,10:uafss_hf_blueprints:Bring Inari aboard to look at the old plans,
+UAFSS state officer partner",,,10:uafss_hf_blueprints:Bring Inari over from her ship to look at the old plans,
 uafss_hfOpenVaults,DialogOptionSelected,$option == uafss_hf_openVaults,UAFSS hfOpenVaults,,,
 uafss_hfProgress,DialogOptionSelected,$option == uafss_hf_progress,UAFSS hfVaults,The foreman's tally booth shows what the work crews need before they will restart the gantries:,,
 uafss_hfPhase1,DialogOptionSelected,$option == uafss_hf_phase1,"UAFSS hfPhase1Done
@@ -92,6 +94,17 @@ UAFSS image hf_completed","Independent orbital engineers restart the gantries. W
 Hem Fayette is finished: a station colony above the capital of the Federation, flying your colours.
 
 Not everyone is pleased. Within days, inspectors start finding reasons to delay freight bound for the station, and mercenary pickets appear at Aoi's jump-points.",100:uafss_hf_close:Leave,
+uafss_optPlans,UAFSSInariOpts,"$global.uafss_hf_phase == 1
+!$global.uafss_hf_blueprintsSeen
+UAFSS state contact governor admin",,,10:uafss_c_plans:Ask about Hem Fayette's original plans,
+uafss_cPlans,DialogOptionSelected,$option == uafss_c_plans,"UAFSS image hf_interior_3
+$global.uafss_hf_blueprintsSeen = true
+UAFSS relInari 5
+FireAll UAFSSInariOpts","Inari pulls a scuffed datacore from her coat and brings up her late father's original holoplans for Hem Fayette over the table.
+
+""Everyone at court calls that place a vanity project,"" she says. ""It never was. Look."" The plans show an open port: berths for any captain, no shipyard licence fees, no clique tariffs. ""Hem Fayette was meant to break the shipyard cliques' monopoly. That's why they starved it. That's why they starved us.""
+
+She closes the projection and stays quiet for a long moment. ""Finish it, Captain. Please.""",,
 uafss_hfBlueprints,DialogOptionSelected,$option == uafss_hf_blueprints,"UAFSS image hf_interior_3
 $global.uafss_hf_blueprintsSeen = true
 UAFSS relInari 5","Inari walks the concourse slowly, one gloved hand trailing along the bulkhead under the faded crest. In the foreman's booth she pulls a scuffed datacore from her coat and brings up her late father's original holoplans.
@@ -373,6 +386,27 @@ uafss_greetStrikeLost,UAFSSInariGreet,$global.uafss_strike_result == lost score:
 FireAll UAFSSInariOpts","""They're blaming my logistics projections,"" Inari says before you can speak. ""Of course they are."" She pours two glasses. ""You fought for it, Captain. That's more than any admiral did. I stand by you.""",,
 uafss_greetStrikeNoFight,UAFSSInariGreet,$global.uafss_strike_result == nofight score:80,"unset $global.uafss_strike_result
 FireAll UAFSSInariOpts","Inari's voice is cold. ""I vouched for you in front of the Admiralty, and you never even showed up at Entiaris. We both look like fools now, Captain.""",,
+uafss_greetDismissed,UAFSSInariGreet,"$global.uafss_inari_dismissedScene score:85
+UAFSS state contact","unset $global.uafss_inari_dismissedScene
+UAFSS image inari_drunk_very_low
+FireAll UAFSSInariOpts","Inari is in a corner booth at Vermilion with an empty bottle, her ears flat and her eyes red. She doesn't get up.
+
+""Oh. Captain."" She laughs without any humour. ""Came to see the administrator you didn't want? Nia let me cry on her shoulder for three days. She says I'm better off."" She turns her glass in slow circles. ""I'll still take your calls. I'm just done running errands for people who throw me away.""",,
+uafss_greetEntStable,UAFSSInariGreet,"$global.uafss_ent_stablePending score:88
+UAFSS state governor
+$global.uafss_ent_playerHelped","UAFSS entStabilized
+UAFSS relInari 10
+UAFSS image entiaris_office
+FireAll UAFSSInariOpts","For once there is no stack of emergency reports on Inari's desk. She turns her screen around: stability holding, no riots for months, the mines working full shifts.
+
+""Entiaris is quiet, Captain. Properly quiet."" She grins. ""The Admiralty sent me a two-line note of congratulations. I had it framed. And you..."" She raises her glass to you. ""Every convoy you ran, every pirate you chased off, it all ended up here. I couldn't have done it without you. Thank you.""",,
+uafss_greetEntStableAlone,UAFSSInariGreet,"$global.uafss_ent_stablePending score:88
+UAFSS state governor
+!$global.uafss_ent_playerHelped","UAFSS entStabilized
+UAFSS image entiaris_office
+FireAll UAFSSInariOpts","For once there is no stack of emergency reports on Inari's desk. She turns her screen around: stability holding, no riots for months, the mines working full shifts.
+
+""Entiaris is quiet, Captain. Properly quiet. I did it with my own ledger and a lot of very long nights."" She sounds proud, and a little tired. ""The colony doesn't need emergency measures any more. Now it just needs a governor.""",,
 uafss_greetChain2Fail,UAFSSInariGreet,"$global.uafss_inari_chain2FailScene score:70
 UAFSS state contact","unset $global.uafss_inari_chain2FailScene
 UAFSS image inari_drunk_very_low
@@ -397,7 +431,8 @@ $global.uafss_ctx == comm","ShowDefaultVisual
 EndConversation",,,
 uafss_leaveFleet,DialogOptionSelected,"$option == uafss_c_leave
 $global.uafss_ctx == fleet",UAFSS commsOpen,,,
-uafss_optJobs,UAFSSInariOpts,"UAFSS state contact governor
+uafss_optJobs,UAFSSInariOpts,"!$global.uafss_inari_noMissions
+UAFSS state contact governor
 !UAFSS questOpen job",,,10:uafss_c_jobs:Ask if she has work,
 uafss_cJobs,DialogOptionSelected,$option == uafss_c_jobs,UAFSS jobsOffer,"Inari pulls up her ledger. ""Here's what I can offer for a fleet like yours. Offers stand for about a month.""",,
 uafss_cJobAccept,DialogOptionSelected,UAFSS optionStarts uafss_job_,"UAFSS acceptJob
@@ -426,7 +461,7 @@ FireAll UAFSSInariOpts","""Ah. You've been inside."" She swirls her glass. ""The
 uafss_cStationNo,DialogOptionSelected,"$option == uafss_c_station
 !$global.uaf_hemFayette_explored","$global.uafss_inari_talkedStation = true
 FireAll UAFSSInariOpts","""That old thing?"" She waves a hand a little too quickly. ""A very expensive storage locker nobody uses. Go and look, if you're curious. Just don't expect a tour guide.""",,
-uafss_optLogs,UAFSSInariOpts,"UAFSS cargo uafss_rival_logs 1
+uafss_optLogs,UAFSSInariOpts,"$global.uafss_hasRivalLogs
 $global.uafss_q_2B == complete
 !$global.uafss_logsGiven
 UAFSS state contact",,,10:uafss_c_logs:Give her the mercenary manifest logs,
@@ -438,7 +473,8 @@ UAFSS personVisual uafss_count_jackal","Inari reads the logs in silence. Then sh
 uafss_cConvoy,DialogOptionSelected,$option == uafss_c_convoy,"UAFSS startQuest convoy
 UAFSS image fleet_convoy
 FireAll UAFSSInariOpts",,,
-uafss_optChain1,UAFSSInariOpts,"UAFSS state contact
+uafss_optChain1,UAFSSInariOpts,"!$global.uafss_inari_noMissions
+UAFSS state contact
 UAFSS chain 0
 UAFSS qp 5
 UAFSS imp VERY_LOW LOW
@@ -497,7 +533,8 @@ uafss_thiefScare,DialogOptionSelected,"$option == uafss_thief_scare
 UAFSS fleetStrength stronger",UAFSS thief scare,"He looks at your fleet, then at his own, and makes the sensible choice. The cargo comes across; his ships break away toward the nearest pirate port.",100:cutCommLink:Cut the comm link,
 uafss_thiefScareFail,DialogOptionSelected,"$option == uafss_thief_scare
 !UAFSS fleetStrength stronger",,"He laughs at you. ""With that? Come and take it.""",100:cutCommLink:Cut the link and attack,
-uafss_optChain2,UAFSSInariOpts,"UAFSS state contact
+uafss_optChain2,UAFSSInariOpts,"!$global.uafss_inari_noMissions
+UAFSS state contact
 UAFSS chain 0
 UAFSS qp 5
 UAFSS imp LOW
@@ -543,7 +580,8 @@ FireAll PopulateOptions","The credits arrive before the cargo hits the void. By 
 uafss_jackalRefuse,DialogOptionSelected,$option == uafss_jackal_refuse,"$global.uafss_jackal_refused = true
 ShowDefaultVisual
 FireAll PopulateOptions","""A pity,"" the Count says, and the channel closes.",,
-uafss_optStrike,UAFSSInariOpts,"UAFSS state contact
+uafss_optStrike,UAFSSInariOpts,"!$global.uafss_inari_noMissions
+UAFSS state contact
 UAFSS imp MEDIUM
 !UAFSS entiarisOwner uaf
 !UAFSS questOpen strike
@@ -574,7 +612,8 @@ UAFSS freeColony",,,10:uafss_c_resign:Ask whether Entiaris could spare its gover
 uafss_cResign,DialogOptionSelected,$option == uafss_c_resign,,"""Entiaris runs well enough for a deputy now."" She looks out of the bunker's narrow window. ""I'd resign tomorrow, if you have a colony that needs me.""","10:uafss_c_resignYes:""I do.""
 20:uafss_c_menu:Talk about something else",
 uafss_cResignYes,DialogOptionSelected,$option == uafss_c_resignYes,UAFSS recruit adminSteady,She signs her resignation with the brass signet and hands the bunker keys to her deputy. Inari LaFayette is now one of your colony administrators.,100:uafss_c_leave:Leave,
-uafss_optGov,UAFSSInariOpts,UAFSS state governor,,,10:uafss_c_gov:Ask what Entiaris needs,
+uafss_optGov,UAFSSInariOpts,"UAFSS state governor
+!$global.uafss_ent_stabilized",,,10:uafss_c_gov:Ask what Entiaris needs,
 uafss_cGov,DialogOptionSelected,$option == uafss_c_gov,FireAll UAFSSGovOpts,"She pulls up a supply chart full of red. ""Everything. But here is where you can help.""",,
 uafss_govOptBack,UAFSSGovOpts,,,,10:uafss_c_menu:Talk about something else,
 uafss_govOptTrade,UAFSSGovOpts,!UAFSS questOpen gov_trade,,,10:uafss_gov_trade:Run a relief convoy of what the colony lacks,
@@ -593,9 +632,18 @@ uafss_mktDeliver,PopulateOptions,"$menuState == main
 UAFSS canDeliverAny",,,10:uafss_deliver:Hand over the cargo for Inari's contract,
 uafss_mktDeliverBlocked,PopulateOptions,"$menuState == main
 UAFSS transponderBlock","SetEnabled uafss_deliverBlocked false
-SetTooltip uafss_deliverBlocked ""The buyer won't meet you while your transponder is broadcasting.""",,10:uafss_deliverBlocked:Hand over the crates for Inari's contract,
+SetTooltip uafss_deliverBlocked ""The buyer won't meet you while your transponder is broadcasting.""",,10:uafss_deliverBlocked:Hand over the cargo for Inari's contract,
 uafss_deliver,DialogOptionSelected,$option == uafss_deliver,"UAFSS deliverAny
 FireAll PopulateOptions",Dockhands sign for the cargo without asking questions. The contract is done here; the rest is between you and Inari.,,
+uafss_mktPickup,PopulateOptions,"$menuState == main
+UAFSS atPickup
+!UAFSS pickupBlocked",,,10:uafss_pickup:Collect the goods for Inari's contract,
+uafss_mktPickupBlocked,PopulateOptions,"$menuState == main
+UAFSS atPickup
+UAFSS pickupBlocked","SetEnabled uafss_pickupBlocked false
+SetTooltip uafss_pickupBlocked ""The seller won't come near you while your transponder is broadcasting.""",,10:uafss_pickupBlocked:Collect the goods for Inari's contract,
+uafss_pickup,DialogOptionSelected,$option == uafss_pickup,"UAFSS pickup
+FireAll PopulateOptions","A nervous dockhand waves your lighters into an unlit bay. The goods come aboard in unmarked containers, and nobody here will remember your ship's name.",,
 uafss_mktBroker,PopulateOptions,"$menuState == main
 UAFSS atQuestDest 1B
 UAFSS questVariant 1B trade",,,"10:uafss_broker:Look for Yue Shan, the fence Inari told you about",
@@ -717,7 +765,7 @@ uafss_mantleKanta,DialogOptionSelected,$option == uafss_mantle_kanta,"UAFSS mant
 ShowDefaultVisual","Kanta accepts the tribute with a pirate queen's smile, and her raiders will leave your colonies alone. The Federation will never forgive you; its fleets are already moving against your worlds.",10:uafss_cap_later:Continue,
 "#--- 12 Hem Fayette charter, lore quests and plaque (from Inari's menu)",,,,,,
 uafss_optCharterBuy,UAFSSInariOpts,"$global.uaf_hemFayette_explored
-!$global.uafss_hf_charter
+!$global.uafss_hf_charterOwned
 UAFSS rel 60
 UAFSS state contact governor admin officer",,,10:uafss_c_charter:Ask about Hem Fayette's construction charter,
 uafss_cCharter,DialogOptionSelected,$option == uafss_c_charter,UAFSS image hf_unfinished,"""House LaFayette still holds the charter."" Her ears droop. ""And the debt that comes with it: two million credits, compounded. That's what ruined us."" She looks at you sideways. ""You aren't seriously thinking of paying it.""","10:uafss_c_charterBuy:Pay the debt and take over the charter (2,000,000 credits)
@@ -730,7 +778,7 @@ FireAll UAFSSInariOpts","She signs the charter over with shaking hands, then sig
 uafss_cCharterPoor,DialogOptionSelected,"$option == uafss_c_charterBuy
 !UAFSS credits 2000000",FireAll UAFSSInariOpts,You don't have two million credits on hand.,,
 uafss_optCharterInherit,UAFSSInariOpts,"$global.uaf_hemFayette_explored
-!$global.uafss_hf_charter
+!$global.uafss_hf_charterOwned
 UAFSS state partner",,,10:uafss_c_inherit:Talk about Hem Fayette's charter,
 uafss_cInherit,DialogOptionSelected,$option == uafss_c_inherit,"UAFSS hfCharter inherit
 UAFSS image hf_unfinished
@@ -744,7 +792,7 @@ FireAll UAFSSInariOpts","She reads the manifests twice. The audit that stripped 
 
 ""It's all here."" Her voice is very quiet. ""Every lie."" Within a week, House LaFayette's disgrace is formally cleared, and Inari restores the crest on Hem Fayette's main concourse.",,
 uafss_optLoreSabotage,UAFSSInariOpts,"UAFSS quest lore_sabotage done
-UAFSS cargo uafss_rival_logs 1",,,10:uafss_c_sabotage:Give her the courier's payment orders,
+$global.uafss_hasPaymentOrders",,,10:uafss_c_sabotage:Give her the courier's payment orders,
 uafss_cSabotage,DialogOptionSelected,$option == uafss_c_sabotage,"UAFSS hfSabotageDone
 UAFSS personVisual uafss_countess_jackal","Inari opens a private channel to Countess Seraphine Jac-Kal and reads her the payment orders, signature by signature.
 
@@ -822,13 +870,22 @@ FireAll UAFSSInariOpts","Her ears perk up. ""The forgotten dwarf south of Aoi. O
 
 (Requirements: no UAF commission; your relationships with Inari and Alexandra add up to 100+; Nia 50+; the Permaisuri 50+; UAF standing 90+; 2,000,000 credits and 2 story points.)",,
 uafss_optDeed,UAFSSInariOpts,"$global.uafss_limen_inariTalked
-!$global.uafss_limen_step
-UAFSS charterReqs
-UAFSS state contact governor admin officer partner",,,"10:uafss_c_deed:""I want to buy sovereignty over Limen Abyssi.""",
+!$global.uafss_limen_owned
+!$global.uafss_limen_deedDone
+UAFSS state contact governor admin officer partner
+UAFSS charterReqs",,,"10:uafss_c_deed:""I want to buy sovereignty over Limen Abyssi.""",
+uafss_optDeedNotYet,UAFSSInariOpts,"$global.uafss_limen_inariTalked
+!$global.uafss_limen_owned
+!$global.uafss_limen_deedDone
+UAFSS state contact governor admin officer partner
+!UAFSS charterReqs","SetEnabled uafss_c_deed false
+UAFSS deedMissing",,"10:uafss_c_deed:""I want to buy sovereignty over Limen Abyssi.""",
 uafss_cDeed,DialogOptionSelected,$option == uafss_c_deed,"UAFSS charterStep deed
+$global.uafss_limen_deedDone = true
 FireAll UAFSSInariOpts","Inari drafts the Outer Veil Commercial Sovereignty Deed overnight, and Alexandra attaches a naval border-security endorsement: a friendly buffer colony relieves patrol strain. ""Take it to Nia at Vermilion,"" Inari says. ""She'll know how to present it at court.""",,
 uafss_niaCourt,PopulateOptions,"$id == uaf_niaauroria
-$global.uafss_limen_step == deed",,,10:uafss_nia_court:Present the co-signed Limen Abyssi charter,
+$global.uafss_limen_step == deed
+!$global.uafss_nia_cold",,,10:uafss_nia_court:Present the co-signed Limen Abyssi charter,
 uafss_niaCourtSel,DialogOptionSelected,$option == uafss_nia_court,"UAFSS charterStep court
 UAFSS image vermilion_court
 FireAll PopulateOptions","Nia reads the deed and the endorsement twice. ""A pragmatic frontier buffer treaty, not a loss of territory. Yes. I can sell that."" She stamps it. ""Her Majesty will receive you on New Aurora.""",,
@@ -865,40 +922,47 @@ uafss_cCleanupPoor,DialogOptionSelected,"$option == uafss_c_cleanup
 uafss_nia_contact,PopulateOptions,"$id == uaf_niaauroria
 $global.uafss_inari_everContact
 !$global.uafss_nia_seen_contact
-UAFSS state contact",,,10:uafss_nia_contact:Mention that you've been working with Inari LaFayette,
+UAFSS state contact
+!$global.uafss_nia_cold",,,10:uafss_nia_contact:Mention that you've been working with Inari LaFayette,
 uafss_niaSel_contact,DialogOptionSelected,$option == uafss_nia_contact,"$global.uafss_nia_seen_contact = true
 FireAll PopulateOptions","Nia's stern expression softens a fraction. ""I know. Inari and I go back a long way; she calls me when she's had too much to drink."" A pause. ""Be good to her, Captain. She doesn't have many friends left at court.""",,
 uafss_nia_impUp,PopulateOptions,"$id == uaf_niaauroria
-$global.uafss_nia_impChange == up",,,10:uafss_nia_impUp:Mention Inari's rising fortunes,
+$global.uafss_nia_impChange == up
+!$global.uafss_nia_cold",,,10:uafss_nia_impUp:Mention Inari's rising fortunes,
 uafss_niaSel_impUp,DialogOptionSelected,$option == uafss_nia_impUp,"unset $global.uafss_nia_impChange
 unset $global.uafss_nia_seen_impUp
 $global.uafss_nia_seen_impUp = true
 FireAll PopulateOptions","""I've heard."" Nia almost smiles. ""Her name came up in a staff meeting without anyone laughing. That hasn't happened in years.""",,
 uafss_nia_impDown,PopulateOptions,"$id == uaf_niaauroria
-$global.uafss_nia_impChange == down",,,10:uafss_nia_impDown:Ask Nia about Inari,
+$global.uafss_nia_impChange == down
+!$global.uafss_nia_cold",,,10:uafss_nia_impDown:Ask Nia about Inari,
 uafss_niaSel_impDown,DialogOptionSelected,$option == uafss_nia_impDown,"unset $global.uafss_nia_impChange
 unset $global.uafss_nia_seen_impDown
 $global.uafss_nia_seen_impDown = true
 FireAll PopulateOptions","Nia sighs. ""She's had a bad month. The Jac-Kals made sure everyone at court heard about it. Look after her if you can.""",,
 uafss_nia_deleted,PopulateOptions,"$id == uaf_niaauroria
 $global.uafss_inari_contactDeleted
-!$global.uafss_nia_seen_deleted",,,10:uafss_nia_deleted:Ask Nia about Inari,
+!$global.uafss_nia_seen_deleted
+!$global.uafss_nia_cold",,,10:uafss_nia_deleted:Ask Nia about Inari,
 uafss_niaSel_deleted,DialogOptionSelected,$option == uafss_nia_deleted,"$global.uafss_nia_seen_deleted = true
 FireAll PopulateOptions","""She told me you stopped taking her calls."" Nia's voice is cool. ""Your business, Captain. But she noticed.""",,
 uafss_nia_missing,PopulateOptions,"$id == uaf_niaauroria
 $global.uafss_nia_missingReady
-!$global.uafss_nia_seen_missing",,,10:uafss_nia_missing:Ask why Nia looks tired,
+!$global.uafss_nia_seen_missing
+!$global.uafss_nia_cold",,,10:uafss_nia_missing:Ask why Nia looks tired,
 uafss_niaSel_missing,DialogOptionSelected,$option == uafss_nia_missing,"$global.uafss_nia_seen_missing = true
 FireAll PopulateOptions","""A friend of mine has gone missing."" Nia doesn't look up from her screen. ""Inari. Her debts, the people she owed... I should have seen it sooner. If you hear anything, tell me.""",,
 uafss_nia_debts,PopulateOptions,"$id == uaf_niaauroria
 $global.uafss_nia_debtsPaidNews
-!$global.uafss_nia_seen_debts",,,10:uafss_nia_debts:Accept Nia's thanks,
+!$global.uafss_nia_seen_debts
+!$global.uafss_nia_cold",,,10:uafss_nia_debts:Accept Nia's thanks,
 uafss_niaSel_debts,DialogOptionSelected,$option == uafss_nia_debts,"UAFSS relPerson uaf_niaauroria 10
 $global.uafss_nia_seen_debts = true
 FireAll PopulateOptions","""You paid Inari's debts."" It isn't a question. ""She hid her problems from me. From everyone. You helped a friend of mine when I didn't even know she needed it. Thank you.""",,
 uafss_nia_crew,PopulateOptions,"$id == uaf_niaauroria
 UAFSS state crew
-!$global.uafss_nia_seen_crew",,,10:uafss_nia_crew:Mention your newest crew member,
+!$global.uafss_nia_seen_crew
+!$global.uafss_nia_cold",,,10:uafss_nia_crew:Mention your newest crew member,
 uafss_niaSel_crew,DialogOptionSelected,$option == uafss_nia_crew,"$global.uafss_nia_seen_crew = true
 FireAll PopulateOptions","Nia stares at you. ""Inari? On your crew, as a common spacer?"" She shakes her head slowly. ""One day she was just gone. She left me a message that she was leaving everything behind, and that was all. I'm glad she's alive.""",,
 uafss_nia_betrayal,PopulateOptions,"$id == uaf_niaauroria
@@ -907,19 +971,28 @@ uafss_niaSel_betrayal,DialogOptionSelected,$option == uafss_nia_betrayal,"unset 
 UAFSS removeVanillaContact uaf_niaauroria
 $global.uafss_nia_seen_betrayal = true
 FireAll PopulateOptions","You get an earful. Inari ended up in serious trouble because of you, and Nia had to call in favours to get her out of it. ""I can't trust you, Captain. Not after this. Don't contact this office again.""",,
+uafss_nia_dismissed,PopulateOptions,"$id == uaf_niaauroria
+$global.uafss_nia_dismissed
+!$global.uafss_nia_seen_dismissed
+!$global.uafss_nia_cold",,,10:uafss_nia_dismissed:Ask Nia about Inari,
+uafss_niaSel_dismissed,DialogOptionSelected,$option == uafss_nia_dismissed,"$global.uafss_nia_seen_dismissed = true
+FireAll PopulateOptions","Nia gives you a long, flat look. ""She turned up on my doorstep with two cases and a bottle, Captain. Said you didn't want her anymore."" She folds her hands. ""She's staying with me for a while. She'll talk to you. She won't work for you. I think that's fair.""",,
 uafss_nia_limen,PopulateOptions,"$id == uaf_niaauroria
 $global.uafss_limen_heard
-!$global.uafss_nia_seen_limen",,,"10:uafss_nia_limen:""I heard the UAF is stretched thin holding claims south of Aoi.""",
+!$global.uafss_nia_seen_limen
+!$global.uafss_nia_cold",,,"10:uafss_nia_limen:""I heard the UAF is stretched thin holding claims south of Aoi.""",
 uafss_niaSel_limen,DialogOptionSelected,$option == uafss_nia_limen,"$global.uafss_nia_seen_limen = true
 FireAll PopulateOptions","""You've been listening to survey pilots, haven't you? Limen Abyssi is Crown territory on paper, mostly a buffer. We don't have the capital to develop a barren rock and a debris-choked gas giant. Her Majesty hates giving up territory unless someone trustworthy holds the deed, and someone in Logistics like Inari or Alexa knows how to draft a land transfer.""",,
 uafss_alexa_crew,PopulateOptions,"$id == uaf_alexandra
 UAFSS state crew
-!$global.uafss_alexa_seen_crew",,,10:uafss_alexa_crew:Mention your newest crew member,
+!$global.uafss_alexa_seen_crew
+!$global.uafss_alexandra_cold",,,10:uafss_alexa_crew:Mention your newest crew member,
 uafss_alexaSel_crew,DialogOptionSelected,$option == uafss_alexa_crew,"$global.uafss_alexa_seen_crew = true
 FireAll PopulateOptions","Alexandra raises an eyebrow. ""Oh, so that's where the Fox ended up.""",,
 uafss_alexa_limen,PopulateOptions,"$id == uaf_alexandra
 $global.uafss_limen_heard
-!$global.uafss_alexa_seen_limen",,,"10:uafss_alexa_limen:""What's Limen Abyssi worth to the Navy?""",
+!$global.uafss_alexa_seen_limen
+!$global.uafss_alexandra_cold",,,"10:uafss_alexa_limen:""What's Limen Abyssi worth to the Navy?""",
 uafss_alexaSel_limen,DialogOptionSelected,$option == uafss_alexa_limen,"$global.uafss_alexa_seen_limen = true
 FireAll PopulateOptions","""Strategically? Almost nothing until someone clears the L4 and L5 belts for relay buoys. If a captain with proven loyalty and their own money wanted the charter, I wouldn't block the security waiver. You'd need an administrative officer to draw up the deed.""",,
 uafss_alexa_cold,PopulateOptions,"$id == uaf_alexandra
@@ -928,11 +1001,12 @@ $global.uafss_alexandra_cold
 uafss_alexaSel_cold,DialogOptionSelected,$option == uafss_alexa_cold,"UAFSS removeVanillaContact uaf_alexandra
 $global.uafss_alexa_seen_cold = true
 FireAll PopulateOptions","""Nobody likes a snitch, Captain. Or a betrayer. I'll keep this professional and short.""",,
-"#--- Fleet Comms (officers, crew, passengers) and Inari aboard",,,,,,
+"#--- Fleet Comms (officers, administrators, crew, passengers) and Inari aboard",,,,,,
 uafss_commsOpen,UAFSSFleetCommsOpen,,UAFSS commsOpen,,,
 uafss_commsClose,DialogOptionSelected,$option == uafss_comms_close,DismissDialog,,,
 uafss_commsBack,DialogOptionSelected,$option == uafss_comms_back,UAFSS commsOpen,,,
 uafss_commsOfficer,DialogOptionSelected,UAFSS optionStarts uafss_off_,UAFSS commsOfficer,,,
+uafss_commsAdmin,DialogOptionSelected,UAFSS optionStarts uafss_adm_,UAFSS commsAdmin,,,
 uafss_commsInari,DialogOptionSelected,$option == uafss_comms_inari,"$global.uafss_ctx = fleet
 UAFSS inariVisual false
 FireBest UAFSSInariGreet",,,

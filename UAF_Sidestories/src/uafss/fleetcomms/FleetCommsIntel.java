@@ -50,7 +50,7 @@ public class FleetCommsIntel extends BaseIntelPlugin {
     public void createIntelInfo(TooltipMakerAPI info, ListInfoMode mode) {
         info.addPara(getName(), getTitleColor(mode), 0f);
         bullet(info);
-        info.addPara("Talk to your officers, crew and passengers", 3f, getBulletColorForMode(mode));
+        info.addPara("Talk to your officers, administrators, crew and passengers", 3f, getBulletColorForMode(mode));
         unindent(info);
     }
 
@@ -62,6 +62,7 @@ public class FleetCommsIntel extends BaseIntelPlugin {
         info.addButton("Officers", "officers", base, dark, (int) Math.min(width, 240), 20f, opad);
         info.addButton("Ship Crew", "crew", base, dark, (int) Math.min(width, 240), 20f, opad);
         info.addButton("Passengers", "passengers", base, dark, (int) Math.min(width, 240), 20f, opad);
+        info.addButton("Administrators", "admins", base, dark, (int) Math.min(width, 240), 20f, opad);
         if (Boolean.TRUE.equals(Global.getSector().getMemoryWithoutUpdate().get("$uafss_commsAttention"))) {
             info.addPara("Someone in your fleet asked for a word.", opad, Misc.getHighlightColor());
         }
@@ -74,6 +75,7 @@ public class FleetCommsIntel extends BaseIntelPlugin {
         switch (channel) {
             case "crew": p = UAFSS_Util.person(UAFSS_Ids.COMMS_CREW); break;
             case "passengers": p = UAFSS_Util.person(UAFSS_Ids.COMMS_PASSENGERS); break;
+            case "admins": p = UAFSS_Util.person(UAFSS_Ids.COMMS_ADMINS); break;
             default: p = UAFSS_Util.person(UAFSS_Ids.COMMS_OFFICERS);
         }
         UAFSS_Util.setStr("uafss_commsChannel", channel);

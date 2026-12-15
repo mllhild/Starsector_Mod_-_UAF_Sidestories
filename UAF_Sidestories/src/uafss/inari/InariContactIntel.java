@@ -72,6 +72,13 @@ public class InariContactIntel extends ContactIntel {
         ensureIsAddedToMarket();
     }
 
+    /** After she was dismissed as administrator she no longer offers missions. */
+    @Override
+    protected void ensureHasMissionHub() {
+        if (UAFSS_Util.flag("uafss_inari_noMissions")) return;
+        super.ensureHasMissionHub();
+    }
+
     @Override
     public void buttonPressConfirmed(Object buttonId, IntelUIAPI ui) {
         if (BUTTON_DELETE.equals(buttonId)) {

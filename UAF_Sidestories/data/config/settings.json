@@ -61,7 +61,8 @@
       "uafss_prison_warden": "graphics/uafss/portraits/prison_warden.png",
       "uafss_quartermaster": "graphics/uafss/portraits/quartermaster.png",
       "uafss_survey_pilot": "graphics/uafss/portraits/survey_pilot.png",
-      "uafss_comms_passengers": "graphics/uafss/placeholders/comms_passengers.png"
+      "uafss_comms_passengers": "graphics/uafss/placeholders/comms_passengers.png",
+      "uafss_comms_admins": "graphics/uafss/placeholders/comms_admins.png"
     }
   }
 }

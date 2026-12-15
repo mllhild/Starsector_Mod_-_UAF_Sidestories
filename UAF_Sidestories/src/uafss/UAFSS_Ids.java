@@ -55,10 +55,11 @@ public final class UAFSS_Ids {
     public static final String COMMS_PASSENGERS = "uafss_comms_passengers";
 
     // ---- commodities (nonecon quest items) ----
-    public static final String C_CONSIGNMENT = "uafss_consignment";
+    public static final String C_DOMAIN_PARTS = "parts";
+    public static final String COND_NEX_REBELLION = "nex_rebellion_condition";
+    public static final String COMMS_ADMINS = "uafss_comms_admins";
+    public static final String W_SEMIBREVE = "uaf_semibreve_base";
     public static final String C_NAMEPLATE = "uafss_brass_nameplate";
-    public static final String C_RIVAL_LOGS = "uafss_rival_logs";
-    public static final String C_LEDGER = "uafss_ledger_manifests";
     public static final String C_MANTLE = "uafss_fox_pelt_mantle";
 
     // ---- skills ----

@@ -158,10 +158,7 @@ public final class InariStory {
             if (!q.questId.startsWith("lore_") && !q.questId.startsWith("hf_")) q.endQuiet();
         }
         setState(newState);
-        MessageIntel intel = new MessageIntel("Inari LaFayette: \"" + name + "\"", Misc.getBasePlayerColor());
-        if (message != null) intel.addLine(BaseIntelPluginBullet() + message, Misc.getGrayColor());
-        intel.setIcon(UAFSS_Util.sprite("emblem"));
-        Global.getSector().getCampaignUI().addMessage(intel, com.fs.starfarer.api.campaign.comm.CommMessageAPI.MessageClickAction.NOTHING);
+        news("Inari LaFayette: \"" + name + "\"", message != null ? message : "Inari LaFayette's story has ended.");
         if (text != null) {
             text.setFontSmallInsignia();
             text.addPara("Inari LaFayette's story ended: \"%s\".", Misc.getHighlightColor(), name);
@@ -169,15 +166,13 @@ public final class InariStory {
         }
     }
 
-    private static String BaseIntelPluginBullet() {
-        return "";
+    /** Story news: a notification that also stays in the intel screen's Story tab until deleted. */
+    public static void news(String title, String line) {
+        news(title, line, null);
     }
 
-    public static void news(String title, String line) {
-        MessageIntel intel = new MessageIntel(title, Misc.getBasePlayerColor());
-        intel.addLine(line, Misc.getGrayColor());
-        intel.setIcon(UAFSS_Util.sprite("emblem"));
-        Global.getSector().getCampaignUI().addMessage(intel, com.fs.starfarer.api.campaign.comm.CommMessageAPI.MessageClickAction.NOTHING);
+    public static void news(String title, String line, SectorEntityToken where) {
+        uafss.intel.StoryLogIntel.add(title, line, where);
     }
 
     // ------------------------------------------------------------------ quest factory
@@ -189,25 +184,30 @@ public final class InariStory {
         switch (id) {
             case "bar1":
                 if ("smuggle".equals(variant)) {
-                    q = deliver("bar1", "Inari's Delicate Shipment", pickFreePort(here), 40, true, 45, 45000);
+                    q = deliver("bar1", "Inari's Delicate Shipment", pickFreePort(here), true, 45, 45000, 1f);
                     q.description = "Inari's \"delicate little shipment\" has to slip past a few overly curious inspectors.";
                 } else {
-                    q = deliver("bar1", "Inari's Surplus Manifest", pickUafMarket(here, true), 150, false, 45, 32000);
+                    q = deliver("bar1", "Inari's Surplus Manifest", pickUafMarket(here, true), false, 45, 32000, 1f);
                     q.description = "A surplus manifest stuck in customs limbo. \"Completely legitimate, terribly profitable.\"";
                 }
                 q.data.put("variant", variant);
                 q.returnText = "Return to Inari LaFayette to collect your pay.";
                 break;
             case "second_chance":
-                q = deliver("second_chance", "Inari's Last Ledger", pickFreePort(here), 30, true, 35, 12000);
+                q = deliver("second_chance", "Inari's Last Ledger", pickFreePort(here), true, 35, 12000, 0.7f);
                 q.description = "A desperate, low-margin smuggling run to plug a hole in Inari's ledgers.";
                 break;
             case "job":
                 q = JobBoard.accept(variant, here);
                 break;
             case "1A":
-                q = deliver("1A", "No Customs, No Questions", pickFreePort(here), 60, true, 45, 70000);
-                q.description = "Misrouted UAF surplus components and luxury spirits for an off-grid buyer. Keep the navy in the dark.";
+                q = deliver("1A", "No Customs, No Questions", pickFreePort(here), true, 45, 70000, 1.5f);
+                q.commodityId = Commodities.HAND_WEAPONS;
+                q.quantity = 60;
+                q.weaponId = null;
+                q.weaponQty = 0;
+                q.objectiveText = "Deliver " + q.cargoLabel() + " to " + q.destMarket().getName() + " with your transponder off";
+                q.description = "Misrouted UAF surplus arms for an off-grid buyer. Keep the navy in the dark.";
                 break;
             case "1B": {
                 MarketAPI pirate = pickPirateMarket(here);
@@ -217,11 +217,11 @@ public final class InariStory {
                     q.durationDays = 60;
                     q.rewardCredits = 90000;
                     q.description = "Pirates intercepted a shipment from one of Inari's gray-market contacts. Take it back.";
-                    q.objectiveText = "Defeat the pirate fleet holding Inari's cargo";
-                    CampaignFleetAPI f = spawnNear(pirate != null ? pirate.getPrimaryEntity() : UAFSS_Util.newAurora().getPrimaryEntity(),
-                            Factions.PIRATES, FleetTypes.TRADE_SMUGGLER, "Red Ledger Hijackers", 70, 20, "1B");
+                    SectorEntityToken lair = pirate != null ? pirate.getPrimaryEntity() : UAFSS_Util.newAurora().getPrimaryEntity();
+                    q.objectiveText = "Defeat the pirate fleet holding Inari's cargo near " + where(lair);
+                    CampaignFleetAPI f = spawnNear(lair, Factions.PIRATES, FleetTypes.TRADE_SMUGGLER, "Red Ledger Hijackers", 70, 20, "1B");
                     q.addTarget(f);
-                    q.data.put("areaEntity", f);
+                    q.data.put("areaEntity", lair);
                 } else {
                     q = new InariQuestIntel("1B", "Red Ledger Bargain");
                     q.kind = Kind.VISIT;
@@ -241,8 +241,9 @@ public final class InariStory {
                 q.durationDays = 75;
                 q.rewardCredits = 80000;
                 q.description = "Brant Okonkwo, a freelancer Inari hired, bolted with a shipment. Find his fleet and settle accounts.";
-                q.objectiveText = "Find Brant Okonkwo's fleet and recover the cargo";
                 MarketAPI hide = pickFreePort(here);
+                q.objectiveText = "Find Brant Okonkwo's fleet near " + where(hide != null ? hide.getPrimaryEntity() : UAFSS_Util.newAurora().getPrimaryEntity())
+                        + " and recover the cargo";
                 CampaignFleetAPI f = spawnNear(hide != null ? hide.getPrimaryEntity() : UAFSS_Util.newAurora().getPrimaryEntity(),
                         Factions.INDEPENDENT, FleetTypes.TRADE_SMUGGLER, "Okonkwo's Runners", 35, 25, "1C");
                 f.getMemoryWithoutUpdate().set("$uafss_thief", true);
@@ -275,9 +276,9 @@ public final class InariStory {
                 q.durationDays = 60;
                 q.rewardCredits = 120000;
                 q.description = "Someone in the rival cliques hired Auroran mercenaries to harass Inari's couriers.";
-                q.objectiveText = "Defeat the mercenary fleet harassing Inari's couriers";
                 MarketAPI nur = UAFSS_Util.findMarket(UAFSS_Ids.UAF_NUR_MARKET);
                 SectorEntityToken near = nur != null ? nur.getPrimaryEntity() : UAFSS_Util.newAurora().getPrimaryEntity();
+                q.objectiveText = "Defeat the mercenary fleet harassing Inari's couriers near " + where(near);
                 CampaignFleetAPI f = spawnNear(near, Factions.MERCENARY, FleetTypes.MERC_PRIVATEER, "Kestrel's Contract Wing", 110, 0, "2B");
                 f.setCommander(UAFSS_Util.person(UAFSS_Ids.MERC_CAPTAIN));
                 q.addTarget(f);
@@ -287,7 +288,7 @@ public final class InariStory {
             case "2C": {
                 MarketAPI dest = UAFSS_Util.findMarket(UAFSS_Ids.UAF_NDY_MARKET);
                 if (dest == null || dest == here) dest = pickUafMarket(here, false);
-                q = deliver("2C", "Ledger of Rivals", dest, 120, false, 45, 220000);
+                q = deliver("2C", "Ledger of Rivals", dest, false, 45, 220000, 2f);
                 q.description = "A priority delivery to cement Inari's standing with mid-tier commanders. Her enemies have tipped off mercenaries.";
                 q.data.put("ambush", true);
                 break;
@@ -298,10 +299,11 @@ public final class InariStory {
                 q.durationDays = 60;
                 q.rewardCredits = 60000;
                 q.description = "The recovered logs point to a Jac-Kal smuggling convoy loaded with heavy weapons and drugs.";
-                q.objectiveText = "Intercept and destroy the rivals' smuggling convoy";
                 MarketAPI from = pickFreePort(here);
-                CampaignFleetAPI f = spawnNear(from != null ? from.getPrimaryEntity() : UAFSS_Util.newAurora().getPrimaryEntity(),
-                        Factions.INDEPENDENT, FleetTypes.TRADE_SMUGGLER, "Jac-Kal Convoy", 60, 60, "convoy");
+                SectorEntityToken at = from != null ? from.getPrimaryEntity() : UAFSS_Util.newAurora().getPrimaryEntity();
+                q.objectiveText = "Intercept and destroy the rivals' smuggling convoy near " + where(at);
+                CampaignFleetAPI f = spawnNear(at, Factions.INDEPENDENT, FleetTypes.TRADE_SMUGGLER, "Jac-Kal Convoy", 60, 60, "convoy");
+                q.data.put("areaEntity", at);
                 f.getCargo().addCommodity(Commodities.HAND_WEAPONS, 120);
                 f.getCargo().addCommodity(Commodities.DRUGS, 120);
                 q.addTarget(f);
@@ -346,10 +348,10 @@ public final class InariStory {
                 q.rewardCredits = 90000;
                 q.returnToGiver = false;
                 q.description = "Pirates who escaped Entiaris are raiding its shipping lanes.";
-                q.objectiveText = "Destroy the pirate fleet that escaped Entiaris";
                 SectorEntityToken near = UAFSS_Util.entiaris().getPrimaryEntity();
                 StarSystemAPI sys = near.getStarSystem();
                 if (sys != null && !sys.getJumpPoints().isEmpty()) near = sys.getJumpPoints().get(sys.getJumpPoints().size() - 1);
+                q.objectiveText = "Destroy the pirate fleet that escaped Entiaris, last seen near " + where(near);
                 CampaignFleetAPI f = spawnNear(near, Factions.PIRATES, FleetTypes.PATROL_MEDIUM, "Entiaris Holdouts", 90, 0, "gov_bounty");
                 q.addTarget(f);
                 q.data.put("areaEntity", near);
@@ -390,7 +392,7 @@ public final class InariStory {
                 q.durationDays = 0;
                 q.canAbandon = false;
                 q.description = "Mercenaries hired by the Jac-Kals blockade the supply runs to Hem Fayette. A courier carries their payment orders.";
-                q.objectiveText = "Break the interdiction fleets around Aoi and stop the courier";
+                q.objectiveText = "Break the interdiction fleets at Aoi's jump-points and stop the courier";
                 SectorEntityToken hf = HemFayette.get();
                 SectorEntityToken anchor = hf != null ? hf : UAFSS_Util.newAurora().getPrimaryEntity();
                 StarSystemAPI sys = anchor.getStarSystem();
@@ -412,25 +414,76 @@ public final class InariStory {
         }
         if (q == null) return null;
         q.start(text);
-        if (q.kind == Kind.DELIVER && UAFSS_Ids.C_CONSIGNMENT.equals(q.commodityId)) {
-            Global.getSector().getPlayerFleet().getCargo().addCommodity(UAFSS_Ids.C_CONSIGNMENT, q.quantity);
-            if (text != null) com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity.addCommodityGainText(UAFSS_Ids.C_CONSIGNMENT, q.quantity, text);
-        }
+        if (q.kind == Kind.DELIVER && !q.awaitingPickup()) q.giveCargo(text, here);
         return q;
     }
 
-    static InariQuestIntel deliver(String id, String title, MarketAPI dest, int qty, boolean smuggle, float days, int reward) {
+    /**
+     * A delivery job with ordinary cargo. Freight is cheap bulk (food, ore, metals, domestic goods or crates of
+     * low-grade weapons) sized to the player's holds; smuggling is valuable contraband (organs, AI cores,
+     * heavy armaments, drugs, Domain-grade parts, Semibreve launchers). scale grows the amounts with the job.
+     */
+    static InariQuestIntel deliver(String id, String title, MarketAPI dest, boolean smuggle, float days, int reward, float scale) {
         InariQuestIntel q = new InariQuestIntel(id, title);
         q.kind = Kind.DELIVER;
         if (dest == null) dest = UAFSS_Util.newAurora();
         q.destMarketId = dest.getId();
-        q.commodityId = UAFSS_Ids.C_CONSIGNMENT;
-        q.quantity = qty;
+        if (smuggle) pickContraband(q, scale);
+        else pickFreight(q, scale);
         q.needsTransponderOff = smuggle;
         q.durationDays = days;
         q.rewardCredits = reward;
-        q.objectiveText = "Deliver " + qty + " crates to " + dest.getName() + (smuggle ? " with your transponder off" : "");
+        q.objectiveText = "Deliver " + q.cargoLabel() + " to " + dest.getName() + (smuggle ? " with your transponder off" : "");
         return q;
+    }
+
+    static final String[] FREIGHT = {Commodities.FOOD, Commodities.ORGANICS, Commodities.ORE, Commodities.METALS, Commodities.DOMESTIC_GOODS};
+    static final String[] FREIGHT_WEAPONS = {"lightmg", "lightac", "lightmortar", "mininglaser", "vulcan"};
+
+    static void pickFreight(InariQuestIntel q, float scale) {
+        Random r = new Random();
+        float room = Math.max(150f, UAFSS_Util.cargoCapacity() * 0.7f);
+        if (r.nextFloat() < 0.3f) {
+            String w = FREIGHT_WEAPONS[r.nextInt(FREIGHT_WEAPONS.length)];
+            if (Global.getSettings().getWeaponSpec(w) != null) {
+                q.weaponId = w;
+                q.weaponQty = Math.max(20, Math.min(120, (int) (40 * scale) / 5 * 5));
+                return;
+            }
+        }
+        q.commodityId = FREIGHT[r.nextInt(FREIGHT.length)];
+        q.quantity = (int) Math.max(150, Math.min(room, 300 * scale)) / 10 * 10;
+    }
+
+    static void pickContraband(InariQuestIntel q, float scale) {
+        WeightedRandomPicker<String> pick = new WeightedRandomPicker<>();
+        pick.add(Commodities.ORGANS, 2f);
+        pick.add(Commodities.DRUGS, 2f);
+        pick.add(Commodities.HAND_WEAPONS, 2f);
+        pick.add(Commodities.GAMMA_CORE, 1f);
+        pick.add(UAFSS_Ids.C_DOMAIN_PARTS, 1f);
+        if (Global.getSettings().getWeaponSpec(UAFSS_Ids.W_SEMIBREVE) != null) pick.add(UAFSS_Ids.W_SEMIBREVE, 1f);
+        String c = pick.pick();
+        if (UAFSS_Ids.W_SEMIBREVE.equals(c)) {
+            q.weaponId = c;
+            q.weaponQty = Math.max(2, Math.round(3 * scale));
+        } else if (Commodities.GAMMA_CORE.equals(c)) {
+            q.commodityId = c;
+            q.quantity = Math.max(2, Math.round(3 * scale));
+        } else if (UAFSS_Ids.C_DOMAIN_PARTS.equals(c)) {
+            q.commodityId = c;
+            q.quantity = Math.max(5, Math.round(10 * scale));
+        } else {
+            q.commodityId = c;
+            q.quantity = Math.max(20, Math.round(40 * scale) / 5 * 5);
+        }
+        q.suspicion = 0.15f + 0.05f * scale;
+    }
+
+    /** "the Nur spaceport in the Aoi star system" style location for objective texts. */
+    public static String where(SectorEntityToken e) {
+        if (e == null) return "an unknown location";
+        return e.getName() + " in the " + e.getContainingLocation().getNameWithLowercaseType();
     }
 
     public static CampaignFleetAPI spawnNear(SectorEntityToken near, String faction, String type, String name,
@@ -446,7 +499,11 @@ public final class InariStory {
         Vector2fHelper.placeNear(f, near, 600f);
         UAFSS_Util.makeHostileQuestFleet(f, "uafss_" + questId);
         f.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_PATROL_ALLOW_TOFF, true);
-        f.addAssignment(FleetAssignment.ORBIT_AGGRESSIVE, near, 1000000f, "waiting");
+        // A point that circles the anchor; the fleet follows it, so it visibly patrols instead of parking.
+        float dist = near.getRadius() + 700f;
+        SectorEntityToken beat = loc.createToken(near.getLocation().x, near.getLocation().y + dist);
+        beat.setCircularOrbit(near, (float) Math.random() * 360f, dist, 12f);
+        f.addAssignment(FleetAssignment.ORBIT_AGGRESSIVE, beat, 1000000f, "patrolling");
         return f;
     }
 
@@ -521,8 +578,19 @@ public final class InariStory {
     public static void onTargetDestroyed(InariQuestIntel q, CampaignFleetAPI fleet) {
         CargoAPI cargo = Global.getSector().getPlayerFleet().getCargo();
         switch (q.questId) {
+            case "1B": {
+                // Inari's intercepted shipment, recovered from the hijackers' holds; she takes it at the report.
+                cargo.addCommodity(Commodities.LUXURY_GOODS, 60);
+                cargo.addCommodity(Commodities.DRUGS, 40);
+                Map<String, Integer> back = new HashMap<>();
+                back.put(Commodities.LUXURY_GOODS, 60);
+                back.put(Commodities.DRUGS, 40);
+                q.data.put("returnCargo", back);
+                news("Red Ledger Bargain", "Your salvage teams recover Inari's shipment from the hijackers' holds: 60 luxury goods and 40 recreational drugs. Bring them to her.");
+                break;
+            }
             case "2B":
-                cargo.addCommodity(UAFSS_Ids.C_RIVAL_LOGS, 1);
+                UAFSS_Util.setFlag("uafss_hasRivalLogs", true);
                 news("Contracted Deniability", "Your salvage teams pull the mercenaries' manifest logs from the wreckage. They name who paid.");
                 break;
             case "1C":
@@ -535,7 +603,7 @@ public final class InariStory {
                 break;
             case "lore_sabotage":
                 if (fleet.getMemoryWithoutUpdate().getBoolean("$uafss_courier")) {
-                    cargo.addCommodity(UAFSS_Ids.C_RIVAL_LOGS, 1);
+                    UAFSS_Util.setFlag("uafss_hasPaymentOrders", true);
                     news("Sanctions & Sabotage", "The courier's datacore holds payment orders signed by the Jac-Kals.");
                 }
                 break;
@@ -551,8 +619,10 @@ public final class InariStory {
             case "gov_trade":
             case "gov_bounty":
                 addGovernance(text);
+                calmEntiaris(1, text);
                 break;
             case "marines":
+                calmEntiaris(2, text);
                 PersonAPI p = UAFSS_Util.inari();
                 if (p != null) p.getStats().setSkillLevel(UAFSS_Ids.SKILL_STEADY, 1);
                 UAFSS_Util.setFlag("uafss_inari_marinesDone", true);
@@ -674,6 +744,7 @@ public final class InariStory {
         setState("governor");
         setImportance(PersonImportance.HIGH, text);
         UAFSS_Util.setFlag("uafss_inari_governedEntiaris", true);
+        UAFSS_Util.stamp("governor");
         inari.getStats().setSkillLevel(UAFSS_Ids.SKILL_LOGISTICS, 1);
         inari.setPostId(Ranks.POST_ADMINISTRATOR);
         ent.setAdmin(inari);
@@ -692,6 +763,55 @@ public final class InariStory {
         if (ent != null) ent.reapplyConditions();
         if (text != null) UAFSS_Util.info(text, "Entiaris: stability bonus now +" + stab + ", accessibility bonus now +" + acc + "% (caps +2 and +20%).");
         UAFSS_Util.adjustPersonRel(UAFSS_Util.inari(), 3, text);
+    }
+
+    /** Every governing mission takes unrest off Entiaris: recent unrest, and Nexerelin's rebellion if one runs. */
+    public static void calmEntiaris(int points, TextPanelAPI text) {
+        MarketAPI ent = UAFSS_Util.entiaris();
+        if (ent == null) return;
+        UAFSS_Util.setFlag("uafss_ent_playerHelped", true);
+        com.fs.starfarer.api.impl.campaign.econ.RecentUnrest ru = com.fs.starfarer.api.impl.campaign.econ.RecentUnrest.get(ent, false);
+        if (ru != null && ru.getPenalty() > 0) {
+            int before = ru.getPenalty();
+            ru.counter(points, "Inari LaFayette's governance");
+            if (text != null) UAFSS_Util.info(text, "Entiaris: recent unrest " + before + " -> " + ru.getPenalty() + ".");
+        }
+        if (ent.hasCondition(UAFSS_Ids.COND_NEX_REBELLION)) {
+            try {
+                Class<?> c = Class.forName("exerelin.campaign.intel.rebellion.RebellionIntel");
+                Object reb = c.getMethod("getOngoingEvent", MarketAPI.class).invoke(null, ent);
+                if (reb != null) {
+                    float govt = (Float) c.getMethod("getGovtStrength").invoke(reb);
+                    c.getMethod("setGovtStrength", float.class).invoke(reb, govt * (1f + 0.25f * points) + 5f * points);
+                    if (text != null) UAFSS_Util.info(text, "Entiaris: the government's hold against the rebellion grows.");
+                }
+            } catch (Throwable t) {
+                UAFSS_Util.log.warn("UAFSS: could not weaken the Entiaris rebellion", t);
+            }
+        }
+        ent.reapplyConditions();
+    }
+
+    /** No recent unrest and no rebellion on Entiaris. */
+    public static boolean entiarisCalm() {
+        MarketAPI ent = UAFSS_Util.entiaris();
+        if (ent == null) return false;
+        return com.fs.starfarer.api.impl.campaign.econ.RecentUnrest.getPenalty(ent) <= 0 && !ent.hasCondition(UAFSS_Ids.COND_NEX_REBELLION);
+    }
+
+    /** After her stabilisation talk: the governance bonus and the governing missions end. */
+    public static void entiarisStabilized(TextPanelAPI text) {
+        UAFSS_Util.setFlag("uafss_ent_stabilized", true);
+        UAFSS_Util.setFlag("uafss_ent_stablePending", false);
+        MarketAPI ent = UAFSS_Util.entiaris();
+        if (ent != null) {
+            ent.removeCondition(UAFSS_Ids.COND_GOVERNANCE);
+            ent.reapplyConditions();
+        }
+        for (InariQuestIntel q : InariQuestIntel.active()) {
+            if (q.questId.startsWith("gov_") || "marines".equals(q.questId)) q.endQuiet();
+        }
+        if (text != null) UAFSS_Util.info(text, "Entiaris is stable. Inari's Governance and her governing missions end.");
     }
 
     /** Called by InariManager when Entiaris changes owner. */
@@ -777,13 +897,62 @@ public final class InariStory {
         MarketAPI ent = UAFSS_Util.entiaris();
         if (stateIs("governor") && ent != null && ent.getAdmin() == p && !ent.isPlayerOwned()) ent.setAdmin(null);
         if (ent != null) ent.removeCondition(UAFSS_Ids.COND_GOVERNANCE);
-        InariContactIntel.end(true);
         UAFSS_Util.removeFromPlayerService(p);
         p.getStats().setSkillLevel(UAFSS_Ids.SKILL_LOGISTICS, 1);
         if (steady || UAFSS_Util.flag("uafss_inari_governedEntiaris")) p.getStats().setSkillLevel(UAFSS_Ids.SKILL_STEADY, 1);
-        UAFSS_People.removeFromMarket(UAFSS_Ids.INARI);
         UAFSS_Util.addAdmin(p, text);
+        UAFSS_Util.setFlag("uafss_inari_noMissions", false);
         setState("admin");
+        syncAdminContact();
+    }
+
+    /** The player colony Inari administers, or null while she waits in the administrator pool. */
+    public static MarketAPI adminMarket() {
+        PersonAPI p = UAFSS_Util.inari();
+        if (p == null) return null;
+        for (MarketAPI m : Misc.getPlayerMarkets(false)) if (m.getAdmin() == p) return m;
+        return null;
+    }
+
+    public static boolean isPlayerAdmin() {
+        PersonAPI p = UAFSS_Util.inari();
+        if (p == null) return false;
+        for (com.fs.starfarer.api.characters.AdminData a : Global.getSector().getCharacterData().getAdmins()) {
+            if (a.getPerson() == p) return true;
+        }
+        return false;
+    }
+
+    /** As an administrator she stays a contact, at the colony she runs (or where she last was). */
+    public static void syncAdminContact() {
+        if (!stateIs("admin")) return;
+        MarketAPI m = adminMarket();
+        if (m == null) m = currentMarket();
+        if (m == null) m = UAFSS_Util.newAurora();
+        if (m == null) return;
+        UAFSS_Util.setStr("uafss_inari_market", m.getId());
+        InariContactIntel c = InariContactIntel.get();
+        if (c == null) InariContactIntel.ensure(m, null);
+        else c.moveTo(m);
+    }
+
+    /**
+     * The player dismissed her as administrator: she sulks off to Nia at Vermilion. She stays a contact of
+     * medium importance there, but offers no more missions.
+     */
+    public static void dismissedAsAdmin() {
+        PersonAPI p = UAFSS_Util.inari();
+        if (p == null) return;
+        MarketAPI verm = UAFSS_Util.findMarket(UAFSS_Ids.UAF_VERMILION_MARKET);
+        if (verm == null) verm = UAFSS_Util.newAurora();
+        UAFSS_Util.setFlag("uafss_inari_noMissions", true);
+        UAFSS_Util.setFlag("uafss_inari_dismissedScene", true);
+        UAFSS_Util.setFlag("uafss_nia_dismissed", true);
+        UAFSS_Util.setFlag("uafss_inari_owner", false);
+        p.setPostId(Ranks.POST_OFFICER);
+        becomeContact(PersonImportance.MEDIUM, verm, null);
+        com.fs.starfarer.api.impl.campaign.missions.hub.BaseMissionHub.set(p, null);
+        news("Inari LaFayette", "Dismissed as your administrator, Inari packed her two cases and left for Vermilion, to cry on Nia's shoulder.", verm.getPrimaryEntity());
     }
 
     public static void becomeOfficer(String kind, TextPanelAPI text) {

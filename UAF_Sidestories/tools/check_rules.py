@@ -36,7 +36,7 @@ for r in rows:
             else: offered.setdefault(parts[1], rid)
 vanilla = {'backToBar', 'cutCommLink'}
 for oid, rid in offered.items():
-    if oid not in selected and oid not in vanilla and oid not in ('uafss_deliverBlocked',):
+    if oid not in selected and oid not in vanilla and oid not in ('uafss_deliverBlocked', 'uafss_pickupBlocked'):
         errors.append('option %s (offered in %s) has no handler' % (oid, rid))
 for oid in selected:
     if oid not in offered and not oid.startswith(('uafss_comms_', 'uafss_c_menu')):
