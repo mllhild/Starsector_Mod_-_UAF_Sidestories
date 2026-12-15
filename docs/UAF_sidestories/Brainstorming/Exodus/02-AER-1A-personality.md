@@ -24,6 +24,10 @@ AER-1A is an Omega shard that twisted itself into a devoted servant of humans, a
 | She buys or redirects every AI core on UAF markets, sends Automata fleets to hunt AI cores in the south-east, and secretly farms a half-working Remnant Nexus for cores. Spacers who attack it are killed. | [You Q13] |
 | Lunamun mass-produces simple delta-core Neukos (below gamma, legal under Hegemony law). She hid the better Neukos among them until the UAF's defences were built up. | [You N4] |
 | A Neuko's personality can be switched by its captain at the press of a button. | [You Q14], [Mod] the "Neuko Mode" hullmods (Fearless, Reckless, Aggressive, Steady, Cautious) |
+| Nobles who refuse Neukos keep having bad luck in business, and their luck turns once they get one. | [You S10] |
+| Debt-ridden middle-class men buying Neukos don't worry her: it gives Neukos the influence to nudge men into also taking Auroran wives if birthrates fall. | [You S1] |
+| Neukos have always looked female, because humans read smaller, softer bodies as less dangerous. | [You S6] |
+| Trading Neuko cores to the player is "saving" more AI cores; export models are sold to households that want good relations with the UAF (even Iron Shell). | [You S13] |
 | A Neuko rights movement was quickly eliminated by the Neukos. Its success would be one of their worst nightmares. | [You Q15] |
 | A Neuko is "happy" when it is used more or modified to serve better. She keeps Neukos female-bodied and softens Auroran views on polygamy through media, so Neuko couples don't crash the birthrate. | [You Q16] |
 
