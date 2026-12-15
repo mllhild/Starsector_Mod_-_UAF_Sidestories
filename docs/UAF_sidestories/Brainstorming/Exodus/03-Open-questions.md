@@ -141,78 +141,78 @@ N1-N4 are folded in. These are about everyday life. Answer as many or as few as 
 #### S1. Who owns Neukos?
 Does almost every Auroran household have a Neuko, or mostly nobles and the well-off? Are there state-owned Neukos (customs, ports, navy) next to private ones? What does a Neuko cost an ordinary family?
 
-**Answer:**
+**Answer:** Majority is owned directly by the goverment and military. Other people who have them are nobles, rich families and higher ranking officials. Though the has been a rise in middle class men in particular spending all their life savings or even going into debt to purchase Neukos after having fallen for one they met. AER-1A isnt worried about it, since it effectively means the Neukos have enough influence on the male population to suggest accepting Auroran wife as well if Birthrates fall too much. (Formal marriage between Neuko and Auroran isnt possible, the same way its not possible to marry laptop, but that doesnt stop the men from treating the Neukos as their wifes)
 
 #### S2. Legal status
 In law, is a Neuko property, a person, or something in between? Can it own things or inherit? What happens to a Neuko when its owner dies: passed on with the estate, returned to Lunamun, wiped?
 
-**Answer:**
+**Answer:** Neukos are property like a laptop or a toaster. On paper Neukos can not own anything or inherit anything. In praxis Neukos end up having usually access to most of their owners accounts and things including bank accounts. While inheritance is firmly out of their grasp, Neukos mostly cling to items that let them serve their owners better and nobody see a hairbrush or teacup as relevant in an inheritance case. One exception is ship command, there have been cases of crew electing to have the captain's Neuko take command of the ship if the captain  and first officer died. It led to some interesting situations where a Neuko whose primary skills where as secretary, cooking or bed warmer ended up commanding space ships with hundreds of crew.
 
 #### S3. Memory and resale
 The mod says Neukos have big memories "to remember customers". When a Neuko changes owner, does it keep its memories of the old one? Do owners have it wiped, and do Aurorans think of that as normal or as sad?
 
-**Answer:**
+**Answer:** Due to low maintenance cost and high utility, reselling if very rare. The old or the new owner can request the erasure of the memory during the sale. The Neuko can also request memory erasure, but requires the agreement of her owner. In theory the owner could erase the memory of the Neuko every day, but it would be a hassle, since a full memory wipe takes time and then the Neuko would have to relearn many things about her owner. The main form of change of ownership comes from inheritanfe of a Neuko. Neukos know of the mortality of their owners and until now seem to deal well with it. The new owners are usually attached emotionally both to the old owner and the Neuko, so the transfer tends to be smooth 
 
 #### S4. Neukos with authority
 The mod has Neukos in real positions: Narumi runs the Keycard Exchange, Neuko officers command ships, the Automata division is all AI. Can a Neuko give orders to humans? How do Aurorans feel about taking orders from one, given that Neukos are supposed to serve?
 
-**Answer:**
+**Answer:** Legally Neukos can to a limited degree act as placeholder for their owner with the right legal documents, though the military makes it a bit more complex. A Neuko Captain is still a captain and has the authority of a captain in the military. As far as buying things and signing contracts, its easiest to consider a Neuko like a smartphone with Ai assists that users tend to give too many authorizations.
 
 #### S5. Neukos raising children
 Do Neukos act as nannies and teachers? If a generation of Aurorans is raised by Neukos, that would be AER-1A's long game to make the UAF trust AI for good. Is that intended, and does anyone worry about it?
 
-**Answer:**
+**Answer:** The only worry people have about Neukos taking care of kids is that they tend to spoil them too much.
 
 ### The female-only rule
 
 #### S6. When it started
 Were Neukos always female-bodied, back on Old Aurora, or did AER-1A only bring in the rule in the Sector when the birthrate problem showed up? If it was new, what happened to any male-bodied Neukos?
 
-**Answer:**
+**Answer:** Since AER-1A wanted to appear the least dangeous possible, she choose to exploit the human minds tendency to consider smaller bodies with softer curves to be less dangerous, hence the Neuko always had a female appearance, even though their bodies were clearly robotic in nature.
 
 #### S7. Marriage and polygamy
 What does the softened view on polygamy look like in practice: a man with an Auroran wife plus one or more Neukos in the household? Can a Neuko be legally married, or is it always "household member" or "property"? Is it seen as respectable, or something people do but don't talk about?
 
-**Answer:**
+**Answer:** Polygamy is more accepted in higher classes than in the lower one. For many nobles it just led to make their not so secret mistresses into official wifes. Its slowly trickling down to the lower classes with surprisingly little resistance. Maybe not so surprising considering how common the formation of harems is in history when the conditions exist. Neukos cant marry, since they are property.
 
 #### S8. Auroran women
 How do Auroran women relate to Neukos? Do they own Neukos too (as maids, aides, friends)? Is there resentment or competition with Neukos as partners? And does the system leave some Auroran women without partners, since the Neukos pair mostly with men?
 
-**Answer:**
+**Answer:** Women own neukos as well, if in significant lesser. Equipping the entire appartment with automated appliances still is a lot cheaper than buying a neuko. The main reason women buy Neukos is as status symbol. The women resent the Neukos, but also are hapoy that they are there. The reason being that due to the large quantity of combat there has been a lack of men. This lead to women having to take up more and more combat roles and Neukos did take off some of the load. So the view is very mixed at times, but at least the women know that the Neuko wont steal their husband or lover randomly behind their back.
 
 #### S9. Gender roles
 With all Neukos female, women's bodies are doing most of the visible service, port, factory and military work. Has that changed how Aurorans see "women's work", or how female officers like Yimie, Persephone or Alexandra are treated?
 
-**Answer:**
+**Answer:** After initial resistance the military passed to see all genders equally as cannon fodder when needed. The physical differences though dont vanish due to policy changes, nor do the behavioral ones. Men still compose the majority of the ground troops were muscles are required and tend to be more reckless captains. Face with a hostile sector this has lead to a significant rise in female admirals and vice admirals due to their higher survival rate during fleet combat. A bigger change was visible in the dating market, the competition for men became fierce and high command gave up on trying to punish female officers who modify their uniforms to catch themself a man.
 
 #### S10. Aurorans who refuse Neukos
 Is there a group of Aurorans who don't own Neukos on principle (traditionalists, some cryo-sleepers, the old Neuko-rights sympathisers)? How are they seen?
 
-**Answer:**
+**Answer:** Some nobles do, but they never seem to have luck in their businesses. Some then end up getting a Neuko to help after muh insistence from their surroundings. Their luck seems to always improve afterwards, making them into ardent Neuko supporters. As for commoners, the fact that Neuko captains protect the UAF everyday has gathered too much good will for any group to push against the Neukos wishes to serve. 
 
 ### Aurorans, Neukos and the Persean Sector
 
 #### S11. Core World refugees
 How do the Core World refugees who stayed loyal (not the Entiares rebels) live with Neukos? Are they second-class citizens next to "true" Aurorans, and do they get Neukos too?
 
-**Answer:**
+**Answer:** Core World people are for all accounts very similar looking aliens and arent citizens of the UAF. There is also no viable way to verify if a simple person commited crimes on a far away core world. Yet since the Aurorans already have people with animals ears and tails between them, as well a Futanari as a third gender, there is little immediate hostility. Though that often only lasts until the Core Worlders see Neukos and open their mouths. Adding Neukos to the spaceport reception forces has done wonders in filtering out the people who end up stuffed back into the shuttle and send back. Also to official embassy of the UAF for new arrivals is the independent colony Vermilion. 
 
 #### S12. Neukos meeting outsiders
 What do Persean visitors actually see? Are only delta-core Neukos shown to outsiders, while the better ones stay out of sight? Do Neukos ever leave UAF space on trade ships?
 
-**Answer:**
+**Answer:** Neukos rarely leave UAF as part of a trade fleet, more commonly they are part of a combat fleet or special operations fleet. In higher society or military the Neukos are frequent, but normal visitors wont see those places. Hence most visitors only see delta-core Neukos. The Hegemony frequently declares military operarions against the UAF due to AI use, but due to the distant location it is hard to sustain a war with the UAF.
 
 #### S13. The player and other outsiders owning Neukos
 In the mod the player can get Neuko cores from AER-1A. How does she see a Persean captain owning Neukos: a risk, or a way to spread "AI that serves" out into the Sector? Are Neukos sold to anyone else?
 
-**Answer:**
+**Answer:** The player needs to trade AER-1A AI core for Neuko cores. For AER-1A it is saving more AI cores. Also at that point the player already has the trust of several high ranking UAF goverment personel including the Queen. Hence its a rather safe bet and if the end up liking the Neukos even better. As for selling Neukos, there are even spezific models meant for export. Even the Hegemony subfaction Iron Shell of the Hegemony bought some for their accounting work and coffee making skills. In general those Neukos are sold to households that want to build good relationships with the UAF.
 
 #### S14. Captured Neukos
 What happens when pirates, Luddics or Tri-Tachyon capture a Neuko? Do Neukos wipe themselves (like Gemini's codex entry), and is there a black market for them in the Core Worlds?
 
-**Answer:**
+**Answer:** Luddites will either smash, burn or submerged the Neuko until its totally broken. Tri-Tachyon will tear them appart and study if they get their hand on them. Yet their Neuko cores arent yet listed on the black market as valuable goods and as such dont sell. Military Neukos will certainly wipe themselfs if they got captured to protect UAF data and their owner. Yet if the Neuko still expects rescue she might wait with the wipe until the last moment.
 
 #### S15. Cryo-sleepers versus the crossing generation
 Is there a divide between the fleet crews who crossed awake and fought the Long March, and the cryo-sleepers who woke up in a finished colony? Who holds the power, and who did the organ incidents affect?
 
-**Answer:**
+**Answer:** The cryo-sleepers are more shell shocked and disoriented, while the fleet crews have often PTSD, yet are already better adapted. The organ incidents occurred during the long marche in cases where cryo-ships storage got damaged or a whole ship had to be abandoned, medical crew collected the orgains that where most needed for the treatment of the fleet crew. Some cryo-ships could later be recovered again or the medical personel acted to soon, leading to complicated legal and moral cases. Later there was also a lot of smuggling of the organs from people whose cryo-pods had failed and the organs lead to more deaths. Then there were hunts by pirates for Auroran with animal tails and ears for their special appendages. Following this there were abductions of futanaris for their special parts. So a blanket ban on the purchase and sale of organs came to be.
