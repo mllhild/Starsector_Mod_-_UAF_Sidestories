@@ -1,0 +1,531 @@
+I need your help for brainstorming part of a mod for the game Starsector.
+My mod called “UAF Sidestories”, it is an expansion on the mod “United Aurora Federation” (UAF).
+This is my Repository: “”
+
+I made the draft and implementation of the first side story “UAF Sidestories: Inari LaFayette”.
+Now I need help with the second side story “UAF Sidestories: Chocolate Puppy”.
+“UAF Sidestories: Chocolate Puppy”:
+- main NPC is “Miss Choco Lava”, actual name: “Rena Jac-Al”
+- her former call sign was “Jackal” when she was part of the Exploration Fleet/Division and she is more persistent and cunning than her looks give her credit for. 
+- her current public nickname comes from her sweet demeanor and beautiful chocolate colored skin and the two “cake” sized mounts her clothes struggle to keep contained (just as she planned) 
+- as an estranged child from a noble family would rather not have anything to do with anymore, she still made it to the post of Governor of Favonious. Still she has made many enemies and her often reckless plans have caught up to her.
+- most of her life is on the verge of collapsing and leading to dire consequences when she hears from a friend of a capable space captain that is now frequenting UAF systems. The Jackal in her stirs, making her go ahead with another reckless plan to try and at least delay her impending doom. 
+- Her major flaw is overestimating her own skill in planning and being too optimistic of her plans success rates. (She basically requires a Player character with plot armor to make her plans succeed)
+
+
+From a game mechanic side she gives quest about:
+
+- getting sweets to from colony New Aurorea to Favonious
+- request for drug smuggling to Favonious
+- Quest to transport large quantities of tourist to Favonious (A chance to get a significant amount of crew if you betray her quest.)
+- VIP transport missions from/to hostile factions (mission only appears to hostile factions and stops being available if the hostilities cease.)
+
+As she the space captain makes her plans succeed, she starts relying more and more on them. 
+Since she is estranged from her noble family and can’t match the financial rewards better connected contacts can offer the captain, she will relay on her natural charms in hope of keeping his attention. 
+Hence, to keep them hooked, she welcomes you to in progressively raudier clothes (based on increasing relationship and captains fleet size)
+
+---------------------------------------------
+
+Your repository URL came through as empty (`“”`), so I couldn't look at how you implemented **Inari LaFayette** to mirror its exact conventions. Still, the character brief for **Rena Jac-Al / Miss Choco Lava** is detailed enough to brainstorm the second side story in depth.
+
+## Character arc & tone
+
+Rena's flaw—overestimating her plans and relying on the player's "plot armor"—is the engine of the whole story. Lean into that:
+
+- **Escalation through dependence**: early missions should feel like she's barely managing; later ones should make it clear she's stopped even pretending to have a backup plan because the captain always pulls it off.
+- **The Jackal vs. Choco Lava tension**: her old call sign represents competence and calculation; her current persona is a performance. Let the player see cracks where the Jackal surfaces—especially when a plan goes wrong or an enemy from her past appears.
+- **Enemies catching up**: her "reckless plans catching up" can be the narrative trigger for the later, more dangerous missions. The drug smuggling and hostile-faction VIP runs are not just jobs; they're symptoms of her burning bridges.
+
+## Mission progression ideas
+
+**1. Sweets from New Aurorea → Favonious**  
+The "innocent" opener. Make it mechanically simple but narratively loaded:
+
+- The sweets are a luxury good she uses to maintain appearances and grease local political wheels. A small complication (a customs inspection, a competing merchant, a spoiled batch) lets the Jackal show her cunning in a low-stakes way.
+- **Reward**: modest credits, a small reputation bump with Favonious, and the first "thank you" that hints she's genuinely grateful rather than just transactional.
+
+**2. Drug smuggling to Favonious**  
+This is where the player learns she's not as clean as her public image suggests.
+
+- **Illegal cargo mechanics**: Starsector's mission system supports `illegal` flags with fines or worse if caught. Use that to make the smuggling mechanically real, not just flavor text.
+- **Moral pivot**: does the player ask who the drugs are for? Rena can deflect, but if pressed, reveal it's for a sector of Favonious she's quietly keeping afloat—or for someone who has leverage over her.
+- **Consequence hook**: a successful run increases her reliance on the player and opens the VIP missions.
+
+**3. Tourist transport to Favonious (betrayal opportunity)**  
+The "chance to get significant crew if you betray her" is a strong mechanical beat, but it needs narrative weight.
+
+- **Why tourists?** Maybe Favonious needs population to meet a stability threshold, or Rena is trying to dilute a hostile local faction by importing loyalists. The tourists themselves can be written as ordinary people caught in her scheme.
+- **Betrayal implementation**: a mission branch where the player diverts the transports to a third party. This should have clear, painful consequences—Rena's trust drops sharply, she stops offering the raunchier/trusting content, and the Jackal comes out in force. But it shouldn't be a permanent lockout; a later reconciliation mission (with the player having to earn back her trust) makes the choice feel weighty rather than a simple "bad end."
+
+**4. Hostile-faction VIP transport**  
+This is the most mechanically distinctive mission and the one that most directly exposes her noble-family estrangement.
+
+- **Mission availability**: tie it to the player's current hostility with a faction. The mission appears only while the player is hostile (or at least inhospitable) with that faction, and disappears if hostilities cease. That creates a natural window and a reason for urgency.
+- **VIP identity**: one of these VIPs could be a relative from her noble family, or someone connected to the enemies she's made. The transport becomes a character scene, not just a delivery.
+- **Risk/reward**: flying into hostile space with a VIP is inherently dangerous. Rena's plan should be shaky—maybe she "knows a route" that turns out to be patrolled, or she relies on the player's combat capability to brute-force through.
+
+## Visual progression (portrait/clothing changes)
+
+The "progressively raudier clothes based on relationship and fleet size" is a strong visual hook, and Starsector supports portrait swaps via `PersonAPI.setPortraitSprite()` in code. A practical implementation pattern:
+
+- Check the relevant condition (relationship level with Rena, player fleet size) in a campaign plugin's `onGameLoad()` or when interacting with her, then apply the appropriate portrait sprite.
+- **Design the outfits as narrative beats, not just rewards**: the first outfit change can coincide with the first mission where she genuinely trusts the player; the later ones with missions where she's fully committed to the "Choco Lava" persona because the Jackal's old methods have failed.
+- **Fleet-size gating** is clever: a larger player fleet means more eyes on her, so her clothing becomes a deliberate statement—she's not hiding anymore. Let the dialogue acknowledge it: "You didn't think I dressed like this for the Governor's benefit, did you?"
+
+## Dialogue & voice notes
+
+- **Public Rena**: sweet, flirtatious, slightly exaggerated; uses "Captain" or "darling" liberally; never admits a plan is failing until it's already failed.
+- **Jackal**: clipped, calculating, impatient; surfaces when she's talking about old Exploration Fleet contacts, when a plan is genuinely collapsing, or when the player pushes past her persona.
+- **The mask slipping**: a great running gag is her confidently explaining a plan, then a beat of silence, then quietly adding "...and if that doesn't work, there's always the backup. Don't ask what the backup is." The backup is always the player.
+
+## Integration with UAF & technical notes
+
+- **UAF contacts**: Inari LaFayette is an existing UAF contact with a relationship threshold (75+ for some interactions). You could have Rena mention Inari or the UAF Queen as a contrast to her own fallen status—"The LaFayettes still have their name. I have a governor's desk and a drawer full of IOUs."
+- **Mission triggers**: for the hostile-faction missions, use `rules.csv` mission triggers tied to current faction relations. The mission should be offered at Favonious or via a contact/hail, and it should check hostility dynamically.
+- **Illegal cargo**: use the `illegal` mission attribute so customs patrols can fine the player; this makes the drug-smuggling mission mechanically distinct from ordinary hauling.
+
+If you can share the repository URL again (or paste the relevant snippets from the Inari implementation), I can tailor the specific mission IDs, rules.csv entries, and plugin hooks to match your existing structure rather than proposing from scratch.
+---------------------------------------------
+Here is the repository link:
+https://github.com/mllhild/Starsector_Mod_-_UAF_Sidestories
+
+---------------------------------------------
+I dug through the repository and can now see exactly how **Inari LaFayette** is structured. That changes my recommendations substantially—instead of generic Starsector modding advice, I can map the **Chocolate Puppy** story onto the patterns you've already built.
+
+## What your repository tells me
+
+The `UAF_Sidestories` README reveals a very deliberate architecture:
+
+- **`rules.csv` is generated**, not hand-edited: `data/campaign/rules.csv generated by tools/gen_rules.py, do not edit by hand`. Your Chocolate Puppy dialogue and mission logic must go through the same generator.
+- **Inari's story is modular**: Bar Event → Contact Track → Upgrade Chains → Governor missions → Recruitment. Each module has cooldowns, failure branches, and relationship gates.
+- **The Contact Track already includes "job board (trade, smuggling, bounty by fleet)"** for Inari. Chocolate Puppy's missions shouldn't duplicate that generic job-board pattern; they need to be **distinct, scripted quests** that escalate alongside her personal arc.
+- **Assets for Miss Choco Lava already exist**: `assets/Miss Choco Lava/uaf_miss_cl.png` is committed, and there's a `docs/UAF_sidestories/Brainstorming/Miss Choco Lava` folder. You likely already have design notes in there that I can't see from the directory listing—worth cross-referencing before finalizing any of the below.
+
+## How to map Chocolate Puppy onto your existing architecture
+
+**Do not model her as a Contact Track with a job board.** Inari already owns that pattern. Instead, treat Chocolate Puppy as a **Bar Event → Scripted Chain** structure, closer to Inari's "Ruin spiral" and "Upgrade chains" than to her Contact Track.
+
+### Mission 1: Sweets from New Aurorea → Favonious
+
+- **Trigger**: a Bar Event at Favonious (or via a comm hail if you want it more directed). This mirrors Inari's Bar Event 1 pattern: a pitch, with the player's fleet composition determining which variant they see.
+- **Mechanic**: a standard cargo delivery with a **quality/freshness timer** if you want it to feel distinct—sweets that degrade if the player takes too long, or a customs inspection event at Favonious that requires either a bribe or a quick lie. This is low-stakes, so the failure branches should be **embarrassing rather than catastrophic**, letting the Jackal show her cunning through damage control.
+- **Consequence**: completing it unlocks the smuggling mission and establishes the player as someone she can rely on. In Inari's structure, this is the equivalent of the early "glimpses" before the heavier contracts.
+
+### Mission 2: Drug smuggling to Favonious
+
+This is where you diverge from Inari's generic smuggling job board. Make it a **scripted quest with a named cargo and a named consequence**.
+
+- **Use Starsector's `illegal` mission flag** so customs patrols can fine the player. The mechanic is real, not flavor text.
+- **Narrative pivot**: the drugs are for a specific Favonious constituency she's quietly keeping afloat—a labor district, a political ally, or someone with leverage over her. If the player asks who it's for, Rena deflects first; pressing her reveals a fragment of her noble-family estrangement.
+- **Escalation hook**: a successful run should trigger a **second, harder smuggling variant** later (larger cargo, hotter patrol route, or a competing smuggler who recognizes her old call sign "Jackal"). This is how you show her plans succeeding *because* the player is there, not because she's actually competent.
+
+### Mission 3: Tourist transport (with betrayal branch)
+
+- **Why tourists**: tie it to Favonious's stability or population mechanics. Rena needs bodies to meet a threshold, dilute a hostile local faction, or satisfy a UAF obligation. The tourists should be written as ordinary people, not cargo units.
+- **Betrayal implementation**: a **branching scripted quest**, not a job-board option. The player diverts the transports to a third party. Consequences:
+  - Rena's relationship drops sharply (mirror Inari's failure branches in the Upgrade chains).
+  - She **stops offering the raunchier/trusting content**—the Jackal persona comes out in force in subsequent dialogue.
+  - **Not a permanent lockout**: a later reconciliation mission where the player has to earn back her trust. This keeps the betrayal weighty without closing the story permanently.
+- **Crew reward**: if the player betrays her, they get the crew, but they also get a **reputation consequence** with Favonious or UAF authorities, depending on how you want the branch to resolve.
+
+### Mission 4: Hostile-faction VIP transport
+
+This is the most mechanically distinctive mission and the one that most directly exposes her noble-family estrangement.
+
+- **Mission availability**: check `faction.isHostile()` dynamically in the `rules.csv` conditions or a `CampaignPlugin`. The mission should appear only while the player is hostile (or at least inhospitable) with the target faction, and disappear if hostilities cease. This creates a **natural window** and a reason for urgency.
+- **VIP identity**: one of these VIPs should be **connected to her family or her enemies**—a relative she's estranged from, or someone who knows what she did to get exiled. The transport becomes a character scene, not a delivery.
+- **Rena's "plan"**: she "knows a route" that turns out to be patrolled, or she relies on the player's combat capability to brute-force through. This is the clearest expression of her flaw: she's overestimating her own planning and betting everything on the player's plot armor.
+
+## Portrait/clothing changes: technical path
+
+Your repo already has the Miss Choco Lava portrait asset, and the pattern you want is supported by Starsector's API. The relevant call is `PersonAPI.setPortraitSprite("path/to/portrait.png")`, which can be triggered from a `CampaignPlugin` or a rule command.
+
+**Practical implementation**:
+
+- Write a **`CampaignPlugin`** (or extend an existing one) that runs a check on `onGameLoad()` or when the player interacts with Rena/Favonious.
+- Conditions to check: `player.getRelationshipLevel(renAPerson)` and `player.getFleetSize()` (or a fleet DP threshold).
+- Map the combinations to portrait sprites. You'll likely need **3–4 outfit variants** per tier, or a tiered progression: public Governor → slightly more revealing → "Choco Lava" persona → full Jackal-mode outfit when plans are collapsing.
+- **Narrative beat alignment**: don't change the portrait purely on a number. Trigger the first change when she genuinely starts trusting the player (after Mission 2 or 3), and the later changes when she's fully committed to the persona because the Jackal's old methods have failed. Dialogue should acknowledge the change—*"You didn't think I dressed like this for the Governor's benefit, did you?"*
+
+## What to put in your design docs
+
+Given your `Brainstorming/Miss Choco Lava` folder already exists, I'd structure the design document to mirror what `Inari_LaFayette` likely contains:
+
+1. **Questline table**: mission name, trigger, conditions, script, failure branches.
+2. **Contact-state table**: relationship thresholds and what unlocks at each (mission availability, portrait variant, dialogue tone).
+3. **Failure-branch inventory**: every way a mission can go wrong, and whether it's recoverable. Your Inari design explicitly lists "every failure branch"—Chocolate Puppy needs the same rigor, especially because her flaw is *overestimating plans*. The failure branches are the character.
+4. **Portrait variant mapping**: sprite path → condition → dialogue acknowledgement.
+
+## One critical caution
+
+Because `rules.csv` is **generated by `tools/gen_rules.py`**, every mission and dialogue branch you design for Chocolate Puppy must be expressible as data that your generator can consume. If the generator currently assumes Inari-specific structure, you'll need to extend it to handle the Chocolate Puppy quest chain—especially the **dynamic hostility condition** for the VIP missions and the **portrait-change triggers**, which may not map cleanly onto the existing Inari rule patterns.
+
+If you paste or link the relevant sections of `tools/gen_rules.py` and the `Miss Choco Lava` brainstorming doc, I can get more concrete about the exact data schema and rule-command structure you'd need.
+
+---------------------------------------------
+Expand on your ideas in "Character arc & tone"
+
+---------------------------------------------
+Here's a deeper expansion of the three pillars I sketched, plus a couple of additional threads that fall under the same umbrella.
+
+## The engine: hope through dependence
+
+Rena's arc is not "she gets more powerful" — it's **"she gets more reckless because someone else is now carrying the risk."**
+
+Before the captain arrives, she's in a defensive spiral: a governor whose schemes have piled up, whose enemies are closing in, and who has no one left to call. The friend's tip about a capable captain is the first good news she's had in a while — and the tragedy/comedy is that good news makes her *worse*, not better. The Jackal stirs because she finally has a piece that makes one of her old plans *look* viable again.
+
+So the escalation is:
+
+- **Mission 1 (sweets)**: she's testing the captain *and* herself. The plan is slightly overengineered for a delivery run, because she can't help herself. Success here doesn't prove she's competent — it proves the captain is. But she *reads* it as proof of both, and that's the fatal misread.
+- **Mission 2 (drugs)**: she now trusts the captain with something genuinely ruinous. A Governor smuggling drugs is not a "plan" — it's a desperate gamble wrapped in procedure. Her *rationale* (the constituency she's keeping afloat, the leverage someone has over her) is real, but the execution is pure Jackal: overconfident, underbacked.
+- **Mission 3 (tourists)**: she's no longer pretending this is a one-off. She's building something — a population base, a political buffer, a loyal enclave — using the captain as the delivery mechanism. The betrayal branch is the most honest moment in the arc: the player can *see* that she's using them, and her reaction to being used right back tells you who she really is.
+- **Mission 4 (hostile VIP)**: the culmination. She has no backup plan because the captain *is* the backup plan. If the player asks "what if this goes wrong?", she should genuinely not have an answer, and the moment of silence is the character.
+
+The key mechanical expression: **her failure branches should get worse as her reliance grows**. Early missions have soft failures (embarrassment, a fine, a delayed delivery). Late missions have hard failures — the collapse of her position, enemies moving openly, the mask coming off entirely. The player feels the weight because they're the ones holding the whole thing up.
+
+## The Jackal / Choco Lava duality
+
+This is the richest vein in the character, and it should be the spine of the writing.
+
+**Choco Lava is not a lie — it's a costume that happens to fit.** The sweet demeanor, the flamboyant clothing, the deliberate use of her appearance as a tool: these are genuinely *her* methods. But they're also a rejection of noble convention, a way of saying "I am not my family's daughter anymore." The performance is sincere *and* calculated, and that ambiguity is what makes her compelling.
+
+**The Jackal is what's underneath — and it's not prettier.** The call sign comes from the Exploration Fleet, and it implies a certain kind of officer: patient, cunning, willing to wait for the right moment. The Jackal surfaces in specific situations:
+
+- **Old contacts and vocabulary**. When she talks about the Exploration Fleet, she uses ranks, call signs, old slang. The cadence shifts — shorter sentences, fewer endearments.
+- **Crisis mode**. When a plan is actively collapsing, she doesn't panic — she *triage*es. Rapid-fire contingencies, then a pause, then "...and if that doesn't work, there's the captain." The arc in miniature: competence, then the admission that competence isn't enough.
+- **When the player pushes past the persona**. If the player asks who the drugs are for, or why she left the noble house, the first deflection is Choco Lava; the second answer, if pressed, is the Jackal. The Jackal tells the truth, briefly, and then retreats behind the mask.
+
+A running beat worth using: **the mask slips in the wrong direction**. Sometimes the Jackal comes out when she's *comfortable* — a flash of dry humor, an old habit — and that's how the player learns the Choco Lava persona isn't the default. The persona is the armor. The Jackal is the person who doesn't need armor, and only comes out when she feels safe enough to stop performing.
+
+The clothing progression can encode this: early outfits are *Governor* (public, armored, controlled), middle outfits are *Choco Lava* (performed, deliberate, weaponized charm), and the final tier is something closer to *Jackal* — still flamboyant, but less structured, less "presentation," more "this is what I actually look like when I'm not working." The player earns the *less* performative version by being trusted.
+
+## The comedy of plot armor
+
+Her flaw — overestimating her plans — is only funny because it's *true* when the player is involved. That's the tonal engine.
+
+- **Early on**, the gap between her confidence and her actual planning is charming. She presents a plan with three contingencies; two of them are clearly borrowed from someone else's playbook, and the third is "the captain will handle it." The player notices. She notices that they notice, and doubles down.
+- **Mid-arc**, the gap becomes alarming. She starts planning *around* the captain's competence rather than around the mission. If the player asks what happens if they fail, she looks genuinely confused — *"You won't."* That's the moment the player realizes she's not just relying on them; she's *assuming* them, and the assumption is load-bearing.
+- **Late arc**, the gap becomes tragicomic. She has a plan with no backup, a plan that only works if the captain is exactly as good as she believes, and she *knows* it. The Jackal knows it. Choco Lava presents it with a smile. The player can see both layers at once, and that's the punchline and the pathos in the same scene.
+
+Useful concrete devices:
+
+- **"The backup is the captain"** as a recurring line, delivered with increasing sincerity and decreasing humor.
+- **Her planning documents** as a physical prop — a datapad with contingencies that visibly thin out across missions. The player can *see* her plan quality degrade in real time.
+- **A late-arc scene where she admits the truth**: "I used to plan for failure. I don't anymore. Do you know how terrifying that is?" The comedy lands because she's saying it with a straight face while wearing something that would scandalize the Governor's office.
+
+## The noble family shadow
+
+Estrangement isn't backstory — it's the reason every mission exists.
+
+- **Favonious is a consolation prize.** She didn't get the family name, so she built a position of her own. Her governorship is *compensation*, and it's the only thing she has that the family didn't give her.
+- **The Choco Lava persona is a rejection of noble convention.** A noble daughter would dress modestly, speak demurely, and use her connections. Rena does the opposite — flamboyantly, deliberately — because her body and her charm are the *only* assets she has that the family can't take back.
+- **Her enemies are partly her family's doing.** Some of them are old family associates who see a Governor who doesn't know her place. Some are noble rivals who want Favonious. Some are *her own family*, or people acting on their behalf, who would prefer she fail quietly rather than succeed embarrassingly.
+- **The VIP missions from hostile factions are the family's shadow made literal.** One of the VIPs should be connected to her family — a relative she's estranged from, a family ally she wronged, or someone who knows the full story of why she was cut off. The player doesn't get the full picture from Rena. They get fragments, and the VIP fills in the gaps.
+
+The dialogue beat to aim for: the player asks why she left. She deflects with Choco Lava ("Darling, have you *seen* my family?"). She deflects again with Jackal ("It was mutual"). The third time — if the player has earned it — she tells the truth. It's short, it's not flattering to anyone involved, and it ends with her changing the subject before the player can respond.
+
+## Enemies as pressure, not plot
+
+Her "enemies catching up" shouldn't be an abstract countdown. It should be **visible in the mission structure itself**.
+
+- **Named adversaries**, 2–3 of them, with distinct methods. One might be a political operator who's been building a case against her; one might be a criminal contact she burned; one might be family. Each should appear (or be referenced) in at least two missions.
+- **Consequences should compound**. A failed sweet delivery means a customs investigation that makes the drug run harder. A successful drug run means the criminal contact is now *aware* of her operation. The tourist scheme might be an attempt to build a population base that can *defend* against the enemies — which means its failure isn't just a lost reward, it's a loss of *time*.
+- **The hostile VIP missions are the pressure valve**. They only exist while the player is hostile with a faction — which means they're not just jobs, they're *windows of opportunity* that close. Rena knows this. She's racing a clock the player can see.
+
+The tonal note: her enemies should be *competent* and *specific*, not faceless. The player should feel that the threats are real, not that the story is punishing them arbitrarily. The comedy comes from Rena treating a genuine crisis as if it's a solvable problem — because she has the captain — while the player can see how close to the edge she actually is.
+
+## Tonal register: comedy of errors, real stakes
+
+The mod is clearly going for a specific vibe — flamboyant, a bit fanservicey, self-aware — and the writing should own that.
+
+- **The character knows she's a character.** Not in a fourth-wall way, but in the sense that she *performs* knowingness. She's aware of the "cake-sized mounts" gag, she planned it, and she'll reference it herself before anyone else can. The humor works because she's in on the joke and still chooses to be the joke.
+- **The stakes are real anyway.** A failed mission costs credits, reputation, or narrative access. The comedy is in how she *handles* failure — deflection, charm, a too-quick pivot to "the next plan" — not in the failure being toothless.
+- **The warmth is earned.** She's not a con artist. The gratitude is real, the trust is real, and the reliance is real. The problem is that all three have made her worse at planning and better at hoping. The player's reward for succeeding is seeing more of the real person under the mask, and the real person is *more interesting* than the mask even if the mask is more fun.
+
+The ideal emotional target: **the player likes her, trusts her, and is a little worried about her** — all at once. The comedy is in the gap between how confident she sounds and how fragile she actually is. The tone should let both sit in the same scene without either canceling the other.
+
+---------------------------------------------
+Expand on her noble family, their past and what their plans were for their estranged daughter and what their plans now are. (their plans should not be to the benefit of their daughter, but for their own and their houses social position)
+
+---------------------------------------------
+## The house: Jac-Al
+
+House Jac-Al is **second-rank and knows it** — the kind of family that was first-rank two generations ago and has been slowly losing ground ever since. They still have the name, a seat in the Federation's noble assembly, a modest shipyard stake, and the manners of people who used to matter. What they don't have is money, contracts, or a future.
+
+That's the whole engine of their behaviour: **Jac-Al is a house in decline trying to buy time with its children.**
+
+The Dowager Matriarch, **Orla Jac-Al**, runs the house. She is old, patient, and terrifyingly reasonable. She does not hate Rena. She *accounts* for her. When she speaks about her granddaughter, it's in the language of balance sheets — "an asset," "depreciated," "written off." That's more chilling than cruelty, and it's how the family should be written: not villains, but **people making rational decisions about a daughter who is no longer worth the carrying cost.**
+
+## The investment: what they raised her to be
+
+Rena was never raised as a daughter. She was raised as **a product**.
+
+- **The appearance was cultivated.** Her looks — the chocolate skin, the figure, the charm — were treated as house assets from adolescence. Her wardrobe was chosen by the family, her diet was managed, her public appearances were scheduled. The Matriarch once said, at a family dinner, that Rena's face was "the only collateral this house has left." Rena was fifteen. She remembers the exact wording.
+- **The education was transactional.** Etiquette, languages, economics, a little duelling, a great deal of charm. She was taught to be *useful in a room* — to hold a conversation, to read a man's intentions, to be memorable without being threatening. Everything she is now, the house built. That's why she hates them and can't fully escape them.
+- **The Fleet commission was an investment, not a career.** A noble daughter with three years in the Exploration Division was worth more in marriage negotiations — it proved competence, built contacts, and gave the house eyes in the Fleet. She was sent to gather intelligence and return. She was never meant to *stay*.
+- **The marriage was the payout.** House Jac-Al needed a trade contract to survive the decade. House **Corvane** had the shipping routes and a son, **Dorian**, who needed a wife with a name and a face. Rena was the offering. The deal was signed in everything but ceremony by the time she was twenty-two.
+
+She was supposed to be a **bridge between two houses**. She was not supposed to have opinions about it.
+
+## The incident: why she was disowned
+
+She was Jackal by then — three years in the Exploration Division, a call sign she'd earned, a competence she'd discovered in herself that the house had never planned for. And she found out something about Dorian Corvane. Not a scandal, nothing dramatic — just enough to know that the marriage would be a cage with a polite lock.
+
+So she made a plan. It was clever. It was *almost* good.
+
+She sabotaged the betrothal publicly — the details are deliberately vague in her telling, and the family's version is worse — and the marriage collapsed. But she **overestimated the plan**. She thought the fallout would land on Corvane. It landed on Jac-Al. The trade contract died, the Corvanes took the insult as a declaration of hostility, and the house had to pay reparations it couldn't afford.
+
+The Matriarch did the arithmetic and disowned her **within the week** — not out of anger, but because a disgraced daughter is a *worse* asset than no daughter, and public distance was the only way to salvage the Corvane relationship. Rena was cut off, stripped of her allowance, and told the family name was no longer hers to use.
+
+**She kept using it anyway.** Out of spite, out of pride, out of the knowledge that dropping it would look like admitting something. The Jac-Als consider this the final insult: the daughter they wrote off is still walking around with their name on her, and every time someone says *Governor Jac-Al*, the house is reminded that she exists and is not under their control.
+
+The one detail she never tells anyone: **she didn't escape clean.** Someone helped her — a Fleet friend, a servant, someone who trusted her — and her plan had a flaw that cost that person dearly. She has never forgiven herself, and she has never stopped making the same kind of plan. Her flaw isn't a quirk. It's a **scar**.
+
+## The current plan: profit from her failure
+
+The house's position now is elegant, and it's why they're more dangerous than any of her other enemies: **they win either way.**
+
+- **If Rena fails**, the house petitions the Federation for the Favonious governorship as "the responsible party" — the family that can restore order to a colony their daughter mismanaged. Her disgrace becomes their opportunity. They are *actively helping this happen*: feeding information to her political enemies, quietly supporting the case against her, making sure the scandal lands on her name and not theirs.
+- **If Rena succeeds**, the house pivots to "we always believed in her" and demands the governorship as the family's due — or, failing that, demands she marry into a client house as debt settlement. Her success becomes their asset. They've already sent her a letter: *resign, endorse your sister, and the family will forgive you.* She hasn't answered. That letter is the clock the whole story is running against.
+- **If she's simply removed**, they want the scandal to be clean. A Governor disowned for corruption is a story the family can survive. A Governor who *fought back* and exposed the house's role is a story they can't. So they need her gone **quietly** — which means their agents are trying to push her into a corner where she'll either resign or do something reckless enough to justify removing her.
+
+That's the double bind: **the house is patient, and Rena is not.** They can wait years for the colony. She has weeks.
+
+## What they want *from her*, specifically
+
+Nothing good, and nothing she'd accept if she had a choice:
+
+1. **Resign and endorse Ysolde** — the younger sister, the obedient one, the daughter who married where she was told. Ysolde is the house's candidate for Favonious. She's competent, cold, and genuinely believes Rena is a fool who endangered the family. She is the version of Rena who obeyed. She resents Rena for being free.
+2. **Marry a client house** — Rena's market value is low now, but a governorship is still an asset on a balance sheet. The house is negotiating to marry her to a creditor as debt settlement. She would be a wife, a title, and a signature — not a principal.
+3. **Be the cautionary tale** — "this is what happens to daughters who disobey." Useful for controlling the heir. Useful for keeping the younger children in line. Rena's failure is a *product* the house can sell to its own family.
+
+None of it benefits her. All of it benefits Jac-Al. The Matriarch would say it plainly: **"You were an investment, Rena. You've depreciated. We're writing you off."**
+
+## The people
+
+- **Dowager Matriarch Orla Jac-Al** — the head. Old, patient, reasonable. Speaks in accounting. Does not hate Rena; considers her a failed line item. The one who signed the disownment and the one who sent the letter.
+- **Ysolde Jac-Al** — the sister. The obedient one. The house's candidate for Favonious. Wants the governorship and believes she deserves it. The personal antagonist: not evil, just *certain*, and that certainty is worse.
+- **Dorian Corvane** — the groom. Now a rising figure in House Corvane, which is *also* circling Favonious. He remembers the humiliation. He is one of Rena's "enemies catching up" — and he's the one she actually wronged.
+- **The Matriarch's fixer** — a lawyer or agent who travels under hostile-faction protection, carrying the paperwork to finalize the house's takeover of Favonious. **This is your VIP mission.**
+
+## The VIP mission, reworked
+
+The hostile-faction VIP transport mission should have a **reveal**: the VIP is the Matriarch's fixer, or Ysolde herself, traveling under a hostile faction's safe conduct to Favonious — to close the deal on Rena's removal. The player is transporting the instrument of her destruction **without knowing it**.
+
+The knife: **Rena suspected.** She didn't know for certain, but she suspected, and she didn't tell the player, because telling them might make them refuse the job — and if they refuse, she loses the only leverage she has. Her plan was to let the player find out and hope they'd side with her.
+
+That's the moment her flaw stops being charming and becomes **a moral failing**. It's not incompetence. It's the Jackal making a calculation about the player's loyalty and gambling on it. If the player finds out, they have every right to be angry — and the scene where Rena admits it, briefly, in Jackal-voice, and then hides behind the mask again, is the emotional centre of the whole story.
+
+## Dialogue notes
+
+- The Matriarch's language should be **administrative**, never cruel: "You were an asset. You've depreciated." That's a better villain than any sneer.
+- The house considers Choco Lava **vulgar** — a further embarrassment. The Matriarch: *"You dress like a merchant's advertisement."* Rena's flamboyance is a direct repudiation of noble modesty: *you made my body a house asset; I'm the one selling now.*
+- The third time the player asks why she left — if they've earned it — she tells the truth. It's short, it's unflattering to everyone, and it ends with her changing the subject before the player can respond. The truth includes the person she hurt. She doesn't name them.
+- The running line — *"The backup is the captain"* — should have a bitter echo in the family arc. Because the house's backup is *her failure*, and she knows it. Her whole plan is to make sure the house's backup never gets to be used, by being exactly as good as she claims to be.
+
+---------------------------------------------
+Make a list of possible endings to her quest line. (Good, neutral, bad, terrible) More bad/terrible endings considering that Starsector is a game with a darker theme.
+
+---------------------------------------------
+# Endings for the Chocolate Puppy questline
+
+Structure: each ending lists **Conditions** (what the player did), **Outcome** (what happens to Rena, the house, Favonious), **Mechanics** (concrete rewards/penalties), and **Tone**. The house's clock — the removal letter, the fixer, the political case — is the shared spine; endings differ in *how* that clock resolves.
+
+I'd suggest gating endings on three primary variables:
+
+- **Trust** — relationship level with Rena, whether you completed missions faithfully
+- **The Tourists** — delivered vs. betrayed (the moral fork)
+- **The Fixer** — did you discover the VIP's identity, and what did you do with that knowledge
+
+Plus a **time variable**: the house wins by default if the player stalls too long without resolving the fixer thread. Stalling is a legitimate ending path, not just a fail state.
+
+---
+
+## Good endings
+
+These should be **rare, costly, and not clean**. Starsector doesn't hand out uncomplicated wins.
+
+### 1. The Jackal's Gambit *(best ending)*
+
+**Conditions:** All missions completed. Tourists delivered. Fixer discovered *and* the player sides with Rena — either warning her in time or turning the fixer's own operation against the house. High trust. Hostile-VIP mission completed while still hostile, exposing the plot.
+
+**Outcome:** Rena uses the fixer's arrival as *her* plan — for once, a plan that actually works, because the captain was the backup. She presents the Federation with evidence of the house's manipulation of a sitting Governor. Jac-Al is censured; the Matriarch's letter becomes evidence against her. Favonious is confirmed as Rena's, or granted a degree of independence from house politics.
+
+**Mechanics:** Rena becomes a permanent contact with top-tier job access. Favonious stability boosted. Player gets a significant credit reward and a unique hull or weapon from Rena's private stores ("the Governor's gratitude — don't spend it all on one ship"). The house is degraded but not destroyed — they'll remember you.
+
+**Tone:** Her flaw was overestimating her plans. This ending is the one where her plan *was* good — because the captain existed. The final scene: she looks genuinely surprised that it worked, and then hides the surprise behind the mask. The Jackal had a backup plan all along, and she never told anyone because she didn't trust herself to be right. The player was the backup. The ending is warm, but there's a beat of *"what happens next time?"*
+
+### 2. Mutual Investment *(bittersweet good)*
+
+**Conditions:** High trust but the fixer is discovered *late* — after delivering them, or after they've already reached Favonious. Rena survives but the legal victory is impossible; the house's case is too strong.
+
+**Outcome:** Rena doesn't beat the house — she **buys out**. She transfers her remaining assets, contracts, and the governorship's economic backbone to the player in trust, then resigns to become a Fleet contractor under a new name. Favonious is technically lost to the house, but Rena walks away with her life, her freedom, and a new role.
+
+**Mechanics:** Player gets a substantial credit windfall and a *unique favor* — one-time access to Rena's smuggling networks, or a discounted contact. Rena remains a contact, but at reduced scope. Favonious stability drops slightly under house administration. The player's relationship with Rena becomes something like *partners* rather than *patron and client*.
+
+**Tone:** She's not a winner. She's escaped. The mask is off for good — the final dialogue should have her say something honest: *"I planned for the day I'd win. I didn't plan for this."* It's the only ending where the Jackal and Choco Lava fully merge into one person, because there's no more performance to maintain.
+
+---
+
+## Neutral endings
+
+These are the "you did what was asked, and it went about as well as could be expected" outcomes. No great losses, no great wins. Starsector's default register.
+
+### 3. The Quiet Handover
+
+**Conditions:** Player delivers all missions, doesn't dig into the fixer thread, moderate trust. The house's clock runs out while the player is doing ordinary work.
+
+**Outcome:** The Federation removes Rena as Governor and installs a house-backed administration. The transition is clean — no scandal, no violence. Rena is escorted off Favonious with a small pension and a warning not to contest it. She goes quietly. She doesn't blame the player; she blames herself. The final letter is short: *"I thought I had more time. I thought you'd have more time. Take care of yourself."*
+
+**Mechanics:** No rewards, no penalties. Favonious's governorship is now NPC-controlled (house-aligned). Rena remains a contact but with a heavily reduced mission set — the friendships missions and old Fleet contacts, but no more Governor work. A neutral outcome the player can walk away from.
+
+**Tone:** This is the *default* ending — what happens if the player doesn't engage. Its function is to make the other endings feel earned. It should be quietly sad, not dramatic.
+
+### 4. Pyrrhic Governorship
+
+**Conditions:** Player completes missions, doesn't expose the house, moderate-to-high trust, *but* completes the fixer/VIP mission without discovering the VIP's identity. The plot succeeds but doesn't land where Rena wanted.
+
+**Outcome:** Rena keeps Favonious — but the house's corruption is fully entrenched inside the colony. She's a Governor in name, and a house proxy in practice. Ysolde is installed as her assistant and effectively co-rules. Rena's letters become guarded, then rare. The Captain is no longer needed; the mission set fades.
+
+**Mechanics:** Favonious stability unchanged but the colony's *character* shifts toward house control. Mission rewards continue but at reduced quality. Rena is still a contact, but her dialogue is guarded — she's not free to speak, and she knows the player can see it.
+
+**Tone:** This is the *"you helped someone who didn't get what they asked for"* ending. The player did nothing wrong. Rena did nothing wrong. The house won anyway. The lesson: her flaw was relying on the player as her backup, and the player's loyalty can't substitute for a plan.
+
+### 5. The Safe Way Out
+
+**Conditions:** Player discovers the fixer's identity and *negotiates* — delivers them safely, warns Rena quietly, and facilitates a resignation as the least bad option. Requires high relationship and a specific dialogue branch.
+
+**Outcome:** Rena resigns before the house can act, on her own terms, with a small severance and a clean exit. The house gets Favonious and is satisfied. Rena gets something they can't take: the story of her own leaving. She signs it herself.
+
+**Mechanics:** Small credit reward from the house (*"thank you for being reasonable, Captain"*). Rena becomes a contact with a reduced but stable mission set, relocated to a neutral world. Favonious stability stable under house control.
+
+**Tone:** The player was complicit in her departure, and she knows it. She doesn't resent it — she's grateful someone let her leave with her dignity intact. But the mask is gone, and what's underneath is **tired**.
+
+---
+
+## Bad endings
+
+These require either a failure, a betrayal, or a choice that prioritizes self-interest. They should feel like *consequences*, not punishments.
+
+### 6. Written Off
+
+**Conditions:** Low trust, abandoned missions, or failed the hostile-VIP mission without discovering the fixer thread.
+
+**Outcome:** The house's political case lands. Rena is arrested on corruption charges — real ones, because her plans were *always* borderline illegal. She's tried, found guilty, and sentenced to a labor term or exile. The house's involvement is never proven. The player receives a quiet message from a house representative thanking them for "not interfering."
+
+**Mechanics:** Player receives a small credit bribe from the house (the bribe is the *insult*). Rena is removed as a contact permanently. Favonious stability drops briefly, then stabilizes under house control. Player reputation with UAF drops slightly for association with a convicted criminal.
+
+**Tone:** The bribe is the punchline. The house is offering you a token for not saving someone you were working with. It's not even a good bribe — it's an insult disguised as a gesture. If the player refuses the bribe, the house notes the refusal for later.
+
+### 7. The Mask Slips
+
+**Conditions:** Player betrays the tourist mission (sells the transports elsewhere), then continues interacting with Rena.
+
+**Outcome:** Rena's public scandal breaks at the worst moment. She's already destabilized by the betrayal — a Governor who can't keep her own population base is a Governor losing control — and she *cracks* in public. There's a recorded argument, or a leaked recording, or a visible breakdown in front of the assembly. The house seizes the moment to declare her unfit. She's removed, and this time the scandal is personal and ugly.
+
+**Mechanics:** Favonious stability drops by a significant amount. Player reputation with UAF drops noticeably — association with a scandal-ridden Governor taints. Rena becomes a **hostile or broken contact** — she may still accept comms, but the dialogue is cold, the missions are gone, and the friendship is over. The player gets the crew they stole from the tourists.
+
+**Tone:** The betrayal wasn't just about the crew. It was *personal* — Rena trusted the player as the one person who wouldn't use her the way her family did. The ending is her proving the family right: *"You were right, Orla. I was an asset. And I depreciated."* The player is the one who made that true.
+
+### 8. The Sister's Chair
+
+**Conditions:** Player betrays the tourist mission *and* passively lets the house take the governorship, or fails to engage with the fixer thread.
+
+**Outcome:** Ysolde Jac-Al is appointed Governor of Favonious. She's cold, competent, and grateful — not to the player, but to the *situation*. Rena is publicly stripped of the office, and there's no drama: no trial, no removal, just a quiet reassignment. Ysolde sends the player a formal note. It is *never* warm. It is *always* polite.
+
+**Mechanics:** The player gets a small political favor from Ysolde (a one-time mission discount or minor favor). Rena is removed as a contact, or reduced to a distant, guarded one with no missions. Favonious stability rises under Ysolde, but the colony becomes colder, more controlled. Rena's fate is left uncertain — she is "somewhere," she's alive, she's not in power.
+
+**Tone:** Ysolde is not a villain. She's what Rena would have been if she'd obeyed. The player helped install a competent, cold administrator over Favonious, and that's not a punishment, it's *life in the Sector*. The bitterness is in the contrast: the player is reminded of what Rena could have been and what obedience costs.
+
+### 9. The Backup Fails
+
+**Conditions:** Player reaches the hostile-VIP mission and *fails* it — either by dying, abandoning the cargo, or being discovered. Requires that the mission was the fixer-thread mission.
+
+**Outcome:** Rena has no backup plan. She has the plan she told the player, and the plan was the player. When the player fails, she moves to her last resort — which is to try to salvage the situation herself, with the Fleet contacts she still has, with the charm she's still got. It doesn't work. She's removed, quickly and quietly. The house controls Favonious within the month.
+
+**Mechanics:** No reward, heavy relationship damage. A post-mortem message from Rena's friend (the one who recommended the player originally) — *"She trusted you. I know that's not fair to say. She trusted me once too."* Rena is gone as a contact. The player carries the weight of the failed backup.
+
+**Tone:** This ending makes the "backup is the captain" line *literal*. The player was her backup plan, and the backup didn't come through. It should feel heavy, not unfair — the failure was in the mechanics, not the narrative. The player is left with the weight of being relied upon and failing.
+
+### 10. The Captain's Coin
+
+**Conditions:** Player betrays the tourist mission *and* takes the house's bribe, or sells out the fixer's identity to a third party.
+
+**Outcome:** The player cashes in. Rena is removed, the house takes Favonious, and the player is rewarded — well, *decently* rewarded. Money changes hands. The captain's name appears on a list of "reasonable partners" for house business. But Rena's final message, delivered through an intermediary, is a single line: *"You were my last plan. I should have known better than to have one."*
+
+**Mechanics:** Significant credit reward, possibly a unique item or contract from the house. Permanent loss of Rena as a contact. Favonious stability stable, but the colony's character shifts. The player gains a small standing with House Jac-Al, which opens *cold* work later — but nothing warm. A reputation tag may be set (implementable as a person memory or a campaign memory) marking the player as someone who sells allies.
+
+**Tone:** This is the most cynical ending, and it's *lucrative*. The player wins. The game doesn't punish them materially. But the ending text should sit with the cost: the house got what it wanted, and the player was the delivery mechanism. The silence after the credits is the point.
+
+---
+
+## Terrible endings
+
+These require maximal failure, maximal callousness, or a combination of betrayal and abandonment. They should feel like the *worst* outcomes the player can cause, and they should have consequences that follow the player — not just Rena.
+
+### 11. The Debt Comes Due
+
+**Conditions:** Player betrays the tourist mission, then abandons the questline entirely (no more interactions, no resolution). Rena's enemies close in with no counterweight.
+
+**Outcome:** Rena doesn't just lose the governorship — she loses her *life*. The debt collectors, the criminal contacts she burned, the house's fixer — someone decides she's more useful dead than removed. She's found in her quarters on Favonious, or in a corridor, or in an escape pod that never launched. The official story is a "criminal accident." The house's letter of condolence to the Federation is carefully worded.
+
+**Mechanics:** Player gets the crew from the tourists, but Favonious stability drops sharply and stays low. A named contact (the friend who recommended the player originally) goes *hostile* — they blame the player, and their dialogue reflects it. The house's fixer sends the player a single, cold note: *"Thank you for your service."* The player may face bounty hunters if they return to UAF space for a while.
+
+**Tone:** The darkest ending, and the one most consistent with Starsector's register: *this is a sector where people get killed for being inconvenient.* The player's choices were the proximate cause. Not the only cause — Rena made her own bed — but the player is the reason she had no one left.
+
+### 12. Favonious Burns
+
+**Conditions:** Player fails the tourist mission *and* fails the hostile-VIP mission *and* has low trust. Rena has no plan, no backup, and no remaining leverage.
+
+**Outcome:** Rena's desperate final scheme destabilizes the colony. Riots, supply collapse, or a hostile-faction raid that she invited in a last-ditch attempt to *force* the house's hand — and it works too well. Favonious is declared a disaster zone. Federation troops or a rival house intervenes. Rena is killed in the chaos, or captured and executed as a traitor. The colony's population drops dramatically.
+
+**Mechanics:** Massive reputation loss with UAF (association with the Governor who burned a colony). Favonious's stability and accessibility are crippled. Player may be wanted in UAF space for questioning. Rena is gone; the friend is hostile. The player's only takeaway is the crew from the tourists and the knowledge that they were a factor in the collapse.
+
+**Tone:** This is the "everything goes wrong" ending. It should be *devastating*, and the player should feel it — not as a punishment, but as the natural endpoint of a plan that was never going to work, executed by a woman who couldn't see that. The last scene is the aftermath: the ruins of a colony she was supposed to protect, and a final letter she never sent, drafted but unsent, saying *"I was going to ask you to stay."*
+
+### 13. The Captain's Collateral
+
+**Conditions:** Player betrays the tourist mission *and* is captured during the hostile-VIP mission (or captured by the fixer's faction). Requires the player to have been *involved* in Rena's schemes enough to be a target.
+
+**Outcome:** The house's fixer, or a rival house, or a criminal contact uses the player as leverage against Rena. The player is captured, imprisoned, or stranded — and the ransom demand goes to *Rena*. She has no money. She has no leverage. She has the Captain, and the Captain is the only thing she has left. The ending is the player waking up somewhere with a message from her: *"I'm sorry. I made the only plan I had left."*
+
+**Mechanics:** Player loses a portion of their fleet, credits, or cargo. A forced escape sequence (if implemented) or a narrative time-skip. Rena survives but is *diminished* — she spent everything she had to get the player back, and now she has nothing. She becomes a contact with no missions, no resources, and no hope. The player's reward is freedom and a contact who will never be useful again — and who will never forgive the player for needing to be saved.
+
+**Tone:** This is the ending where the player *becomes* the collateral in her plan. It's the ultimate expression of her flaw: she treated the Captain as the backup plan, and the backup plan was *spent*. The player gets a choice in the escape — abandon her, or bring her with them — and both choices are terrible.
+
+### 14. The Jackal's Last Plan
+
+**Conditions:** High trust, all missions completed *except* the fixer thread is left unresolved until it's too late. The house's clock expires while the player is busy with other work.
+
+**Outcome:** Rena, knowing the end is coming, makes one *final* plan. It is the most Jackal plan she's ever made — patient, cunning, cold — and it is *also* the most doomed, because she's planning it alone, without the Captain, because she can't bear to ask them to be the backup one more time. She dies in the execution. Or: she survives, barely, having burned everything, and becomes something *worse* — a broken contact, a ghost, a person who no longer has a mask or a self. The ending splits on whether the player arrives in time to help.
+
+**Mechanics:** Two sub-variants. **Variant A (player arrives too late):** Rena is dead. Player gets her final letter — a long one, honest, the full truth about her family, the incident, the person she hurt. It's the only time she ever tells the whole story. Favonious falls to the house. **Variant B (player arrives in time to witness but not save):** Rena survives, permanently diminished. She becomes a contact with *no missions, no resources, no charm* — just the Jackal, stripped of the persona, talking to the player as the only person she can still be honest with. It's the bleakest "good" in the game: she's alive, and that's all she is.
+
+**Tone:** This is the ending that respects her character the most. She died — or was broken — as the Jackal, making one last plan, without asking for help because she couldn't bear to rely on anyone again. The player's role is to witness it. The letter (Variant A) is the emotional payoff of the entire questline: it's the truth she never told anyone, and it's only delivered *after* she's gone.
+
+### 15. The Empty Chair
+
+**Conditions:** Player completes the tourist mission (delivers it), betrays the *hostile-VIP* mission by selling the fixer's identity to a third party or to the house, *and* has high trust with Rena.
+
+**Outcome:** The betrayal is surgical. The player doesn't sell Rena out — they sell the *fixer* out, to the house's rivals or to a third party, and the fixer is removed before they can act. The house's plot collapses — but so does Rena's position, because the player's intervention was *visible*. The Federation investigates. Rena is cleared of wrongdoing, but the investigation finds *everything else* — the drugs, the tourists, the smuggling. She's not arrested, but she's disgraced and removed. The player's betrayal is the reason she's free and the reason she's ruined.
+
+**Mechanics:** Rena survives, is cleared, and is *free* — but the governorship is gone, the house's influence is gone, and she has nothing. She's a contact, but a *cold* one. She knows what the player did. She knows *why* they did it. She doesn't say thank you. She doesn't say anything at all. The player gets a clean conscience and a contact who will never speak to them again.
+
+**Tone:** This is the ending where the player did the *right thing* in the *worst way* — the betrayal that saved her life and destroyed her purpose. The Jackal would have done the same. The Choco Lava persona would have smiled and thanked the player. Rena just... leaves. It's the ending that proves the player understood her *too well*.
+
+---
+
+## Design notes
+
+**The clock is the spine.** Every ending should be reachable by *timing* as much as by *choice*. The house's removal letter, the fixer's arrival, and the political case are a countdown — if the player doesn't resolve the fixer thread within N cycles of Favonious time, a default ending (3, 6, or 8) triggers. This makes *inaction* a legitimate outcome, which is very Starsector.
+
+**The tourists are the moral fork.** Delivering them keeps Rena's position stable. Betraying them gives the player crew but removes her population base — and removes her *trust*. Every ending after the betrayal should feel the absence of that trust, even if the player otherwise does everything right.
+
+**The fixer is the knowledge fork.** Discovering the VIP's identity changes the *meaning* of the mission. Not discovering it means the player was an unwitting instrument — which is its own kind of ending (4, 6, 8). The player can do everything *right* by the quest's terms and still cause a bad outcome, because the information was hidden from them.
+
+**The bribes should be tempting and insulting.** Endings 6, 8, and 10 all involve the house offering the player a reward. The rewards should be *real* — credits, a unique item, a favor — and the insult should be that the house thinks the player is *for sale* and priced correctly. In Starsector, a bribe that's simultaneously a fair price and a deliberate insult is the most honest currency there is.
+
+**The letters are the payoff.** Rena's final letters — the honest one in Ending 14A, the unsent one in Ending 12, the one-line one in Ending 10 — are the emotional spine of the whole questline. They should be *written*, not generated, and they should be consistent across endings: the truth, the apology, the person she hurt, the plan she never got to finish. The player should be able to *feel* which parts of her were real.
+
+**Recommendation on structure:** implement the three primary variables (Trust, Tourists, Fixer) as campaign memories, and use a single **ending resolver** that evaluates them and picks the appropriate branch. This matches the generated-`rules.csv` architecture — each ending is a rules entry, gated on memory conditions, and the resolver runs when the fixer thread is resolved *or* when the clock expires, whichever comes first. That way, the story *always* has an ending, and the player's choices — including their *inaction* — are the only thing that decides which one.
+
