@@ -69,7 +69,7 @@ public class UAFSS_ModPlugin extends BaseModPlugin {
         UAFSS_Util.setStr("uafss_inari_shuttle", "untouched");
         UAFSS_Util.setInt("uafss_inari_qp", 0);
         UAFSS_Util.setInt("uafss_inari_chain", 0);
-        InariStory.moveTo(InariStory.pickBar(null));
+        InariStory.moveTo(InariStory.home());
         UAFSS_Util.stamp("moved");
         UAFSS_Util.setFlag("uafss_setupDone", true);
         UAFSS_Util.log.info("UAFSS: setup done (new game: " + newGame + ")");

@@ -466,12 +466,36 @@ R("uafss_greetChain2Fail", "UAFSSInariGreet", ["$global.uafss_inari_chain2FailSc
   ["unset $global.uafss_inari_chain2FailScene", "UAFSS image inari_drunk_very_low", "FireAll UAFSSInariOpts"],
   """She is slumped over cheap liquor again. "I actually thought I had them on the ropes, Captain... Now the admirals are laughing over their tea, and I'm back to counting pocket change. Looks like polite military channels are dead to me again.\"""")
 
-R("uafss_greetVeryLow", "UAFSSInariGreet", ["UAFSS state contact", "UAFSS imp VERY_LOW"], "FireAll UAFSSInariOpts",
-  """Inari manages a tired smile. "Captain. Small jobs only, I'm afraid. But I pay what I promise.\"""")
-R("uafss_greetLow", "UAFSSInariGreet", ["UAFSS state contact", "UAFSS imp LOW"], "FireAll UAFSSInariOpts",
-  """"There's my favourite captain." Inari tops up a glass you didn't ask for. "Business, or just here for the company?\"""")
-R("uafss_greetMedium", "UAFSSInariGreet", ["UAFSS state contact", "UAFSS imp MEDIUM"], "FireAll UAFSSInariOpts",
-  """Inari's datapad is full of requisition stamps again, and she's drinking something expensive for a change. "Captain! The admirals have started returning my calls. Let's give them something to talk about.\"""")
+# greetings by relationship (Vengeful -75, Hostile -50, Inhospitable -25, Suspicious -10, Neutral, Favorable 10,
+# Welcoming 25, Enamored 50, Adoring 75)
+GREETINGS = [
+    ("adoring", """Inari's ears shoot up the moment she sees you. She is out of the booth before you reach it, hugs you hard enough to make your ribs complain, and only then remembers there are people watching. She doesn't let go of your hand.
+
+"There's my captain." Her tail is going like a metronome. "Sit. Stay. Tell me everything. And then tell me what you need, because whatever it is, it's yours.\""""),
+    ("enamored", """Inari's face lights up. She pats the seat right next to her, not across from her, and there is already a second glass poured.
+
+"I saved you the good bottle, Captain. Don't tell the bartender." She leans her shoulder against yours. "Business first, or me first?\""""),
+    ("welcoming", """"There's my favourite captain." Inari tops up a glass you didn't ask for and slides it over with a smile that reaches all the way to her ears. "Business, or just here for the company?\""""),
+    ("favorable", """Inari waves you over to her booth. "Captain. Good to see you." She pushes a datapad aside to make room. "What can I do for you?\""""),
+    ("neutral", """Inari looks up from her ledger and gives you a polite, practised nod. "Captain." Her smile is professional and not a bit more. "What brings you to my table?\""""),
+    ("suspicious", """Inari watches you over the rim of her glass, ears turned slightly back. "Captain." She doesn't offer you a seat. "Let's keep this short, shall we?\""""),
+    ("inhospitable", """Inari's ears go flat when she sees you. "You again." She doesn't look up from her drink. "I'll talk business if I have to. Don't expect me to like it, and don't expect work from me.\""""),
+    ("hostile", """"I'd rather drink alone, Captain." Inari's voice is ice. Two of the regulars at the bar have turned to watch. "Say what you came to say and go.\""""),
+    ("vengeful", """Inari stands up so fast her glass tips over. "Get away from my table." Her hand is on the comm at her belt. "One more step and I call port security and tell them exactly who you are and what you did. Talk fast, Captain, if you must talk at all.\""""),
+]
+for tier, text in GREETINGS:
+    R("uafss_greet_" + tier, "UAFSSInariGreet", ["UAFSS state contact", "UAFSS relTier " + tier],
+      ["UAFSS portrait", "FireAll UAFSSInariOpts"], text)
+
+R("uafss_greetAboard", "UAFSSInariGreet", ["UAFSS aboard score:150"], "",
+  """Your guest cabin has never been this untidy. Inari has turned the desk into a field office: three datapads, a bottle of something Auroran, her coat over the chair and her boots under the bunk.
+
+"Captain! Come in, come in. Your ship's coffee is a war crime, by the way." She grins. "I'm going over what I'll say when we get there. Don't worry, I've only rewritten it eleven times.\"""",
+  [("uafss_c_aboardChat", "Ask how she's finding the trip"), ("uafss_c_leave", "Leave")])
+R("uafss_cAboardChat", "DialogOptionSelected", opt("uafss_c_aboardChat"), "",
+  """"Honestly?" She stretches until her tail brushes the bulkhead. "It's the first time in years I've travelled without a creditor's tracker on my transponder. I stood at your observation port for an hour last night just watching hyperspace. Don't tell anyone. It's terribly unprofessional.\"""",
+  [("uafss_c_leave", "Leave")])
+
 R("uafss_greetGovernor", "UAFSSInariGreet", ["UAFSS state governor"], ["UAFSS image entiaris_office", "FireAll UAFSSInariOpts"],
   """The governor's bunker on Entiaris smells of recycled air and cold coffee. Inari sits behind a desk buried in occupation paperwork, sober and sharp-eyed.
 
@@ -488,13 +512,25 @@ R("uafss_leaveComm", "DialogOptionSelected", [opt("uafss_c_leave"), "$global.uaf
 R("uafss_leaveFleet", "DialogOptionSelected", [opt("uafss_c_leave"), "$global.uafss_ctx == fleet"], ["UAFSS commsOpen"])
 
 # jobs
-R("uafss_optJobs", "UAFSSInariOpts", ["!$global.uafss_inari_noMissions", "UAFSS state contact governor", "!UAFSS questOpen job"], "", "",
+R("uafss_optJobs", "UAFSSInariOpts", ["!$global.uafss_inari_noMissions", "UAFSS state contact governor", "UAFSS rel -24"], "", "",
   [("uafss_c_jobs", "Ask if she has work")])
 R("uafss_cJobs", "DialogOptionSelected", opt("uafss_c_jobs"), "UAFSS jobsOffer",
-  """Inari pulls up her ledger. "Here's what I can offer for a fleet like yours. Offers stand for about a month.\"""")
+  """Inari pulls up her ledger. "Here's what my network has for a fleet like yours. Offers stand for about a month.\"""")
+R("uafss_optConn", "UAFSSInariOpts", ["UAFSS state contact governor admin"], "", "", [("uafss_c_conn", "Ask how her network is doing")])
+R("uafss_cConnLow", "DialogOptionSelected", [opt("uafss_c_conn"), "!UAFSS conn 20"], ["UAFSS connInfo", "FireAll UAFSSInariOpts"],
+  """"My network?" Inari laughs and counts on her fingers. "A quartermaster who owes me a favour, two bartenders, and Nia when she's in a good mood. Every contract we sign adds a name to my ledger, Captain, and every name means bigger jobs.\"""")
+R("uafss_cConnMid", "DialogOptionSelected", [opt("uafss_c_conn"), "UAFSS conn 20", "!UAFSS conn 70"], ["UAFSS connInfo", "FireAll UAFSSInariOpts"],
+  """Inari turns her datapad around: a web of names and shipping lanes, most of them added since you met. "Brokers on three stations answer my calls now. Bigger cargo, better margins." Her smile thins. "And bigger targets on our backs. Raiders read manifests too.\"""")
+R("uafss_cConnHigh", "DialogOptionSelected", [opt("uafss_c_conn"), "UAFSS conn 70"], ["UAFSS connInfo", "FireAll UAFSSInariOpts"],
+  """"Half the Persean freight brokers know my name, and the other half are pretending they don't." Inari looks very pleased with herself. "The Jac-Kals can't starve me out anymore, Captain. I'm too well connected to starve.\"""")
+R("uafss_optIntro", "UAFSSInariOpts", ["UAFSS state contact governor admin", "UAFSS introAvailable", "!$global.uafss_inari_noMissions"], "", "",
+  [("uafss_c_intro", "Offer to introduce her to one of your trade contacts")])
+R("uafss_cIntro", "DialogOptionSelected", opt("uafss_c_intro"), "UAFSS introList",
+  """Inari's ears perk up. "You'd vouch for me? Captain, that's worth more than a cargo of luxury goods." She pulls her datapad closer. "Who did you have in mind?\"""")
+R("uafss_cIntroduce", "DialogOptionSelected", "UAFSS optionStarts uafss_intro_", ["UAFSS introduce", "FireAll UAFSSInariOpts"])
 R("uafss_cJobAccept", "DialogOptionSelected", "UAFSS optionStarts uafss_job_", ["UAFSS acceptJob", "FireAll UAFSSInariOpts"],
   """"Pleasure doing business." She stamps the chit with her signet.""")
-R("uafss_optReport", "UAFSSInariOpts", ["UAFSS quest job done"], "", "", [("uafss_c_report", "Report the finished job")])
+R("uafss_optReport", "UAFSSInariOpts", ["UAFSS anyJobDone"], "", "", [("uafss_c_report", "Report the finished jobs and contracts")])
 R("uafss_optReportConvoy", "UAFSSInariOpts", ["UAFSS quest convoy done"], "", "", [("uafss_c_report", "Report on the Jac-Kal convoy")])
 R("uafss_cReport", "DialogOptionSelected", opt("uafss_c_report"), ["UAFSS reportAll", "FireAll UAFSSInariOpts"],
   """She skims the confirmation and transfers your pay without haggling. "Reliable as ever.\"""")
@@ -530,7 +566,7 @@ R("uafss_cLogs", "DialogOptionSelected", opt("uafss_c_logs"),
 R("uafss_cConvoy", "DialogOptionSelected", opt("uafss_c_convoy"), ["UAFSS startQuest convoy", "UAFSS image fleet_convoy", "FireAll UAFSSInariOpts"], "")
 
 # ---- 05 chain 1
-R("uafss_optChain1", "UAFSSInariOpts", ["!$global.uafss_inari_noMissions", "UAFSS state contact", "UAFSS chain 0", "UAFSS qp 5", "UAFSS imp VERY_LOW LOW",
+R("uafss_optChain1", "UAFSSInariOpts", ["!$global.uafss_inari_noMissions", "UAFSS state contact", "UAFSS chain 0", "UAFSS conn 20", "UAFSS imp VERY_LOW LOW",
                                         "!$global.uafss_inari_chain1Done"], "", "",
   [("uafss_c_chain1", "Ask what she'd do with real capital (Upgrade Chain 1: The black-market gamble)")])
 CH1 = """Inari slides a burner slate across the booth. "Since you asked. I'm short on cash and long on people watching me, so the clean channels are closed. The dirty ones aren't." Three jobs, she says: a dark run, a bargain with pirates, and a debt to settle.
@@ -590,7 +626,7 @@ R("uafss_thiefScareFail", "DialogOptionSelected", [opt("uafss_thief_scare"), "!U
   """He laughs at you. "With that? Come and take it.\"""", [("cutCommLink", "Cut the link and attack")])
 
 # ---- 06 chain 2
-R("uafss_optChain2", "UAFSSInariOpts", ["!$global.uafss_inari_noMissions", "UAFSS state contact", "UAFSS chain 0", "UAFSS qp 5", "UAFSS imp LOW",
+R("uafss_optChain2", "UAFSSInariOpts", ["!$global.uafss_inari_noMissions", "UAFSS state contact", "UAFSS chain 0", "UAFSS conn 45", "UAFSS imp LOW",
                                         "!$global.uafss_inari_chain2Locked", "!$global.uafss_inari_chain2Done"], "", "",
   [("uafss_c_chain2", "Ask about getting back into Auroran politics (Upgrade Chain 2)")])
 R("uafss_cChain2", "DialogOptionSelected", opt("uafss_c_chain2"), "UAFSS image commodore_briefing_2",
@@ -632,7 +668,7 @@ R("uafss_jackalRefuse", "DialogOptionSelected", opt("uafss_jackal_refuse"),
   """"A pity," the Count says, and the channel closes.""")
 
 # ---- 07 chain 3: the Entiaris strike (missing quest 1.1)
-R("uafss_optStrike", "UAFSSInariOpts", ["!$global.uafss_inari_noMissions", "UAFSS state contact", "UAFSS imp MEDIUM", "!UAFSS entiarisOwner uaf", "!UAFSS questOpen strike",
+R("uafss_optStrike", "UAFSSInariOpts", ["!$global.uafss_inari_noMissions", "UAFSS state contact", "UAFSS imp MEDIUM", "UAFSS conn 70", "!UAFSS entiarisOwner uaf", "!UAFSS questOpen strike",
                                         "!$global.uafss_strike_cd"], "", "",
   [("uafss_c_strike", "Ask about Entiaris (Upgrade Chain 3)")])
 R("uafss_cStrikeNex", "DialogOptionSelected", [opt("uafss_c_strike"), "UAFSS nex"], "UAFSS image commodore_briefing_1",
@@ -648,6 +684,19 @@ R("uafss_cStrike", "DialogOptionSelected", [opt("uafss_c_strike"), "!UAFSS nex"]
 R("uafss_strikeAccept", "DialogOptionSelected", opt("uafss_strike_accept"),
   ["UAFSS startQuest strike", "UAFSS personVisual uafss_commodore_vesna", "FireAll UAFSSInariOpts"],
   """"If this goes wrong, my rivals will say it was my logistics. So don't let it go wrong.\"""")
+
+# upgrade chains not yet open: shown greyed out with the Connections they need
+for cid, label, need, cond in (
+        ("uafss_c_chain1", "Ask what she'd do with real capital (Upgrade Chain 1: The black-market gamble)", 20,
+         ["UAFSS imp VERY_LOW LOW", "!$global.uafss_inari_chain1Done"]),
+        ("uafss_c_chain2", "Ask about getting back into Auroran politics (Upgrade Chain 2)", 45,
+         ["UAFSS imp LOW", "$global.uafss_inari_chain1Done", "!$global.uafss_inari_chain2Locked", "!$global.uafss_inari_chain2Done"]),
+        ("uafss_c_strike", "Ask about Entiaris (Upgrade Chain 3)", 70,
+         ["UAFSS imp MEDIUM", "!UAFSS entiarisOwner uaf", "!UAFSS questOpen strike", "!$global.uafss_strike_cd"])):
+    R(cid.replace("uafss_c_", "uafss_optTease_"), "UAFSSInariOpts",
+      ["!$global.uafss_inari_noMissions", "UAFSS state contact", "UAFSS chain 0", "!UAFSS conn %d" % need] + cond,
+      ["SetEnabled %s false" % cid, "SetTooltip %s \"Inari's Connections must reach %d first.\"" % (cid, need)], "",
+      [(cid, label)])
 
 # ---- recruitment as administrator (file 10)
 R("uafss_optAdmin50", "UAFSSInariOpts", ["UAFSS state contact", "UAFSS rel 50", "UAFSS freeColony"], "", "",
@@ -680,6 +729,82 @@ R("uafss_govTrade", "DialogOptionSelected", opt("uafss_gov_trade"), ["UAFSS star
 R("uafss_govBounty", "DialogOptionSelected", opt("uafss_gov_bounty"), ["UAFSS startQuest gov_bounty", "UAFSS image fleet_pirates", "FireAll UAFSSInariOpts"], "")
 R("uafss_govMarines", "DialogOptionSelected", opt("uafss_gov_marines"), ["UAFSS startQuest marines", "FireAll UAFSSInariOpts"],
   """"With a garrison I can trust, Entiaris won't go the way it went the first time.\"""")
+
+# ---- escorted negotiations: Inari travels as your passenger to her old friends
+ENVOYS = [
+    ("nia", 15, ["!$global.uafss_nia_cold"], "Ask about a meeting with Nia Auroria at Vermilion",
+     """"Nia and I go back a long way." Inari spins her glass. "She runs more of Vermilion's freight than anyone gives her credit for, and she has never once done business with me. Says she doesn't mix friends and ledgers." A sly smile. "I think she'll make an exception if I turn up on her doorstep in person. Will you take me? I'll travel as your passenger.\"""",
+     """Nia is waiting at the docking ring, arms folded, the very picture of an unimpressed station commander. Then Inari steps out of the airlock and Nia's composure lasts all of two seconds before she pulls her into a hug.
+
+The negotiation itself takes three hours and two bottles. When it's over, Vermilion's freight office has a new standing partner, and Nia gives you a long look. "You brought her here sober and smiling, Captain. I don't know how you did it. Thank you.\""""),
+    ("alexandra", 30, ["!$global.uafss_alexandra_cold"], "Ask about a meeting with Alexandra on Nur",
+     """"Alexandra on Nur buys for half the outer garrisons," Inari says. "She also remembers every unpaid tab I ever ran up in her mess hall." She winces. "I owe her an apology and a proposal, and both work better face to face. Will you fly me out? I'll keep to the guest cabin.\"""",
+     """Alexandra receives you in a mess hall that smells of fresh bread. She lets Inari get exactly one sentence into her apology before she laughs and waves it away. "You paid every one of those tabs, you idiot. Sit down and show me your numbers."
+
+By the end of the evening the outer garrisons have a new supplier, and Alexandra is quietly slipping Inari a box of pastries "for the road.\""""),
+    ("rena", 50, [], "Ask about a meeting with Miss Choco Lava on Favonius",
+     """"Rena Jac-Al. Governor of Favonius. Everyone calls her Miss Choco Lava, and she makes sure they do." Inari rolls her eyes fondly. "Former Exploration Division, call sign Jackal. Her plans are reckless, her parties are legendary, and half the tourists in the Federation pass through her spaceport. If she signs with me, I have the whole luxury trade." She finishes her drink. "She won't sign with a datapad. She'll sign with me. Take me to Favonius?\"""",
+     """Miss Choco Lava receives you on a terrace above Favonius' famous sea, wearing considerably less than the dress code of any UAF office would allow and entirely aware of it. "Inari, darling! And you brought the captain everyone keeps talking about." Her eyes linger on you a moment longer than strictly polite.
+
+The deal is outrageous, the governor's plan for it is more outrageous still, and Inari talks her down to something merely ambitious. They sign it over cocktails. "Bring your captain again sometime," Rena tells Inari, and winks at you."""),
+]
+for friend, need, extra, label, pitch, scene in ENVOYS:
+    R("uafss_optEnvoy_" + friend, "UAFSSInariOpts",
+      ["!$global.uafss_inari_noMissions", "UAFSS state contact", "UAFSS conn %d" % need, "UAFSS rel 10",
+       "!$global.uafss_envoy_%s_done" % friend, "!UAFSS questOpen envoy"] + extra, "", "",
+      [("uafss_c_envoy_" + friend, label)])
+    R("uafss_cEnvoy_" + friend, "DialogOptionSelected", opt("uafss_c_envoy_" + friend), "", pitch,
+      [("uafss_c_envoyGo_" + friend, "\"Pack your bags.\""), MENU])
+    R("uafss_cEnvoyGo_" + friend, "DialogOptionSelected", opt("uafss_c_envoyGo_" + friend),
+      ["UAFSS startEnvoy " + friend, "UAFSS image inari_smirk"],
+      """Inari is at your airlock within the hour with two cases, a garment bag and a bottle "for the negotiations." She salutes your duty officer and lets the crew show her to the guest cabin.""",
+      [("uafss_c_leave", "Leave")])
+    R("uafss_mktEnvoy_" + friend, "PopulateOptions", ["$menuState == main", "UAFSS envoyAt " + friend], "", "",
+      [("uafss_envoyMeet_" + friend, "Bring Inari to her meeting")])
+    R("uafss_envoyMeet_" + friend, "DialogOptionSelected", opt("uafss_envoyMeet_" + friend),
+      ["UAFSS personVisual " + {"nia": "uaf_niaauroria", "alexandra": "uaf_alexandra", "rena": "uafss_rena_jacal"}[friend], "UAFSS envoyMet"],
+      scene, [("uafss_envoyBack", "Back to the docks")])
+R("uafss_envoyBack", "DialogOptionSelected", opt("uafss_envoyBack"), ["ShowDefaultVisual", "FireAll PopulateOptions"], "")
+R("uafss_mktEnvoyHome", "PopulateOptions", ["$menuState == main", "UAFSS envoyHome"], "", "",
+  [("uafss_envoyHome", "See Inari off at the New Aurora docks")])
+R("uafss_envoyHome", "DialogOptionSelected", opt("uafss_envoyHome"), ["UAFSS inariVisual", "UAFSS envoyDone"],
+  """Inari stops at the bottom of the ramp, cases in hand, and turns around. "Thank you for the ride, Captain. And for the company." She rises up on her toes and kisses your cheek before you can react. "Same time next deal?" Then she is gone into the crowd, tail high.""",
+  [("uafss_envoyBack", "Back to the docks")])
+
+# ---- contract negotiations: the meeting at the other faction's market
+R("uafss_mktNego", "PopulateOptions", ["$menuState == main", "UAFSS negoMeetHere", "!UAFSS negoMeetBlocked"], "", "",
+  [("uafss_negoMeet", "Meet the representative about Inari's contract")])
+R("uafss_mktNegoBlocked", "PopulateOptions", ["$menuState == main", "UAFSS negoMeetHere", "UAFSS negoMeetBlocked"],
+  ["SetEnabled uafss_negoMeetBlocked false", "SetTooltip uafss_negoMeetBlocked \"A back-channel contract: the representative won't meet you while your transponder is broadcasting.\""], "",
+  [("uafss_negoMeetBlocked", "Meet the representative about Inari's contract")])
+R("uafss_negoMeet", "DialogOptionSelected", opt("uafss_negoMeet"), "UAFSS negoMeet")
+R("uafss_negoFavor", "DialogOptionSelected", opt("uafss_nego_favor"), ["UAFSS negoFavor", "ShowDefaultVisual", "FireAll PopulateOptions"])
+R("uafss_negoPay", "DialogOptionSelected", opt("uafss_nego_pay"), ["UAFSS negoPay", "ShowDefaultVisual", "FireAll PopulateOptions"])
+R("uafss_negoLater", "DialogOptionSelected", opt("uafss_nego_later"), ["ShowDefaultVisual", "FireAll PopulateOptions"],
+  """"Take your time. The offer doesn't go anywhere. For a while.\"""")
+
+# ---- the LaFayette mansion on New Aurora
+R("uafss_optMansion", "UAFSSInariOpts", ["UAFSS state contact", "UAFSS rel 10", "!$global.uafss_mansion_talked"], "", "",
+  [("uafss_c_mansion", "Ask where she lives on New Aurora")])
+R("uafss_cMansion", "DialogOptionSelected", [opt("uafss_c_mansion"), "!$global.uafss_mansion_gone"],
+  ["$global.uafss_mansion_talked = true", "UAFSS relInari 3", "FireAll UAFSSInariOpts"],
+  """"A rented room above a noodle shop in the port district." Inari smiles, but her ears droop. "I used to live in the LaFayette mansion, up on the cliffs above the capital. Thirty rooms, a library, a garden my mother planted. The creditors took it with everything else."
+
+She looks out of the window toward the cliffs. "It's still standing. Empty. A shipyard clique bought the land, and they'll tear the house down in cycle 212 to build offices." She shrugs, too casually. "I'm going to buy it back before then. Silly dream for a woman who drinks the house wine, I know.\"""")
+R("uafss_cMansionGone", "DialogOptionSelected", [opt("uafss_c_mansion"), "$global.uafss_mansion_gone"],
+  ["$global.uafss_mansion_talked = true", "FireAll UAFSSInariOpts"],
+  """"A rented room above a noodle shop." Inari doesn't look at you. "There used to be a house on the cliffs. My family's. They tore it down this cycle to build offices for the people who ruined us." She finishes her drink in one swallow. "Ask me something else, Captain.\"""")
+R("uafss_optMansionBuy", "UAFSSInariOpts", ["UAFSS state contact governor admin", "$global.uafss_mansion_talked", "!$global.uafss_mansion_bought",
+                                            "!$global.uafss_mansion_gone", "UAFSS conn 60", "UAFSS credits 1500000"], "", "",
+  [("uafss_c_mansionBuy", "Offer to buy back the LaFayette mansion for her (1,500,000 credits)")])
+R("uafss_optMansionBuyPoor", "UAFSSInariOpts", ["UAFSS state contact governor admin", "$global.uafss_mansion_talked", "!$global.uafss_mansion_bought",
+                                                "!$global.uafss_mansion_gone", "UAFSS conn 60", "!UAFSS credits 1500000"],
+  ["SetEnabled uafss_c_mansionBuy false", "SetTooltip uafss_c_mansionBuy \"You need 1,500,000 credits.\""], "",
+  [("uafss_c_mansionBuy", "Offer to buy back the LaFayette mansion for her (1,500,000 credits)")])
+R("uafss_cMansionBuy", "DialogOptionSelected", opt("uafss_c_mansionBuy"), ["UAFSS mansionBuy", "FireAll UAFSSInariOpts"],
+  """Inari's network found the clique's weak spot weeks ago: they need cash more than offices. Your credits do the rest. The deed is signed in a lawyer's office on New Aurora, and you hand it to Inari without a word.
+
+She reads it twice. Then she sits down on the floor of the lawyer's office, deed pressed to her chest, and cries like she hasn't since her family fell. When she can talk again, she only says: "Come and see the garden, Captain. Please.\"""")
 
 # =====================================================================================================
 comment("--- Deliveries at markets")

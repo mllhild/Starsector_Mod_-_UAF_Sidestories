@@ -15,7 +15,8 @@ Copy the `UAF_Sidestories` folder into `Starsector/mods/` and enable it after UA
 | 01 Exploring the station | Hem Fayette replaces UAF's decommissioned habitat. Four-stage first visit. Anything left inside when you leave drifts out as cargo pods, and the shuttle as a derelict. |
 | 02 Bar Event 1 | Trade pitch if you have freighters, smuggling pitch for small fleets, a pointer to Nia and Alexandra otherwise. Emblem reveal, shuttle confrontation (1A/1B/1C), early return for UAF-commissioned captains, declines with a 60-day cooldown. |
 | 03 Ruin spiral | Cooldown, second-chance contract, three glimpses, Final Mercy, paying her debts (500,000 + 5 SP, with the nameplate scene), walking away ("Fox 177013"). |
-| 04 Contact track | Very Low to High, job board (trade, smuggling, bounty by fleet; offers last 30 days), quest points, gifts, small talk. |
+| 04 Contact track | Very Low to High importance. Job board (trade, smuggling, pick-up smuggling, bounty by fleet, contract negotiations; offers last 30 days) scaled by her Connections. Greetings by relationship (Vengeful to Adoring), gifts, small talk, the LaFayette mansion. |
+| Connections | Inari's network, 0 to 100. More Connections: more jobs at once (1 to 3), bigger and more valuable cargo, more and stronger raiders. Upgrade chains open at 20, 45 and 70. Sources: contract negotiations (+5/+6), trips with Inari to Nia (15+), Alexandra (30+) and Miss Choco Lava (50+) for +12 each, normal jobs (+1), one-time introductions through your trade contacts (+2 to +12), Hem Fayette (+10 Phase 1, +25 restored), buying back the mansion (+10). |
 | 05, 06, 07 Upgrade chains | Chain 1 (1A to 1C, thief negotiation), Chain 2 (2A to 2C, logs and the convoy, the Jac-Kal bribe), Chain 3 (the Entiaris strike), with every failure branch from the design and the answers file. |
 | 08, 09 Entiaris | Governor missions (relief convoy, bounty, garrison for Steady Hand), capture by pirates and rescue (bribe, raid, reconquest), player conquest (swap sides, three release choices, ransom, the mantle and its consequences). |
 | 10 Recruitment | Administrator (50+, 80+ resignation, "Owner", rescued), officer, partner (Sultry Fox, no salary), crew; officer level 6+ can become an administrator. |
@@ -42,6 +43,7 @@ tools/check_rules.py              static checks for rules.csv
 | `inari/InariStory` | Inari's state machine, quest factory and all story transitions. |
 | `inari/InariManager` | Daily tick: where she is, timers, Entiaris ownership, ambushes, debt collectors, vengeance fleets. |
 | `inari/JobBoard`, `inari/InariContactIntel` | Contact jobs, contact intel. |
+| `inari/Connections`, `inari/Negotiations` | Inari's Connections, relationship tiers, introductions; contract negotiations and the trips with Inari aboard. |
 | `quests/InariQuestIntel` | One intel class for every quest (deliver, procure, destroy, visit). |
 | `rulecmd/UAFSS` | The single rule command used by rules.csv (`UAFSS <action> ...`). |
 | `world/HemFayette`, `world/LimenAbyssi` | The station and the system. |
@@ -57,6 +59,15 @@ python tools/check_rules.py
 `build.sh` needs a JDK 17 or newer and compiles against the game's own jars with `--release 17`.
 
 ## Changes
+
+**0.3.0** (Connections; start a new game)
+- Inari has Connections (0 to 100), shown on her contact page and when you ask how her network is doing. They replace her importance and your fleet size as the scale of her jobs: more offers and more jobs at once, larger or more valuable cargo, and more dangerous raiders that go after her deliveries.
+- New missions: contract negotiations with a representative of another faction (a trade contract if the UAF is on good terms with them, otherwise a back-channel smuggling contract, met with the transponder off). They want a favour first (goods they lack, or raiders cleared) or a signing bonus.
+- New missions: Inari travels as your passenger to negotiate with her old friends Nia Auroria (Vermilion), Alexandra (Nur) and Rena "Miss Choco Lava" Jac-Al (Favonius), then you take her home. Visit her in the guest cabin through Fleet Comms, Passengers.
+- Upgrade Chains 1, 2 and 3 open at Connections 20, 45 and 70 (greyed out with a tooltip before that). Normal jobs give +1. Introduce her once through each of your trade contacts. Hem Fayette gives +10 and +25.
+- Inari greets you by your relationship: Adoring, Enamored, Welcoming, Favorable, Neutral, Suspicious, Inhospitable, Hostile, Vengeful. From Inhospitable down she gives you no work.
+- Inari lives on New Aurora: at the start of her story she is always found there. New small talk about her family's mansion, which will be demolished in cycle 212 unless you buy it back for her (Connections 60, 1,500,000 credits).
+- Console Commands: `ss_setconnections [value]`; `ss_setrelation` knows `rena`.
 
 **0.2.0** (test feedback 2, issue 9; start a new game)
 - Story news (the Limen Abyssi rumour, recovered evidence, Inari's fate) stays in the intel screen's Story tab until you delete it.

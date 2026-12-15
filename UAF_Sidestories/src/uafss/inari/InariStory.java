@@ -29,6 +29,8 @@ import java.util.*;
  *                       crew, dead, gone
  *   uafss_inari_imp     VERY_LOW, LOW, MEDIUM, HIGH (mirrors her PersonImportance)
  *   uafss_inari_qp      quest points (successful contact jobs since the last chain started)
+ *   uafss_inari_conn    Connections, 0 to 100 (see Connections): job size, job slots, raiders, upgrade chains
+ *   uafss_inari_aboard  she travels as a passenger on the player's flagship (escorted negotiations)
  *   uafss_inari_chain   0 none, 1, 2, 3 (active upgrade chain)
  *   uafss_inari_ending  name of the ending reached, if any
  *   uafss_q_[questId]   active, done, complete, failed
@@ -109,6 +111,7 @@ public final class InariStory {
     public static boolean isInBarAt(MarketAPI market) {
         if (market == null) return false;
         if (!stateIs("unmet", "bar1", "second_chance", "second_chance_job", "contact", "ruined", "breakdown")) return false;
+        if (Negotiations.aboard()) return false;
         if (stateIs("unmet") && UAFSS_Util.flag("uafss_inari_offerCD")) return false;
         if (stateIs("ruined") && UAFSS_Util.flag("uafss_inari_glimpseCD")) return false;
         String here = UAFSS_Util.getStr("uafss_inari_market", null);
@@ -128,7 +131,12 @@ public final class InariStory {
         if (c != null) c.moveTo(market);
     }
 
-    /** UAF markets with a bar, weighted toward New Aurora and Vermilion (file 04). */
+    /** Her base: she lives on New Aurora at the start of her story and as a contact. */
+    public static MarketAPI home() {
+        return UAFSS_Util.newAurora();
+    }
+
+    /** UAF markets with a bar, weighted toward New Aurora and Vermilion (file 04). Used once her life falls apart. */
     public static MarketAPI pickBar(MarketAPI exclude) {
         WeightedRandomPicker<MarketAPI> picker = new WeightedRandomPicker<>();
         for (MarketAPI m : Global.getSector().getEconomy().getMarketsCopy()) {
@@ -200,6 +208,13 @@ public final class InariStory {
             case "job":
                 q = JobBoard.accept(variant, here);
                 break;
+            case "nego": {
+                MarketAPI t = Negotiations.pickTarget(here);
+                if (t == null) return null;
+                boolean trade = Negotiations.isTradeContract(t);
+                q = Negotiations.createNego(t, trade, Negotiations.reward(trade));
+                break;
+            }
             case "1A":
                 q = deliver("1A", "No Customs, No Questions", pickFreePort(here), true, 45, 70000, 1.5f);
                 q.commodityId = Commodities.HAND_WEAPONS;
@@ -440,9 +455,17 @@ public final class InariStory {
     static final String[] FREIGHT = {Commodities.FOOD, Commodities.ORGANICS, Commodities.ORE, Commodities.METALS, Commodities.DOMESTIC_GOODS};
     static final String[] FREIGHT_WEAPONS = {"lightmg", "lightac", "lightmortar", "mininglaser", "vulcan"};
 
+    /** Freight that only a well-connected broker gets: worth more per unit. */
+    static final String[] FREIGHT_VALUABLE = {Commodities.HEAVY_MACHINERY, Commodities.SUPPLIES, Commodities.LUXURY_GOODS, Commodities.RARE_METALS};
+
     static void pickFreight(InariQuestIntel q, float scale) {
         Random r = new Random();
         float room = Math.max(150f, UAFSS_Util.cargoCapacity() * 0.7f);
+        if (Connections.get() >= Connections.CHAIN2 && r.nextFloat() < 0.4f) {
+            q.commodityId = FREIGHT_VALUABLE[r.nextInt(FREIGHT_VALUABLE.length)];
+            q.quantity = (int) Math.max(80, Math.min(room, 120 * scale)) / 10 * 10;
+            return;
+        }
         if (r.nextFloat() < 0.3f) {
             String w = FREIGHT_WEAPONS[r.nextInt(FREIGHT_WEAPONS.length)];
             if (Global.getSettings().getWeaponSpec(w) != null) {
@@ -460,9 +483,10 @@ public final class InariStory {
         pick.add(Commodities.ORGANS, 2f);
         pick.add(Commodities.DRUGS, 2f);
         pick.add(Commodities.HAND_WEAPONS, 2f);
-        pick.add(Commodities.GAMMA_CORE, 1f);
-        pick.add(UAFSS_Ids.C_DOMAIN_PARTS, 1f);
-        if (Global.getSettings().getWeaponSpec(UAFSS_Ids.W_SEMIBREVE) != null) pick.add(UAFSS_Ids.W_SEMIBREVE, 1f);
+        float rich = 1f + Connections.get() / 35f;             // more Connections, more valuable contraband
+        pick.add(Commodities.GAMMA_CORE, rich);
+        pick.add(UAFSS_Ids.C_DOMAIN_PARTS, rich);
+        if (Global.getSettings().getWeaponSpec(UAFSS_Ids.W_SEMIBREVE) != null) pick.add(UAFSS_Ids.W_SEMIBREVE, rich);
         String c = pick.pick();
         if (UAFSS_Ids.W_SEMIBREVE.equals(c)) {
             q.weaponId = c;
@@ -573,6 +597,25 @@ public final class InariStory {
         if ("strike".equals(q.questId)) {
             onEntiarisTakenByUaf(text);
         }
+        if ("nego".equals(q.questId) && "favor".equals(String.valueOf(q.data.get("stage")))) {
+            Negotiations.onFavorDone(q);
+        }
+    }
+
+    /** Her normal jobs run under the ids job, job2 and job3 (more Connections, more at once). */
+    public static boolean isJob(InariQuestIntel q) {
+        return q != null && q.questId.startsWith("job");
+    }
+
+    public static int openJobs() {
+        int n = 0;
+        for (InariQuestIntel q : InariQuestIntel.active()) if (isJob(q)) n++;
+        return n;
+    }
+
+    public static String freeJobId() {
+        for (String id : new String[]{"job", "job2", "job3"}) if (InariQuestIntel.get(id) == null) return id;
+        return "job";
     }
 
     public static void onTargetDestroyed(InariQuestIntel q, CampaignFleetAPI fleet) {
@@ -611,10 +654,18 @@ public final class InariStory {
     }
 
     public static void onQuestCompleted(InariQuestIntel q, TextPanelAPI text) {
+        if (isJob(q)) {
+            UAFSS_Util.addInt("uafss_inari_qp", 1);
+            UAFSS_Util.addInt("uafss_inari_jobsDone", 1);
+            Connections.add(1, "job done", text);
+            return;
+        }
         switch (q.questId) {
-            case "job":
-                UAFSS_Util.addInt("uafss_inari_qp", 1);
-                UAFSS_Util.addInt("uafss_inari_jobsDone", 1);
+            case "nego":
+                Negotiations.onCompleted(q, text);
+                break;
+            case "envoy":
+                Negotiations.disembark();
                 break;
             case "gov_trade":
             case "gov_bounty":
@@ -632,7 +683,19 @@ public final class InariStory {
     }
 
     public static void onQuestFailed(InariQuestIntel q, TextPanelAPI text) {
+        if (isJob(q)) {
+            UAFSS_Util.adjustPersonRel(UAFSS_Util.inari(), -5, text);
+            return;
+        }
         switch (q.questId) {
+            case "nego":
+                UAFSS_Util.adjustPersonRel(UAFSS_Util.inari(), -3, text);
+                break;
+            case "envoy":
+                Negotiations.disembark();
+                UAFSS_Util.adjustPersonRel(UAFSS_Util.inari(), -5, text);
+                news("Inari LaFayette", "The trip with Inari fell through. She found her own way home to New Aurora.");
+                break;
             case "bar1":
                 enterSpiralCooldown();
                 break;
@@ -640,10 +703,6 @@ public final class InariStory {
                 setState("ruined");
                 UAFSS_Util.setInt("uafss_inari_glimpse", 0);
                 moveTo(pickBar(null));
-                break;
-            case "job":
-                if (text != null) UAFSS_Util.adjustPersonRel(UAFSS_Util.inari(), -5, text);
-                else UAFSS_Util.adjustPersonRel(UAFSS_Util.inari(), -5, null);
                 break;
             case "1A":
                 chain1Failed("stockade");
