@@ -10,5 +10,6 @@ Source: [Exodus.md](../Exodus.md), your brainstorm with Gemini. That file is lef
 | [02-AER-1A-personality.md](02-AER-1A-personality.md) | AER-1A's personality: your traits, how they fit together, voice notes, where Gemini went further than you |
 | [03-Open-questions.md](03-Open-questions.md) | Your answers to Q1-Q16 and N1-N4, plus Round 3 society questions (S1-S15) |
 | [04-UAF-society.md](04-UAF-society.md) | UAF society overview from your S1-S15 answers: Neuko ownership and law, the female-only rule, gender roles, the organ ban, relations with Core Worlders |
+| [Quests/](Quests/README.md) | Five side-quest drafts built on the society story hooks |
 
 **Tags:** **[You]** your text, canon. **[You Qn]** your answer to question n, canon. **[You ✓ Gemini]** / **[You ✓ Claude]** a suggestion you accepted. **[Gemini]** suggestion only. **[Mod]** the shipped UAF text, from the [compendium](../../uaf-compendium/README.md).
