@@ -45,7 +45,15 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
     public int quantity;
     public String commodity2Id;
     public int quantity2;
+    /** Weapons as cargo (low-value bulk weapons for freight, launchers for smuggling). */
+    public String weaponId;
+    public int weaponQty;
     public boolean needsTransponderOff;
+    /** Pick-up-and-deliver jobs: the cargo is collected here first, then taken to destMarketId. */
+    public String pickupMarketId;
+    public boolean pickedUp;
+    /** Smuggling jobs: extra black-market suspicion where the contraband changes hands. */
+    public float suspicion;
     public float durationDays = 60f;
     public long startTimestamp;
     public int rewardCredits;
@@ -78,6 +86,82 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
         setImportant(true);
         if (destEntity() != null) Misc.makeImportant(destEntity(), "uafss_" + questId);
         return this;
+    }
+
+    // -------------------------------------------------------------- cargo
+
+    public boolean awaitingPickup() {
+        return pickupMarketId != null && !pickedUp;
+    }
+
+    public MarketAPI pickupMarket() {
+        return pickupMarketId == null ? null : Global.getSector().getEconomy().getMarket(pickupMarketId);
+    }
+
+    /** "150 Food", "4 Semibreve Launcher (L)", "80 Heavy Armaments and 300 Supplies". */
+    public String cargoLabel() {
+        List<String> parts = new ArrayList<>();
+        if (commodityId != null && quantity > 0) parts.add(quantity + " " + Global.getSettings().getCommoditySpec(commodityId).getName());
+        if (commodity2Id != null && quantity2 > 0) parts.add(quantity2 + " " + Global.getSettings().getCommoditySpec(commodity2Id).getName());
+        if (weaponId != null && weaponQty > 0) parts.add(weaponQty + " " + Global.getSettings().getWeaponSpec(weaponId).getWeaponName());
+        return Misc.getAndJoined(parts);
+    }
+
+    /** Puts the job's cargo into the player's holds (delivery jobs). */
+    public void giveCargo(TextPanelAPI text, MarketAPI where) {
+        CargoAPI c = Global.getSector().getPlayerFleet().getCargo();
+        if (commodityId != null && quantity > 0) {
+            c.addCommodity(commodityId, quantity);
+            if (text != null) com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity.addCommodityGainText(commodityId, quantity, text);
+        }
+        if (weaponId != null && weaponQty > 0) {
+            c.addWeapons(weaponId, weaponQty);
+            if (text != null) com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity.addWeaponGainText(weaponId, weaponQty, text);
+        }
+        if (suspicion > 0 && where != null) {
+            com.fs.starfarer.api.campaign.rules.MemoryAPI mem = where.getMemoryWithoutUpdate();
+            float curr = mem.getFloat(com.fs.starfarer.api.impl.campaign.ids.MemFlags.MARKET_EXTRA_SUSPICION);
+            mem.set(com.fs.starfarer.api.impl.campaign.ids.MemFlags.MARKET_EXTRA_SUSPICION, Math.min(1f, curr + suspicion), 30f);
+            if (text != null) {
+                text.setFontSmallInsignia();
+                text.addPara("The hand-off did not go unnoticed: black market suspicion at %s increased.", Misc.getNegativeHighlightColor(), where.getName());
+                text.setFontInsignia();
+            }
+        }
+    }
+
+    public boolean playerHasCargo() {
+        CargoAPI c = Global.getSector().getPlayerFleet().getCargo();
+        if (commodityId != null && quantity > 0 && c.getCommodityQuantity(commodityId) < quantity) return false;
+        if (commodity2Id != null && quantity2 > 0 && c.getCommodityQuantity(commodity2Id) < quantity2) return false;
+        if (weaponId != null && weaponQty > 0 && c.getNumWeapons(weaponId) < weaponQty) return false;
+        return true;
+    }
+
+    public void takeCargo(TextPanelAPI text) {
+        CargoAPI c = Global.getSector().getPlayerFleet().getCargo();
+        if (commodityId != null && quantity > 0) {
+            c.removeCommodity(commodityId, quantity);
+            if (text != null) com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity.addCommodityLossText(commodityId, quantity, text);
+        }
+        if (commodity2Id != null && quantity2 > 0) {
+            c.removeCommodity(commodity2Id, quantity2);
+            if (text != null) com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity.addCommodityLossText(commodity2Id, quantity2, text);
+        }
+        if (weaponId != null && weaponQty > 0) {
+            c.removeWeapons(weaponId, weaponQty);
+            if (text != null) com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity.addWeaponLossText(weaponId, weaponQty, text);
+        }
+    }
+
+    /** Pick-up jobs: the goods come aboard at the pick-up market, then the destination lights up. */
+    public void pickUp(TextPanelAPI text, MarketAPI where) {
+        if (!awaitingPickup()) return;
+        if (pickupMarket() != null) Misc.makeUnimportant(pickupMarket().getPrimaryEntity(), "uafss_" + questId);
+        pickedUp = true;
+        giveCargo(text, where);
+        if (destEntity() != null) Misc.makeImportant(destEntity(), "uafss_" + questId);
+        notifyPlayer("pickup", text);
     }
 
     public static InariQuestIntel get(String questId) {
@@ -142,6 +226,7 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
         setMem(COMPLETE);
         cleanupMarkers();
         despawnTargets();
+        handOverRecoveredCargo(text);
         if (rewardCredits > 0) {
             Global.getSector().getPlayerFleet().getCargo().getCredits().add(rewardCredits);
             if (text != null) com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity.addCreditsGainText(rewardCredits, text);
@@ -149,6 +234,29 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
         InariStory.onQuestCompleted(this, text);
         notifyPlayer("complete", text);
         endAfterDelay();
+    }
+
+    /** Cargo recovered for Inari (data "returnCargo": commodity id to amount) goes to her at the report. */
+    @SuppressWarnings("unchecked")
+    private void handOverRecoveredCargo(TextPanelAPI text) {
+        Object o = data.get("returnCargo");
+        if (!(o instanceof Map)) return;
+        CargoAPI c = Global.getSector().getPlayerFleet().getCargo();
+        float want = 0, got = 0;
+        for (Map.Entry<String, Integer> e : ((Map<String, Integer>) o).entrySet()) {
+            float have = Math.min(e.getValue(), c.getCommodityQuantity(e.getKey()));
+            want += e.getValue();
+            got += have;
+            if (have > 0) {
+                c.removeCommodity(e.getKey(), have);
+                if (text != null) com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity.addCommodityLossText(e.getKey(), (int) have, text);
+            }
+        }
+        if (want > 0 && got < want) {
+            rewardCredits = (int) (rewardCredits * (0.25f + 0.75f * got / want));
+            if (text != null) UAFSS_Util.info(text, "Part of the cargo is missing; Inari pays less.");
+        }
+        data.remove("returnCargo");
     }
 
     public void fail(TextPanelAPI text, String why) {
@@ -171,7 +279,7 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
     }
 
     /** Update message for the player: in the dialog text if one is open, else as a campaign message. */
-    private void notifyPlayer(String what, TextPanelAPI text) {
+    void notifyPlayer(String what, TextPanelAPI text) {
         if (text != null) super.sendUpdate((Object) what, text);
         else sendUpdateIfPlayerHasIntel(what, false);
     }
@@ -190,12 +298,12 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
         }
     }
 
+    /** Failed delivery: whatever is left of the goods Inari handed over goes back to her people. */
     public void removeQuestCargo() {
-        if (UAFSS_Ids.C_CONSIGNMENT.equals(commodityId) && Global.getSector().getPlayerFleet() != null) {
-            CargoAPI c = Global.getSector().getPlayerFleet().getCargo();
-            float have = c.getCommodityQuantity(UAFSS_Ids.C_CONSIGNMENT);
-            if (have > 0) c.removeCommodity(UAFSS_Ids.C_CONSIGNMENT, have);
-        }
+        if (kind != Kind.DELIVER || awaitingPickup() || Global.getSector().getPlayerFleet() == null) return;
+        CargoAPI c = Global.getSector().getPlayerFleet().getCargo();
+        if (commodityId != null && quantity > 0) c.removeCommodity(commodityId, Math.min(quantity, c.getCommodityQuantity(commodityId)));
+        if (weaponId != null && weaponQty > 0) c.removeWeapons(weaponId, Math.min(weaponQty, c.getNumWeapons(weaponId)));
     }
 
     // -------------------------------------------------------------- objectives
@@ -205,6 +313,7 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
     }
 
     public SectorEntityToken destEntity() {
+        if (awaitingPickup() && pickupMarket() != null) return pickupMarket().getPrimaryEntity();
         if (destEntityId != null) return Global.getSector().getEntityById(destEntityId);
         MarketAPI m = destMarket();
         return m == null ? null : m.getPrimaryEntity();
@@ -212,6 +321,7 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
 
     public boolean isAtDestination(MarketAPI market) {
         if (market == null) return false;
+        if (awaitingPickup()) return false;
         if (destMarketId != null) return destMarketId.equals(market.getId());
         return false;
     }
@@ -226,10 +336,7 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
     @Override
     public void reportFleetDespawnedToListener(CampaignFleetAPI fleet, CampaignEventListener.FleetDespawnReason reason, Object param) {
         if (!targets.contains(fleet)) return;
-        if (reason == CampaignEventListener.FleetDespawnReason.DESTROYED_BY_BATTLE) {
-            targetsKilled++;
-            InariStory.onTargetDestroyed(this, fleet);
-        }
+        if (reason == CampaignEventListener.FleetDespawnReason.DESTROYED_BY_BATTLE) countKill(fleet);
     }
 
     @Override
@@ -238,13 +345,17 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
         if (!battle.isPlayerInvolved()) return;
         // A target that lost most of its ships counts as defeated even if a straggler escapes.
         if (fleet.getFleetData().getNumMembers() == 0 || (fleet.getFleetPoints() < 8 && battle.isOnPlayerSide(primaryWinner))) {
-            if (!Boolean.TRUE.equals(fleet.getMemoryWithoutUpdate().get("$uafss_counted"))) {
-                fleet.getMemoryWithoutUpdate().set("$uafss_counted", true);
-                targetsKilled++;
-                InariStory.onTargetDestroyed(this, fleet);
-                Misc.giveStandardReturnToSourceAssignments(fleet, true);
-            }
+            if (countKill(fleet)) Misc.giveStandardReturnToSourceAssignments(fleet, true);
         }
+    }
+
+    /** Counts a defeated target once, however the game reports it (battle, then despawn). */
+    private boolean countKill(CampaignFleetAPI fleet) {
+        if (Boolean.TRUE.equals(fleet.getMemoryWithoutUpdate().get("$uafss_counted"))) return false;
+        fleet.getMemoryWithoutUpdate().set("$uafss_counted", true);
+        targetsKilled++;
+        InariStory.onTargetDestroyed(this, fleet);
+        return true;
     }
 
     // -------------------------------------------------------------- UI
@@ -267,7 +378,8 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
         Color tc = getBulletColorForMode(mode);
         bullet(info);
         if (ACTIVE.equals(status)) {
-            if (objectiveText != null) info.addPara(objectiveText, pad, tc, h);
+            if (awaitingPickup() && pickupMarket() != null) info.addPara("Pick up the goods at %s", pad, tc, h, pickupMarket().getName());
+            else if (objectiveText != null) info.addPara(objectiveText, pad, tc, h);
             if (durationDays > 0) info.addPara("%s days left", pad, tc, h, "" + (int) Math.ceil(getDaysLeft()));
             if (kind == Kind.DESTROY && targetsToKill > 1) {
                 info.addPara("%s of %s fleets defeated", pad, tc, h, "" + targetsKilled, "" + targetsToKill);
@@ -286,6 +398,17 @@ public class InariQuestIntel extends BaseIntelPlugin implements FleetEventListen
         Color h = Misc.getHighlightColor();
         if (ACTIVE.equals(status)) {
             if (objectiveText != null) info.addPara(objectiveText, opad, h);
+            if (awaitingPickup() && pickupMarket() != null) {
+                info.addPara("Pick up %s at %s in the %s first.", opad, h, cargoLabel(), pickupMarket().getName(),
+                        pickupMarket().getContainingLocation().getNameWithLowercaseType());
+            } else if (kind == Kind.DELIVER && cargoLabel().length() > 0) {
+                info.addPara("Cargo: %s.", opad, h, cargoLabel());
+            }
+            Object area = data.get("areaEntity");
+            if (kind == Kind.DESTROY && area instanceof SectorEntityToken) {
+                SectorEntityToken a = (SectorEntityToken) area;
+                info.addPara("Last reported near %s in the %s.", opad, h, a.getName(), a.getContainingLocation().getNameWithLowercaseType());
+            }
             if (destMarket() != null) {
                 info.addPara("Destination: %s in the %s.", opad, h, destMarket().getName(),
                         destMarket().getContainingLocation().getNameWithLowercaseType());

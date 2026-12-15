@@ -111,12 +111,12 @@ public final class HemFayette {
             kept = Misc.getStorageCargo(station.getMarket());
             if (station.getMarket().isInEconomy()) return station.getMarket();
         }
-        MarketAPI market = Global.getFactory().createMarket(UAFSS_Ids.HEM_FAYETTE_MARKET + "_colony", "Hem Fayette", 4);
+        MarketAPI market = Global.getFactory().createMarket(UAFSS_Ids.HEM_FAYETTE_MARKET + "_colony", "Hem Fayette", 2);
         market.setFactionId(Factions.PLAYER);
         market.setPrimaryEntity(station);
         market.setSurveyLevel(MarketAPI.SurveyLevel.FULL);
         market.setPlanetConditionMarketOnly(false);
-        market.addCondition(Conditions.POPULATION_4);
+        market.addCondition(Conditions.POPULATION_2);
         market.addCondition(UAFSS_Ids.COND_HEM_FAYETTE);
         market.addIndustry(Industries.POPULATION);
         market.addIndustry(Industries.SPACEPORT);

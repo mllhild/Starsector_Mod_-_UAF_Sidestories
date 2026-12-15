@@ -27,8 +27,11 @@ public final class JobBoard {
     public static final float OFFER_DAYS = 30f;
 
     public static class Offer {
-        public String type;      // trade, smuggle, bounty
+        public String type;      // trade, smuggle, smuggle_pickup, bounty
         public String marketId;
+        public String pickupId;  // smuggle_pickup: where the goods are collected
+        public String commodityId, weaponId;
+        public int weaponQty;
         public int quantity;
         public int reward;
         public long created;
@@ -52,23 +55,41 @@ public final class JobBoard {
         float mult = payMult();
         if (UAFSS_Util.fleetHasCivilianCargo()) {
             MarketAPI dest = InariStory.pickUafMarket(here, true);
-            Offer o = new Offer();
+            InariQuestIntel probe = new InariQuestIntel("probe", "");
+            InariStory.pickFreight(probe, mult);
+            Offer o = fromProbe(probe);
             o.type = "trade";
             o.marketId = dest.getId();
-            o.quantity = (int) Math.max(50, Math.min(400, UAFSS_Util.cargoCapacity() * 0.4f) / 10 * 10);
-            o.reward = (int) (o.quantity * 120 * mult) / 1000 * 1000;
-            o.label = "Freight: " + o.quantity + " crates of surplus to " + dest.getName() + " (" + Misc.getDGSCredits(o.reward) + ")";
+            int units = probe.weaponId != null ? probe.weaponQty * 5 : probe.quantity;
+            o.reward = (int) (Math.max(8000, units * 60) * mult) / 1000 * 1000;
+            o.label = "Freight: " + probe.cargoLabel() + " to " + dest.getName() + " (" + Misc.getDGSCredits(o.reward) + ")";
             add(list, o);
         }
         if (UAFSS_Util.fleetIsSmall() || !UAFSS_Util.fleetHasCivilianCargo()) {
             MarketAPI dest = InariStory.pickFreePort(here);
             if (dest != null) {
-                Offer o = new Offer();
+                InariQuestIntel probe = new InariQuestIntel("probe", "");
+                InariStory.pickContraband(probe, mult);
+                Offer o = fromProbe(probe);
                 o.type = "smuggle";
                 o.marketId = dest.getId();
-                o.quantity = 30;
-                o.reward = (int) (18000 * mult) / 1000 * 1000;
-                o.label = "Smuggling: a quiet package for " + dest.getName() + ", transponder off (" + Misc.getDGSCredits(o.reward) + ")";
+                o.reward = (int) (20000 * mult) / 1000 * 1000;
+                o.label = "Smuggling: " + probe.cargoLabel() + " to " + dest.getName() + ", transponder off (" + Misc.getDGSCredits(o.reward) + ")";
+                add(list, o);
+            }
+            // pick-up-and-deliver: collect contraband at a pirate or free port, run it into Federation space
+            MarketAPI from = InariStory.pickPirateMarket(here);
+            MarketAPI to = InariStory.pickUafMarket(here, true);
+            if (from != null && to != null && from != to) {
+                InariQuestIntel probe = new InariQuestIntel("probe", "");
+                InariStory.pickContraband(probe, mult);
+                Offer o = fromProbe(probe);
+                o.type = "smuggle_pickup";
+                o.pickupId = from.getId();
+                o.marketId = to.getId();
+                o.reward = (int) (32000 * mult) / 1000 * 1000;
+                o.label = "Smuggling: collect " + probe.cargoLabel() + " at " + from.getName() + " and slip it into " + to.getName()
+                        + ", transponder off (" + Misc.getDGSCredits(o.reward) + ")";
                 add(list, o);
             }
         }
@@ -84,6 +105,24 @@ public final class JobBoard {
                 add(list, o);
             }
         }
+    }
+
+    private static Offer fromProbe(InariQuestIntel probe) {
+        Offer o = new Offer();
+        o.commodityId = probe.commodityId;
+        o.quantity = probe.quantity;
+        o.weaponId = probe.weaponId;
+        o.weaponQty = probe.weaponQty;
+        return o;
+    }
+
+    private static void applyCargo(InariQuestIntel q, Offer o, MarketAPI dest) {
+        if (o.commodityId == null && o.weaponId == null) return;   // offers saved before cargo was stored
+        q.commodityId = o.commodityId;
+        q.quantity = o.quantity;
+        q.weaponId = o.weaponId;
+        q.weaponQty = o.weaponQty;
+        q.objectiveText = "Deliver " + q.cargoLabel() + " to " + dest.getName() + (q.needsTransponderOff ? " with your transponder off" : "");
     }
 
     private static void add(List<Offer> list, Offer o) {
@@ -120,9 +159,22 @@ public final class JobBoard {
         InariQuestIntel q;
         switch (o.type) {
             case "smuggle":
-                q = InariStory.deliver("job", "Inari's Quiet Package", dest, o.quantity, true, 40, o.reward);
+                q = InariStory.deliver("job", "Inari's Quiet Package", dest, true, 40, o.reward, payMult());
+                applyCargo(q, o, dest);
                 q.description = "One of Inari's gray-market favours. Nobody asks, nobody scans.";
                 break;
+            case "smuggle_pickup": {
+                q = InariStory.deliver("job", "Inari's Back Door", dest, true, 50, o.reward, payMult());
+                applyCargo(q, o, dest);
+                MarketAPI from = Global.getSector().getEconomy().getMarket(o.pickupId);
+                if (from != null) {
+                    q.pickupMarketId = from.getId();
+                    q.objectiveText = "Collect " + q.cargoLabel() + " at " + from.getName() + ", then deliver it to " + dest.getName()
+                            + " with your transponder off";
+                }
+                q.description = "A friend of a friend has goods that need to reach Federation space without passing customs.";
+                break;
+            }
             case "bounty": {
                 q = new InariQuestIntel("job", "Pirates on the Auroran Lanes");
                 q.kind = InariQuestIntel.Kind.DESTROY;
@@ -130,10 +182,10 @@ public final class JobBoard {
                 q.rewardCredits = o.reward;
                 q.returnToGiver = true;
                 q.description = "Pirates keep picking off freighters Inari's network depends on.";
-                q.objectiveText = "Destroy the pirate raiders";
                 SectorEntityToken anchor = dest.getPrimaryEntity();
                 StarSystemAPI sys = anchor.getStarSystem();
                 if (sys != null && !sys.getJumpPoints().isEmpty()) anchor = sys.getJumpPoints().get(0);
+                q.objectiveText = "Destroy the pirate raiders near " + InariStory.where(anchor);
                 CampaignFleetAPI f = InariStory.spawnNear(anchor, Factions.PIRATES, FleetTypes.PATROL_SMALL, "Lane Raiders",
                         40 * payMult(), 0, "job");
                 q.addTarget(f);
@@ -141,7 +193,8 @@ public final class JobBoard {
                 break;
             }
             default:
-                q = InariStory.deliver("job", "Inari's Freight", dest, o.quantity, false, 45, o.reward);
+                q = InariStory.deliver("job", "Inari's Freight", dest, false, 45, o.reward, payMult());
+                applyCargo(q, o, dest);
                 q.description = "Standard bar freight: a surplus lot that has to be somewhere else by yesterday.";
         }
         q.data.put("jobType", o.type);

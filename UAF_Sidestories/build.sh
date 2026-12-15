@@ -11,10 +11,13 @@ SEP=":"; command -v cygpath >/dev/null 2>&1 && SEP=";"
 for j in starfarer.api.jar starfarer_obf.jar fs.common_obf.jar json.jar log4j-1.2.9.jar lwjgl.jar lwjgl_util.jar janino.jar xstream-1.4.10.jar; do
   CP="$CP$(winpath "$CORE/$j")$SEP"
 done
+# Console Commands (optional, for the ss_setrelation command)
+CONSOLE_JAR="$GAME/mods/Console Commands/jars/lw_Console.jar"
+if [ -f "$CONSOLE_JAR" ]; then CP="$CP$(winpath "$CONSOLE_JAR")$SEP"; fi
 cd "$HERE"
 OUT="build/classes"
 rm -rf "$OUT"; mkdir -p "$OUT"
-find src -name "*.java" > build/sources.txt
+if [ -f "$CONSOLE_JAR" ]; then find src -name "*.java" > build/sources.txt; else find src -name "*.java" -not -path "*/console/*" > build/sources.txt; fi
 MSYS_NO_PATHCONV=1 javac --release 17 -encoding UTF-8 -nowarn -cp "$CP" -d "$OUT" @build/sources.txt
 mkdir -p "$HERE/jars"
 (cd "$OUT" && jar cf "$HERE/jars/UAF_Sidestories.jar" . 2>/dev/null || python -c "

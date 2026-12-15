@@ -59,6 +59,8 @@ public final class UAFSS_People {
                 Ranks.CITIZEN, Ranks.POST_SPACER, P + "comms_crew.png", PersonImportance.VERY_LOW);
         make(UAFSS_Ids.COMMS_PASSENGERS, "Passenger", "Quarters", FullName.Gender.FEMALE, Factions.PLAYER,
                 Ranks.CITIZEN, Ranks.POST_CITIZEN, "graphics/uafss/placeholders/comms_passengers.png", PersonImportance.VERY_LOW);
+        make(UAFSS_Ids.COMMS_ADMINS, "Colonial", "Office", FullName.Gender.FEMALE, Factions.PLAYER,
+                Ranks.CITIZEN, Ranks.POST_ADMINISTRATOR, "graphics/uafss/placeholders/comms_admins.png", PersonImportance.VERY_LOW);
 
         UAFSS_Util.log.info("UAFSS: people created, " + ip.getPeopleCopy().size() + " important people in sector");
     }

@@ -97,6 +97,20 @@ public class InariManager implements EveryFrameScript {
                     null);
         }
 
+        // ---------------- administrator: stays a contact where she governs; dismissed, she leaves for Vermilion
+        if ("admin".equals(s)) {
+            if (!InariStory.isPlayerAdmin()) InariStory.dismissedAsAdmin();
+            else InariStory.syncAdminContact();
+        }
+
+        // ---------------- governor: Entiaris calmed down (no recent unrest, no rebellion)
+        if ("governor".equals(s) && !UAFSS_Util.flag("uafss_ent_stabilized") && !UAFSS_Util.flag("uafss_ent_stablePending")
+                && UAFSS_Util.daysSince("governor") >= 30 && InariStory.entiarisCalm()) {
+            UAFSS_Util.setFlag("uafss_ent_stablePending", true);
+            InariStory.news("Entiaris", "Entiaris has gone quiet: no unrest, no rebellion. Governor LaFayette would like a word.",
+                    UAFSS_Util.entiaris() != null ? UAFSS_Util.entiaris().getPrimaryEntity() : null);
+        }
+
         // ---------------- whereabouts
         refreshPlacement();
         if (("unmet".equals(s) || "second_chance".equals(s) || ("ruined".equals(s) && !UAFSS_Util.flag("uafss_inari_pinned")))

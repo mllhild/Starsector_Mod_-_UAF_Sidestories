@@ -1,0 +1,2 @@
+command,class,tags,syntax,help
+ss_setrelation,uafss.console.SetRelation,"uafss,cheat",ss_setrelation [name] [value],"Sets a UAF Sidestories character's relationship with you (-100 to 100). Names: inari, nia, alexandra, queen, jackal, seraphine, vesna, rhee, kestrel, okonkwo, yueshan, or any person id. Without arguments it lists everyone and their current value."
