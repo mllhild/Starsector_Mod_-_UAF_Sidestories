@@ -84,3 +84,20 @@ Your text says AER-1A controls "in the shadows or indirectly" and convinced the 
 You wrote she *noticed* Luddic belief taking hold. Gemini had her let the smugglers through on purpose to push the Queen. Which one is her?
 
 **Answer:** AER1A did not fully make the Luddic crisis, it would have happened eventually anyway. She did steer, auxiliate and use it. (AER1A never wanted to come back to the Persean sector, but being a transhuman super ai doesnt mean your plans are guaranteed to work out) 
+
+
+### Q13. Does AER-1A or the UAF produce neukos in large quantities?
+
+**Answer:** Yes and no. Up to delta core  level neukos there is a certain small production capacity in Lunamon by now. With a look at the Automata ship line it is visible that they are quite optimized to fight Remnants and their energy weapons (Very efficient shields and speed to defend against beam weapons and kite the reckless remnants). Thanks to that secretive Automata hunting fleets explore the south east of the sector for AI cores to hunt and "save". While AER-1A has been actively purchasing or redirecting any AI core that enters the UAF markets to herself, the biggest success was a the localization of a half working Remnant Nexus, the secret current source of most of the Neukos.(The Neukos still have to fight the Remnants that exit the Nexus, but they are effectively spawn camping. Also provides them with the plausible excuses that the space station is too strong to win against, if a spacer where to spot them spawn camping. 9f course where the spacer to attack the Nexus, the Neukos have orders to kill them.)
+
+### Q14. How far does AER-1A change the AI cores to serve humans?
+
+**Answer:** As an example while all AI core officers have a reckless behaviour, Neuko officers behaviour can be changed at a press of a buttom by the fleet captain. Be it steady, aggressive, reckless or timid, any character the fleet captain wishes is possible (thats an actual game mechanic in the mod). The same will be available to other lesser Neuko models. 
+
+### Q15. Was there ever a movement for rights for Neukos?
+
+**Answer:** Yes, but it got very quickly countered and eliminated by the Neukos. That kind of movement succeeding would be one of the Neukos biggest nightmares. 
+
+### Q16. How to make a Neuko happy or at least exhibit small behaviour alterations thst might be interpreted as happiness?
+
+**Answer:** Use the Neuko more or modify the Neuko to better serve you (Given that the Aurorans who own a Neuko tend to get very fond of them and rely on them, this tends to create permanent couples. While this is yet to become a problem, Aurorans started to prefer Neukos to other Aurorans all together, birthrates would plummet. AER-1A's solution to this was to limit the Neukos to only have female bodies and slowly massaging Auroran culture via media to soften their views on polygamy)
