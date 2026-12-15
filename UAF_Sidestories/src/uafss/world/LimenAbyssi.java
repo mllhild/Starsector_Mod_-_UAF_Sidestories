@@ -41,7 +41,7 @@ public final class LimenAbyssi {
 
         StarSystemAPI sys = Global.getSector().createStarSystem("Limen Abyssi");
         sys.getMemoryWithoutUpdate().set("$uafss_limenAbyssi", true);
-        sys.getLocation().set(aoi.getLocation().x + 600f, aoi.getLocation().y - 3200f);
+        sys.getLocation().set(aoi.getLocation().x - 800f, aoi.getLocation().y - 3200f);
         sys.setBackgroundTextureFilename("graphics/backgrounds/background4.jpg");
 
         PlanetAPI star = sys.initStar(STAR, StarTypes.BROWN_DWARF, 350f, 150f);
