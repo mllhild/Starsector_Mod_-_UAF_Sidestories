@@ -128,3 +128,91 @@ Your original line 150 had the Novaeria built half in secret on Nur. Your Q5 ans
 Lunamun can build Neukos up to "delta core" level. The mod maps Neuko classes to Gamma (Courtesan), Beta (Princess) and Alpha (Crown Princess). Is "delta" a tier below Gamma (simple service Neukos), or did you mean one of those three?
 
 **Answer:** "Delta core" is a core level below gamma and would be a level 0 officer or less. Effectively a simple service Neuko. Delta Core is also the highest level still tolerated by the hegemony, so technically the largest cohort of Neukos are not infringing on Hegemony Law. Hiding the better Neukos in a mountain of Delta core Ai Neukos is one of the ways AER-1A managed to disguise the UAF's AI use until the UAF's defences were build up. 
+
+
+---
+
+## Round 3: society questions
+
+N1-N4 are folded in. These are about everyday life. Answer as many or as few as you like; a one-line answer is plenty.
+
+### Neukos and Aurorans
+
+#### S1. Who owns Neukos?
+Does almost every Auroran household have a Neuko, or mostly nobles and the well-off? Are there state-owned Neukos (customs, ports, navy) next to private ones? What does a Neuko cost an ordinary family?
+
+**Answer:**
+
+#### S2. Legal status
+In law, is a Neuko property, a person, or something in between? Can it own things or inherit? What happens to a Neuko when its owner dies: passed on with the estate, returned to Lunamun, wiped?
+
+**Answer:**
+
+#### S3. Memory and resale
+The mod says Neukos have big memories "to remember customers". When a Neuko changes owner, does it keep its memories of the old one? Do owners have it wiped, and do Aurorans think of that as normal or as sad?
+
+**Answer:**
+
+#### S4. Neukos with authority
+The mod has Neukos in real positions: Narumi runs the Keycard Exchange, Neuko officers command ships, the Automata division is all AI. Can a Neuko give orders to humans? How do Aurorans feel about taking orders from one, given that Neukos are supposed to serve?
+
+**Answer:**
+
+#### S5. Neukos raising children
+Do Neukos act as nannies and teachers? If a generation of Aurorans is raised by Neukos, that would be AER-1A's long game to make the UAF trust AI for good. Is that intended, and does anyone worry about it?
+
+**Answer:**
+
+### The female-only rule
+
+#### S6. When it started
+Were Neukos always female-bodied, back on Old Aurora, or did AER-1A only bring in the rule in the Sector when the birthrate problem showed up? If it was new, what happened to any male-bodied Neukos?
+
+**Answer:**
+
+#### S7. Marriage and polygamy
+What does the softened view on polygamy look like in practice: a man with an Auroran wife plus one or more Neukos in the household? Can a Neuko be legally married, or is it always "household member" or "property"? Is it seen as respectable, or something people do but don't talk about?
+
+**Answer:**
+
+#### S8. Auroran women
+How do Auroran women relate to Neukos? Do they own Neukos too (as maids, aides, friends)? Is there resentment or competition with Neukos as partners? And does the system leave some Auroran women without partners, since the Neukos pair mostly with men?
+
+**Answer:**
+
+#### S9. Gender roles
+With all Neukos female, women's bodies are doing most of the visible service, port, factory and military work. Has that changed how Aurorans see "women's work", or how female officers like Yimie, Persephone or Alexandra are treated?
+
+**Answer:**
+
+#### S10. Aurorans who refuse Neukos
+Is there a group of Aurorans who don't own Neukos on principle (traditionalists, some cryo-sleepers, the old Neuko-rights sympathisers)? How are they seen?
+
+**Answer:**
+
+### Aurorans, Neukos and the Persean Sector
+
+#### S11. Core World refugees
+How do the Core World refugees who stayed loyal (not the Entiares rebels) live with Neukos? Are they second-class citizens next to "true" Aurorans, and do they get Neukos too?
+
+**Answer:**
+
+#### S12. Neukos meeting outsiders
+What do Persean visitors actually see? Are only delta-core Neukos shown to outsiders, while the better ones stay out of sight? Do Neukos ever leave UAF space on trade ships?
+
+**Answer:**
+
+#### S13. The player and other outsiders owning Neukos
+In the mod the player can get Neuko cores from AER-1A. How does she see a Persean captain owning Neukos: a risk, or a way to spread "AI that serves" out into the Sector? Are Neukos sold to anyone else?
+
+**Answer:**
+
+#### S14. Captured Neukos
+What happens when pirates, Luddics or Tri-Tachyon capture a Neuko? Do Neukos wipe themselves (like Gemini's codex entry), and is there a black market for them in the Core Worlds?
+
+**Answer:**
+
+#### S15. Cryo-sleepers versus the crossing generation
+Is there a divide between the fleet crews who crossed awake and fought the Long March, and the cryo-sleepers who woke up in a finished colony? Who holds the power, and who did the organ incidents affect?
+
+**Answer:**

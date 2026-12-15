@@ -12,7 +12,6 @@ Built from [Exodus.md](../Exodus.md) and your answers in [03-Open-questions.md](
 | **[You ✓ Claude]** | I proposed it in the questions and you said yes. Canon. |
 | **[Gemini]** | Gemini's suggestion. Not canon until you say so. |
 | **[Mod]** | What the installed UAF mod text says (see the [compendium](../../uaf-compendium/01-lore-overview.md)). |
-| ⚠️ | Still open. Listed at the end of [03-Open-questions.md](03-Open-questions.md). |
 
 ```mermaid
 flowchart LR
@@ -102,7 +101,7 @@ flowchart LR
 32. **The rocky worlds.** Woken cryo-sleepers and Core World refugees are sent together to the rocky mining worlds. The cryo-sleepers were frozen on their homeworld with a promise of survival and wake up on a rocky hellscape. **[You]** (lines 26-27), **[You ✓ Claude Q8]**
 33. **Rebellion.** The cryo-sleepers bring the grievance, the refugees bring Luddic ideas, and outside human factions supply the guns. **[You]** (line 28), **[You ✓ Claude Q8]**
     - **Entiares** rebels and becomes a pirate world (Kanta's pirates' HQ in UAF space, per [Mod]). **[You ✓ Claude Q6]**
-    - **Los Scrapyard** is the second rebel world. **[You Q9]** ⚠️ N1
+    - **Los Scrapyard** is the second rebel world. **[You Q9]** Rebel colonists took the station, and its Los Scrappers story of being "backstabbed by one too many clients" is also true: more than one group or firm lives there. **[You N1]**
     - A rebellion is attempted on **Nur** too, but Alexandra crushes it. **[You Q9]**
 34. **AER-1A sees Luddism.** AER-1A notices Luddic anti-AI beliefs slowly taking hold in the revolting colonies. The crisis would have come anyway; she did not create it, but she steers it, helps it along and uses it. **[You]** (line 264), **[You Q12]**
 35. **The immigration ban.** She pushes for a ban on immigration from the Core Worlds, citing the danger of infiltration. The UAF colonies stop growing. **[You]** (line 264)
@@ -111,16 +110,17 @@ flowchart LR
 37. **Pressure valves.** The UAF now uses the two pirate worlds as pressure valves for unsatisfied citizens and as a scarecrow showing the dangers of the region. **[You]** (line 29)
 38. **The small stations.** Two small stations (under 1,000 people) are held by outside factions, who obstinately rebuild or reconquer them whenever UAF fleets are needed elsewhere. UAF command has given up and put its resources elsewhere. **[You]** (lines 30-32, 145)
     - **Ganchab Listening Post** in Caeli (Tri-Tachyon). **[You Q9]**
-    - A size-2 **Luddic Path** station orbiting the same star as Entiares. **[You Q9]** In the mod that is **Lanun Listening Post** in Aoi, whose Luddic children are taught Neukos are "cold metal witches". ⚠️ N2
+    - **Lanun Listening Post**, a size-2 **Luddic Path** station orbiting Aoi, the same star as Entiares. Its Luddic children are taught Neukos are "cold metal witches" ([Mod]). **[You Q9, N2]**
 
 ## Today: the fortress monarchy
 
 39. **The rift guard.** A small Neuko-only fleet guards the small but stable rift opening in the north. A human garrison is impossible: it is too far from New Aurora, and constant supply runs across the whole Sector are too risky. **[You Q3]**
 40. **Solvernia.** After all her battle damage, the Solvernia's refits, expansions and upgrades in the Sector were so extensive that she became a ship of Theseus. She is the cornerstone of defense and of public morale. **[You]** (line 150), **[You Q5]**
 41. **Novaeria.** Super capitals are developed on Lunamun and built at **Nova Drive Yards**. The Novaeria is the only super capital built entirely on this side of the rift, half in secret, and the player can help build it through a quest. **[You Q5]**
-    - This replaces "Novaeria under construction on Nur" from your line 150. ⚠️ N3
+    - Your line 150 said Nur; that was a slip for Lunamun. Nur has no part in the Novaeria. **[You N3]**
 42. **Neuko production.** **[You Q13]**
-    - Lunamun has a small production capacity for Neukos up to "delta core" level. ⚠️ N4
+    - Lunamun has a small production capacity for Neukos up to **delta core** level. A delta core is a tier below gamma: a level-0 officer or less, effectively a simple service Neuko. **[You Q13, N4]**
+    - Delta is the highest AI level the Hegemony still tolerates, so the largest group of Neukos is technically legal. Hiding the better Neukos in a mountain of delta-core Neukos is one way AER-1A disguised the UAF's AI use until its defences were built up. **[You N4]**
     - AER-1A buys or redirects every AI core that reaches UAF markets.
     - Secretive Automata hunting fleets search the south-east of the Sector for AI cores to hunt and "save". The Automata ship line is built to fight Remnants: efficient shields against beams, and speed to kite reckless Remnant ships.
     - Their biggest find is a half-working **Remnant Nexus**, now the secret main source of Neukos. The Neukos "spawn camp" the Remnants it produces. If a spacer sees them, the cover story is that the station is too strong to beat. If a spacer attacks the Nexus, the Neukos have orders to kill them.
