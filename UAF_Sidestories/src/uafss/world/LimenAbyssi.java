@@ -13,7 +13,7 @@ import uafss.UAFSS_Ids;
 import uafss.UAFSS_Util;
 
 /**
- * Limen Abyssi (file 11): an empty UAF claim south of Aoi. A brown dwarf, one airless rock and a gas giant
+ * Limen Abyssi (file 11): an empty UAF claim south west of Aoi. A brown dwarf, one airless rock and a gas giant
  * with asteroid fields at L4 and L5. Zero stable points until the Asteroid Field Cleanup project adds two.
  */
 public final class LimenAbyssi {
