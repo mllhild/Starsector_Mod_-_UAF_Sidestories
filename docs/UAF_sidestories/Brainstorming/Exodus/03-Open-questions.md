@@ -112,19 +112,19 @@ Q1-Q16 are now folded into the [timeline](01-Exodus-timeline.md) and the [AER-1A
 In the mod, Los Scrapyard is a size-3 **station** run by the Los Scrappers, "salvagers turned pirates after being backstabbed by one too many clients", and it takes its water from the ice moon Atropos in Caeli.
 - Suggested merge: rebel colonists from an Atropos ice-mining outpost took over the scrapyard and became the Los Scrappers, and "backstabbed by clients" is how they tell it. Good, or do you have another version?
 
-**Answer:**
+**Answer:** Yes, both the backstabbing and the rebelion are likely true, afterall there will be more than just one group or firm on that station.
 
 ### N2. The Luddic Path station
 You describe a size-2 Luddic Path station orbiting the same star as Entiares. In the mod that matches **Lanun Listening Post** in Aoi (former mining station, waystation and Hegemony post, taken over by the Luddic Path). Is that the one?
 
-**Answer:**
+**Answer:** Yes, thats the one. 
 
 ### N3. Does Nur still have a role in the Novaeria?
 Your original line 150 had the Novaeria built half in secret on Nur. Your Q5 answer moves development to Lunamun and building to Nova Drive Yards. Is Nur now out of the Novaeria story, or does it still supply the materials?
 
-**Answer:**
+**Answer:** My mention of Nur there was a mistake by me, that line 150 should have been Lunamun.
 
 ### N4. "Delta core" level
 Lunamun can build Neukos up to "delta core" level. The mod maps Neuko classes to Gamma (Courtesan), Beta (Princess) and Alpha (Crown Princess). Is "delta" a tier below Gamma (simple service Neukos), or did you mean one of those three?
 
-**Answer:**
+**Answer:** "Delta core" is a core level below gamma and would be a level 0 officer or less. Effectively a simple service Neuko. Delta Core is also the highest level still tolerated by the hegemony, so technically the largest cohort of Neukos are not infringing on Hegemony Law. Hiding the better Neukos in a mountain of Delta core Ai Neukos is one of the ways AER-1A managed to disguise the UAF's AI use until the UAF's defences were build up. 
