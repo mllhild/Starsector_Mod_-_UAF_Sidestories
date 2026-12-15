@@ -97,7 +97,7 @@ flowchart LR
 
 30. **Resource worlds.** A metal-rich volcanic world (**Nur**, in Caeli) and the terran world's moon (**Lunamun**) are colonized for their resources. **[You]** (lines 25, 126)
 31. **Refugees arrive.** Early on, refugees from the Core Worlds come to UAF space. **[You ✓ Claude Q8]**
-    - [Mod] New Aurora "grew through a massive influx of refugees from the core worlds".
+    - The refugees were few. The mod's "massive influx of refugees from the core worlds" only justified New Aurora being size 6, and that is dropped with the size-5 cap. Core Worlders are tolerated non-citizens, who can earn citizenship through useful skills, anti-AI-view checks and military service. **[You]** (thread answer)
 32. **The rocky worlds.** Woken cryo-sleepers and Core World refugees are sent together to the rocky mining worlds. The cryo-sleepers were frozen on their homeworld with a promise of survival and wake up on a rocky hellscape. **[You]** (lines 26-27), **[You ✓ Claude Q8]**
 33. **Rebellion.** The cryo-sleepers bring the grievance, the refugees bring Luddic ideas, and outside human factions supply the guns. **[You]** (line 28), **[You ✓ Claude Q8]**
     - **Entiares** rebels and becomes a pirate world (Kanta's pirates' HQ in UAF space, per [Mod]). **[You ✓ Claude Q6]**
@@ -126,7 +126,8 @@ flowchart LR
     - Their biggest find is a half-working **Remnant Nexus**, now the secret main source of Neukos. The Neukos "spawn camp" the Remnants it produces. If a spacer sees them, the cover story is that the station is too strong to beat. If a spacer attacks the Nexus, the Neukos have orders to kill them.
 43. **The economy.** The UAF produces drugs, mildly addictive laced sweets and heavy weapons and will happily sell them to anyone. They are both a drug cartel and an aristocratic, anime-styled monarchy, one of the few factions that openly permits heavy weapons and drug sales. **[You]** (lines 33, 153)
 44. **The one taboo.** Only harvested organs are illegal, because of a number of incidents with the cryo-preserved Aurorans. **[You]** (line 34)
-45. **Neuko society.** **[You Q15, Q16]**
+    - The incidents: organs taken from cryo-sleepers during the Long March (some too soon, or from ships later recovered), smuggling of organs from failed pods, then pirates hunting Aurorans with animal ears and tails, and abductions of futanari. Details in [04-UAF-society.md](04-UAF-society.md). **[You S15]**
+45. **Neuko society.** **[You Q15, Q16]** For ownership, law, marriage, gender roles and outsiders, see [04-UAF-society.md](04-UAF-society.md).
     - A movement for Neuko rights rose once and was quickly countered and eliminated by the Neukos themselves.
     - Aurorans who own a Neuko grow very fond of it and rely on it, which tends to create permanent couples. To protect birthrates, AER-1A limits Neukos to female bodies, and uses media to slowly soften Auroran views on polygamy.
 46. **Behind it all.** AER-1A controls much of the UAF in the shadows or indirectly, firmly maintaining a space where AI can serve humans. Nobody knows what she is, and nobody suspects her. **[You]** (line 263), **[You Q11]**
