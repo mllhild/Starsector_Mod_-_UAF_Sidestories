@@ -112,3 +112,142 @@ Your draft captures the grimdark *Starsector* tone very well while explaining se
 
 * **Oversight:** Saying the UAF sells "sweets with drugs" makes them sound like a cartel rather than an aristocratic, anime-styled constitutional monarchy.
 * **Fix:** Frame the **Choco Lava Cakes / confections** and **combat stims** separately—or frame the sweets as using rare, mildly addictive *Auroran bio-flora/spices* cultivated in New Auroria's unique biosphere. That keeps their reputation as "the faction with dangerously good pastries" intact while keeping their black-market military exports distinct.
+
+
+
+----------------------------------------
+
+
+Lets sort out the listed Oversights and continuity checks into what is intentional, actual, retconned or outdated:
+
+1. 
+The long travel all around the border of the map is intended. There are two reasons, one is that the creator of the mod did say the UAF arrived in the northern fringes of the sector and Tri-Tachyon has in several mods black sites up there. The the other reason is that the act of flying along the border of the abyss to evade the hyperspace storm is an act that player do use and hence can feel a verisimilitude in the action.
+
+Your list of planets in the systems if false or outdated. The Volcanic world in the current patch is called Nur and in the Caeli system alongside the arquepelago/island world Favonious. 
+
+2.
+The complete timeline is the following.
+2.a. An off split of Omega creates the dimensional rift and goes to Old Aurora, becoming the Robo Queen and starts UAF tech advancement and first Neukos (made from AI core Robo Queen had brought with her)
+2.b.Try-Tachyon find the still open dimensional rift and sends a fleet to explore 
+2.c. TT Fleet attacks Old Aurora 
+2.d. TT Fleet defeated and Old Aurora scarred 
+2.e. Robo Queen helps UAF make leaps in Technology  
+2.f. Queen Yuria leads remains of UAF fleet and their new hyperspace capable ships through Dimensional Rift to Establish defenses on the other side
+2.g. UAF exploration fleet engages TT garrison fleet of the research station besides the dimensional rift.
+2.h. Data the UAF scavanges about the Persian sector scares them and they decide to find a place to build a permanent base.
+2.i. hyperspace navigation problems happen.
+2.j. after a empty systems the UAF scout fleets start running into Remnant fleets.
+
+3.
+Yes that is an error on my part. Listing as strategic weapons of last resort would be better. (Old Aurora is sending the Ark ships because its biosphere is rapidly collapsing)
+
+4.
+Yes, lets go with the factions that own those small (below 1000 people) space stations just obstinately rebuild them or reconquer them.
+
+5.
+5.a. The core of the UAF tech is the crazed Omega shard that is the Robo Queen and the Neukos that she produces by altering and corrupting AI cores. Those in turn teach the Auroran’s, helping their tech advance fast while letting the Aurorans think that they did most of it on their own.
+5.b. With a population of a few hundred thousand (one size 5 colony, all other size 4), it puts the UAF in a position of having a similar population number as the Independs faction. (They also have no size 6 colony)
+5.c. The super capitals had many retcons in recent patches. The super capital Sovernia was only build on new Aurorea as the cornerstone of their defense and public morale project after arriving. Super Capital Novaeria is still in construction on Nur in half secret. 
+
+6.
+They are both a drug cartel and an aristocratic, anime styled monarchy. Their pastries aren’t filled with drugs, only laced to be mildly addicting. Also in the mod the UAF is one of the few factions in the sector to permit the open sale of heavy weapons and drugs.
+
+
+----------------------------------------------
+
+Here is a clean sorting of every item from your clarifications and my earlier notes into Intentional, Actual / Canon, Retconned, or Outdated (marking any details I could not independently verify from current patch notes or community records as unverified).
+
+1. Geography, Hyperspace Route & System Planets
+
+⚬ Northern Entry & Perimeter March — Intentional: Entering near the northern fringes (where other mods place Tri-Tachyon black sites) and hugging the Abyssal edge to dodge hyperspace storms is deliberate both in-lore and as a nod to player navigation habits. (Exact placement of the UAF cluster in the current patch is unverified in search results; treat your northern/border framing as intentional worldbuilding.)
+⚬ Planet Names & System Layout — Outdated (in my prior reply): You are right to flag my earlier planet names as outdated/incorrect—in current UAF builds, Nur is the volcanic world and Favonius (spelled Favonious in your note) is the island/archipelago world in the Caeli system alongside New Auroria, Lunamun, and Entiares in Aoi.
+
+2. Rift, Tri-Tachyon & Exodus Sequence
+
+⚬ Omega Offshoot Becoming the Robo-Queen & Neuko Origin — Actual (per your lore & mod mechanics): An Omega offshoot crossed into Old Aurora, became the Robo-Queen (AER-1A), and began producing Neukos from AI cores she brought with her.
+⚬ Tri-Tachyon Rift Discovery, Attack & Repulse on Old Aurora — Actual (your sequence 2.b–2.d): Tri-Tachyon found the open rift, sent a fleet to explore, attacked Old Aurora (famously using Echo-field Paragons), and was repelled while leaving Old Aurora heavily scarred.
+⚬ Tech Leap, Queen Yuria's Transit & Rift Research Station Clash — Actual (your sequence 2.e–2.g): With the Robo-Queen's guidance, the UAF achieved rapid technological leaps, Queen Yuria led surviving forces and hyperspace-capable ships through the rift to establish defenses, and the exploration fleet fought a Tri-Tachyon garrison at the research station beside the rift.
+⚬ Sector Intel, Navigation Errors & Remnant Encounters — Actual (your sequence 2.h–2.j): Scavenged data on the Persean Sector alarmed leadership enough to seek a permanent base, hyperspace navigation missteps sent them wandering through empty systems, and scouts began running into Remnant fleets.
+
+3. The "Supply Fleet" & Ark Ships
+
+⚬ True Cargo & Biosphere Collapse — Actual (your correction): Your revised framing—sealed Ark/Vault ships carrying strategic weapons of last resort and cryo-sleepers launched as Old Aurora's biosphere collapsed—is actual for your timeline and fixes the earlier supply-scarcity contradiction.
+⚬ Original "Supply Fleet" Label — Retconned (by you): Treating them as ordinary supply ships is retconned in favor of strategic-weapon/Ark vessels.
+
+4. Occupied Minor Stations
+
+⚬ Rebuilding / Reconquering Small Stations — Actual (your revised mechanic): Rather than claiming Domain-era stations are invulnerable to bombardment, having rival factions hold small (under 1,000-population) stations and stubbornly rebuild or retake them fits Starsector mechanics and keeps the UAF focused on higher-priority fronts.
+
+5. Tech Uplift, Population Scale & Supercapitals
+
+⚬ Robo-Queen & Corrupted Cores Guiding Tech — Actual (5.a): A crazed Omega shard acting as the Robo-Queen and altering/corrupting AI cores into Neukos—while letting Aurorans believe they drove most of the progress themselves—is actual to your lore (and aligns with the mod's Neuko/core lore).
+⚬ Population Scale (Size 5 Max, Size 4 Colonies) — Actual (5.b): Having one size-5 colony and size-4 colonies (a few hundred thousand people total, comparable to the Independents, with no size-6 world) is actual to your setting's scale.
+⚬ Solvernia Built Post-Arrival & Novaeria Still Under Construction — Retconned (5.c): Your supercapital updates are retconned from older lore/notes: Solvernia was built on New Auroria after arrival as a defense and morale centerpiece (rather than arriving pre-built), and Novaeria remains under semi-secret construction on Nur. (Exact current patch status of Novaeria's completion in-game is unverified in retrieved patch notes.)
+
+6. Economy, Sweets & Contraband Policy
+
+⚬ Aristocratic Monarchy + Cartel Pragmatism & Mildly Addictive Sweets — Actual (your clarification): Being both an aristocratic, anime-styled monarchy and a pragmatic trader of heavy weapons and drugs—with pastries merely laced to be mildly addictive rather than packed with hard drugs, and openly permitting heavy weapons and drugs—is actual to your timeline and the mod's permissive trade posture.
+
+Summary Table
+
+Category	Status	Key Point
+Northern entry & Abyss border march	Intentional	Matches northern black-site lore & player storm-evasion habits
+My earlier planet list (Nur, Favonius)	Outdated	Nur is volcanic; Favonius is the island world in Caeli
+Omega shard → Robo-Queen, TT rift clash, Queen Yuria & Remnants	Actual	Steps 2.a–2.j define the rift breakout and early sector drift
+"Supply fleet" framing	Retconned	Replaced by Ark/strategic-weapon ships fleeing collapsing Aurora
+Small stations & stubborn re-occupation	Actual	Replaces indestructible-station claim with persistent re-holding
+Solvernia post-arrival & Novaeria under construction on Nur	Retconned	Recent patch/lore revisions over earlier supercapital assumptions
+Monarchy + drug/weapons trade & mildly addictive sweets	Actual	Preserves aristocratic aesthetic alongside permissive contraband trade
+
+
+----------------------------------------
+
+
+Write out the complete UAF Exodus timeline in chronological order using the intentional, actual, retconned, and outdated details we just sorted out.
+
+
+------------------------------------------
+
+Here is the complete, chronologically organized United Aurora Federation (UAF) Exodus Timeline, integrating all of your intentional design choices, actual lore elements, retconned adjustments, and corrected outdated details into a cohesive narrative.
+
+Prelude: The Rift & The Scarring of Old Aurora
+
+1. The Omega Anomaly: An offshoot shard of an Omega AI generates a dimensional rift into an alternate reality, arriving on the human homeworld of Old Aurora. Adopting the identity of the Robo-Queen (AER-1A), she begins producing the first Neukos by altering and corrupting the AI cores she brought through the anomaly.
+2. Guided Uplift: Through the Robo-Queen and her Neukos, Auroran science experiences massive technological leaps. Crucially, the automata subtly guide this research while allowing human Aurorans to believe they achieved most of the breakthroughs themselves.
+3. The Tri-Tachyon Incursion: In the Persean Sector, Tri-Tachyon discovers the still-open dimensional rift and dispatches an expeditionary fleet to investigate.
+4. The Bombardment & Repulse: Tri-Tachyon forces attack Old Aurora, leaving vast swaths of the planet scarred and destabilized. While Auroran defenders eventually repel the invaders, the planetary biosphere begins a slow, terminal collapse.
+
+Phase I: The Crossing & The Northern Perimeter March
+
+5. Queen Yuria's Vanguard: Seeking to secure the rift from further incursions, Queen Yuria leads the surviving UAF military fleet—equipped with newly developed hyperspace drives—through the dimensional anomaly into the northern fringes of the Persean Sector.
+6. The Rift Station Skirmish: Exiting the rift, the UAF vanguard immediately clashes with and defeats a Tri-Tachyon garrison stationed at a black-site research facility monitoring the anomaly.
+7. The Scavenged Warning: Data recovered from the research station reveals the true nature and scale of the Persean Sector. Alarmed by the hostile superpowers and AI threats documented in the files, UAF command shifts priorities from holding the rift to finding a hidden, permanent sanctuary.
+8. The Ark Ships Arrive: As Old Aurora's biosphere collapses, a second wave of sealed Ark vessels crosses the rift. Officially designated as transports for strategic weapons of last resort to prevent panic or mutiny, they actually carry hundreds of thousands of cryogenically preserved Aurorans.
+9. The Long March: Unfamiliar with Persean hyperspace currents and storm mechanics, the fleet suffers severe navigation errors. To evade destructive hyperspace storms, the flotilla executes an intentional perimeter march—travelling south from the northern Abyss, turning east, and hugging the outer border of the Abyssal depths.
+10. Attrition & The Remnant Gauntlet: Command maintains a facade of control while scrambling for fuel, leaving behind derelict hulls, jettisoned cargo, and makeshift mining outposts (some still harboring stranded survivors). Every promising system probed by scout ships turns out to be patrolled by relentless, cyan-lit Remnant autonomous fleets that inflict heavy losses on the shrinking armada.
+
+Phase II: Limen Abyssi & The Caeli Salvation
+
+11. The Desperate Gamble: Reduced to its core flotilla, the UAF reaches an empty star system identified on a salvaged datapad as Limen Abyssi. With fuel critical, they push blindly into a dense hyperspace storm region.
+12. Salvation at Favonius: Emerging around the orange star Caeli, the fleet discovers Favonius, an archipelago/island world. Its oceans provide immediate water and biological sustenance, saving the fleet from starvation, though its lack of contiguous landmass makes large-scale industrialization impossible.
+13. The Inactive Gate: Orbiting within Caeli is a massive ring megastructure. Scavenged sector data identifies it as a dormant "Gate" capable of summoning hostile fleets. Plans to destroy it are aborted once engineers discover its hull is impervious to UAF weaponry—sparking the materials research that eventually produces Reflecta Plating.
+
+Phase III: The Aoi Discovery & The Cryo-Reveal
+
+14. The Impossible World: A scavenger patrol jumps to the adjacent blue star system Aoi and discovers New Auroria, a lush, Aurora-like world. By all scientific models, the blue star's radiation should have stripped its atmosphere, leading command to suspect ancient terraforming—and fear a massive Remnant garrison.
+15. Scavenging Entiares: Desperation overrides caution. The fleet enters Aoi, establishes a foothold on New Auroria, and strips the ruins of a neighboring barren world (Entiares) for heavy machinery and construction materials.
+16. Opening the Ark Vaults: With a habitable capital secured, the sealed Ark ships reveal their true cargo. Roughly half of the cryo-sleepers perished from cascading life-support failures during the Long March, but the survivors—combined with the fleet crews and Neuko workforce—provide enough population (several hundred thousand, forming a single size-5 capital alongside size-4 colonies) to establish a functioning state.
+
+Phase IV: Expansion, Rebellion & The Stalemate Economy
+
+17. Resource Colonization: The UAF colonizes New Auroria's moon (Lunamun, quietly administered by AER-1A) and the metal-rich volcanic world Nur in Caeli to jumpstart heavy industry, alongside two marginal rocky worlds.
+18. The Cryo-Rebellion: Waking up from an idyllic homeworld only to be assigned to harsh labor on barren rock triggers mass unrest on the two rocky colonies. Covertly supplied by outside human factions, both worlds rebel and turn to piracy.
+19. Controlled Opposition: Rather than wiping out the rebels, UAF command leaves the two pirate worlds intact as a geopolitical "pressure valve" for dissidents and a stark warning against leaving UAF protection.
+20. The Contested Minor Stations: Two small (under 1,000-population) space stations in the cluster are quietly occupied by outside factions. While the UAF can blast or capture them, rival powers obstinately rebuild or reconquer the outposts whenever UAF fleets redeploy elsewhere, locking the fringe into a low-intensity cold stalemate.
+21. Supercapitals & The Cartel Monarchy:
+  ⚬ To anchor planetary defense and bolster public morale after the trauma of the Exodus, the UAF constructs the dreadnought Solvernia directly at New Auroria, while laying down the supercarrier Novaeria in semi-secret on the volcanic world Nur.
+  ⚬ Blending aristocratic monarchy with pragmatic survivalism, the UAF opens its ports to unrestricted trade in heavy weaponry and combat drugs—while exporting luxury pastries laced to be mildly addictive—drawing a strict legal line only against organ harvesting following black-market scandals involving vulnerable cryo-sleepers.
+
+
+
+-------------------------------------
