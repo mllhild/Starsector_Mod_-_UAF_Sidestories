@@ -3,7 +3,7 @@ Plan to change the sector at the creation of a new game to comply with the UAF L
 1. System of the UAF's arrival
 - rift
 - automata fleet guarding the rift
-- remains of the TT blacksite station (contains hidden market with observer type Neukos. Image asset provided in Exodus/assets/Neukos)
+- remains of the TT blacksite station (contains hidden market with observer type Neukos.)
 - already scavanged debris of the combat between the UAF and the TT guard forces
 - if relationship with AER1A is good enough, a mission to investigate the place and surroundings appear. THe Observer Neukos are reporting disturbing signs of Shrouded Dwellers reacting to the Rift.
 
