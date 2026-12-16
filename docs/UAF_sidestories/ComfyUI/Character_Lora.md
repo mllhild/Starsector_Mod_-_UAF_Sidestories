@@ -1,7 +1,7 @@
 List of character loras and their training tags:
 
 |Character| Lora| Trigger Tags | Training Tags |
-|---|---|---|
+|---|---|---|---|
 | Queen Yuki | IL-uaf-aeria-000170 | uafAeria | skirt, black footwear, black pantyhose, large breasts, garter straps, cape, fur trim, blue eyes, military uniform, hair ornament, coat, solo, thighhighs, blue hair, long hair, 1girl, boots, thick thighs |
 | Alexandra | IL-uaf-alexa-000120 | uafAlexa | coat, orange eyes, closed mouth, ponytail, shirt, medium breasts,  hair stick, red jacket, black hair, long hair, hair bun, beads, sidelocks |
 | Elizabeth | IL-uaf-elizabeth-000200 | uafElizabeth | breasts, black headwear, eyebrows visible through hair, black necktie, belt, armband, hair ornament, long hair, purple hair, hair ribbon, blue shirt, beret, two side up, purple eyes, collared shirt, hair between eyes, black jacket, military uniform |
@@ -21,7 +21,7 @@ List of character loras and their training tags:
 Generic Loras
 
 |Theme| Lora| Trigger Tags | Training Tags |
-|---|---|---|
+|---|---|---|---|
 | Small Portrait | IL-uaf-wp-000200 | - | humanoid robot, mecha musume, animal ear headphones, cat ear headphones,  black background, |
 | Wallpaper | IL-uaf-wp-000150 | cymilky  |  space, battle, vehicle focus, spacecraft, mecha, no humans |
 | Generic | IL-uaf-generic-000150 | cymilky | - |
