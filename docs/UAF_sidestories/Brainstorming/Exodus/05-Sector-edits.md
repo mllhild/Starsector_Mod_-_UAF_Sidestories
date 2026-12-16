@@ -43,13 +43,13 @@ flowchart LR
 **[You] Selection rule:** start at the Rift system. Follow the rim clockwise along the march route, and check every system within **5,000 units of the Abyss border**.
 
 **[Suggestion] Rules to keep it safe and believable**
-- **Skip systems that already have markets** (core worlds, faction colonies, other mods' systems). The UAF would have found inhabited worlds there instead.
-- **Skip systems that already have a Remnant or other mod theme**, so other mods don't get broken or doubled up.
-- **Mix intact and damaged Nexuses.** Damaged ones are where the UAF won a fight but still couldn't stay. Intact ones are where they fled.
-- **Let the evidence show.** Near some Nexuses, place a UAF wreck or two and a Remnant wreck, so the player sees the fight happened (this also covers part of section 3).
-- **"Unsuitable" survey buoys.** In some systems, an Auroran navigation buoy with a short log: "Habitable. Hostile automated defences. Lost two scouts. Continuing." These tell the story without any quest.
-- **Watch the balance.** This puts many more Remnants on the rim. Consider a cap, or a setting in `modSettings`, for players who want fewer.
-- **Random sectors.** If the sector isn't the standard map (Nexerelin random sector, etc.), skip the edit or trace the rim from wherever the rift was placed.
+- **Skip systems that already have markets** (core worlds, faction colonies, other mods' systems). The UAF would have found inhabited worlds there instead.  --> add a check if the system already has a not hidden market belonging to a faction.
+- **Skip systems that already have a Remnant or other mod theme**, so other mods don't get broken or doubled up. --> check for already existing Remnant nexus, but dont bother about other mods since there are to many to account for.
+- **Mix intact and damaged Nexuses.** Damaged ones are where the UAF won a fight but still couldn't stay. Intact ones are where they fled. --> Mixing intact and damaged Nexuses is fine, but the UAF at that point would not be capable or willing to fight a Remnant nexus. So instead add some notes with worries of the UAF of what the scale of the war it must have been for those powerful station to be damaged.
+- **Let the evidence show.** Near some Nexuses, place a UAF wreck or two and a Remnant wreck, so the player sees the fight happened (this also covers part of section 3). --> it doesnt have to be besides a Nexus, it can also be besides a jump point or asteroid field
+- **"Unsuitable" survey buoys.** In some systems, an Auroran navigation buoy with a short log: "Habitable. Hostile automated defences. Lost two scouts. Continuing." These tell the story without any quest.--> Good idea.
+- **Watch the balance.** This puts many more Remnants on the rim. Consider a cap, or a setting in `modSettings`, for players who want fewer. --> Not needed. 
+- **Random sectors.** If the sector isn't the standard map (Nexerelin random sector, etc.), skip the edit or trace the rim from wherever the rift was placed.  --> Not needed since the UAF mod already crashes the game if the player tries to use the Random Sector option.
 
 ---
 
