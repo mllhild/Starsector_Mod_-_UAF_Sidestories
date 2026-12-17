@@ -65,7 +65,4 @@ Characters without a LoRA (Nia, Sumire, Rin, Pim, survivors, NPCs) are described
 
 ## Things in Character_Lora.md to check
 
-1. **Choco Lava** lists `IL-uaf-persi-000150` as its LoRA, which is Persephone's file. Probably a copy-paste slip; file 03 writes "Choco Lava LoRA" so you can drop in the right name.
-2. Her trigger is written `uaf Jackal` (with a space). The others are one word (`uafInari`). Check which one the LoRA was trained with.
-3. **Solvernia** ("Slovernia" in the table): her tags sit in the Trigger column and the Training Tags column is empty; `uafEmblem` at the end of the list may be the real trigger.
-4. Small Portrait (`IL-uaf-wp-000200`) and Wallpaper (`IL-uaf-wp-000150`) share the `wp` base name. Fine if they are two epochs of different trainings, but worth a look.
+-- all fixed --
