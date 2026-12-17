@@ -1,5 +1,7 @@
 # Image prompts for the UAF Sidestories assets
 
+Importable ComfyUI workflows for these prompts are in [../Workflows](../Workflows/README.md).
+
 Two or three prompt suggestions for every scene, portrait, sprite and icon in the three side stories, including the ones that already have an image (as alternatives or re-rolls). Written for an **Illustrious** checkpoint in ComfyUI with the LoRAs in [Character_Lora.md](../Character_Lora.md).
 
 | File | Covers |
