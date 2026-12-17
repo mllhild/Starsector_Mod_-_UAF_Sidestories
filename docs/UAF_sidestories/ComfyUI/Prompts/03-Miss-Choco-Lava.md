@@ -2,7 +2,7 @@
 
 Based on your [Miss Choco Lava.md](../../Brainstorming/Miss%20Choco%20Lava/Miss%20Choco%20Lava.md) (four mission types, outfits that get bolder with relationship and fleet size) and her scenes already in the mod (Inari's envoy trip to Favonius). The AI brainstorm files add extra quest ideas; those are marked *(brainstorm)* because you haven't picked them yet. Conventions, sizes and the negative prompt are in the [README](README.md).
 
-**LoRA:** Choco Lava LoRA @0.8 (the table lists `IL-uaf-jackal-000150`, Persephone's file; see README note 1), plus `IL-uaf-generic-000150` @0.3 for the UAF look.
+**LoRA:** Choco Lava LoRA @0.8 (the table lists `IL-uaf-jackal-000150`), plus `IL-uaf-generic-000150` @0.3 for the UAF look.
 
 **Anchor tags** (from her training tags): `uafJackal, 1girl, mature female, dark skin, cat ears, kemonomimi, short hair, bob cut, blunt bangs, dark hair, star hair ornament, gold hair ornament, blue gem, purple eyes, blue lipstick, orange eyeshadow, large breasts`
 
