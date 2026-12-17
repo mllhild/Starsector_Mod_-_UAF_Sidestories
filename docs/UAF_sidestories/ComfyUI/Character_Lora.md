@@ -22,7 +22,7 @@ Generic Loras
 
 |Theme| Lora| Trigger Tags | Training Tags |
 |---|---|---|---|
-| Small Portrait | IL-uaf-wp-000200 | - | humanoid robot, mecha musume, animal ear headphones, cat ear headphones,  black background, |
+| Small Portrait | IL-uaf-sp-000150 | - | humanoid robot, mecha musume, animal ear headphones, cat ear headphones,  black background, |
 | Wallpaper | IL-uaf-wp-000150 | cymilky  |  space, battle, vehicle focus, spacecraft, mecha, no humans |
 | Generic | IL-uaf-generic-000150 | cymilky | - |
 |  |  |  |
