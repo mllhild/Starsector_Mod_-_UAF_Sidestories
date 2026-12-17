@@ -56,10 +56,10 @@ Sampler starting point: Euler a or DPM++ 2M Karras, 25–30 steps, CFG 5–6. Ch
 | Kim | `IL-uaf-kim-000200` | `uafKim` | Stand-in flag officer (Exodus 01 hearing). |
 | Persephone | `IL-uaf-persi-000150` | `uafPersi` | Optional stand-in officer. |
 | Elizabeth | `IL-uaf-elizabeth-000200` | `uafElizabeth` | Optional stand-in officer / customs. |
-| Miss Choco Lava | see note 1 | `uaf Jackal` | All of file 03. |
+| Miss Choco Lava | `IL-uaf-jackal-000150` | `uafJackal` | All of file 03. |
 | UAF style for people and interiors | `IL-uaf-generic-000150` | `cymilky` | 0.3–0.5 on top of a character LoRA for the UAF look. |
 | Ships, fleets, space | `IL-uaf-wp-000150` | `cymilky` | Fleets, stations, the rift. |
-| Small portraits / Neukos | `IL-uaf-wp-000200` | (none) | Tags: `humanoid robot, mecha musume, cat ear headphones, black background`. Good base for every Neuko portrait. |
+| Small portraits / Neukos | `IL-uaf-sp-000150` | (none) | Tags: `humanoid robot, mecha musume, cat ear headphones, black background`. Good base for every Neuko portrait. |
 
 Characters without a LoRA (Nia, Sumire, Rin, Pim, survivors, NPCs) are described in the prompt. For a recurring one, generate once, pick the best face, and reuse it with IPAdapter / a reference image so later scenes match.
 
