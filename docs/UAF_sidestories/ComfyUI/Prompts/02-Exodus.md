@@ -2,7 +2,7 @@
 
 Covers the side quests in [Exodus/Quests](../../Brainstorming/Exodus/Quests/README.md) and the asset list in [05-Sector-edits.md](../../Brainstorming/Exodus/05-Sector-edits.md) §6. Conventions, sizes and the negative prompt are in the [README](README.md). None of these characters exist yet, so nothing here is an "existing" asset.
 
-**Neuko anchor tags** (start from the Small Portrait LoRA `IL-uaf-wp-000200` @0.6–0.7): `humanoid robot, mecha musume, cat ear headphones, 1girl, mature female`. Neukos are always female-looking. Vary the class:
+**Neuko anchor tags** (start from the Small Portrait LoRA `IL-uaf-sp-000150` @0.6–0.7): `humanoid robot, mecha musume, cat ear headphones, 1girl, mature female`. Neukos are always female-looking. Vary the class:
 
 | Class | Add |
 |---|---|
