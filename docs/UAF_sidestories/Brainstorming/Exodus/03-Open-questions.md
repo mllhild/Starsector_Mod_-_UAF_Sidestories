@@ -26,6 +26,8 @@ Your timeline needs the rift open long enough for the supply fleet and Ark ships
 
 **Answer:** The supply fleet reaches the Exploration fleet before the Exploration fleet departs on the long march(Time passes faster in Old Aurora's dimension). The rift is smaller on the Persean sector side, so after passing through it, the rift opening is too small to turn around (The Aurorans first think it is closing because they saw the larger rift opening on their side). Currently a small Neuko only fleet is guarding the small but stable opening, since its too far from New Aurora to sustain a living garnison there(Its also too risky to sense constant supplies accross the whole sector). While a Frigate would fit through the small opening, the travel time and natural dangers in the rift would make it never reach its destination.
 
+> **Update (issue #21, replaces the size part of this answer):** the rift was the same size on both sides. UAF drive technology, which differs from the Sector's high-tech drives, damaged it, and it partly collapsed each time a UAF fleet passed through. The Automata guard monitors the rift and partly protects it from collapsing. A Return faction inside the UAF tries to get high-tech ships from Tri-Tachyon, without much success because of the TT attack on Old Aurora.
+
 ### Q4. Was it really Tri-Tachyon on Old Aurora?
 Your 2.b-2.d say TT found the rift and attacked. In the mod, the Queen says the Aurorans first suspected TT as "the primary invaders of our home dimension, but it is clear that is no longer the case".
 - Is that line outdated, or is it something the Aurorans now believe (maybe because AER-1A wants them to)?

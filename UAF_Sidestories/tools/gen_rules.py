@@ -1163,6 +1163,12 @@ R("uafss_cOffAdmin", "DialogOptionSelected", opt("uafss_c_offAdmin"), ["UAFSS of
 
 
 # =====================================================================================================
+# Exodus content (rift system, Long March, AER-1A mission, five side quests) lives in its own file.
+import gen_exodus  # noqa: E402
+gen_exodus.build(R, comment, opt)
+
+
+# =====================================================================================================
 def write():
     here = os.path.dirname(os.path.abspath(__file__))
     out = os.path.join(here, "..", "data", "campaign", "rules.csv")

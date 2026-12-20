@@ -24,6 +24,27 @@ Copy the `UAF_Sidestories` folder into `Starsector/mods/` and enable it after UA
 | 12 Hem Fayette | Charter (buy for 2M or inherit as partner with debt collectors), Phase 1 stockpile in the station's vaults, Phase 2 construction, colony starts at size 2 and is capped at size 4, Blueprints in the Dust, Ghosts of the Ledger, Sanctions & Sabotage, the plaque, Inari as its administrator at half pay. |
 | New mechanics | Fleet Comms intel entry with Officers, Ship Crew and Passengers channels. Nia and Alexandra react to what happens to Inari. |
 
+## Exodus (0.4.0)
+
+The Sector now shows how the UAF got from the rift to Aoi (design: `docs/UAF_sidestories/Brainstorming/Exodus`).
+
+| Part | In game |
+|---|---|
+| Rift system (Columba) | New system on the north-eastern rim. The Rift (partly collapsed by Auroran drives), the Automata "Rift Watch" fleet that guards it (respawns 90 days after it is destroyed), the Black Site Ruins with the Observers' hidden market, picked-over battle debris and wrecks, the Crossing Memorial, an Automata warning buoy in hyperspace. |
+| Remnant Nexuses | Every rim system (within 5,000 units of the Abyss) along the march, clockwise from the rift to Aoi, that has a habitable food world and no faction market or Remnant station gets a Nexus over that world (60% intact, 40% damaged). Some get an Auroran navigation buoy with a short log, some a UAF and Remnant battle site by a jump point or asteroid field. |
+| The trail | Wrecks in gravity wells, out-of-fuel wrecks, Auroran crates (`uaf_crate_base`), sealed ships with cryopods (vanilla sleeper-pod salvage), abandoned mining outposts, wrecks drifting in hyperspace and at the edge of the Abyss, denser towards the southern rim. The lost scout Kite-3 sits off the route. 13 march logs are spread along the route in order; found logs collect in the "Long March" story intel. Pirate-commissioned captains and anyone who has saturation-bombed a world may harvest sealed ships for organs instead. |
+| Survivors | Forty woken sleepers hide on one Nexus world. Answer the hail: take them to the UAF, to your colony, into your crew, or sell them at a pirate market. |
+| Clear lanes | A narrow lane through cloud banks from Limen Abyssi to Caeli and from Caeli to Aoi. |
+| Echoes at the Edge | AER-1A (relationship 25+) asks you to visit her Observers. Check three listening posts past the rim (a Tri-Tachyon recovery team waits at the second) and bring back what they heard: Shrouded Dwellers turning toward the rift. |
+| The Cook's Command | Random distress call in Aoi or Caeli. Escort the UAFS Kestrela and her Neuko cook-captain home through a raider attack (you pick her combat personality), then speak at her hearing. |
+| Only the Clothes on His Back | New Aurora bar. Pay a clerk's debt, bargain with Corvine & Daughters, or smuggle him and his Neuko to Vermilion, a Core World or your crew past a licensed repo fleet. |
+| Last Moment Protocol | New Aurora or Lunamun bar, UAF Welcoming. 30 days to catch Varga's pirates near Ganchab before Rin wipes herself; a Tri-Tachyon escort joins at day 15. |
+| The Auditor's Assistant | Vermilion bar, UAF Favorable. Courier a Neuko maintenance kit to Iron Shell (or the largest Hegemony military world) past Luddic zealots, then sit through a COMSEC inspection. |
+| Ears, Tails and Bounties | Favonius bar. Follow a lead at Los Scrapyard or Nur, then raid Halloran's holding station in Aoi: assault, pose as a buyer or sneak in. |
+| Lore audit | Kana's description is now the rumour version (issue 21). |
+
+Console Commands: `ss_exodus_sites [all|kind|logs|clear]` puts every Exodus site in the Fleet log tab; `ss_exodus_start [quest]` resets a quest (cook spawns the Kestrela next to you, aer starts the AER-1A mission).
+
 ## Layout
 
 ```
@@ -33,7 +54,7 @@ data/campaign/market_conditions.csv
 data/characters/skills/           Inari's admin skills and Sultry Fox
 data/config/settings.json         graphics and the rule command package
 src/uafss/                        Java sources (see below)
-tools/gen_rules.py                all dialogue
+tools/gen_rules.py                all dialogue (Exodus dialogue in tools/gen_exodus.py)
 tools/check_rules.py              static checks for rules.csv
 ```
 
@@ -47,6 +68,9 @@ tools/check_rules.py              static checks for rules.csv
 | `quests/InariQuestIntel` | One intel class for every quest (deliver, procure, destroy, visit). |
 | `rulecmd/UAFSS` | The single rule command used by rules.csv (`UAFSS <action> ...`). |
 | `world/HemFayette`, `world/LimenAbyssi` | The station and the system. |
+| `exodus/RiftSystem`, `exodus/LongMarch`, `exodus/Rim` | The rift system; Nexuses, trail, logs and clear lanes along the march. |
+| `exodus/ExodusQuests`, `exodus/ExodusManager` | Exodus quests, their fleets and daily tick. |
+| `rulecmd/UAFSSEx` | Rule command for the Exodus dialogue (`UAFSSEx <action> ...`), written by `tools/gen_exodus.py`. |
 
 ## Build
 
@@ -59,6 +83,11 @@ python tools/check_rules.py
 `build.sh` needs a JDK 17 or newer and compiles against the game's own jars with `--release 17`.
 
 ## Changes
+
+**0.4.0** (Exodus and the lore audit, issues 21 and 22; start a new game)
+- The Exodus sector edits, the AER-1A rift mission, five Exodus side quests and the crash survivors (see "Exodus" above).
+- Kana's planet description now tells the drug rituals as a rumour.
+- Console Commands: `ss_exodus_sites`, `ss_exodus_start`.
 
 **0.3.0** (Connections; start a new game)
 - Inari has Connections (0 to 100), shown on her contact page and when you ask how her network is doing. They replace her importance and your fleet size as the scale of her jobs: more offers and more jobs at once, larger or more valuable cargo, and more dangerous raiders that go after her deliveries.

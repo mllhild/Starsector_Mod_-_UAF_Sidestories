@@ -22,6 +22,7 @@ public class UAFSS_ModPlugin extends BaseModPlugin {
     @Override
     public void onNewGameAfterEconomyLoad() {
         setup(true);
+        uafss.exodus.ExodusSector.generate();
     }
 
     @Override
@@ -29,6 +30,9 @@ public class UAFSS_ModPlugin extends BaseModPlugin {
         if (!UAFSS_Util.flag("uafss_setupDone")) setup(false);
         InariManager.ensure();
         FleetCommsIntel.ensure();
+        if (!UAFSS_Util.flag("uafss_exodusDone")) uafss.exodus.ExodusSector.generate();
+        uafss.exodus.ExodusManager.ensure();
+        uafss.exodus.ExodusSector.applyLoreFixes();
         InariManager.Listener listener = new InariManager.Listener();
         Global.getSector().addTransientListener(listener);
         Global.getSector().getListenerManager().addListener(listener, true);
