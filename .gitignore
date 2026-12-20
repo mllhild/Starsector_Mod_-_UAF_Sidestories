@@ -6,3 +6,4 @@ docs/UAF_sidestories/.obsidian/workspace.json
 
 # Mod build output
 UAF_Sidestories/build/
+__pycache__/
