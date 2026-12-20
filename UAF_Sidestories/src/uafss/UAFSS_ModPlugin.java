@@ -2,6 +2,7 @@ package uafss;
 
 import com.fs.starfarer.api.BaseModPlugin;
 import com.fs.starfarer.api.Global;
+import uafss.balance.SectorBalance;
 import uafss.fleetcomms.FleetCommsIntel;
 import uafss.inari.InariManager;
 import uafss.inari.InariStory;
@@ -22,7 +23,14 @@ public class UAFSS_ModPlugin extends BaseModPlugin {
     @Override
     public void onNewGameAfterEconomyLoad() {
         setup(true);
+        // After setup, so the UAF habitat that Hem Fayette replaces is already gone.
+        SectorBalance.onNewGameAfterEconomyLoad();
         uafss.exodus.ExodusSector.generate();
+    }
+
+    @Override
+    public void onNewGameAfterTimePass() {
+        SectorBalance.onNewGameAfterTimePass();
     }
 
     @Override

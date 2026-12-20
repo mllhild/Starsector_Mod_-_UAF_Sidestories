@@ -45,6 +45,22 @@ The Sector now shows how the UAF got from the rift to Aoi (design: `docs/UAF_sid
 
 Console Commands: `ss_exodus_sites [all|kind|logs|clear]` puts every Exodus site in the Fleet log tab; `ss_exodus_start [quest]` resets a quest (cook spawns the Kestrela next to you, aer starts the AER-1A mission).
 
+## Balance tweaks (0.5.0)
+
+Merged from the standalone "Custumization" mod. They apply when a new game is created; existing saves are not changed.
+
+- Every UAF market is set to size 4 and cannot grow past it. New Aurora (`uaf_eva_station_market`) is set to size 5 and capped there.
+- Every market in the sector, of any faction, with more industries than allowed gets +2/+1 industry conditions until the limit fits (checked again after the initial time pass).
+
+| Market condition | Effect |
+|---|---|
+| `cstm_industries_plus2` / `plus1` / `minus1` / `minus2` | +2 / +1 / -1 / -2 maximum industries |
+| `cstm_max_size_5` / `4` / `3` / `2` | The colony cannot grow beyond that size |
+
+`balance/MarketTweaks` has helpers for other code: `setMarketSize`, `setMaxSizeCondition`, `raiseIndustryLimitToFit`.
+
+Disable the standalone Custumization mod (`mllhild_custumization`) when you use this version. Saves made with it still need it.
+
 ## Layout
 
 ```
@@ -70,6 +86,7 @@ tools/check_rules.py              static checks for rules.csv
 | `world/HemFayette`, `world/LimenAbyssi` | The station and the system. |
 | `exodus/RiftSystem`, `exodus/LongMarch`, `exodus/Rim` | The rift system; Nexuses, trail, logs and clear lanes along the march. |
 | `exodus/ExodusQuests`, `exodus/ExodusManager` | Exodus quests, their fleets and daily tick. |
+| `balance/SectorBalance`, `balance/MarketTweaks`, `balance/BalanceConditions` | New-game balance changes, market helpers and the `cstm_*` market conditions. |
 | `rulecmd/UAFSSEx` | Rule command for the Exodus dialogue (`UAFSSEx <action> ...`), written by `tools/gen_exodus.py`. |
 
 ## Build
@@ -83,6 +100,9 @@ python tools/check_rules.py
 `build.sh` needs a JDK 17 or newer and compiles against the game's own jars with `--release 17`.
 
 ## Changes
+
+**0.5.0** (Custumization merged in; start a new game)
+- The Custumization mod is now part of this one: its eight market conditions, the UAF colony sizes and the industry limit fix (see "Balance tweaks" above).
 
 **0.4.0** (Exodus and the lore audit, issues 21 and 22; start a new game)
 - The Exodus sector edits, the AER-1A rift mission, five Exodus side quests and the crash survivors (see "Exodus" above).
