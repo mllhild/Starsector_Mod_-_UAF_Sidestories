@@ -82,8 +82,8 @@ public final class RiftSystem {
         // The rift: a small black-hole-like tear, added after the jump points so it gets no gravity well of its own.
         float riftOrbit = 3800f, riftAngle = 40f, riftPeriod = 9999f;
         PlanetAPI rift = sys.addPlanet(RIFT, star, "The Rift", StarTypes.BLACK_HOLE, riftAngle, 55f, riftOrbit, riftPeriod);
-        SectorEntityToken corona = Misc.getCoronaFor(rift);
-        if (corona != null) sys.removeEntity(corona);
+        com.fs.starfarer.api.impl.campaign.terrain.StarCoronaTerrainPlugin corona = Misc.getCoronaFor(rift);
+        if (corona != null && corona.getEntity() != null) sys.removeEntity(corona.getEntity());
         rift.setCustomDescriptionId("uafss_rift");
         rift.getMemoryWithoutUpdate().set("$uafss_rift", true);
         data.riftId = rift.getId();

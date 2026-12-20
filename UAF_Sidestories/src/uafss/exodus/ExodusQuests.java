@@ -65,7 +65,7 @@ public final class ExodusQuests {
         return Global.getSector().getPlayerFleet();
     }
 
-    static void credits(int amount, TextPanelAPI text) {
+    public static void credits(int amount, TextPanelAPI text) {
         if (amount == 0) return;
         if (amount > 0) {
             pf().getCargo().getCredits().add(amount);
@@ -80,7 +80,7 @@ public final class ExodusQuests {
         UAFSS_Util.adjustFactionRep(UAFSS_Ids.UAF, points, text);
     }
 
-    static void news(String title, String body, SectorEntityToken where) {
+    public static void news(String title, String body, SectorEntityToken where) {
         StoryLogIntel.add(title, body, where);
     }
 
