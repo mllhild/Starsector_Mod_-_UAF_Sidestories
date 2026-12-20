@@ -21,8 +21,8 @@ flowchart LR
 
 | Content | Source | Notes |
 |---|---|---|
-| **The rift.** A small, stable opening. A frigate would fit, but nothing that goes in comes out (timeline step 15). | [You], Q3 | Custom entity. Interacting shows the opening and explains why it can't be used. |
-| **Automata guard fleet.** Neuko-only, `uaf_automata` faction, stationed at the rift. | [You], Q3 | Stationary patrol. Hostile to anyone who attacks the rift area; otherwise it hails politely and warns visitors off. |
+| **The rift.** Once as large as on the Auroran side, now partly collapsed by the UAF fleets' drives (timeline step 15). Small and fragile; another UAF passage could close it for good. | [You], Q3, issue #21 | Custom entity. Interacting shows the opening and explains why it can't be used. |
+| **Automata guard fleet.** Neuko-only, `uaf_automata` faction, stationed at the rift. It monitors the rift and protects it from collapsing further. | [You], Q3, issue #21 | Stationary patrol. Hostile to anyone who attacks the rift area; otherwise it hails politely and warns visitors off. |
 | **Ruins of the Tri-Tachyon black site.** The research station that watched the rift and was destroyed in the first battle (timeline step 12). | [You] | Contains a **hidden market run by Observer-type Neukos**. |
 | **Debris of the UAF vs TT battle.** Already salvaged. | [You] | Debris fields marked as already scavenged, so there is little left to loot. |
 | **AER-1A mission.** Unlocks when the player's relationship with AER-1A is good enough: investigate the rift and its surroundings. The Observer Neukos report that the **Shrouded Dwellers** are reacting to the rift. | [You] | Mission hook. |

@@ -16,7 +16,7 @@
 ## 3. What got lost or changed through time?
 
 - Nova Drive Yards was a temporary mobile base. Its original layout has been rebuilt beyond recognition.
-- How NDY came through a small rift is not explained (see [03](03-the-crossing-and-the-one-way-door.md)).
+- How NDY came through a small rift is not explained (see [03](03-the-crossing-and-the-one-way-door.md)). *Resolved (issue #21): the rift was still full size; it collapsed behind the UAF fleets.*
 - Your line 150 said Nur builds Novaeria; that was a slip for Lunamun (N3). In-world, rumours could still place it at Nur.
 
 ## 4. Who doesn't believe it, or believes something different?

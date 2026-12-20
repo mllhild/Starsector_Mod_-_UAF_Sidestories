@@ -39,4 +39,4 @@ Charming, and the mechanic (gift pastries) is already the most memorable part of
 
 1. **Tie the additive to the March.** Rations laced with a mild stimulant to keep starving crews working. After the March, people missed it, so the Confectionery kept it in. That is a sad, believable origin.
 2. **One honest character.** A Confectionery chemist who knows exactly what is in the cake and has opinions.
-3. **Decide where the line is.** Sweets are legal, organ trade is not, and Kana's ritual drugs ([20](20-kana-and-the-drug-rituals.md)) are pirate business. Make it clear whether the UAF buys from Kana.
+3. **Decide where the line is.** Sweets are legal, organ trade is not, and Kana's drugs ([20](20-kana-and-the-drug-rituals.md), now only a rumour of prisoners dumped into the clouds) are pirate business. Make it clear whether the UAF buys from Kana.

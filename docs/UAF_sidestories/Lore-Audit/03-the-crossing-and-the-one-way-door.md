@@ -1,5 +1,13 @@
 # 03 · The Crossing and the one-way door
 
+> **Resolved (issue #21).** Your decision replaces the size problem below:
+> - The rift had the same size on both sides.
+> - UAF drive technology (UAF ships use different engines than the high-tech fleets) damaged the rift, and it partly collapsed each time a UAF fleet passed through. So Solvernia, the Cherry Vanguard and Nova Drive Yards came out while it was still large, TT's high-tech Paragon went in without harming it, and the Aurorans saw it shrink behind them ("the gate closed").
+> - A **Return** faction inside the UAF tries to get high-tech ships from Tri-Tachyon, but the TT attack on Old Aurora keeps relations hostile, so it goes badly.
+> - The Automata fleet guards and monitors the rift, partly to protect it from collapsing.
+>
+> In game: the rift system on the northern rim (UAF Sidestories 0.4.0) uses this version.
+
 **The lore:** Queen Aeria Charlotte Yuki III led the remains of the fleet through the rift, fought the TT garrison at the rift research station and was joined by the supply fleet. The Persean side of the rift is much smaller than the Auroran side, so the fleet couldn't turn back. The Aurorans first believed the gate was closing. The mod says "the abrupt closure of the dimensional gate left them stranded". ([timeline](../Brainstorming/Exodus/01-Exodus-timeline.md) Phase 2, Q3; mod `uaf_auroria_planet`; Queen's Crossing Speech)
 
 ## 1. Who tells this story today, and why do they need it?

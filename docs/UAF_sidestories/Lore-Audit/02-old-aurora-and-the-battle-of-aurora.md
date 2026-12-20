@@ -39,5 +39,5 @@ Good, vivid war lore with a clear enemy, and it is already well supported by mod
 ## Suggestions
 
 1. **Give TT a reason.** For example, the TT expedition found AI cores on Old Aurora (AER-1A's Neukos) and tried to seize them. That turns the war into a fight over AI, which fits TT and foreshadows AER-1A's core hunting.
-2. **Fix the rift-size problem here.** A Paragon-sized TT fleet went *into* the rift from the Sector side, which your Q3 says is now frigate-sized. See [03](03-the-crossing-and-the-one-way-door.md) for a fix.
+2. *(Resolved, issue #21: the rift was full size when TT went in; UAF drives later collapsed it.)* **Fix the rift-size problem here.** A Paragon-sized TT fleet went *into* the rift from the Sector side, which your Q3 says is now frigate-sized. See [03](03-the-crossing-and-the-one-way-door.md) for a fix.
 3. **Add a TT survivor.** One TT officer from the expedition, still alive in the Sector (maybe at Ganchab), whose account contradicts both sides. A good bar NPC and a lead for [18](18-ganchab-and-clotho.md).

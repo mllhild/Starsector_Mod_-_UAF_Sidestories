@@ -18,7 +18,7 @@ Every file has the five answers, a short verdict, and suggestions. Sources: the 
 |---|---|---|---|
 | 01 | [AER-1A's origin and the rift](01-aer-1a-origin-and-the-rift.md) | Strong, thin on traces | A secret with no leaks can never pay off. Write the official "who built her" myth |
 | 02 | [Old Aurora and the Battle of Aurora](02-old-aurora-and-the-battle-of-aurora.md) | Strong | TT needs a motive for sending a battle fleet |
-| 03 | [The Crossing and the one-way door](03-the-crossing-and-the-one-way-door.md) | **Problem** | A frigate-sized Sector mouth can't let Solvernia out or TT's Paragon in |
+| 03 | [The Crossing and the one-way door](03-the-crossing-and-the-one-way-door.md) | Resolved (issue #21) | Same size on both sides; UAF drives collapsed it behind them. Return faction, Automata guard protects it |
 | 04 | [The Long March](04-the-long-march.md) | Strong | Needs a name and one iconic loss |
 | 05 | [Ark ships, cryo reveal, organ ban](05-the-ark-ships-the-cryo-reveal-and-the-organ-ban.md) | Strong | Best cause-and-effect chain in the setting |
 | 06 | [Favonius and the Caeli ring](06-favonius-and-the-caeli-ring.md) | Good | Say clearly that Caeli's ring is not the rift |
@@ -35,7 +35,7 @@ Every file has the five answers, a short verdict, and suggestions. Sources: the 
 | 17 | [The Tourism War](17-the-tourism-war.md) | **Problem** | A fleet war at a remote, isolated resort doesn't fit the canon. Move it early and shrink it |
 | 18 | [Ganchab and Clotho](18-ganchab-and-clotho.md) | Good | Two versions (sold vs lost) can both be true |
 | 19 | [Lanun and the cold metal witches](19-lanun-and-the-cold-metal-witches.md) | Strong | Implies Aoi was inhabited when the UAF arrived |
-| 20 | [Kana and the drug rituals](20-kana-and-the-drug-rituals.md) | **Problem** | 10,000 sacrificed per ritual clashes in scale and tone; nobody reacts |
+| 20 | [Kana and the drug rituals](20-kana-and-the-drug-rituals.md) | Resolved (issue #21) | Shrunk to a rumour spacers argue about |
 | 21 | [Mimics, Flashpoint Corridor, Abyssal Shore](21-mimics-flashpoint-corridor-and-the-abyssal-shore.md) | Good | Not yet connected to the Exodus canon |
 | 22 | [Auroran crates and the calendar](22-auroran-crates-and-the-calendar.md) | Easy fix | Crates packed on Old Aurora before the Crossing explain the "impossible" dates |
 | 23 | [The rift today and the TT black site](23-the-rift-today-and-the-tt-black-site.md) | Strong | Public "it closed" vs a secret guard: a quest waiting to happen |
@@ -60,8 +60,8 @@ Every file has the five answers, a short verdict, and suggestions. Sources: the 
 
 ## Top fixes, in order
 
-1. **The rift's size** ([03](03-the-crossing-and-the-one-way-door.md)): pick "fish trap" (opens outward only) or "shrinking mouth". This affects 02, 15 and 23.
-2. **Kana's rituals** ([20](20-kana-and-the-drug-rituals.md)): shrink to a rumour, or make it a real atrocity that drives the Entiaris plot.
+1. ~~**The rift's size**~~ ([03](03-the-crossing-and-the-one-way-door.md)): done (issue #21). Same size on both sides, collapsed by UAF drives.
+2. ~~**Kana's rituals**~~ ([20](20-kana-and-the-drug-rituals.md)): done (issue #21). Shrunk to a rumour.
 3. **The Tourism War's timing** ([17](17-the-tourism-war.md)): place it before the ban as the second reason for isolation.
 4. **The Queen's dilemma** ([13](13-queen-aeria-charlotte-yuki.md)): define it. The time-dilation option is the strongest.
 5. **Lanun's first contact** ([19](19-lanun-and-the-cold-metal-witches.md)): decide whether Aoi was empty when the UAF arrived.

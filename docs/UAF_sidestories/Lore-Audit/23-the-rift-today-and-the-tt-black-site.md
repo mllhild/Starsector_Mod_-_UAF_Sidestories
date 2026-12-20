@@ -1,6 +1,6 @@
 # 23 · The rift today: the Neuko guard and the TT black site
 
-**The lore (planned Sector edits):** On the northern rim, toward the north-east, the small, stable rift opening is guarded by a Neuko-only Automata fleet. Nearby lie the ruins of the Tri-Tachyon research station destroyed in the first battle, with a hidden market run by Observer-type Neukos, and already-salvaged battle debris. An AER-1A mission sends the player to investigate when the Shrouded Dwellers start reacting to the rift. ([Sector edits](../Brainstorming/Exodus/05-Sector-edits.md) §1, Q3)
+**The lore (planned Sector edits):** On the northern rim, toward the north-east, the rift, partly collapsed by the UAF fleets' drives, is guarded and monitored by a Neuko-only Automata fleet that also protects it from collapsing further (issue #21). Nearby lie the ruins of the Tri-Tachyon research station destroyed in the first battle, with a hidden market run by Observer-type Neukos, and already-salvaged battle debris. An AER-1A mission sends the player to investigate when the Shrouded Dwellers start reacting to the rift. ([Sector edits](../Brainstorming/Exodus/05-Sector-edits.md) §1, Q3)
 
 ## 1. Who tells this story today, and why do they need it?
 
@@ -21,7 +21,7 @@
 
 ## 4. Who doesn't believe it, or believes something different?
 
-- **Return believers**, if they ever learned of the guard, would see proof that the Crown is hiding a way home.
+- **Return believers**, if they ever learned of the guard, would see proof that the Crown is hiding a way home. They already try to buy high-tech ships from Tri-Tachyon, whose drives don't harm the rift (issue #21).
 - **Tri-Tachyon** believes the UAF is studying the rift to open it wider, and is quietly afraid of that.
 
 ## 5. What does someone do differently because of it?

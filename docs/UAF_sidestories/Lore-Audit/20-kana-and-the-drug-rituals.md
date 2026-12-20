@@ -1,5 +1,7 @@
 # 20 · Kana and the drug rituals
 
+> **Resolved (issue #21):** suggestion 1 is canon. The rituals are shrunk to a rumour: "Some say pirates dump prisoners into Kana's clouds." Spacers argue whether it's true. Nobody can say how many, and nobody has proof. In game, UAF Sidestories 0.4.0 replaces Kana's planet description with the rumour version.
+
 **The lore:** The gas giant Kana in Aoi contains compounds that produce drugs when mixed with biological matter. Pirates found this by accident when a damaged freighter skimmed the atmosphere. Since one person yields almost nothing, pirates capture large numbers of prisoners: "roughly around 10,000 are sacrificed in mass rituals to permeate the atmosphere with drugs." (mod `uaf_ayama_gas`)
 
 ## 1. Who tells this story today, and why do they need it?

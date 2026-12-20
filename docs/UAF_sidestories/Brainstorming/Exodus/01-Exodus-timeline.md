@@ -59,9 +59,11 @@ flowchart LR
     - The supply fleet reaches the exploration fleet *before* the Long March begins. Time passes faster in Old Aurora's dimension. **[You Q3]**
     - The special ships are labeled as carrying **strategic weapons of last resort**. Old Aurora is sending these Ark ships because its biosphere is rapidly collapsing. **[You ✓ Gemini]**, **[You]** (line 142)
     - Reading kept here: a real supply fleet whose stocks get used up on the march, plus a few locked Ark ships nobody may touch.
-15. **The one-way door.** The rift's opening is much smaller on the Persean side. Once through, the opening is too small to turn the fleet around. The Aurorans first think it is closing, because they remember how large it was on their own side. **[You Q3]**
-    - A frigate would fit through, but the travel time and the rift's natural dangers mean it would never arrive. **[You Q3]**
-    - [Mod] the descriptions say "the abrupt closure of the dimensional gate left them stranded". In your version that is what the Aurorans believed at first, not what happened.
+15. **The one-way door.** The rift was the same size on both sides when the fleets first used it. **[You, issue #21]**
+    - UAF ships use a different drive from the Sector's high-tech fleets, and it damages the rift. Every time a UAF fleet passed through, the rift partly collapsed: once behind the exploration fleet, and again behind the supply fleet. **[You, issue #21]**
+    - Tri-Tachyon's high-tech fleets (including the Paragon that razed Old Aurora's cities) passed through without harm, back when the rift was whole. **[You, issue #21]**
+    - What is left on the Persean side is too small and too fragile to take the fleet back. The Aurorans watched it shrink behind them and believed it was closing, which is the mod's "abrupt closure of the dimensional gate". **[You Q3]**, **[You, issue #21]**, [Mod]
+    - *Superseded:* the earlier answer that the Persean mouth was always smaller than the Auroran one (Q3) is replaced by the collapse above.
 
 ## Phase 3: The Long March (about three years)
 
@@ -114,7 +116,8 @@ flowchart LR
 
 ## Today: the fortress monarchy
 
-39. **The rift guard.** A small Neuko-only fleet guards the small but stable rift opening in the north. A human garrison is impossible: it is too far from New Aurora, and constant supply runs across the whole Sector are too risky. **[You Q3]**
+39. **The rift guard.** A small Neuko-only Automata fleet guards and monitors the damaged rift in the north. Part of its job is to protect the rift from collapsing completely, which means keeping UAF-drive ships away from it. A human garrison is impossible: it is too far from New Aurora, and constant supply runs across the whole Sector are too risky. **[You Q3]**, **[You, issue #21]**
+39a. **The Return.** A faction inside the UAF wants to go home. Since high-tech drives don't damage the rift, they try to buy high-tech ships from Tri-Tachyon, but relations are hostile after TT's attack on Old Aurora, so it is going badly. **[You, issue #21]**
 40. **Solvernia.** After all her battle damage, the Solvernia's refits, expansions and upgrades in the Sector were so extensive that she became a ship of Theseus. She is the cornerstone of defense and of public morale. **[You]** (line 150), **[You Q5]**
 41. **Novaeria.** Super capitals are developed on Lunamun and built at **Nova Drive Yards**. The Novaeria is the only super capital built entirely on this side of the rift, half in secret, and the player can help build it through a quest. **[You Q5]**
     - Your line 150 said Nur; that was a slip for Lunamun. Nur has no part in the Novaeria. **[You N3]**
