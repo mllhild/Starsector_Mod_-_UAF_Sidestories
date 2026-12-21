@@ -211,6 +211,13 @@ public final class JobBoard {
                 CampaignFleetAPI f = InariStory.spawnNear(anchor, Factions.PIRATES, FleetTypes.PATROL_SMALL, "Lane Raiders",
                         40 * payMult(), 0, id);
                 q.addTarget(f);
+                // past 100 Connections the raiders she sends you after have friends
+                if (Connections.hard()) {
+                    CampaignFleetAPI escort = InariStory.spawnNear(anchor, Factions.PIRATES, FleetTypes.PATROL_MEDIUM, "Lane Raider Escort",
+                            40 * payMult() * Connections.danger(), 0, id);
+                    q.addTarget(escort);
+                    q.objectiveText += " (two fleets)";
+                }
                 q.data.put("areaEntity", anchor);
                 break;
             }
@@ -220,6 +227,8 @@ public final class JobBoard {
                 q.description = "Standard bar freight: a surplus lot that has to be somewhere else by yesterday.";
         }
         q.data.put("jobType", o.type);
+        // past 100 Connections her clients pay for speed: shorter deadlines
+        if (q.kind == InariQuestIntel.Kind.DELIVER && Connections.hard()) q.durationDays = Math.max(20f, q.durationDays * Connections.deadlineMult());
         // the further her network reaches, the more her cargo is worth stealing
         if (q.kind == InariQuestIntel.Kind.DELIVER && new java.util.Random().nextFloat() < Connections.raidChance()) {
             q.data.put("raidFP", Connections.raidStrength());

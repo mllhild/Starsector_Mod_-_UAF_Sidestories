@@ -4,7 +4,7 @@ import org.lazywizard.console.BaseCommand;
 import org.lazywizard.console.Console;
 import uafss.inari.Connections;
 
-/** Console Commands: "ss_setconnections [value]" sets Inari's Connections (0 to 100); no argument shows them. */
+/** Console Commands: "ss_setconnections [value]" sets Inari's Connections (0 to 500); no argument shows them. */
 public class SetConnections implements BaseCommand {
     @Override
     public CommandResult runCommand(String args, CommandContext context) {
@@ -14,7 +14,7 @@ public class SetConnections implements BaseCommand {
         }
         String a = args == null ? "" : args.trim();
         if (a.isEmpty()) {
-            Console.showMessage("Inari's Connections: " + Connections.get() + " (" + Connections.tier(Connections.get()) + ").\nUsage: ss_setconnections <0..100>");
+            Console.showMessage("Inari's Connections: " + Connections.get() + " (" + Connections.tier(Connections.get()) + ").\nUsage: ss_setconnections <0..500>");
             return CommandResult.SUCCESS;
         }
         int v;

@@ -29,7 +29,7 @@ import java.util.*;
  *                       crew, dead, gone
  *   uafss_inari_imp     VERY_LOW, LOW, MEDIUM, HIGH (mirrors her PersonImportance)
  *   uafss_inari_qp      quest points (successful contact jobs since the last chain started)
- *   uafss_inari_conn    Connections, 0 to 100 (see Connections): job size, job slots, raiders, upgrade chains
+ *   uafss_inari_conn    Connections, 0 and up (see Connections): job size, job slots, raiders, upgrade chains
  *   uafss_inari_aboard  she travels as a passenger on the player's flagship (escorted negotiations)
  *   uafss_inari_chain   0 none, 1, 2, 3 (active upgrade chain)
  *   uafss_inari_ending  name of the ending reached, if any
@@ -995,23 +995,52 @@ public final class InariStory {
         else c.moveTo(m);
     }
 
+    /** Relationship lost when the player dismisses her from any post (issue 25). */
+    public static final int DISMISS_PENALTY = -50;
+
     /**
      * The player dismissed her as administrator: she sulks off to Nia at Vermilion. She stays a contact of
-     * medium importance there, but offers no more missions.
+     * medium importance there, offers no more missions, and thinks a lot less of the player (-50).
      */
     public static void dismissedAsAdmin() {
+        dismissed("admin", "Dismissed as your administrator, Inari packed her two cases and left for Vermilion, to cry on Nia's shoulder.");
+    }
+
+    /** The player dismissed her as officer or partner (she is no longer on the officer roster). */
+    public static void dismissedAsOfficer(String role) {
+        dismissed(role, "partner".equals(role)
+                ? "You sent Inari away. She took the first shuttle to Vermilion, and Nia has stopped answering your calls about her."
+                : "Dismissed from your fleet, Inari took the first shuttle to Vermilion, to cry on Nia's shoulder.");
+    }
+
+    static void dismissed(String role, String newsLine) {
         PersonAPI p = UAFSS_Util.inari();
         if (p == null) return;
         MarketAPI verm = UAFSS_Util.findMarket(UAFSS_Ids.UAF_VERMILION_MARKET);
         if (verm == null) verm = UAFSS_Util.newAurora();
+        UAFSS_Util.removeFromPlayerService(p);
+        if (p.getFaction() == null || Factions.PLAYER.equals(p.getFaction().getId())) p.setFaction(UAFSS_Ids.UAF);
         UAFSS_Util.setFlag("uafss_inari_noMissions", true);
         UAFSS_Util.setFlag("uafss_inari_dismissedScene", true);
+        UAFSS_Util.setFlag("uafss_inari_dismissed", true);
+        UAFSS_Util.setStr("uafss_inari_dismissedRole", role);
+        UAFSS_Util.addInt("uafss_inari_timesDismissed", 1);
         UAFSS_Util.setFlag("uafss_nia_dismissed", true);
         UAFSS_Util.setFlag("uafss_inari_owner", false);
+        UAFSS_Util.setFlag("uafss_inari_noSalary", false);
         p.setPostId(Ranks.POST_OFFICER);
+        UAFSS_Util.adjustPersonRel(p, DISMISS_PENALTY, null);
         becomeContact(PersonImportance.MEDIUM, verm, null);
         com.fs.starfarer.api.impl.campaign.missions.hub.BaseMissionHub.set(p, null);
-        news("Inari LaFayette", "Dismissed as your administrator, Inari packed her two cases and left for Vermilion, to cry on Nia's shoulder.", verm.getPrimaryEntity());
+        news("Inari LaFayette", newsLine + " (Relationship " + DISMISS_PENALTY + ".)", verm.getPrimaryEntity());
+    }
+
+    /** She agreed to come back after a dismissal. */
+    public static void rehired(String role, TextPanelAPI text) {
+        UAFSS_Util.setFlag("uafss_inari_dismissed", false);
+        UAFSS_Util.setFlag("uafss_inari_noMissions", false);
+        if ("admin".equals(role)) becomePlayerAdmin(UAFSS_Util.flag("uafss_inari_governedEntiaris"), text);
+        else becomeOfficer("officer", text);
     }
 
     public static void becomeOfficer(String kind, TextPanelAPI text) {

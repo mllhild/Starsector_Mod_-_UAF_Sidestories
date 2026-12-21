@@ -20,6 +20,23 @@ import java.util.Map;
  */
 public class UAFSSEx extends BaseCommandPlugin {
 
+    /** Fleet Comms lines for the people the Exodus quests put in the player's crew or officer corps. */
+    static final java.util.Map<String, String[]> COMMS_LINES = new java.util.HashMap<>();
+    static {
+        COMMS_LINES.put("teodor", new String[]{
+                "Teodor has turned the purser's office into the tidiest room on the ship. Hana pours you tea before you ask. \"We're fine, Captain. Nobody aboard has a warrant for her.\"",
+                "Teodor shows you the fleet's fuel accounts, colour-coded. Hana, quietly: \"He sleeps better here than he ever did on New Aurora.\"",
+                "Hana is teaching the second-shift engineers to make proper tea. Teodor pretends to be annoyed by the mess in his office."});
+        COMMS_LINES.put("survivors", new String[]{
+                "Mireille Aoba answers for the march survivors. \"We're still learning the Sector, Captain. Half of them ask about home every day.\"",
+                "The survivors keep the old march watch rota, two hours on, two off. \"It's how we stayed alive,\" Mireille says. \"Habits are hard to wake from.\"",
+                "Someone has painted a white dove on the lower-deck mess bulkhead. Nobody will say who."});
+        COMMS_LINES.put("sumire", new String[]{
+                "\"Kestrela, Sumire speaking! The galley is ready and so are the guns.\" She checks a list. \"In that order, Chief Holt says. I'm working on it.\"",
+                "\"I calibrated the point defence the way I calibrate rice cookers.\" A pause. \"It works better now. Please don't tell the engineers.\"",
+                "\"Miss Ilse writes every month. I tell her you eat properly, Captain.\" She looks at you. \"Do you?\""});
+    }
+
     @Override
     public boolean execute(String ruleId, InteractionDialogAPI dialog, List<Misc.Token> params, Map<String, MemoryAPI> memoryMap) {
         if (params.isEmpty()) return false;
@@ -86,6 +103,13 @@ public class UAFSSEx extends BaseCommandPlugin {
                 case "show": {                       // show personKey : portrait panel
                     PersonAPI p = ExodusQuests.person(a1);
                     if (dialog != null && p != null) dialog.getVisualPanel().showPersonInfo(p, true);
+                    return true;
+                }
+                case "commsLine": {                  // commsLine teodor|survivors|sumire : the next Fleet Comms line (issue 25)
+                    String[] lines = COMMS_LINES.get(a1);
+                    if (lines == null || text == null) return true;
+                    int n = UAFSS_Util.addInt("uafss_ex_comms_" + a1, 1) - 1;
+                    text.addPara(lines[n % lines.length]);
                     return true;
                 }
                 case "log": {                        // log : prints the target's march log and records it

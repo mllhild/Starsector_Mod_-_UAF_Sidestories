@@ -66,7 +66,15 @@ public class ExodusSiteIntel extends BaseIntelPlugin {
         SectorEntityToken e = Global.getSector().getEntityById(entityId);
         info.addPara(label + ".", 10f);
         if (e == null) info.addPara("It is gone (destroyed or salvaged).", 10f, Misc.getGrayColor());
-        else info.addPara("Location: %s.", 10f, Misc.getHighlightColor(), e.getContainingLocation().getNameWithLowercaseType());
+        else {
+            info.addPara("Location: %s.", 10f, Misc.getHighlightColor(), e.getContainingLocation().getNameWithLowercaseType());
+            if (e.isInHyperspace()) {
+                info.addPara("Hyperspace coordinates: %s.", 3f, Misc.getHighlightColor(), uafss.debug.DebugInfo.xy(e.getLocation()));
+            } else {
+                info.addPara("Coordinates in the system: %s. The system lies at %s in hyperspace.", 3f, Misc.getHighlightColor(),
+                        uafss.debug.DebugInfo.xy(e.getLocation()), uafss.debug.DebugInfo.xy(e.getLocationInHyperspace()));
+            }
+        }
         addDeleteButton(info, width, "Delete entry");
     }
 

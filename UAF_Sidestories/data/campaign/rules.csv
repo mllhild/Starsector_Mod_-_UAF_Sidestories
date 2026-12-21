@@ -386,6 +386,13 @@ uafss_greetStrikeLost,UAFSSInariGreet,$global.uafss_strike_result == lost score:
 FireAll UAFSSInariOpts","""They're blaming my logistics projections,"" Inari says before you can speak. ""Of course they are."" She pours two glasses. ""You fought for it, Captain. That's more than any admiral did. I stand by you.""",,
 uafss_greetStrikeNoFight,UAFSSInariGreet,$global.uafss_strike_result == nofight score:80,"unset $global.uafss_strike_result
 FireAll UAFSSInariOpts","Inari's voice is cold. ""I vouched for you in front of the Admiralty, and you never even showed up at Entiaris. We both look like fools now, Captain.""",,
+uafss_greetDismissedOfficer,UAFSSInariGreet,"$global.uafss_inari_dismissedScene score:86
+UAFSS state contact
+!UAFSS dismissedRole admin","unset $global.uafss_inari_dismissedScene
+UAFSS image inari_drunk_very_low
+FireAll UAFSSInariOpts","Inari is in a corner booth at Vermilion with an empty bottle, ears flat, still wearing the jacket from your fleet with the insignia torn off.
+
+""Captain."" She says it like a curse. ""You took me off the street, gave me a bridge, and then put me off your ship like spoiled cargo."" She turns her glass in slow circles. ""Nia says I'm better off. I'll still take your calls. Don't expect me to be happy about it.""",,
 uafss_greetDismissed,UAFSSInariGreet,"$global.uafss_inari_dismissedScene score:85
 UAFSS state contact","unset $global.uafss_inari_dismissedScene
 UAFSS image inari_drunk_very_low
@@ -442,10 +449,17 @@ FireAll UAFSSInariOpts","""I'd rather drink alone, Captain."" Inari's voice is i
 uafss_greet_vengeful,UAFSSInariGreet,"UAFSS state contact
 UAFSS relTier vengeful","UAFSS portrait
 FireAll UAFSSInariOpts","Inari stands up so fast her glass tips over. ""Get away from my table."" Her hand is on the comm at her belt. ""One more step and I call port security and tell them exactly who you are and what you did. Talk fast, Captain, if you must talk at all.""",,
-uafss_greetAboard,UAFSSInariGreet,UAFSS aboard score:150,,"Your guest cabin has never been this untidy. Inari has turned the desk into a field office: three datapads, a bottle of something Auroran, her coat over the chair and her boots under the bunk.
+uafss_greetAboard,UAFSSInariGreet,"UAFSS aboard score:150
+UAFSS envoyStage travel",,"Your guest cabin has never been this untidy. Inari has turned the desk into a field office: three datapads, a bottle of something Auroran, her coat over the chair and her boots under the bunk.
 
 ""Captain! Come in, come in. Your ship's coffee is a war crime, by the way."" She grins. ""I'm going over what I'll say when we get there. Don't worry, I've only rewritten it eleven times.""","10:uafss_c_aboardChat:Ask how she's finding the trip
 100:uafss_c_leave:Leave",
+uafss_greetAboardHome,UAFSSInariGreet,"UAFSS aboard score:150
+UAFSS envoyStage home",,"The guest cabin looks like the morning after a very good party. Inari is stretched out on the bunk with her boots still on and the signed contract lying on her chest, rising and falling.
+
+""Captain."" She doesn't get up, just lifts the contract so you can see the signatures. ""Signed, sealed and toasted. Twice."" Her tail thumps the blanket. ""Take me home. Slowly, if you like.""","10:uafss_c_aboardChatHome:Ask how it feels
+100:uafss_c_leave:Leave",
+uafss_cAboardChatHome,DialogOptionSelected,$option == uafss_c_aboardChatHome,,"""Do you know the best part?"" She props herself up on an elbow. ""Nobody at that table asked about my family. Nobody asked about the debts. They asked about my numbers."" She lies back down and smiles at the ceiling. ""I'd forgotten what that feels like.""",100:uafss_c_leave:Leave,
 uafss_cAboardChat,DialogOptionSelected,$option == uafss_c_aboardChat,,"""Honestly?"" She stretches until her tail brushes the bulkhead. ""It's the first time in years I've travelled without a creditor's tracker on my transponder. I stood at your observation port for an hour last night just watching hyperspace. Don't tell anyone. It's terribly unprofessional.""",100:uafss_c_leave:Leave,
 uafss_greetGovernor,UAFSSInariGreet,UAFSS state governor,"UAFSS image entiaris_office
 FireAll UAFSSInariOpts","The governor's bunker on Entiaris smells of recycled air and cold coffee. Inari sits behind a desk buried in occupation paperwork, sober and sharp-eyed.
@@ -674,11 +688,30 @@ UAFSS imp MEDIUM
 SetTooltip uafss_c_strike ""Inari's Connections must reach 70 first.""",,10:uafss_c_strike:Ask about Entiaris (Upgrade Chain 3),
 uafss_optAdmin50,UAFSSInariOpts,"UAFSS state contact
 UAFSS rel 50
-UAFSS freeColony",,,10:uafss_c_admin:Offer her a colony of yours to run,
+UAFSS freeColony
+!$global.uafss_inari_dismissed",,,10:uafss_c_admin:Offer her a colony of yours to run,
 uafss_cAdmin,DialogOptionSelected,$option == uafss_c_admin,,"She is quiet for a long moment. ""I'm tired, Captain. Tired of drinking away my pension in UAF lounges, tired of staring at Hem Fayette's skeleton while my rivals smirk."" She sets down her glass. ""I'd rather run a real frontier world for a captain I like, somewhere they can't touch me.""","10:uafss_c_adminYes:""Then it's yours.""
 20:uafss_c_menu:Talk about something else",
 uafss_cAdminYes,DialogOptionSelected,$option == uafss_c_adminYes,"UAFSS recruit admin
 UAFSS image inari_captain",She packs her life into two cases and a signet ring. She is now available as one of your colony administrators.,100:uafss_c_leave:Leave,
+uafss_optRehire,UAFSSInariOpts,"UAFSS state contact
+$global.uafss_inari_dismissed
+UAFSS relAbove 0",,,10:uafss_c_rehire:Ask her to come back,
+uafss_optRehireNo,UAFSSInariOpts,"UAFSS state contact
+$global.uafss_inari_dismissed
+!UAFSS relAbove 0","SetEnabled uafss_c_rehire false
+SetTooltip uafss_c_rehire ""Inari won't even discuss it. Her opinion of you has to be above 0 first.""",,10:uafss_c_rehire:Ask her to come back,
+uafss_cRehire,DialogOptionSelected,$option == uafss_c_rehire,FireAll UAFSSRehireChecks,"Inari sets her glass down very carefully, the way she does when she is trying not to throw it.
+
+""You threw me out, Captain. In front of everyone who ever laughed at my family."" Her ears stay flat. ""And now you want me back."" A long silence. ""One more chance. Not because you deserve it. Because I hate starting over even more than I hate you right now. Don't make me regret it.""","10:uafss_c_rehireAdmin:""Run one of my colonies again.""
+20:uafss_c_rehireOfficer:""Take a bridge in my fleet again.""
+30:uafss_c_menu:Talk about something else",
+uafss_rehireCheckColony,UAFSSRehireChecks,!UAFSS freeColony,"SetEnabled uafss_c_rehireAdmin false
+SetTooltip uafss_c_rehireAdmin ""You have no colony without an administrator.""",,,
+uafss_cRehireAdmin,DialogOptionSelected,$option == uafss_c_rehireAdmin,"UAFSS rehire admin
+UAFSS image inari_captain","She packs her two cases again without a word. At the door she stops. ""Same signet, same ledger. Different terms: you knock before you fire me.""",100:uafss_c_leave:Leave,
+uafss_cRehireOfficer,DialogOptionSelected,$option == uafss_c_rehireOfficer,"UAFSS rehire officer
+UAFSS image inari_captain","She salutes, stiffly, by the book. ""Officer LaFayette, reporting."" Then, quieter: ""I'll earn it back, Captain. Make sure you do too.""",100:uafss_c_leave:Leave,
 uafss_optResign,UAFSSInariOpts,"UAFSS state governor
 UAFSS rel 80
 UAFSS freeColony",,,10:uafss_c_resign:Ask whether Entiaris could spare its governor,
@@ -798,9 +831,133 @@ UAFSS conn 60
 !UAFSS credits 1500000","SetEnabled uafss_c_mansionBuy false
 SetTooltip uafss_c_mansionBuy ""You need 1,500,000 credits.""",,"10:uafss_c_mansionBuy:Offer to buy back the LaFayette mansion for her (1,500,000 credits)",
 uafss_cMansionBuy,DialogOptionSelected,$option == uafss_c_mansionBuy,"UAFSS mansionBuy
-FireAll UAFSSInariOpts","Inari's network found the clique's weak spot weeks ago: they need cash more than offices. Your credits do the rest. The deed is signed in a lawyer's office on New Aurora, and you hand it to Inari without a word.
+FireAll UAFSSInariOpts","Inari's network found the clique's weak spot weeks ago: they need cash more than offices. Your credits do the rest. The deed is signed in a lawyer's office on New Aurora, in your name, and you hold it out to her.
 
-She reads it twice. Then she sits down on the floor of the lawyer's office, deed pressed to her chest, and cries like she hasn't since her family fell. When she can talk again, she only says: ""Come and see the garden, Captain. Please.""",,
+She doesn't take it. ""No. Captain, I can't."" She pushes it gently back across the desk. ""A disgraced officer who suddenly owns a cliff-top mansion she never paid for? The court would eat me alive. And it would be unreasonable of me to ask it of you."" She folds your fingers over the deed. ""It's yours. Keep it. One day, when you're tired of being shot at, live in it.""
+
+Her voice wobbles only once. ""Just let me see the garden now and then. My mother planted it.""",,
+uafss_greetMansionAsk,UAFSSInariGreet,"UAFSS conn 45 score:65
+UAFSS state contact governor
+UAFSS rel 25
+!$global.uafss_mansion_asked
+!$global.uafss_mansion_bought
+!$global.uafss_mansion_gone","$global.uafss_mansion_asked = true
+$global.uafss_mansion_talked = true","Inari doesn't wait for you to sit down. ""Captain, I need to ask you something, and I hate asking.""
+
+She turns her datapad around: a demolition permit for the LaFayette mansion on the cliffs above the capital, dated cycle 212. ""The clique that bought the land wants offices. My network can find their weak spot. What I can't find is the money."" Her ears droop. ""Would you help me save it? It's the last thing of my family's that's still standing. I'll understand if you can't.""","10:uafss_c_mansionPromise:""I'll see what I can do.""
+20:uafss_c_mansionNoPromise:""I can't promise anything.""",
+uafss_cMansionPromise,DialogOptionSelected,$option == uafss_c_mansionPromise,"$global.uafss_mansion_promised = true
+UAFSS relInari 3
+FireAll UAFSSInariOpts","""That's more than anyone else has said."" She squeezes your hand once, quickly. ""When my network is big enough to make them listen, I'll tell you. It will take a lot of credits, Captain. About a million and a half.""",,
+uafss_cMansionNoPromise,DialogOptionSelected,$option == uafss_c_mansionNoPromise,FireAll UAFSSInariOpts,"""No. Of course not."" She puts the datapad away. ""Forget I asked.""",,
+uafss_mktMansion,PopulateOptions,"$menuState == main
+UAFSS at newAurora
+$global.uafss_mansion_bought",,,10:uafss_mansionVisit:Visit the LaFayette mansion on the cliffs,
+uafss_mansionVisit,DialogOptionSelected,"$option == uafss_mansionVisit
+UAFSS state partner",,"The house on the cliffs smells of old wood and fresh paint. Inari has put a vase of flowers from the garden in every one of its thirty rooms, and left a pair of boots by the door that are very clearly meant to be yours.","10:uafss_mansionRetire:Think about retiring here
+20:uafss_mansionBack:Back to the port",
+uafss_mansionVisitInari,DialogOptionSelected,"$option == uafss_mansionVisit
+!UAFSS state partner
+UAFSS state contact governor admin officer",,"The house on the cliffs is quiet. The library still smells of old paper. Out in the garden someone has been weeding: the roses Inari's mother planted are in bloom again, and there is a pair of gardening gloves with a fox-and-star crest on the bench.","10:uafss_mansionRetire:Think about retiring here
+20:uafss_mansionBack:Back to the port",
+uafss_mansionVisitAlone,DialogOptionSelected,"$option == uafss_mansionVisit
+!UAFSS state partner
+!UAFSS state contact governor admin officer",,"The house on the cliffs is quiet. Dust sheets over the furniture, thirty empty rooms, and a garden slowly going wild. The caretaker keeps the roses alive, and nothing else.","10:uafss_mansionRetire:Think about retiring here
+20:uafss_mansionBack:Back to the port",
+uafss_mansionBack,DialogOptionSelected,$option == uafss_mansionBack,"ShowDefaultVisual
+FireAll PopulateOptions",,,
+uafss_mansionRetire,DialogOptionSelected,$option == uafss_mansionRetire,,"You stand on the terrace for a long time. Below, the capital's lights come on one by one; above, the shuttles climb toward the orbital docks you have left from a hundred times.
+
+You could stay. Hang up the uniform, let your officers go, and spend the rest of your days here.
+
+(Retiring ends the game.)","10:uafss_mansionRetireYes:Retire to the LaFayette mansion
+20:uafss_mansionBack:Not yet",
+uafss_mansionRetireYes,DialogOptionSelected,$option == uafss_mansionRetireYes,"ResumeNormalMusic
+MiscCMD retirementGameEnd",,,
+uafss_retireOptionMansion,RetireOptions,$global.uafss_mansion_bought,"SetTooltip retire_optLaFayette ""Retire to the LaFayette mansion on New Aurora.""",,"10:retire_optLaFayette:The LaFayette mansion, on the cliffs above New Aurora",
+uafss_retireMansionSel,DialogOptionSelected,$option == retire_optLaFayette,,"You buy nothing more, sell the last of your ships and send your officers off with good references. The house on the cliffs above New Aurora becomes the place where people come to hear the old captain's stories.
+
+Out in the garden, the roses bloom every spring. Someone with a fox's tail sees to that.",10:retire_gracefullyConfirm:Continue,
+uafss_greetMansionAoi_VERY_LOW,UAFSSInariGreet,"$global.uafss_mansion_followupReady score:66
+UAFSS state contact governor admin
+UAFSS inariOnAoi
+UAFSS imp VERY_LOW",UAFSS portrait,"Inari fidgets with her glass and doesn't look at you. ""Captain... I don't want to impose. You've done so much already."" Her voice is very small. ""Could I... maybe visit the garden, sometimes? Just the garden. I won't touch anything.""","10:uafss_c_mansionGrant:""Of course.""
+20:uafss_c_mansionDecline:""Not right now.""",
+uafss_greetMansionAoi_LOW,UAFSSInariGreet,"$global.uafss_mansion_followupReady score:66
+UAFSS state contact governor admin
+UAFSS inariOnAoi
+UAFSS imp LOW",UAFSS portrait,"Inari folds and unfolds a napkin. ""I've been thinking, Captain. The noodle shop is raising my rent."" A timid glance. ""The mansion has thirty rooms. Could I rent one of them? A small one. And look after the garden while I'm there?""","10:uafss_c_mansionGrant:""Of course.""
+20:uafss_c_mansionDecline:""Not right now.""",
+uafss_greetMansionAoi_MEDIUM,UAFSSInariGreet,"$global.uafss_mansion_followupReady score:66
+UAFSS state contact governor admin
+UAFSS inariOnAoi
+UAFSS imp MEDIUM",UAFSS portrait,"Inari's cheeks are pink, and not from the wine. ""This is embarrassing, so I'll say it fast. Could I rent a wing of the house? The east one, with the old conservatory. I'll pay a fair rent, and I'll tend the garden. Properly, the way my mother did.""","10:uafss_c_mansionGrant:""Of course.""
+20:uafss_c_mansionDecline:""Not right now.""",
+uafss_greetMansionAoi_HIGH,UAFSSInariGreet,"$global.uafss_mansion_followupReady score:66
+UAFSS state contact governor admin
+UAFSS inariOnAoi
+UAFSS imp HIGH",UAFSS portrait,"Inari leans back in her booth with a business proposal already on her datapad. ""Captain, I'd like to rent the LaFayette mansion. All of it."" A confident smile. ""Market rent, five-year lease, and the garden restored to my mother's plans at my own expense. You'll get a tenant who loves the place more than anyone alive.""","10:uafss_c_mansionGrant:""Of course.""
+20:uafss_c_mansionDecline:""Not right now.""",
+uafss_greetMansionAway,UAFSSInariGreet,"$global.uafss_mansion_followupReady score:65
+UAFSS state contact governor admin
+!UAFSS inariOnAoi",UAFSS portrait,"""Captain, a small request."" Inari smiles, a little shyly. ""Next time I'm on New Aurora, may I visit the mansion gardens? I know it's your house now. I'd just like to ask first.""","10:uafss_c_mansionGrant:""Of course.""
+20:uafss_c_mansionDecline:""Not right now.""",
+uafss_greetMansionOfficer1,UAFSSInariGreet,"$global.uafss_mansion_followupReady score:66
+UAFSS state officer partner
+!UAFSS inariLevel 2",,"""Captain..."" Inari's voice is barely above the hum of the bridge. ""If it's not too much trouble... when we next dock at Aoi, could I have a few hours of shore leave? To see the mansion gardens.""","10:uafss_c_mansionLeave:""Granted. Take the day.""
+20:uafss_c_mansionDecline:""Not right now.""",
+uafss_greetMansionOfficer23,UAFSSInariGreet,"$global.uafss_mansion_followupReady score:66
+UAFSS state officer partner
+UAFSS inariLevel 2
+!UAFSS inariLevel 4",,"Inari hesitates before she speaks. ""Captain, may I ask something? Next time we dock at Aoi... could I take shore leave? Only to visit the mansion gardens. I'll be back before we undock.""","10:uafss_c_mansionLeave:""Granted. Take the day.""
+20:uafss_c_mansionDecline:""Not right now.""",
+uafss_greetMansionOfficer45,UAFSSInariGreet,"$global.uafss_mansion_followupReady score:66
+UAFSS state officer partner
+UAFSS inariLevel 4
+!UAFSS inariLevel 6",,"Inari clears her throat, ears turning pink. ""This is a bit embarrassing to ask on an official channel. Shore leave, next time we dock at Aoi? For the mansion gardens. The roses need pruning, and nobody else does it right.""","10:uafss_c_mansionLeave:""Granted. Take the day.""
+20:uafss_c_mansionDecline:""Not right now.""",
+uafss_greetMansionOfficer6,UAFSSInariGreet,"$global.uafss_mansion_followupReady score:66
+UAFSS state officer partner
+UAFSS inariLevel 6",,"""Captain."" Inari is all crisp confidence. ""Requesting shore leave at our next Aoi docking. Destination: the LaFayette mansion gardens. Purpose: roses, tea and one afternoon of not being shot at. I'll be back on the bridge by the evening watch.""","10:uafss_c_mansionLeave:""Granted. Take the day.""
+20:uafss_c_mansionDecline:""Not right now.""",
+uafss_cMansionGrant,DialogOptionSelected,$option == uafss_c_mansionGrant,"UAFSS mansionFollowup granted
+FireAll UAFSSInariOpts","Her ears shoot up. ""Thank you, Captain. I'll take good care of it. Of all of it.""",,
+uafss_cMansionLeave,DialogOptionSelected,$option == uafss_c_mansionLeave,"UAFSS mansionFollowup leave
+FireAll UAFSSInariOpts","""Thank you, Captain!"" She almost forgets to salute.",,
+uafss_cMansionDecline,DialogOptionSelected,$option == uafss_c_mansionDecline,"UAFSS mansionFollowup declined
+FireAll UAFSSInariOpts","""Of course. I understand."" Her ears say otherwise.",,
+uafss_mktShoreLeave,PopulateOptions,"$menuState == main
+UAFSS atAoi
+$global.uafss_mansion_shoreLeave
+UAFSS state officer partner",,,10:uafss_shoreLeave:Send Inari on her shore leave to the mansion gardens,
+uafss_shoreLeave,DialogOptionSelected,$option == uafss_shoreLeave,"UAFSS inariVisual
+UAFSS mansionLeaveDone","Inari is back by the evening watch, as promised, with soil under her nails and a rose behind one fox ear. She doesn't say much. She hums at her station for the rest of the shift.",10:uafss_envoyBack:Back to the docks,
+uafss_greetLimenBought,UAFSSInariGreet,"$global.uafss_limen_owned score:64
+UAFSS inariRunsEntiaris
+!$global.uafss_limen_inariBoughtLine
+!UAFSS limenColony
+!UAFSS hasColony","$global.uafss_limen_inariBoughtLine = true
+UAFSS portrait
+FireAll UAFSSInariOpts","Inari has a copy of the Limen Abyssi charter on her desk before you sit down. She taps the Permaisuri's signature and looks up at you over it.
+
+""So you'll soon be a colony admin as well. Just south of me, too."" A sly smile. ""Don't expect me to go easy on you over shipping rates.""",,
+uafss_greetLimenBoughtColonies,UAFSSInariGreet,"$global.uafss_limen_owned score:64
+UAFSS inariRunsEntiaris
+!$global.uafss_limen_inariBoughtLine
+!UAFSS limenColony
+UAFSS hasColony","$global.uafss_limen_inariBoughtLine = true
+UAFSS portrait
+FireAll UAFSSInariOpts","Inari has a copy of the Limen Abyssi charter on her desk before you sit down. She taps the Permaisuri's signature and looks up at you over it.
+
+""So you'll be expanding your holdings. Just south of me, too."" A sly smile. ""Don't expect me to go easy on you over shipping rates.""",,
+uafss_greetLimenColony,UAFSSInariGreet,"UAFSS limenColony score:64
+UAFSS inariRunsEntiaris
+!$global.uafss_limen_inariNeighbour","$global.uafss_limen_inariNeighbour = true
+$global.uafss_limen_inariBoughtLine = true
+UAFSS portrait
+FireAll UAFSSInariOpts","Inari stands when you come in, gives you a mock-formal bow from behind her governor's desk, and grins.
+
+""Welcome, southern neighbour.""",,
 #--- Deliveries at markets,,,,,,
 uafss_mktDeliver,PopulateOptions,"$menuState == main
 UAFSS canDeliverAny",,,10:uafss_deliver:Hand over the cargo for Inari's contract,
@@ -1250,7 +1407,7 @@ uafss_exSiteFirst,OpenInteractionDialog,"$uafss_blackSite score:1000
 !$global.uafss_ex_observersMet","$global.uafss_ex_observersMet = true
 UAFSSEx show observer","The Tri-Tachyon station that watched the rift is a gutted shell, scorched open by an old battle. Inside, though, the lights are on.
 
-A slim Neuko in a grey Automata coat meets your shuttle. ""A visitor! We have not had one in four hundred and twelve days. I am an Observer. We watch the rift, we trade a little, and we keep a tally."" She shows you a list of ship names. ""These tried to go through. None came back.""","10:uafss_ex_obsRift:Ask about the rift
+A slim Neuko in a grey Automata coat meets your shuttle. ""A visitor! We have not had one in four hundred and twelve days. I am an Observer. We watch the rift and we keep a tally."" She shows you a list of ship names. ""These tried to go through. None came back.""","10:uafss_ex_obsRift:Ask about the rift
 20:uafss_ex_obsLogs:Ask about the Tri-Tachyon records
 30:uafss_ex_obsContinue:Continue",
 uafss_exObsRift,DialogOptionSelected,$option == uafss_ex_obsRift,,"""It was as wide on this side as on the other, once,"" the Observer says. ""Then the fleet came through, and our drives tore it. It shrank behind the explorers, and again behind the supply fleet. The people believe it closed. It nearly did.""
@@ -1265,10 +1422,12 @@ uafss_exObsLogs,DialogOptionSelected,$option == uafss_ex_obsLogs,,"She brings up
 ""We kept them,"" the Observer says. ""Nobody asked for them.""","10:uafss_ex_obsRift:Ask about the rift
 20:uafss_ex_obsLogs:Ask about the Tri-Tachyon records
 30:uafss_ex_obsBack:That's all",
+uafss_exSiteLater,OpenInteractionDialog,"$uafss_blackSite score:1000
+$global.uafss_ex_observersMet",,"The gutted station drifts in its cloud of shredded plating, every scrap of value stripped long ago. A single airlock still cycles, and a light burns behind it.","10:uafss_ex_obsTalk:Talk to the Observers
+20:uafss_ex_leave:Leave",
 uafss_exObsContinue,DialogOptionSelected,$option == uafss_ex_obsContinue,FireBest OpenInteractionDialog,,,
-uafss_exObsBack,DialogOptionSelected,$option == uafss_ex_obsBack,FireAll PopulateOptions,,,
-uafss_exObsOpt,PopulateOptions,"$uafss_blackSite
-$global.uafss_ex_observersMet",,,10:uafss_ex_obsTalk:Talk to the Observers,
+uafss_exObsBack,DialogOptionSelected,$option == uafss_ex_obsBack,,The Observer goes back to her tally.,"10:uafss_ex_obsTalk:Talk to the Observers
+20:uafss_ex_leave:Leave",
 uafss_exObsTalk,DialogOptionSelected,$option == uafss_ex_obsTalk,"UAFSSEx show observer
 FireAll UAFSSExObsOpts","The Observer looks up from her tally. ""Yes, Captain?""",,
 uafss_exObsOptsBase,UAFSSExObsOpts,,,,"10:uafss_ex_obsRift:Ask about the rift
@@ -1383,9 +1542,21 @@ FireAll UAFSSExHearChecks","A small, plain room. Sumire sits with her hands fold
 
 ""Captain,"" Commodore Lyora says, ""you brought the Kestrela in. The crew's vote was unusual but lawful. The Neuko is property of the Merrow estate. Your assessment?""","10:uafss_ex_hearKeep:""She fought well. Let her keep the ship until a replacement is assigned.""
 20:uafss_ex_hearHome:""She belongs with the Merrow family.""
-30:uafss_ex_hearAsk:""Ask Sumire what she wants.""",
+30:uafss_ex_hearAsk:""Ask Sumire what she wants.""
+40:uafss_ex_hearFleet:""I'd take her into my fleet, Kestrela and all."" (50,000 credits to the Merrow estate)",
 uafss_exHearCheck,UAFSSExHearChecks,!UAFSSEx cookCanKeep,"SetEnabled uafss_ex_hearKeep false
 SetTooltip uafss_ex_hearKeep ""You need to have beaten the raiders, or be on Welcoming terms with the UAF.""",,,
+uafss_exHearCheckFleet,UAFSSExHearChecks,!UAFSSEx cookCanKeep,"SetEnabled uafss_ex_hearFleet false
+SetTooltip uafss_ex_hearFleet ""You need to have beaten the raiders, or be on Welcoming terms with the UAF.""",,,
+uafss_exHearCheckFleetCr,UAFSSExHearChecks,"UAFSSEx cookCanKeep
+!UAFSSEx credits 50000","SetEnabled uafss_ex_hearFleet false
+SetTooltip uafss_ex_hearFleet ""You need 50,000 credits.""",,,
+uafss_exHearFleet,DialogOptionSelected,$option == uafss_ex_hearFleet,"UAFSSEx show ilse
+UAFSSEx cookEnd D","Lyora raises an eyebrow. ""The Kestrela is due for decommissioning anyway."" Ilse Merrow looks at Sumire for a long time.
+
+""He always said you were wasted in the galley."" She signs the transfer. ""Feed them well. Come home when you're tired.""
+
+Sumire salutes, with the right hand this time.",100:backToBar:Return to the bar,
 uafss_exHearKeep,DialogOptionSelected,$option == uafss_ex_hearKeep,UAFSSEx cookEnd A,"Lyora nods. ""Acting command stands, with Chief Holt as executive officer."" Sumire covers her mouth with both hands.",100:backToBar:Return to the bar,
 uafss_exHearHome,DialogOptionSelected,$option == uafss_ex_hearHome,UAFSSEx cookEnd B,"Sumire stands, picks up her insignia and hands it to the Commodore. ""Thank you, Captain. I'll cook for Miss Ilse now.""",100:backToBar:Return to the bar,
 uafss_exHearAsk,DialogOptionSelected,$option == uafss_ex_hearAsk,UAFSSEx show sumire,"""I was the captain's. Now I'm Miss Ilse's. If she wants me home, I'll come home."" A pause. ""But the crew voted for me, and some of them still haven't eaten properly. May I stay until they have a real captain?""",10:uafss_ex_hearIlse:Wait for Ilse,
@@ -1612,3 +1783,27 @@ uafss_exEarsEnd_tried,DialogOptionSelected,$option == uafss_ex_earsTried,UAFSSEx
 uafss_exEarsEnd_freed,DialogOptionSelected,$option == uafss_ex_earsFreed,UAFSSEx earsEnd freed,Halloran sends the list and is gone within the hour. Rook doesn't say anything. She doesn't have to.,10:uafss_ex_leave:Leave,
 uafss_exEarsEnd_executed,DialogOptionSelected,$option == uafss_ex_earsExec,UAFSSEx earsEnd executed,Rook doesn't stop you.,10:uafss_ex_leave:Leave,
 uafss_exEarsEnd_sold,DialogOptionSelected,$option == uafss_ex_earsSold,UAFSSEx earsEnd sold,The Hegemony pays well for a known pirate. Rook pins a badge on you anyway.,10:uafss_ex_leave:Leave,
+#--- Exodus aftermath: marks the side quests leave behind,,,,,,
+uafss_exKestrelaPatrol,OpenCommLink,$entity.uafss_kestrelaPatrol score:1000,UAFSSEx show sumire,"""Captain! The Kestrela, on patrol!"" Sumire still wears the apron over her jacket. ""Chief Holt says I am getting better at this. I say the crew is getting better at eating on time.""",100:cutCommLink:Cut the comm link,
+uafss_exTeodorBar,AddBarEvents,"UAFSSEx at newAurora
+$global.uafss_ex_cloak_end == E
+!$global.uafss_ex_teodorSeen","AddBarEvent uafss_ex_teodor ""Look at the clerk sitting alone"" ""Teodor Lanning sits where he sat the night you met him. The seat beside him is empty.""",,,
+uafss_exTeodor,DialogOptionSelected,$option == uafss_ex_teodor,"UAFSSEx show teodor
+$global.uafss_ex_teodorSeen = true","He sees you and doesn't look away. ""They sold her to a resort on Favonius. She serves tea. She doesn't know my name."" He pays for his drink and leaves.",100:backToBar:Return to the bar,
+uafss_exTarrBar_newAurora,AddBarEvents,"UAFSSEx at newAurora
+$global.uafss_ex_lastMoment_end == B
+!$global.uafss_ex_tarrSeen","AddBarEvent uafss_ex_tarr ""Say hello to Captain Tarr"" ""Captain Tarr shares a table with a quiet Neuko in a lieutenant commander's uniform. There are two cups of coffee and a notebook.""",,,
+uafss_exTarrBar_lunamun,AddBarEvents,"UAFSSEx at lunamun
+$global.uafss_ex_lastMoment_end == B
+!$global.uafss_ex_tarrSeen","AddBarEvent uafss_ex_tarr ""Say hello to Captain Tarr"" ""Captain Tarr shares a table with a quiet Neuko in a lieutenant commander's uniform. There are two cups of coffee and a notebook.""",,,
+uafss_exTarr,DialogOptionSelected,$option == uafss_ex_tarr,"UAFSSEx show rin
+$global.uafss_ex_tarrSeen = true","""One sugar,"" Rin reads from the notebook, very seriously, ""and he pretends not to like it."" Tarr nods at you over her head. He looks tired, and not unhappy.",100:backToBar:Return to the bar,
+uafss_exCommsTeodor,DialogOptionSelected,$option == uafss_comms_teodor,"UAFSSEx show hana
+UAFSSEx commsLine teodor",,"10:uafss_comms_back:Back
+100:uafss_comms_close:Close the channel",
+uafss_exCommsSurvivors,DialogOptionSelected,$option == uafss_comms_survivors,"UAFSSEx show survivor
+UAFSSEx commsLine survivors",,"10:uafss_comms_back:Back
+100:uafss_comms_close:Close the channel",
+uafss_exCommsSumire,DialogOptionSelected,$option == uafss_comms_sumire,"UAFSSEx show sumire
+UAFSSEx commsLine sumire",,"10:uafss_comms_back:Back
+100:uafss_comms_close:Close the channel",

@@ -172,6 +172,43 @@ public class UAFSS extends BaseCommandPlugin {
                     return false;
                 case "commsHasInari":               // the Inari the player is talking to on fleet comms
                     return InariStory.stateIs(a1);
+                case "relAbove":                     // relAbove n : Inari relationship > n
+                    return UAFSS_Util.rel(inari) > f(a1);
+                case "envoyStage": {                 // envoyStage travel|home : the passenger trip is outbound or homebound
+                    InariQuestIntel q = Negotiations.envoy();
+                    return q != null && a1.equals(q.data.get("stage"));
+                }
+                case "inariOnAoi": {                 // Inari's base (bar, contact, colony) is in the Aoi system
+                    MarketAPI m = InariStory.adminMarket() != null ? InariStory.adminMarket() : InariStory.currentMarket();
+                    return m != null && UAFSS_Util.newAurora() != null && m.getContainingLocation() == UAFSS_Util.newAurora().getContainingLocation();
+                }
+                case "atAoi":                        // the player is at a market in the Aoi system
+                    return here != null && UAFSS_Util.newAurora() != null && here.getContainingLocation() == UAFSS_Util.newAurora().getContainingLocation();
+                case "hasColony":                    // the player owns at least one colony
+                    return !Misc.getPlayerMarkets(false).isEmpty();
+                case "dismissedRole":                // dismissedRole admin|officer|partner : the post she was dismissed from
+                    return a1.equals(UAFSS_Util.getStr("uafss_inari_dismissedRole", ""));
+                case "inariRunsEntiaris": {          // Inari governs Entiaris, for the UAF or as the player's administrator
+                    MarketAPI ent = UAFSS_Util.entiaris();
+                    return ent != null && (InariStory.stateIs("governor") || ent.getAdmin() == inari);
+                }
+
+                // ============================================================ issue 25: re-hire, mansion, retirement
+                case "rehire":                       // rehire admin|officer
+                    InariStory.rehired(a1, text);
+                    return true;
+                case "mansionFollowup":              // mansionFollowup granted|declined|leave : she asked to visit or rent the mansion
+                    UAFSS_Util.setFlag("uafss_mansion_followupReady", false);
+                    UAFSS_Util.setFlag("uafss_mansion_followupDone", true);
+                    UAFSS_Util.setStr("uafss_mansion_answer", a1);
+                    if ("leave".equals(a1)) UAFSS_Util.setFlag("uafss_mansion_shoreLeave", true);
+                    if (!"declined".equals(a1)) UAFSS_Util.adjustPersonRel(inari, 5, text);
+                    else UAFSS_Util.adjustPersonRel(inari, -3, text);
+                    return true;
+                case "mansionLeaveDone":             // she came back from her shore leave in the gardens
+                    UAFSS_Util.setFlag("uafss_mansion_shoreLeave", false);
+                    UAFSS_Util.adjustPersonRel(inari, 5, text);
+                    return true;
 
                 // ============================================================ scripts: state and relations
                 case "setState":
@@ -336,6 +373,7 @@ public class UAFSS extends BaseCommandPlugin {
                     UAFSS_Util.pf().getCargo().getCredits().subtract(Connections.MANSION_PRICE);
                     if (text != null) AddRemoveCommodity.addCreditsLossText(Connections.MANSION_PRICE, text);
                     UAFSS_Util.setFlag("uafss_mansion_bought", true);
+                    UAFSS_Util.stamp("mansionBought");
                     UAFSS_Util.adjustPersonRel(inari, 20, text);
                     Connections.add(10, "the LaFayette mansion", text);
                     return true;
@@ -872,13 +910,17 @@ public class UAFSS extends BaseCommandPlugin {
         if (text == null) return;
         int c = Connections.get();
         text.setFontSmallInsignia();
-        text.addPara("Inari's Connections: %s of 100 (%s).", Misc.getHighlightColor(), "" + c, Connections.tier(c));
+        text.addPara("Inari's Connections: %s (%s).", Misc.getHighlightColor(), "" + c, Connections.tier(c));
         text.addPara("Jobs at once: %s. Job size: %s. Chance of raiders on a delivery: %s.", Misc.getHighlightColor(),
                 "" + Connections.jobSlots(), "x" + String.format("%.1f", Connections.scale()), (int) (Connections.raidChance() * 100) + "%");
         String next = c < Connections.CHAIN1 ? Connections.CHAIN1 + " opens Upgrade Chain 1"
                 : c < Connections.CHAIN2 ? Connections.CHAIN2 + " opens Upgrade Chain 2"
                 : c < Connections.CHAIN3 ? Connections.CHAIN3 + " opens Upgrade Chain 3" : null;
         if (next != null) text.addPara("At " + next + ".", Misc.getGrayColor());
+        if (Connections.hard()) text.addPara("Past 100 her jobs get harder: shorter deadlines (x%s), escorted raiders and bounty targets.",
+                Misc.getNegativeHighlightColor(), String.format("%.1f", Connections.deadlineMult()));
+        if (InariStory.stateIs("admin")) text.addPara("As your administrator: %s accessibility, %s stability from her network.", Misc.getHighlightColor(),
+                "+" + Math.round(Connections.adminAccess() * 100) + "%", "-" + Connections.adminStabilityPenalty());
         text.setFontInsignia();
     }
 
@@ -986,6 +1028,7 @@ public class UAFSS extends BaseCommandPlugin {
                 o.addOption(p.getNameString() + " (level " + p.getStats().getLevel() + ")", "uafss_off_" + i);
             }
             if ("officer".equals(st) || "partner".equals(st)) o.addOption("Call Inari LaFayette", "uafss_comms_inari");
+            if (uafss.exodus.Aftermath.sumireInFleet()) o.addOption("Call Sumire on the Kestrela", "uafss_comms_sumire");
         } else if ("admins".equals(ch)) {
             t.addPara("You open the administrators' channel. Status reports from your colonies scroll past.");
             List<com.fs.starfarer.api.characters.AdminData> admins = Global.getSector().getCharacterData().getAdmins();
@@ -1003,6 +1046,8 @@ public class UAFSS extends BaseCommandPlugin {
         } else if ("crew".equals(ch)) {
             t.addPara("The crew channel crackles with a hundred conversations at once, until the bosun calls for quiet.");
             if ("crew".equals(st)) o.addOption("Ask the bosun about the fox-eared spacer on second shift", "uafss_comms_inariCrew");
+            if ("C".equals(UAFSS_Util.getStr("uafss_ex_cloak_end", ""))) o.addOption("Look in on Teodor and Hana in the purser's office", "uafss_comms_teodor");
+            if ("crew".equals(UAFSS_Util.getStr("uafss_ex_survivors_end", ""))) o.addOption("Talk to the march survivors on the lower decks", "uafss_comms_survivors");
         } else if (Negotiations.aboard()) {
             t.addPara("The passenger deck answers. Your guest cabin has its do-not-disturb light off.");
             o.addOption("Visit Inari LaFayette in the guest cabin", "uafss_comms_inari");

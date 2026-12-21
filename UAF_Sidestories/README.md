@@ -30,7 +30,7 @@ The Sector now shows how the UAF got from the rift to Aoi (design: `docs/UAF_sid
 
 | Part | In game |
 |---|---|
-| Rift system (Columba) | New system on the north-eastern rim. The Rift (partly collapsed by Auroran drives), the Automata "Rift Watch" fleet that guards it (respawns 90 days after it is destroyed), the Black Site Ruins with the Observers' hidden market, picked-over battle debris and wrecks, the Crossing Memorial, an Automata warning buoy in hyperspace. |
+| Rift system (Columba) | New system on the north-eastern rim. The Rift (partly collapsed by Auroran drives), the Automata "Rift Watch" fleet that guards it (respawns 90 days after it is destroyed), the Black Site Ruins (an abandoned station with a few Observers inside) in heavy, picked-over debris clouds, the Crossing Memorial, an Automata warning buoy in hyperspace. |
 | Remnant Nexuses | Every rim system (within 5,000 units of the Abyss) along the march, clockwise from the rift to Aoi, that has a habitable food world and no faction market or Remnant station gets a Nexus over that world (60% intact, 40% damaged). Some get an Auroran navigation buoy with a short log, some a UAF and Remnant battle site by a jump point or asteroid field. |
 | The trail | Wrecks in gravity wells, out-of-fuel wrecks, Auroran crates (`uaf_crate_base`), sealed ships with cryopods (vanilla sleeper-pod salvage), abandoned mining outposts, wrecks drifting in hyperspace and at the edge of the Abyss, denser towards the southern rim. The lost scout Kite-3 sits off the route. 13 march logs are spread along the route in order; found logs collect in the "Long March" story intel. Pirate-commissioned captains and anyone who has saturation-bombed a world may harvest sealed ships for organs instead. |
 | Survivors | Forty woken sleepers hide on one Nexus world. Answer the hail: take them to the UAF, to your colony, into your crew, or sell them at a pirate market. |
@@ -43,7 +43,7 @@ The Sector now shows how the UAF got from the rift to Aoi (design: `docs/UAF_sid
 | Ears, Tails and Bounties | Favonius bar. Follow a lead at Los Scrapyard or Nur, then raid Halloran's holding station in Aoi: assault, pose as a buyer or sneak in. |
 | Lore audit | Kana's description is now the rumour version (issue 21). |
 
-Console Commands: `ss_exodus_sites [all|kind|logs|clear]` puts every Exodus site in the Fleet log tab; `ss_exodus_start [quest]` resets a quest (cook spawns the Kestrela next to you, aer starts the AER-1A mission).
+Console Commands: `ss_exodus_sites [all|kind|logs|clear]` puts every Exodus site in the Fleet log tab; `ss_exodus_list [all|kind|hyper]` lists them with coordinates; `ss_where` shows where you are; `ss_flags [filter]` prints every questline flag; `ss_exodus_start [quest]` resets a quest (cook spawns the Kestrela next to you, aer starts the AER-1A mission).
 
 ## Balance tweaks (0.5.0)
 
@@ -100,6 +100,22 @@ python tools/check_rules.py
 `build.sh` needs a JDK 17 or newer and compiles against the game's own jars with `--release 17`.
 
 ## Changes
+
+**0.6.0** (test feedback 3, issue 25; start a new game for the Exodus fixes)
+- Debugging: `ss_flags [filter]` prints the questline state and every `$uafss` flag and variable; `ss_where` shows your system and local coordinates or hyperspace coordinates, the distance to the Abyss and your place on the Long March; `ss_exodus_list [all|kind|hyper]` lists every spawned derelict, wreck, debris field and other Exodus site with its coordinates. All three also write to starsector.log. Fleet log entries from `ss_exodus_sites` now show coordinates.
+- Remnant Nexuses: the rim is now measured from the outermost systems in each direction (procgen leaves ~10,000 units of empty space before the Abyss, so almost no system was within 5,000 of it). Rim systems without farmland can get a Nexus over any habitable world. The route is written to starsector.log.
+- Hyperspace wrecks now also drift along the whole march between the outer systems and the Abyss, show up on sensors from much further away and have the clouds around them cleared.
+- Black Site Ruins: an abandoned station (no colony, no market) in a ring of heavy, picked-over debris clouds, with no intact ships. The Observers still live inside. Existing saves are converted on load.
+- Inari's Connections keep rising past 100 (soft cap 500). Past 100 her jobs get harder: 4 jobs at once (5 past 200), shorter deadlines, more and stronger raiders, bounty targets with an escort fleet.
+- Her administrator skill scales with Connections: +10% accessibility per 50 Connections, -1 stability per 50 Connections above 100.
+- Dismissing Inari from any post (administrator, officer, partner) costs -50 relationship; she goes to Nia at Vermilion. She can be re-hired there with a new dialogue (as administrator or officer), but only while her relationship with you is above 0.
+- Passenger trips: Inari has different lines on the way out and on the way home.
+- The LaFayette mansion: Inari now asks you to save it (Connections 45, relationship 25). After you buy it she declines the deed and it stays yours; you can visit it on New Aurora and retire there (vanilla retirement end screen; it is also an option in the vanilla retirement dialogue). 20 days later she asks to visit or rent it, depending on where she is and what she is to you: on Aoi by importance (garden visit, a room, a wing, the whole house), elsewhere permission to visit, and in your fleet shore leave at the next Aoi docking (by her level).
+- Limen Abyssi seen from Entiaris: Inari reacts when you buy it ("So you'll soon be a colony admin as well." / "So you'll be expanding your holdings.") and when you settle it ("Welcome, southern neighbour.").
+- Exodus side quests leave a mark: the Kestrela patrols Aoi with Sumire in command, Ilse sends pastries, Teodor repays you or finds money in your books, Hana writes letters (the last one reveals march wrecks), Rin and the survivors share wreck positions, Pim audits your fees, Halloran comes back if you let him go, plus bar scenes for the sad endings.
+- The Cook's Command: new ending where Sumire joins your fleet with the Kestrela, as a level 1 Neuko AI core (UAF Courtesan core; gamma core without it). She is bonded to her ship and can't be moved.
+- Fleet Comms: Teodor and Hana, and the march survivors, can be visited on the Ship Crew channel; Sumire answers on the Officers channel.
+- Fix: Inari stayed "officer" or "partner" after you dismissed her in the fleet screen.
 
 **0.5.0** (Custumization merged in; start a new game)
 - The Custumization mod is now part of this one: its eight market conditions, the UAF colony sizes and the industry limit fix (see "Balance tweaks" above).

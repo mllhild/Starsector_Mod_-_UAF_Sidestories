@@ -92,35 +92,17 @@ public final class RiftSystem {
         // The Automata guard.
         spawnGuard(sys, rift);
 
-        // The black site ruins with the Observers' hidden market.
-        SectorEntityToken ruins = sys.addCustomEntity(RUINS, "Black Site Ruins", "station_side00", AUTOMATA);
+        // The black site ruins: an abandoned station in a ring of heavy, long-picked-over debris (issue 25: no colony,
+        // no market, no intact ships). A handful of Observers still keep watch inside.
+        SectorEntityToken ruins = sys.addCustomEntity(RUINS, "Black Site Ruins", "station_side00", Factions.NEUTRAL);
         ruins.setCircularOrbitPointingDown(rift, 200f, 700f, 120f);
         ruins.setCustomDescriptionId("uafss_black_site");
         ruins.getMemoryWithoutUpdate().set("$uafss_blackSite", true);
         ruins.setDiscoverable(true);
         ruins.setSensorProfile(1500f);
-        createObserverMarket(ruins);
         data.ruinsId = ruins.getId();
-        data.add(ruins, "ruins", "Tri-Tachyon black site ruins (Observers)", 0f);
-
-        // Picked-over debris of the battle with the TT garrison.
-        for (int i = 0; i < 2; i++) {
-            DebrisFieldTerrainPlugin.DebrisFieldParams p = new DebrisFieldTerrainPlugin.DebrisFieldParams(350f, 0.6f, 10000000f, 0f);
-            p.source = DebrisFieldTerrainPlugin.DebrisFieldSource.BATTLE;
-            p.baseSalvageXP = 50;
-            SectorEntityToken debris = Misc.addDebrisField(sys, p, r);
-            ((DebrisFieldTerrainPlugin) ((CampaignTerrainAPI) debris).getPlugin()).setScavenged(true);
-            debris.setDiscoverable(null);
-            debris.setCircularOrbit(rift, 60f + i * 150f, 1300f + i * 500f, 200f);
-            data.add(debris, "debris", "Crossing battle debris (already picked over)", 0f);
-        }
-        String[] wrecks = {"aurora_Assault", "medusa_Attack", "uaf_lillaru_standard", "uaf_nakiha_standard", "omen_PD"};
-        for (int i = 0; i < wrecks.length; i++) {
-            SectorEntityToken w = wreck(sys, wrecks[i], ShipRecoverySpecial.ShipCondition.WRECKED, false);
-            if (w == null) continue;
-            w.setCircularOrbit(rift, i * 72f, 1000f + r.nextFloat() * 1200f, 150f + r.nextFloat() * 100f);
-            data.add(w, "wreck", "Crossing battle wreck", 0f);
-        }
+        data.add(ruins, "ruins", "Tri-Tachyon black site ruins (abandoned, Observers inside)", 0f);
+        addRuinDebris(sys, rift, ruins, r, data);
 
         // The Crossing memorial.
         SectorEntityToken memorial = sys.addCustomEntity(MEMORIAL, "Crossing Memorial", Entities.WARNING_BEACON, Factions.NEUTRAL);
@@ -170,23 +152,49 @@ public final class RiftSystem {
         return best;
     }
 
-    private static void createObserverMarket(SectorEntityToken ruins) {
-        MarketAPI market = Global.getFactory().createMarket(RUINS_MARKET, "Black Site Ruins", 3);
-        market.setFactionId(AUTOMATA);
-        market.setPrimaryEntity(ruins);
-        market.setHidden(true);
-        market.setSurveyLevel(MarketAPI.SurveyLevel.FULL);
-        market.setPlanetConditionMarketOnly(false);
-        market.addCondition(Conditions.POPULATION_3);
-        market.addCondition(Conditions.FREE_PORT);
-        market.addIndustry(Industries.POPULATION);
-        market.addIndustry(Industries.SPACEPORT);
-        market.addSubmarket(Submarkets.SUBMARKET_OPEN);
-        market.addSubmarket(Submarkets.SUBMARKET_BLACK);
-        market.addSubmarket(Submarkets.SUBMARKET_STORAGE);
-        market.getTariff().modifyFlat("default_tariff", 0.1f);
-        ruins.setMarket(market);
-        Global.getSector().getEconomy().addMarket(market, true);
+    /** Heavy debris around the ruins and along the battle line, all of it scavenged long ago. */
+    static void addRuinDebris(StarSystemAPI sys, SectorEntityToken rift, SectorEntityToken ruins, Random r, ExodusData data) {
+        float[][] fields = {{450f, 0f, 0f}, {380f, 120f, 0f}, {380f, 240f, 0f}, {500f, 60f, 1300f}, {420f, 200f, 1800f}, {350f, 320f, 2300f}};
+        for (float[] f : fields) {
+            DebrisFieldTerrainPlugin.DebrisFieldParams p = new DebrisFieldTerrainPlugin.DebrisFieldParams(f[0], 1.2f, 10000000f, 0f);
+            p.source = DebrisFieldTerrainPlugin.DebrisFieldSource.BATTLE;
+            p.baseSalvageXP = 0;
+            SectorEntityToken debris = Misc.addDebrisField(sys, p, r);
+            ((DebrisFieldTerrainPlugin) ((CampaignTerrainAPI) debris).getPlugin()).setScavenged(true);
+            debris.setDiscoverable(null);
+            if (f[2] <= 0f) debris.setCircularOrbit(ruins, f[1], 150f + f[0] * 0.4f, 90f);
+            else debris.setCircularOrbit(rift, f[1], f[2], 200f);
+            data.add(debris, "debris", f[2] <= 0f ? "Debris cloud around the black site (picked over)" : "Crossing battle debris (picked over)", 0f);
+        }
+    }
+
+    /**
+     * Saves from 0.4.0 and 0.5.0: the ruins had a hidden market and the battle line had five intact wrecks.
+     * Removes both and adds the debris clouds. Runs once per save.
+     */
+    public static void migrateRuins() {
+        if (UAFSS_Util.flag("uafss_ruinsMigrated")) return;
+        UAFSS_Util.setFlag("uafss_ruinsMigrated", true);
+        StarSystemAPI sys = get();
+        SectorEntityToken ruins = Global.getSector().getEntityById(RUINS);
+        if (sys == null || ruins == null) return;
+        ExodusData data = ExodusData.get();
+        MarketAPI m = Global.getSector().getEconomy().getMarket(RUINS_MARKET);
+        if (m != null) {
+            Global.getSector().getEconomy().removeMarket(m);
+            ruins.setMarket(null);
+        }
+        ruins.setFaction(Factions.NEUTRAL);
+        for (ExodusData.Site site : new java.util.ArrayList<>(data.sites)) {
+            SectorEntityToken e = site.entity();
+            if (e == null || e.getContainingLocation() != sys) continue;
+            if ("wreck".equals(site.kind) || "debris".equals(site.kind)) {
+                sys.removeEntity(e);
+                data.sites.remove(site);
+            }
+        }
+        addRuinDebris(sys, rift(), ruins, new Random(), data);
+        UAFSS_Util.log.info("UAFSS: Black Site Ruins converted to an abandoned station");
     }
 
     // ------------------------------------------------------------ guard

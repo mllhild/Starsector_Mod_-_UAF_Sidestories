@@ -13,15 +13,30 @@ import com.fs.starfarer.api.impl.campaign.ids.Stats;
 public final class InariSkills {
     private InariSkills() {}
 
-    /** Logistics Savant, part 1: +10% accessibility on the governed colony. */
+    /**
+     * Logistics Savant, part 1, scaled by her Connections (issue 25): +10% accessibility per 50 Connections,
+     * and -1 stability per 50 Connections above 100.
+     */
     public static class Access implements MarketSkillEffect {
         public void apply(MarketAPI market, String id, float level) {
-            market.getAccessibilityMod().modifyFlat(id, 0.10f, "Inari's logistics");
+            float acc = uafss.inari.Connections.adminAccess();
+            int stab = uafss.inari.Connections.adminStabilityPenalty();
+            if (acc > 0) market.getAccessibilityMod().modifyFlat(id, acc, "Inari's network");
+            else market.getAccessibilityMod().unmodifyFlat(id);
+            if (stab > 0) market.getStability().modifyFlat(id, -stab, "Enemies of Inari's network");
+            else market.getStability().unmodifyFlat(id);
         }
         public void unapply(MarketAPI market, String id) {
             market.getAccessibilityMod().unmodifyFlat(id);
+            market.getStability().unmodifyFlat(id);
         }
-        public String getEffectDescription(float level) { return "+10% accessibility"; }
+        public String getEffectDescription(float level) {
+            int c = uafss.inari.Connections.get();
+            int acc = Math.round(uafss.inari.Connections.adminAccess() * 100f);
+            int stab = uafss.inari.Connections.adminStabilityPenalty();
+            return "+10% accessibility per 50 Connections, -1 stability per 50 Connections above 100 (now " + c
+                    + " Connections: +" + acc + "% accessibility" + (stab > 0 ? ", -" + stab + " stability" : "") + ")";
+        }
         public String getEffectPerLevelDescription() { return null; }
         public ScopeDescription getScopeDescription() { return ScopeDescription.GOVERNED_OUTPOST; }
     }
