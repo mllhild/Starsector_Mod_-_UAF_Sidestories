@@ -57,6 +57,7 @@ public final class ExodusQuests {
     static void end(String q, String ending, String outcome, boolean success, TextPanelAPI text) {
         setStage(q, "done");
         UAFSS_Util.setStr("uafss_ex_" + q + "_end", ending);
+        UAFSS_Util.stamp("exEnd_" + q);
         ExodusQuestIntel i = intel(q);
         if (i != null) i.finish(outcome, success, text);
     }
@@ -157,6 +158,7 @@ public final class ExodusQuests {
         lastMomentTick(mgr);
         cloakTick();
         guardTick();
+        Aftermath.tick(mgr);
     }
 
     private static void guardTick() {
@@ -341,7 +343,7 @@ public final class ExodusQuests {
     }
 
     /** The UAF mod's Neuko Mode hullmods set an AI personality; add the matching one if it exists. */
-    private static void addNeukoMode(FleetMemberAPI m, String personality) {
+    static void addNeukoMode(FleetMemberAPI m, String personality) {
         String mod = "uaf_neuko_personality_" + personality;
         try {
             if (Global.getSettings().getHullModSpec(mod) == null) return;
@@ -413,6 +415,11 @@ public final class ExodusQuests {
                 if (text != null) AddRemoveCommodity.addCommodityGainText(UAFSS_Ids.UAF_GIFT_PRETZELS, 20, text);
             }
             end(COOK, "B", "Sumire went home to the Merrow household. Ilse sent you pastries and a hand-written recipe card.", true, text);
+        } else if ("D".equals(ending)) {
+            credits(-Aftermath.SUMIRE_PRICE, text);
+            uafRep(2, text);
+            Aftermath.recruitSumire(text);
+            end(COOK, "D", "Sumire joined your fleet as the Kestrela's captain, with Ilse Merrow's blessing and the Merrow estate paid off.", true, text);
         }
     }
 
@@ -427,6 +434,7 @@ public final class ExodusQuests {
     }
 
     public static void cloakPay(boolean half, TextPanelAPI text) {
+        UAFSS_Util.setFlag("uafss_ex_cloak_half", half);
         credits(-(half ? cloakDebt() / 2 : cloakDebt()), text);
         uafRep(3, text);
         if (intel(CLOAK) == null) new ExodusQuestIntel(CLOAK, "Only the Clothes on His Back",
@@ -779,6 +787,7 @@ public final class ExodusQuests {
             case "crew":
                 setStage(SURV, "done");
                 UAFSS_Util.setStr("uafss_ex_survivors_end", "crew");
+                UAFSS_Util.stamp("exEnd_" + SURV);
                 break;
             case "uaf":
             case "colony": {
@@ -882,6 +891,9 @@ public final class ExodusQuests {
                 UAFSS_Util.adjustFactionRep(Factions.TRITACHYON, -5, null);
                 break;
             case "halloran":
+                break;
+            case "halloran2":
+                Aftermath.halloranBeaten();
                 break;
             case "aerTT":
                 UAFSS_Util.setFlag("uafss_ex_aer_ttBeaten", true);

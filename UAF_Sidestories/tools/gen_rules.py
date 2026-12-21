@@ -445,6 +445,11 @@ R("uafss_greetStrikeNoFight", "UAFSSInariGreet", ["$global.uafss_strike_result =
   ["unset $global.uafss_strike_result", "FireAll UAFSSInariOpts"],
   """Inari's voice is cold. "I vouched for you in front of the Admiralty, and you never even showed up at Entiaris. We both look like fools now, Captain.\"""")
 
+R("uafss_greetDismissedOfficer", "UAFSSInariGreet", ["$global.uafss_inari_dismissedScene score:86", "UAFSS state contact", "!UAFSS dismissedRole admin"],
+  ["unset $global.uafss_inari_dismissedScene", "UAFSS image inari_drunk_very_low", "FireAll UAFSSInariOpts"],
+  """Inari is in a corner booth at Vermilion with an empty bottle, ears flat, still wearing the jacket from your fleet with the insignia torn off.
+
+"Captain." She says it like a curse. "You took me off the street, gave me a bridge, and then put me off your ship like spoiled cargo." She turns her glass in slow circles. "Nia says I'm better off. I'll still take your calls. Don't expect me to be happy about it.\"""")
 R("uafss_greetDismissed", "UAFSSInariGreet", ["$global.uafss_inari_dismissedScene score:85", "UAFSS state contact"],
   ["unset $global.uafss_inari_dismissedScene", "UAFSS image inari_drunk_very_low", "FireAll UAFSSInariOpts"],
   """Inari is in a corner booth at Vermilion with an empty bottle, her ears flat and her eyes red. She doesn't get up.
@@ -487,11 +492,19 @@ for tier, text in GREETINGS:
     R("uafss_greet_" + tier, "UAFSSInariGreet", ["UAFSS state contact", "UAFSS relTier " + tier],
       ["UAFSS portrait", "FireAll UAFSSInariOpts"], text)
 
-R("uafss_greetAboard", "UAFSSInariGreet", ["UAFSS aboard score:150"], "",
+R("uafss_greetAboard", "UAFSSInariGreet", ["UAFSS aboard score:150", "UAFSS envoyStage travel"], "",
   """Your guest cabin has never been this untidy. Inari has turned the desk into a field office: three datapads, a bottle of something Auroran, her coat over the chair and her boots under the bunk.
 
 "Captain! Come in, come in. Your ship's coffee is a war crime, by the way." She grins. "I'm going over what I'll say when we get there. Don't worry, I've only rewritten it eleven times.\"""",
   [("uafss_c_aboardChat", "Ask how she's finding the trip"), ("uafss_c_leave", "Leave")])
+R("uafss_greetAboardHome", "UAFSSInariGreet", ["UAFSS aboard score:150", "UAFSS envoyStage home"], "",
+  """The guest cabin looks like the morning after a very good party. Inari is stretched out on the bunk with her boots still on and the signed contract lying on her chest, rising and falling.
+
+"Captain." She doesn't get up, just lifts the contract so you can see the signatures. "Signed, sealed and toasted. Twice." Her tail thumps the blanket. "Take me home. Slowly, if you like.\"""",
+  [("uafss_c_aboardChatHome", "Ask how it feels"), ("uafss_c_leave", "Leave")])
+R("uafss_cAboardChatHome", "DialogOptionSelected", opt("uafss_c_aboardChatHome"), "",
+  """"Do you know the best part?" She props herself up on an elbow. "Nobody at that table asked about my family. Nobody asked about the debts. They asked about my numbers." She lies back down and smiles at the ceiling. "I'd forgotten what that feels like.\"""",
+  [("uafss_c_leave", "Leave")])
 R("uafss_cAboardChat", "DialogOptionSelected", opt("uafss_c_aboardChat"), "",
   """"Honestly?" She stretches until her tail brushes the bulkhead. "It's the first time in years I've travelled without a creditor's tracker on my transponder. I stood at your observation port for an hour last night just watching hyperspace. Don't tell anyone. It's terribly unprofessional.\"""",
   [("uafss_c_leave", "Leave")])
@@ -699,7 +712,7 @@ for cid, label, need, cond in (
       [(cid, label)])
 
 # ---- recruitment as administrator (file 10)
-R("uafss_optAdmin50", "UAFSSInariOpts", ["UAFSS state contact", "UAFSS rel 50", "UAFSS freeColony"], "", "",
+R("uafss_optAdmin50", "UAFSSInariOpts", ["UAFSS state contact", "UAFSS rel 50", "UAFSS freeColony", "!$global.uafss_inari_dismissed"], "", "",
   [("uafss_c_admin", "Offer her a colony of yours to run")])
 R("uafss_cAdmin", "DialogOptionSelected", opt("uafss_c_admin"), "",
   """She is quiet for a long moment. "I'm tired, Captain. Tired of drinking away my pension in UAF lounges, tired of staring at Hem Fayette's skeleton while my rivals smirk." She sets down her glass. "I'd rather run a real frontier world for a captain I like, somewhere they can't touch me.\"""",
@@ -707,6 +720,27 @@ R("uafss_cAdmin", "DialogOptionSelected", opt("uafss_c_admin"), "",
 R("uafss_cAdminYes", "DialogOptionSelected", opt("uafss_c_adminYes"), ["UAFSS recruit admin", "UAFSS image inari_captain"],
   """She packs her life into two cases and a signet ring. She is now available as one of your colony administrators.""",
   [("uafss_c_leave", "Leave")])
+# ---- re-hiring her after a dismissal (issue 25): only while she still likes you at all
+R("uafss_optRehire", "UAFSSInariOpts", ["UAFSS state contact", "$global.uafss_inari_dismissed", "UAFSS relAbove 0"], "", "",
+  [("uafss_c_rehire", "Ask her to come back")])
+R("uafss_optRehireNo", "UAFSSInariOpts", ["UAFSS state contact", "$global.uafss_inari_dismissed", "!UAFSS relAbove 0"],
+  ["SetEnabled uafss_c_rehire false", "SetTooltip uafss_c_rehire \"Inari won't even discuss it. Her opinion of you has to be above 0 first.\""], "",
+  [("uafss_c_rehire", "Ask her to come back")])
+REHIRE_OPTS = [("uafss_c_rehireAdmin", "\"Run one of my colonies again.\""), ("uafss_c_rehireOfficer", "\"Take a bridge in my fleet again.\""), MENU]
+R("uafss_cRehire", "DialogOptionSelected", opt("uafss_c_rehire"), "FireAll UAFSSRehireChecks",
+  """Inari sets her glass down very carefully, the way she does when she is trying not to throw it.
+
+"You threw me out, Captain. In front of everyone who ever laughed at my family." Her ears stay flat. "And now you want me back." A long silence. "One more chance. Not because you deserve it. Because I hate starting over even more than I hate you right now. Don't make me regret it.\"""",
+  REHIRE_OPTS)
+R("uafss_rehireCheckColony", "UAFSSRehireChecks", ["!UAFSS freeColony"],
+  ["SetEnabled uafss_c_rehireAdmin false", "SetTooltip uafss_c_rehireAdmin \"You have no colony without an administrator.\""])
+R("uafss_cRehireAdmin", "DialogOptionSelected", opt("uafss_c_rehireAdmin"), ["UAFSS rehire admin", "UAFSS image inari_captain"],
+  """She packs her two cases again without a word. At the door she stops. "Same signet, same ledger. Different terms: you knock before you fire me.\"""",
+  [("uafss_c_leave", "Leave")])
+R("uafss_cRehireOfficer", "DialogOptionSelected", opt("uafss_c_rehireOfficer"), ["UAFSS rehire officer", "UAFSS image inari_captain"],
+  """She salutes, stiffly, by the book. "Officer LaFayette, reporting." Then, quieter: "I'll earn it back, Captain. Make sure you do too.\"""",
+  [("uafss_c_leave", "Leave")])
+
 R("uafss_optResign", "UAFSSInariOpts", ["UAFSS state governor", "UAFSS rel 80", "UAFSS freeColony"], "", "",
   [("uafss_c_resign", "Ask whether Entiaris could spare its governor")])
 R("uafss_cResign", "DialogOptionSelected", opt("uafss_c_resign"), "",
@@ -802,9 +836,107 @@ R("uafss_optMansionBuyPoor", "UAFSSInariOpts", ["UAFSS state contact governor ad
   ["SetEnabled uafss_c_mansionBuy false", "SetTooltip uafss_c_mansionBuy \"You need 1,500,000 credits.\""], "",
   [("uafss_c_mansionBuy", "Offer to buy back the LaFayette mansion for her (1,500,000 credits)")])
 R("uafss_cMansionBuy", "DialogOptionSelected", opt("uafss_c_mansionBuy"), ["UAFSS mansionBuy", "FireAll UAFSSInariOpts"],
-  """Inari's network found the clique's weak spot weeks ago: they need cash more than offices. Your credits do the rest. The deed is signed in a lawyer's office on New Aurora, and you hand it to Inari without a word.
+  """Inari's network found the clique's weak spot weeks ago: they need cash more than offices. Your credits do the rest. The deed is signed in a lawyer's office on New Aurora, in your name, and you hold it out to her.
 
-She reads it twice. Then she sits down on the floor of the lawyer's office, deed pressed to her chest, and cries like she hasn't since her family fell. When she can talk again, she only says: "Come and see the garden, Captain. Please.\"""")
+She doesn't take it. "No. Captain, I can't." She pushes it gently back across the desk. "A disgraced officer who suddenly owns a cliff-top mansion she never paid for? The court would eat me alive. And it would be unreasonable of me to ask it of you." She folds your fingers over the deed. "It's yours. Keep it. One day, when you're tired of being shot at, live in it."
+
+Her voice wobbles only once. "Just let me see the garden now and then. My mother planted it.\"""")
+
+# ---- 1. she asks you to save the mansion (issue 25)
+R("uafss_greetMansionAsk", "UAFSSInariGreet",
+  ["UAFSS conn 45 score:65", "UAFSS state contact governor", "UAFSS rel 25", "!$global.uafss_mansion_asked",
+   "!$global.uafss_mansion_bought", "!$global.uafss_mansion_gone"],
+  ["$global.uafss_mansion_asked = true", "$global.uafss_mansion_talked = true"],
+  """Inari doesn't wait for you to sit down. "Captain, I need to ask you something, and I hate asking."
+
+She turns her datapad around: a demolition permit for the LaFayette mansion on the cliffs above the capital, dated cycle 212. "The clique that bought the land wants offices. My network can find their weak spot. What I can't find is the money." Her ears droop. "Would you help me save it? It's the last thing of my family's that's still standing. I'll understand if you can't.\"""",
+  [("uafss_c_mansionPromise", "\"I'll see what I can do.\""), ("uafss_c_mansionNoPromise", "\"I can't promise anything.\"")])
+R("uafss_cMansionPromise", "DialogOptionSelected", opt("uafss_c_mansionPromise"),
+  ["$global.uafss_mansion_promised = true", "UAFSS relInari 3", "FireAll UAFSSInariOpts"],
+  """"That's more than anyone else has said." She squeezes your hand once, quickly. "When my network is big enough to make them listen, I'll tell you. It will take a lot of credits, Captain. About a million and a half.\"""")
+R("uafss_cMansionNoPromise", "DialogOptionSelected", opt("uafss_c_mansionNoPromise"), "FireAll UAFSSInariOpts",
+  """"No. Of course not." She puts the datapad away. "Forget I asked.\"""")
+
+# ---- 3. retirement in the mansion on Aoi (vanilla retirement end screen: MiscCMD retirementGameEnd)
+R("uafss_mktMansion", "PopulateOptions", ["$menuState == main", "UAFSS at newAurora", "$global.uafss_mansion_bought"], "", "",
+  [("uafss_mansionVisit", "Visit the LaFayette mansion on the cliffs")])
+MANSION_OPTS = [("uafss_mansionRetire", "Think about retiring here"), ("uafss_mansionBack", "Back to the port")]
+R("uafss_mansionVisit", "DialogOptionSelected", [opt("uafss_mansionVisit"), "UAFSS state partner"], "",
+  """The house on the cliffs smells of old wood and fresh paint. Inari has put a vase of flowers from the garden in every one of its thirty rooms, and left a pair of boots by the door that are very clearly meant to be yours.""",
+  MANSION_OPTS)
+R("uafss_mansionVisitInari", "DialogOptionSelected", [opt("uafss_mansionVisit"), "!UAFSS state partner", "UAFSS state contact governor admin officer"], "",
+  """The house on the cliffs is quiet. The library still smells of old paper. Out in the garden someone has been weeding: the roses Inari's mother planted are in bloom again, and there is a pair of gardening gloves with a fox-and-star crest on the bench.""",
+  MANSION_OPTS)
+R("uafss_mansionVisitAlone", "DialogOptionSelected", [opt("uafss_mansionVisit"), "!UAFSS state partner", "!UAFSS state contact governor admin officer"], "",
+  """The house on the cliffs is quiet. Dust sheets over the furniture, thirty empty rooms, and a garden slowly going wild. The caretaker keeps the roses alive, and nothing else.""",
+  MANSION_OPTS)
+R("uafss_mansionBack", "DialogOptionSelected", opt("uafss_mansionBack"), ["ShowDefaultVisual", "FireAll PopulateOptions"], "")
+R("uafss_mansionRetire", "DialogOptionSelected", opt("uafss_mansionRetire"), "",
+  """You stand on the terrace for a long time. Below, the capital's lights come on one by one; above, the shuttles climb toward the orbital docks you have left from a hundred times.
+
+You could stay. Hang up the uniform, let your officers go, and spend the rest of your days here.
+
+(Retiring ends the game.)""",
+  [("uafss_mansionRetireYes", "Retire to the LaFayette mansion"), ("uafss_mansionBack", "Not yet")])
+R("uafss_mansionRetireYes", "DialogOptionSelected", opt("uafss_mansionRetireYes"), ["ResumeNormalMusic", "MiscCMD retirementGameEnd"])
+# the same choice inside the vanilla retirement dialogue (Historian or extended-mode timer)
+R("uafss_retireOptionMansion", "RetireOptions", ["$global.uafss_mansion_bought"], "SetTooltip retire_optLaFayette \"Retire to the LaFayette mansion on New Aurora.\"", "",
+  [("retire_optLaFayette", "The LaFayette mansion, on the cliffs above New Aurora")])
+R("uafss_retireMansionSel", "DialogOptionSelected", opt("retire_optLaFayette"), "",
+  """You buy nothing more, sell the last of your ships and send your officers off with good references. The house on the cliffs above New Aurora becomes the place where people come to hear the old captain's stories.
+
+Out in the garden, the roses bloom every spring. Someone with a fox's tail sees to that.""",
+  [("retire_gracefullyConfirm", "Continue")])
+
+# ---- 4. after the purchase: she asks to visit, or rent, the house (by where she is and what she is to you)
+MF = "$global.uafss_mansion_followupReady"
+MF_GRANT = ("uafss_c_mansionGrant", "\"Of course.\"")
+MF_DECLINE = ("uafss_c_mansionDecline", "\"Not right now.\"")
+for imp, text in (
+    ("VERY_LOW", """Inari fidgets with her glass and doesn't look at you. "Captain... I don't want to impose. You've done so much already." Her voice is very small. "Could I... maybe visit the garden, sometimes? Just the garden. I won't touch anything.\""""),
+    ("LOW", """Inari folds and unfolds a napkin. "I've been thinking, Captain. The noodle shop is raising my rent." A timid glance. "The mansion has thirty rooms. Could I rent one of them? A small one. And look after the garden while I'm there?\""""),
+    ("MEDIUM", """Inari's cheeks are pink, and not from the wine. "This is embarrassing, so I'll say it fast. Could I rent a wing of the house? The east one, with the old conservatory. I'll pay a fair rent, and I'll tend the garden. Properly, the way my mother did.\""""),
+    ("HIGH", """Inari leans back in her booth with a business proposal already on her datapad. "Captain, I'd like to rent the LaFayette mansion. All of it." A confident smile. "Market rent, five-year lease, and the garden restored to my mother's plans at my own expense. You'll get a tenant who loves the place more than anyone alive.\""""),
+):
+    R("uafss_greetMansionAoi_" + imp, "UAFSSInariGreet", [MF + " score:66", "UAFSS state contact governor admin", "UAFSS inariOnAoi", "UAFSS imp " + imp],
+      "UAFSS portrait", text, [MF_GRANT, MF_DECLINE])
+R("uafss_greetMansionAway", "UAFSSInariGreet", [MF + " score:65", "UAFSS state contact governor admin", "!UAFSS inariOnAoi"], "UAFSS portrait",
+  """"Captain, a small request." Inari smiles, a little shyly. "Next time I'm on New Aurora, may I visit the mansion gardens? I know it's your house now. I'd just like to ask first.\"""",
+  [MF_GRANT, MF_DECLINE])
+MF_LEAVE = ("uafss_c_mansionLeave", "\"Granted. Take the day.\"")
+for name, cond, text in (
+    ("1", ["!UAFSS inariLevel 2"], """"Captain..." Inari's voice is barely above the hum of the bridge. "If it's not too much trouble... when we next dock at Aoi, could I have a few hours of shore leave? To see the mansion gardens.\""""),
+    ("23", ["UAFSS inariLevel 2", "!UAFSS inariLevel 4"], """Inari hesitates before she speaks. "Captain, may I ask something? Next time we dock at Aoi... could I take shore leave? Only to visit the mansion gardens. I'll be back before we undock.\""""),
+    ("45", ["UAFSS inariLevel 4", "!UAFSS inariLevel 6"], """Inari clears her throat, ears turning pink. "This is a bit embarrassing to ask on an official channel. Shore leave, next time we dock at Aoi? For the mansion gardens. The roses need pruning, and nobody else does it right.\""""),
+    ("6", ["UAFSS inariLevel 6"], """"Captain." Inari is all crisp confidence. "Requesting shore leave at our next Aoi docking. Destination: the LaFayette mansion gardens. Purpose: roses, tea and one afternoon of not being shot at. I'll be back on the bridge by the evening watch.\""""),
+):
+    R("uafss_greetMansionOfficer" + name, "UAFSSInariGreet", [MF + " score:66", "UAFSS state officer partner"] + cond, "", text, [MF_LEAVE, MF_DECLINE])
+R("uafss_cMansionGrant", "DialogOptionSelected", opt("uafss_c_mansionGrant"), ["UAFSS mansionFollowup granted", "FireAll UAFSSInariOpts"],
+  """Her ears shoot up. "Thank you, Captain. I'll take good care of it. Of all of it.\"""")
+R("uafss_cMansionLeave", "DialogOptionSelected", opt("uafss_c_mansionLeave"), ["UAFSS mansionFollowup leave", "FireAll UAFSSInariOpts"],
+  """"Thank you, Captain!" She almost forgets to salute.""")
+R("uafss_cMansionDecline", "DialogOptionSelected", opt("uafss_c_mansionDecline"), ["UAFSS mansionFollowup declined", "FireAll UAFSSInariOpts"],
+  """"Of course. I understand." Her ears say otherwise.""")
+R("uafss_mktShoreLeave", "PopulateOptions", ["$menuState == main", "UAFSS atAoi", "$global.uafss_mansion_shoreLeave", "UAFSS state officer partner"], "", "",
+  [("uafss_shoreLeave", "Send Inari on her shore leave to the mansion gardens")])
+R("uafss_shoreLeave", "DialogOptionSelected", opt("uafss_shoreLeave"), ["UAFSS inariVisual", "UAFSS mansionLeaveDone"],
+  """Inari is back by the evening watch, as promised, with soil under her nails and a rose behind one fox ear. She doesn't say much. She hums at her station for the rest of the shift.""",
+  [("uafss_envoyBack", "Back to the docks")])
+
+# ---- Limen Abyssi seen from Entiaris (issue 25)
+for has, line in (("!", "So you'll soon be a colony admin as well."), ("", "So you'll be expanding your holdings.")):
+    R("uafss_greetLimenBought" + ("Colonies" if not has else ""), "UAFSSInariGreet",
+      ["$global.uafss_limen_owned score:64", "UAFSS inariRunsEntiaris", "!$global.uafss_limen_inariBoughtLine", "!UAFSS limenColony", has + "UAFSS hasColony"],
+      ["$global.uafss_limen_inariBoughtLine = true", "UAFSS portrait", "FireAll UAFSSInariOpts"],
+      """Inari has a copy of the Limen Abyssi charter on her desk before you sit down. She taps the Permaisuri's signature and looks up at you over it.
+
+\"""" + line + """ Just south of me, too." A sly smile. "Don't expect me to go easy on you over shipping rates.\"""")
+R("uafss_greetLimenColony", "UAFSSInariGreet",
+  ["UAFSS limenColony score:64", "UAFSS inariRunsEntiaris", "!$global.uafss_limen_inariNeighbour"],
+  ["$global.uafss_limen_inariNeighbour = true", "$global.uafss_limen_inariBoughtLine = true", "UAFSS portrait", "FireAll UAFSSInariOpts"],
+  """Inari stands when you come in, gives you a mock-formal bow from behind her governor's desk, and grins.
+
+"Welcome, southern neighbour.\"""")
 
 # =====================================================================================================
 comment("--- Deliveries at markets")

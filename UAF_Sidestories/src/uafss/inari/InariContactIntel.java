@@ -77,7 +77,7 @@ public class InariContactIntel extends ContactIntel {
     public void createSmallDescription(com.fs.starfarer.api.ui.TooltipMakerAPI info, float width, float height) {
         super.createSmallDescription(info, width, height);
         int c = Connections.get();
-        info.addPara("Connections: %s of 100 (%s). More Connections mean more and bigger jobs at once, and more dangerous raiders.",
+        info.addPara("Connections: %s (%s). More Connections mean more and bigger jobs at once, and more dangerous raiders; past 100 the jobs get harder.",
                 10f, com.fs.starfarer.api.util.Misc.getHighlightColor(), "" + c, Connections.tier(c));
     }
 

@@ -100,7 +100,33 @@ public class InariManager implements EveryFrameScript {
         // ---------------- administrator: stays a contact where she governs; dismissed, she leaves for Vermilion
         if ("admin".equals(s)) {
             if (!InariStory.isPlayerAdmin()) InariStory.dismissedAsAdmin();
-            else InariStory.syncAdminContact();
+            else {
+                InariStory.syncAdminContact();
+                // her administrator skill scales with Connections: re-apply when they changed
+                int conn = Connections.get();
+                if (conn != UAFSS_Util.getInt("uafss_inari_connApplied")) {
+                    UAFSS_Util.setInt("uafss_inari_connApplied", conn);
+                    MarketAPI am = InariStory.adminMarket();
+                    if (am != null) am.reapplyConditions();
+                }
+            }
+        }
+        // ---------------- officer or partner: dismissed from the roster in the fleet screen (issue 25)
+        if (("officer".equals(s) || "partner".equals(s)) && Global.getSector().getPlayerFleet() != null
+                && UAFSS_Util.inari() != null
+                && Global.getSector().getPlayerFleet().getFleetData().getOfficerData(UAFSS_Util.inari()) == null) {
+            InariStory.dismissedAsOfficer(s);
+            s = InariStory.state();
+        }
+
+        // ---------------- the LaFayette mansion: follow-up visit request 20 days after the purchase
+        if (UAFSS_Util.flag("uafss_mansion_bought") && !UAFSS_Util.flag("uafss_mansion_followupReady")
+                && !UAFSS_Util.flag("uafss_mansion_followupDone") && UAFSS_Util.daysSince("mansionBought") >= 20) {
+            UAFSS_Util.setFlag("uafss_mansion_followupReady", true);
+            if ("officer".equals(s) || "partner".equals(s)) {
+                UAFSS_Util.mem().set("$uafss_commsAttention", true);
+                Global.getSector().getCampaignUI().addMessage("Inari asked for a word on Fleet Comms (Officers).", Misc.getHighlightColor());
+            }
         }
 
         // ---------------- governor: Entiaris calmed down (no recent unrest, no rebellion)

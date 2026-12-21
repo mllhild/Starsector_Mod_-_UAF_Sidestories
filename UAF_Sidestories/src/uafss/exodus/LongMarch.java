@@ -72,18 +72,28 @@ public final class LongMarch {
         float riftA = Rim.angleOf(riftSys.getLocation());
         float aoiA = Rim.angleOf(aoi.getLocation());
 
-        List<RouteSys> route = new ArrayList<>();
+        List<StarSystemAPI> candidates = new ArrayList<>();
         for (StarSystemAPI s : Global.getSector().getStarSystems()) {
             if (s == riftSys || s == aoi || s == caeli || s == limen) continue;
             if (s.getHyperspaceAnchor() == null) continue;
             if (s.hasTag(Tags.SYSTEM_ABYSSAL) || s.hasTag(Tags.THEME_CORE)) continue;
-            float t = Rim.marchT(s.getLocation(), riftA, aoiA);
+            candidates.add(s);
+        }
+        Map<StarSystemAPI, Float> rim = Rim.rimSystems(candidates);
+        List<RouteSys> route = new ArrayList<>();
+        for (Map.Entry<StarSystemAPI, Float> e : rim.entrySet()) {
+            float t = Rim.marchT(e.getKey().getLocation(), riftA, aoiA);
             if (t < 0) continue;
-            if (Rim.abyssDistance(s.getLocation(), Rim.RIM_DISTANCE) > Rim.RIM_DISTANCE) continue;
-            route.add(new RouteSys(s, t));
+            route.add(new RouteSys(e.getKey(), t));
         }
         route.sort(Comparator.comparingDouble(a -> a.t));
-        UAFSS_Util.log.info("UAFSS: Long March route has " + route.size() + " rim systems");
+        UAFSS_Util.log.info("UAFSS: Long March route has " + route.size() + " rim systems (of " + rim.size() + " on the whole rim, "
+                + candidates.size() + " candidates)");
+        for (RouteSys rs : route) {
+            UAFSS_Util.log.info(String.format("UAFSS:   route %.2f %s at (%.0f, %.0f), %.0f from the Abyss%s", rs.t, rs.sys.getName(),
+                    rs.sys.getLocation().x, rs.sys.getLocation().y, rim.get(rs.sys),
+                    inhabited(rs.sys) ? ", inhabited" : hasRemnantStation(rs.sys) ? ", Remnant" : foodPlanet(rs.sys) == null ? ", no habitable world" : ""));
+        }
 
         List<Carrier> carriers = new ArrayList<>();
         List<PlanetAPI> survivorCandidates = new ArrayList<>();
@@ -138,8 +148,24 @@ public final class LongMarch {
             SectorEntityToken w = trailWreck(hyper, pick(UAF_SHIPS, r), r.nextFloat() < 0.3f, "hyper");
             if (w == null) continue;
             w.setLocation(mid.x, mid.y);
+            showInHyperspace(w);
             data.add(w, "hyperwreck", "Drifting wreck in hyperspace", (a.t + b.t) / 2f);
             carriers.add(new Carrier(w, (a.t + b.t) / 2f));
+        }
+        // Issue 25: no wrecks were found in hyperspace. Besides the ones between route systems (which need a route),
+        // ships that ran dry drift along the whole march, between the outer systems and the Abyss.
+        float span = Misc.normalizeAngle(riftA - aoiA);
+        if (span < 1f) span = 360f;
+        for (float t = 0.06f; t < 0.97f; t += 0.07f) {
+            if (r.nextFloat() >= 0.45f + 0.45f * t) continue;
+            float angle = riftA - span * t + (r.nextFloat() - 0.5f) * 3f;
+            Vector2f at = Rim.pointNearRim(angle, 2500f + r.nextFloat() * 4000f);
+            SectorEntityToken w = trailWreck(hyper, pick(UAF_SHIPS, r), r.nextFloat() < 0.35f, "hyper");
+            if (w == null) continue;
+            w.setLocation(at.x, at.y);
+            showInHyperspace(w);
+            data.add(w, "hyperwreck", "Drifting wreck in hyperspace, out of fuel", t);
+            carriers.add(new Carrier(w, t));
         }
         // a few ships at the very edge of the Abyss
         int abyssDone = 0;
@@ -150,6 +176,7 @@ public final class LongMarch {
             SectorEntityToken w = trailWreck(hyper, pick(UAF_SHIPS, r), false, "abyss");
             if (w == null) continue;
             w.setLocation(edge.x, edge.y);
+            showInHyperspace(w);
             data.add(w, "abyss", "Wreck at the edge of the Abyss", rs.t);
             abyssDone++;
         }
@@ -199,6 +226,11 @@ public final class LongMarch {
             if (m.hasCondition(Conditions.FARMLAND_POOR) || m.hasCondition(Conditions.FARMLAND_ADEQUATE)
                     || m.hasCondition(Conditions.FARMLAND_RICH) || m.hasCondition(Conditions.FARMLAND_BOUNTIFUL)
                     || m.hasCondition(Conditions.WATER_SURFACE)) return p;
+        }
+        // no farmland anywhere: any habitable world will do (issue 25: rim systems were skipped for want of farmland)
+        for (PlanetAPI p : s.getPlanets()) {
+            if (p.isStar() || p.isGasGiant() || p.getMarket() == null) continue;
+            if (p.getMarket().hasCondition(Conditions.HABITABLE)) return p;
         }
         return null;
     }
@@ -356,6 +388,23 @@ public final class LongMarch {
             w.getMemoryWithoutUpdate().set("$uafss_logId", logId);
         }
         return w;
+    }
+
+    /**
+     * Hyperspace wrecks with the normal wreck sensor profile (1) were practically invisible: sensor range is short in
+     * hyperspace and the clouds hide everything. Give them a profile the player can pick up while passing, and clear
+     * the deep clouds around them.
+     */
+    static void showInHyperspace(SectorEntityToken w) {
+        w.setSensorProfile(2000f);
+        w.setDiscoverable(true);
+        w.setDiscoveryXP(150f);
+        try {
+            HyperspaceTerrainPlugin plugin = (HyperspaceTerrainPlugin) Misc.getHyperspaceTerrain().getPlugin();
+            new NebulaEditor(plugin).clearArc(w.getLocation().x, w.getLocation().y, 0, 450f, 0, 360f);
+        } catch (Throwable t) {
+            UAFSS_Util.log.warn("UAFSS: could not clear hyperspace clouds around a wreck", t);
+        }
     }
 
     static void name(SectorEntityToken wreck, String shipName) {

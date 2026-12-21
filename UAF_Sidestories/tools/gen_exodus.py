@@ -49,7 +49,7 @@ The Automata ships never come closer than they must, and they wave everyone else
       ["$global.uafss_ex_observersMet = true", X + "show observer"],
       """The Tri-Tachyon station that watched the rift is a gutted shell, scorched open by an old battle. Inside, though, the lights are on.
 
-A slim Neuko in a grey Automata coat meets your shuttle. "A visitor! We have not had one in four hundred and twelve days. I am an Observer. We watch the rift, we trade a little, and we keep a tally." She shows you a list of ship names. "These tried to go through. None came back.\"""",
+A slim Neuko in a grey Automata coat meets your shuttle. "A visitor! We have not had one in four hundred and twelve days. I am an Observer. We watch the rift and we keep a tally." She shows you a list of ship names. "These tried to go through. None came back.\"""",
       [("uafss_ex_obsRift", "Ask about the rift"), ("uafss_ex_obsLogs", "Ask about the Tri-Tachyon records"), ("uafss_ex_obsContinue", "Continue")])
     OBS_MENU = [("uafss_ex_obsRift", "Ask about the rift"), ("uafss_ex_obsLogs", "Ask about the Tri-Tachyon records"), ("uafss_ex_obsBack", "That's all")]
     R("uafss_exObsRift", "DialogOptionSelected", opt("uafss_ex_obsRift"), "",
@@ -64,10 +64,13 @@ She tilts her head. "Some at home want to go back. The Return, they call themsel
 
 "We kept them," the Observer says. "Nobody asked for them.\"""",
       OBS_MENU)
+    # issue 25: the ruins are an abandoned station without a market, so later visits get their own scene
+    SITE_MENU = [("uafss_ex_obsTalk", "Talk to the Observers"), LEAVE]
+    R("uafss_exSiteLater", "OpenInteractionDialog", ["$uafss_blackSite score:1000", "$global.uafss_ex_observersMet"], "",
+      "The gutted station drifts in its cloud of shredded plating, every scrap of value stripped long ago. A single airlock still cycles, and a light burns behind it.",
+      SITE_MENU)
     R("uafss_exObsContinue", "DialogOptionSelected", opt("uafss_ex_obsContinue"), "FireBest OpenInteractionDialog")
-    R("uafss_exObsBack", "DialogOptionSelected", opt("uafss_ex_obsBack"), "FireAll PopulateOptions")
-    R("uafss_exObsOpt", "PopulateOptions", ["$uafss_blackSite", "$global.uafss_ex_observersMet"], "", "",
-      [("uafss_ex_obsTalk", "Talk to the Observers")])
+    R("uafss_exObsBack", "DialogOptionSelected", opt("uafss_ex_obsBack"), "", "The Observer goes back to her tally.", SITE_MENU)
     R("uafss_exObsTalk", "DialogOptionSelected", opt("uafss_ex_obsTalk"), [X + "show observer", "FireAll UAFSSExObsOpts"],
       "The Observer looks up from her tally. \"Yes, Captain?\"")
     R("uafss_exObsOptsBase", "UAFSSExObsOpts", "", "", "", OBS_MENU)
@@ -188,7 +191,8 @@ She smiles. "Columba, on the northern rim. They will know you.\"""",
     R("uafss_exCookHearingBar", "AddBarEvents", [X + "at newAurora", X + "stage cook hearing"],
       'AddBarEvent uafss_ex_hearing "Attend the Kestrela hearing" "Navy officers file into a side room off the bar. A Neuko in an apron sits on the witness bench."')
     HEAR = [("uafss_ex_hearKeep", "\"She fought well. Let her keep the ship until a replacement is assigned.\""),
-            ("uafss_ex_hearHome", "\"She belongs with the Merrow family.\""), ("uafss_ex_hearAsk", "\"Ask Sumire what she wants.\"")]
+            ("uafss_ex_hearHome", "\"She belongs with the Merrow family.\""), ("uafss_ex_hearAsk", "\"Ask Sumire what she wants.\""),
+            ("uafss_ex_hearFleet", "\"I'd take her into my fleet, Kestrela and all.\" (50,000 credits to the Merrow estate)")]
     R("uafss_exHearing", "DialogOptionSelected", opt("uafss_ex_hearing"), [X + "show lyora", "FireAll UAFSSExHearChecks"],
       """A small, plain room. Sumire sits with her hands folded on her apron, her insignia on the table in front of her. A young woman in mourning grey, Ilse Merrow, watches only the Neuko.
 
@@ -196,6 +200,16 @@ She smiles. "Columba, on the northern rim. They will know you.\"""",
       HEAR)
     R("uafss_exHearCheck", "UAFSSExHearChecks", ["!" + X + "cookCanKeep"],
       ["SetEnabled uafss_ex_hearKeep false", "SetTooltip uafss_ex_hearKeep \"You need to have beaten the raiders, or be on Welcoming terms with the UAF.\""])
+    R("uafss_exHearCheckFleet", "UAFSSExHearChecks", ["!" + X + "cookCanKeep"],
+      ["SetEnabled uafss_ex_hearFleet false", "SetTooltip uafss_ex_hearFleet \"You need to have beaten the raiders, or be on Welcoming terms with the UAF.\""])
+    R("uafss_exHearCheckFleetCr", "UAFSSExHearChecks", [X + "cookCanKeep", "!" + X + "credits 50000"],
+      ["SetEnabled uafss_ex_hearFleet false", "SetTooltip uafss_ex_hearFleet \"You need 50,000 credits.\""])
+    R("uafss_exHearFleet", "DialogOptionSelected", opt("uafss_ex_hearFleet"), [X + "show ilse", X + "cookEnd D"],
+      """Lyora raises an eyebrow. "The Kestrela is due for decommissioning anyway." Ilse Merrow looks at Sumire for a long time.
+
+"He always said you were wasted in the galley." She signs the transfer. "Feed them well. Come home when you're tired.\"
+
+Sumire salutes, with the right hand this time.""", [BACK_BAR])
     R("uafss_exHearKeep", "DialogOptionSelected", opt("uafss_ex_hearKeep"), X + "cookEnd A",
       "Lyora nods. \"Acting command stands, with Chief Holt as executive officer.\" Sumire covers her mouth with both hands.", [BACK_BAR])
     R("uafss_exHearHome", "DialogOptionSelected", opt("uafss_ex_hearHome"), X + "cookEnd B",
@@ -446,3 +460,26 @@ Her claws have scored the table edge. "The UAF banned the organ trade because of
                            ("uafss_ex_earsExec", "executed", "Rook doesn't stop you."),
                            ("uafss_ex_earsSold", "sold", "The Hegemony pays well for a known pirate. Rook pins a badge on you anyway.")):
         R("uafss_exEarsEnd_" + fate, "DialogOptionSelected", opt(oid), X + "earsEnd " + fate, txt, [LEAVE])
+
+    # ------------------------------------------------------------------ issue 25: aftermath scenes
+    comment("--- Exodus aftermath: marks the side quests leave behind")
+    R("uafss_exKestrelaPatrol", "OpenCommLink", ["$entity.uafss_kestrelaPatrol score:1000"], X + "show sumire",
+      "\"Captain! The Kestrela, on patrol!\" Sumire still wears the apron over her jacket. \"Chief Holt says I am getting better at this. I say the crew is getting better at eating on time.\"",
+      [CUT])
+    R("uafss_exTeodorBar", "AddBarEvents", [X + "at newAurora", "$global.uafss_ex_cloak_end == E", "!$global.uafss_ex_teodorSeen"],
+      'AddBarEvent uafss_ex_teodor "Look at the clerk sitting alone" "Teodor Lanning sits where he sat the night you met him. The seat beside him is empty."')
+    R("uafss_exTeodor", "DialogOptionSelected", opt("uafss_ex_teodor"), [X + "show teodor", "$global.uafss_ex_teodorSeen = true"],
+      "He sees you and doesn't look away. \"They sold her to a resort on Favonius. She serves tea. She doesn't know my name.\" He pays for his drink and leaves.",
+      [BACK_BAR])
+    for place in ("newAurora", "lunamun"):
+        R("uafss_exTarrBar_" + place, "AddBarEvents", [X + "at " + place, "$global.uafss_ex_lastMoment_end == B", "!$global.uafss_ex_tarrSeen"],
+          'AddBarEvent uafss_ex_tarr "Say hello to Captain Tarr" "Captain Tarr shares a table with a quiet Neuko in a lieutenant commander\'s uniform. There are two cups of coffee and a notebook."')
+    R("uafss_exTarr", "DialogOptionSelected", opt("uafss_ex_tarr"), [X + "show rin", "$global.uafss_ex_tarrSeen = true"],
+      "\"One sugar,\" Rin reads from the notebook, very seriously, \"and he pretends not to like it.\" Tarr nods at you over her head. He looks tired, and not unhappy.",
+      [BACK_BAR])
+
+    # crew and officers on Fleet Comms
+    COMMS_END = [("uafss_comms_back", "Back"), ("uafss_comms_close", "Close the channel")]
+    R("uafss_exCommsTeodor", "DialogOptionSelected", opt("uafss_comms_teodor"), [X + "show hana", X + "commsLine teodor"], "", COMMS_END)
+    R("uafss_exCommsSurvivors", "DialogOptionSelected", opt("uafss_comms_survivors"), [X + "show survivor", X + "commsLine survivors"], "", COMMS_END)
+    R("uafss_exCommsSumire", "DialogOptionSelected", opt("uafss_comms_sumire"), [X + "show sumire", X + "commsLine sumire"], "", COMMS_END)

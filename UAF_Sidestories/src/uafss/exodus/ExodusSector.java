@@ -30,5 +30,10 @@ public final class ExodusSector {
     public static void applyLoreFixes() {
         SectorEntityToken kana = Global.getSector().getEntityById(KANA);
         if (kana != null) kana.setCustomDescriptionId("uafss_kana_rumour");
+        try {
+            RiftSystem.migrateRuins();
+        } catch (Throwable t) {
+            UAFSS_Util.log.error("UAFSS: Black Site Ruins migration failed", t);
+        }
     }
 }
