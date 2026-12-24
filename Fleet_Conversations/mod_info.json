@@ -1,0 +1,12 @@
+{
+  "id": "fleet_conversations",
+  "name": "Fleet Conversations",
+  "author": "mllhild",
+  "version": "1.0.0",
+  "description": "Adds a Fleet tab to the intel screen where you can talk to your officers, administrators, crew and passengers. Other mods can add their own people and conversations to it.",
+  "gameVersion": "0.98.5a-RC9",
+  "jars": [
+    "jars/Fleet_Conversations.jar"
+  ],
+  "modPlugin": "fleetconv.FleetConvModPlugin"
+}

@@ -124,8 +124,8 @@ public class InariManager implements EveryFrameScript {
                 && !UAFSS_Util.flag("uafss_mansion_followupDone") && UAFSS_Util.daysSince("mansionBought") >= 20) {
             UAFSS_Util.setFlag("uafss_mansion_followupReady", true);
             if ("officer".equals(s) || "partner".equals(s)) {
-                UAFSS_Util.mem().set("$uafss_commsAttention", true);
-                Global.getSector().getCampaignUI().addMessage("Inari asked for a word on Fleet Comms (Officers).", Misc.getHighlightColor());
+                fleetconv.FleetConversations.requestAttention();
+                Global.getSector().getCampaignUI().addMessage("Inari asked for a word (intel screen, Fleet tab, Officers).", Misc.getHighlightColor());
             }
         }
 

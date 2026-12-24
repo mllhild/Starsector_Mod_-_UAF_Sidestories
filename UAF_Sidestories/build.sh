@@ -14,6 +14,9 @@ done
 # Console Commands (optional, for the ss_setrelation command)
 CONSOLE_JAR="$GAME/mods/Console Commands/jars/lw_Console.jar"
 if [ -f "$CONSOLE_JAR" ]; then CP="$CP$(winpath "$CONSOLE_JAR")$SEP"; fi
+# Fleet Conversations (this repository), which the Fleet tab dialogue uses. Built first.
+bash "$HERE/../Fleet_Conversations/build.sh" "$GAME"
+CP="$CP$(winpath "$HERE/../Fleet_Conversations/jars/Fleet_Conversations.jar")$SEP"
 cd "$HERE"
 OUT="build/classes"
 rm -rf "$OUT"; mkdir -p "$OUT"

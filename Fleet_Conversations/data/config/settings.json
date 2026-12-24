@@ -1,0 +1,10 @@
+{
+  "ruleCommandPackages": [
+    "fleetconv.rulecmd"
+  ],
+  "graphics": {
+    "fleetconv": {
+      "fleet": "graphics/fleetconv/fleet.png"
+    }
+  }
+}

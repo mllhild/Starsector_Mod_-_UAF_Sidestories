@@ -4,7 +4,6 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
-import com.fs.starfarer.api.characters.OfficerDataAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Commodities;
@@ -170,8 +169,6 @@ public class UAFSS extends BaseCommandPlugin {
                                 && UAFSS_Util.pf().isTransponderOn()) return true;
                     }
                     return false;
-                case "commsHasInari":               // the Inari the player is talking to on fleet comms
-                    return InariStory.stateIs(a1);
                 case "relAbove":                     // relAbove n : Inari relationship > n
                     return UAFSS_Util.rel(inari) > f(a1);
                 case "envoyStage": {                 // envoyStage travel|home : the passenger trip is outbound or homebound
@@ -672,18 +669,6 @@ public class UAFSS extends BaseCommandPlugin {
                     UAFSS_Util.setFlag("uafss_limen_cleaned", true);
                     return true;
 
-                // ============================================================ fleet comms
-                case "commsChannel":                 // commsChannel officers|crew|passengers
-                    return a1.equals(UAFSS_Util.getStr("uafss_commsChannel", "officers"));
-                case "commsOpen":
-                    commsOpen(dialog);
-                    return true;
-                case "commsOfficer":                 // the generic hello of the officer picked from the list
-                    commsOfficer(dialog, memoryMap);
-                    return true;
-                case "commsAdmin":                   // the generic hello of the administrator picked from the list
-                    commsAdmin(dialog, memoryMap);
-                    return true;
                 case "entCalm":                      // Entiaris has no recent unrest and no rebellion
                     return InariStory.entiarisCalm();
                 case "entStabilized":
@@ -1008,88 +993,5 @@ public class UAFSS extends BaseCommandPlugin {
             text.addPara(Global.getSettings().getCommoditySpec(n[0]).getName() + ": %s / %s", c, "" + have, "" + want);
         }
         text.setFontInsignia();
-    }
-
-    // ------------------------------------------------------------------ fleet comms
-
-    static void commsOpen(InteractionDialogAPI dialog) {
-        String ch = UAFSS_Util.getStr("uafss_commsChannel", "officers");
-        OptionPanelAPI o = dialog.getOptionPanel();
-        TextPanelAPI t = dialog.getTextPanel();
-        o.clearOptions();
-        UAFSS_Util.mem().unset("$uafss_commsAttention");
-        String st = InariStory.state();
-        if ("officers".equals(ch)) {
-            t.addPara("You open the officers' channel. The duty roster scrolls past.");
-            List<OfficerDataAPI> officers = UAFSS_Util.pf().getFleetData().getOfficersCopy();
-            for (int i = 0; i < officers.size(); i++) {
-                PersonAPI p = officers.get(i).getPerson();
-                if (p == UAFSS_Util.inari()) continue;
-                o.addOption(p.getNameString() + " (level " + p.getStats().getLevel() + ")", "uafss_off_" + i);
-            }
-            if ("officer".equals(st) || "partner".equals(st)) o.addOption("Call Inari LaFayette", "uafss_comms_inari");
-            if (uafss.exodus.Aftermath.sumireInFleet()) o.addOption("Call Sumire on the Kestrela", "uafss_comms_sumire");
-        } else if ("admins".equals(ch)) {
-            t.addPara("You open the administrators' channel. Status reports from your colonies scroll past.");
-            List<com.fs.starfarer.api.characters.AdminData> admins = Global.getSector().getCharacterData().getAdmins();
-            for (int i = 0; i < admins.size(); i++) {
-                PersonAPI p = admins.get(i).getPerson();
-                if (p == UAFSS_Util.inari()) continue;
-                MarketAPI m = admins.get(i).getMarket();
-                o.addOption(p.getNameString() + (m != null ? " (" + m.getName() + ")" : " (unassigned)"), "uafss_adm_" + i);
-            }
-            if ("admin".equals(st)) {
-                MarketAPI m = InariStory.adminMarket();
-                o.addOption("Call Inari LaFayette" + (m != null ? " (" + m.getName() + ")" : " (unassigned)"), "uafss_comms_inari");
-            }
-            if (admins.isEmpty()) t.addPara("Nobody answers. You have no administrators yet.");
-        } else if ("crew".equals(ch)) {
-            t.addPara("The crew channel crackles with a hundred conversations at once, until the bosun calls for quiet.");
-            if ("crew".equals(st)) o.addOption("Ask the bosun about the fox-eared spacer on second shift", "uafss_comms_inariCrew");
-            if ("C".equals(UAFSS_Util.getStr("uafss_ex_cloak_end", ""))) o.addOption("Look in on Teodor and Hana in the purser's office", "uafss_comms_teodor");
-            if ("crew".equals(UAFSS_Util.getStr("uafss_ex_survivors_end", ""))) o.addOption("Talk to the march survivors on the lower decks", "uafss_comms_survivors");
-        } else if (Negotiations.aboard()) {
-            t.addPara("The passenger deck answers. Your guest cabin has its do-not-disturb light off.");
-            o.addOption("Visit Inari LaFayette in the guest cabin", "uafss_comms_inari");
-        } else {
-            t.addPara("The passenger deck answers with polite curiosity. Nobody aboard has asked to speak with you yet.");
-        }
-        o.addOption("Close the channel", "uafss_comms_close");
-    }
-
-    static void commsAdmin(InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
-        String opt = String.valueOf(memoryMap.get("local").get("$option"));
-        int idx;
-        try { idx = Integer.parseInt(opt.substring("uafss_adm_".length())); } catch (Exception e) { return; }
-        List<com.fs.starfarer.api.characters.AdminData> admins = Global.getSector().getCharacterData().getAdmins();
-        if (idx < 0 || idx >= admins.size()) return;
-        PersonAPI p = admins.get(idx).getPerson();
-        MarketAPI m = admins.get(idx).getMarket();
-        dialog.getVisualPanel().showPersonInfo(p, true, false);
-        if (m != null) {
-            dialog.getTextPanel().addPara("\"Administrator's office, " + m.getName() + ".\" " + p.getNameString()
-                    + " looks up from a stack of reports. \"Stability is " + (int) m.getStabilityValue() + ", the ledgers balance. Anything you need?\"");
-        } else {
-            dialog.getTextPanel().addPara("\"Captain.\" " + p.getNameString() + " answers from a borrowed desk. \"Still waiting for a colony to run. Whenever you're ready.\"");
-        }
-        dialog.getTextPanel().addPara("You talk through the month's figures. \"Understood. I'll keep things running.\"");
-        dialog.getOptionPanel().clearOptions();
-        dialog.getOptionPanel().addOption("Back to the list", "uafss_comms_back");
-        dialog.getOptionPanel().addOption("Close the channel", "uafss_comms_close");
-    }
-
-    static void commsOfficer(InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
-        String opt = String.valueOf(memoryMap.get("local").get("$option"));
-        int idx;
-        try { idx = Integer.parseInt(opt.substring("uafss_off_".length())); } catch (Exception e) { return; }
-        List<OfficerDataAPI> officers = UAFSS_Util.pf().getFleetData().getOfficersCopy();
-        if (idx < 0 || idx >= officers.size()) return;
-        PersonAPI p = officers.get(idx).getPerson();
-        dialog.getVisualPanel().showPersonInfo(p, true, false);
-        dialog.getTextPanel().addPara("\"Captain.\" " + p.getNameString() + " straightens up in front of the camera. \"Anything you need?\"");
-        dialog.getTextPanel().addPara("You exchange a few words about the ship and the next jump. \"Understood. I'll be at my station.\"");
-        dialog.getOptionPanel().clearOptions();
-        dialog.getOptionPanel().addOption("Back to the roster", "uafss_comms_back");
-        dialog.getOptionPanel().addOption("Close the channel", "uafss_comms_close");
     }
 }

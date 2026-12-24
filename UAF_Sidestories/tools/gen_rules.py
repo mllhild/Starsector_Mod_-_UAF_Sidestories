@@ -6,7 +6,7 @@ Mechanics live in Java (uafss.rulecmd.UAFSS, one command with sub-actions; see t
 
 Conventions
   - Option ids start with uafss_.
-  - $global.uafss_ctx says where the player talks to Inari: bar, comm (contact call) or fleet (Fleet Comms).
+  - $global.uafss_ctx says where the player talks to Inari: bar, comm (contact call) or fleet (Fleet tab).
   - Options are written as (id, label) pairs and numbered in order.
 """
 import csv
@@ -25,7 +25,7 @@ def R(rid, trigger, cond="", script="", text="", opts=None, notes=""):
     if opts:
         lines = []
         for i, (oid, label) in enumerate(opts):
-            order = 100 if oid in ("backToBar", "cutCommLink", "uafss_c_leave", "uafss_hf_close", "uafss_comms_close") else (i + 1) * 10
+            order = 100 if oid in ("backToBar", "cutCommLink", "uafss_c_leave", "uafss_hf_close", "fleetconv_close") else (i + 1) * 10
             lines.append("%d:%s:%s" % (order, oid, label))
         o = "\n".join(lines)
     ROWS.append([rid, trigger, cond, script, text.strip("\n"), o, notes])
@@ -399,7 +399,7 @@ R("uafss_bdMineSel", "DialogOptionSelected", opt("uafss_bd_mine"), ["UAFSS recru
 "Possessive, aren't you, Captain? Very well. My name, my ledger, and my tail are all yours now.\"""", [BACK_BAR])
 
 # =====================================================================================================
-comment("--- 04 Contact hub: bar, comm link and fleet comms all lead to UAFSSInariGreet")
+comment("--- 04 Contact hub: bar, comm link and Fleet tab all lead to UAFSSInariGreet")
 
 R("uafss_barInariContact", "AddBarEvents", ["UAFSS inariHere", "UAFSS state contact"],
   'AddBarEvent uafss_inari_talk "Join Inari LaFayette at her booth" "Inari LaFayette has her usual booth, a glass in one hand and a datapad in the other."')
@@ -522,7 +522,7 @@ R("uafss_cMenu", "DialogOptionSelected", opt("uafss_c_menu"), "FireAll UAFSSInar
 R("uafss_optLeave", "UAFSSInariOpts", "", "", "", [("uafss_c_leave", "Leave")])
 R("uafss_leaveBar", "DialogOptionSelected", [opt("uafss_c_leave"), "$global.uafss_ctx == bar"], "BarCMD returnFromEvent false")
 R("uafss_leaveComm", "DialogOptionSelected", [opt("uafss_c_leave"), "$global.uafss_ctx == comm"], ["ShowDefaultVisual", "EndConversation"])
-R("uafss_leaveFleet", "DialogOptionSelected", [opt("uafss_c_leave"), "$global.uafss_ctx == fleet"], ["UAFSS commsOpen"])
+R("uafss_leaveFleet", "DialogOptionSelected", [opt("uafss_c_leave"), "$global.uafss_ctx == fleet"], ["FleetConv open"])
 
 # jobs
 R("uafss_optJobs", "UAFSSInariOpts", ["!$global.uafss_inari_noMissions", "UAFSS state contact governor", "UAFSS rel -24"], "", "",
@@ -1243,17 +1243,12 @@ alexa("cold", ["$global.uafss_alexandra_cold", "!$global.uafss_alexa_seen_cold"]
       ["UAFSS removeVanillaContact uaf_alexandra"])
 
 # =====================================================================================================
-comment("--- Fleet Comms (officers, administrators, crew, passengers) and Inari aboard")
+comment("--- Fleet tab (Fleet Conversations mod; options offered by fleetcomms/SidestoryConversations) and Inari aboard")
 
-R("uafss_commsOpen", "UAFSSFleetCommsOpen", "", "UAFSS commsOpen")
-R("uafss_commsClose", "DialogOptionSelected", opt("uafss_comms_close"), "DismissDialog")
-R("uafss_commsBack", "DialogOptionSelected", opt("uafss_comms_back"), "UAFSS commsOpen")
-R("uafss_commsOfficer", "DialogOptionSelected", "UAFSS optionStarts uafss_off_", "UAFSS commsOfficer")
-R("uafss_commsAdmin", "DialogOptionSelected", "UAFSS optionStarts uafss_adm_", "UAFSS commsAdmin")
 R("uafss_commsInari", "DialogOptionSelected", opt("uafss_comms_inari"), ["$global.uafss_ctx = fleet", "UAFSS inariVisual false", "FireBest UAFSSInariGreet"])
 R("uafss_commsInariCrew", "DialogOptionSelected", opt("uafss_comms_inariCrew"), "UAFSS image inari_sleepy",
   """"The fox? Hard worker," the bosun says. "Keeps to herself. Doesn't drink anymore, which is more than I can say for the rest of second shift. Sometimes she stands at the observation port when we pass Aurora space. Never says anything.\"""",
-  [("uafss_comms_back", "Back"), ("uafss_comms_close", "Close the channel")])
+  [("fleetconv_back", "Back"), ("fleetconv_close", "Close the channel")])
 
 R("uafss_greetOfficer", "UAFSSInariGreet", ["UAFSS state officer"], "FireAll UAFSSInariOpts",
   """"Captain." Inari answers from the bridge of her ship, crisp and professional. "Ready when you are.\"""")

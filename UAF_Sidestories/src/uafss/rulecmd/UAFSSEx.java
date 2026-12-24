@@ -20,7 +20,7 @@ import java.util.Map;
  */
 public class UAFSSEx extends BaseCommandPlugin {
 
-    /** Fleet Comms lines for the people the Exodus quests put in the player's crew or officer corps. */
+    /** Fleet tab lines for the people the Exodus quests put in the player's crew or officer corps. */
     static final java.util.Map<String, String[]> COMMS_LINES = new java.util.HashMap<>();
     static {
         COMMS_LINES.put("teodor", new String[]{
@@ -105,7 +105,7 @@ public class UAFSSEx extends BaseCommandPlugin {
                     if (dialog != null && p != null) dialog.getVisualPanel().showPersonInfo(p, true);
                     return true;
                 }
-                case "commsLine": {                  // commsLine teodor|survivors|sumire : the next Fleet Comms line (issue 25)
+                case "commsLine": {                  // commsLine teodor|survivors|sumire : the next Fleet tab line (issue 25)
                     String[] lines = COMMS_LINES.get(a1);
                     if (lines == null || text == null) return true;
                     int n = UAFSS_Util.addInt("uafss_ex_comms_" + a1, 1) - 1;

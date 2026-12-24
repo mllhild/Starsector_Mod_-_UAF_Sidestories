@@ -280,7 +280,7 @@ public final class Negotiations {
         UAFSS_People.removeFromMarket(UAFSS_Ids.INARI);
         if (friend.equals("rena")) UAFSS_People.placeAt(UAFSS_Ids.RENA, m, false);
         q.start(text);
-        if (text != null) UAFSS_Util.info(text, "Inari comes aboard as a passenger. You can visit her through Fleet Comms, Passengers.");
+        if (text != null) UAFSS_Util.info(text, "Inari comes aboard as a passenger. You can visit her in the intel screen's Fleet tab, Passengers.");
         return q;
     }
 
