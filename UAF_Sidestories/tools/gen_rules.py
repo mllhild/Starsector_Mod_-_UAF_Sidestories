@@ -1297,6 +1297,8 @@ R("uafss_cOffAdmin", "DialogOptionSelected", opt("uafss_c_offAdmin"), ["UAFSS of
 # Exodus content (rift system, Long March, AER-1A mission, five side quests) lives in its own file.
 import gen_exodus  # noqa: E402
 gen_exodus.build(R, comment, opt)
+import gen_exodus_wrecks  # noqa: E402
+gen_exodus_wrecks.build(R, comment, opt)
 
 
 # =====================================================================================================

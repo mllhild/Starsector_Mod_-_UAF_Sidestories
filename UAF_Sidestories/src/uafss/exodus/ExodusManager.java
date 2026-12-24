@@ -5,7 +5,9 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.listeners.FleetEventListener;
 import com.fs.starfarer.api.impl.campaign.RuleBasedInteractionDialogPluginImpl;
+import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.util.IntervalUtil;
+import com.fs.starfarer.api.util.Misc;
 import uafss.UAFSS_Util;
 
 import java.util.ArrayList;
@@ -103,6 +105,20 @@ public class ExodusManager implements EveryFrameScript, FleetEventListener {
         if (f == null) return;
         f.getMemoryWithoutUpdate().unset("$uafss_exRole");
         if (despawn && f.isAlive()) f.despawn();
+    }
+
+    /** Calls a hostile quest fleet off: no longer hostile or a quest target, it flies away and despawns. */
+    public void release(String role, String reason) {
+        CampaignFleetAPI f = fleet(role);
+        if (f != null) {
+            f.getMemoryWithoutUpdate().unset(MemFlags.MEMORY_KEY_MAKE_HOSTILE);
+            f.getMemoryWithoutUpdate().unset(MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE);
+            f.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_NON_HOSTILE, true);
+            f.getMemoryWithoutUpdate().unset("$uafss_" + role);
+            Misc.makeUnimportant(f, reason);
+            Misc.giveStandardReturnToSourceAssignments(f, true);
+        }
+        forget(role, false);
     }
 
     @Override
