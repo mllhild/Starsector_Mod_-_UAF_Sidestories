@@ -1,15 +1,24 @@
 # 01 · Exploring the abandoned station above New Aurora
 
-> Source: Gemini lines 220–292. Status: draft event text. Replaces the vanilla-style first-visit text of the abandoned station (`uaf_abandoned_decom_space_habitat`).
+> Source: Gemini lines 220–292. Status: **in the game** (UAF Sidestories 0.7.0, 2026-12-24). The section "In the mod" says what the game does; the event text below it is the design draft, and the game uses shorter versions of it.
 
 ## Summary
 
 The player's first visit to the station, in the four stages vanilla uses for abandoned stations. Two goals: show that the station was **built in the wrong order** and abandoned early, and plant the **fox-and-star emblem** of House LaFayette, half in text and half in illustrations, so Bar Event 1 can pay it off.
 
+## In the mod
+
+- **Hem Fayette** replaces the UAF habitat above New Aurora on game start and shows on the map from anywhere in the system.
+- The first visit runs the four stages below. Stage 2 sets `$global.uaf_hemFayette_explored`.
+- Stage 3 opens a two-way transfer screen: take what the work crews left (including the brass nameplate) or leave cargo of your own.
+- When you leave, the vaults vent. Whatever is still inside drifts out as cargo pods, and if you left the shuttle it floats beside the station as a derelict (UAFS *Wisteria*).
+- After that visit the station stores nothing until the charter in [file 12](12-hem-fayette-reconstruction.md) opens the vaults again.
+- The nameplate can't be sold. Its use comes later, in the debt scene of [file 03](03-ruin-spiral.md).
+
 ## Trigger
 
 - Player interacts with the station orbiting New Aurora for the first time.
-- Each stage fires once; later visits use the normal storage menu.
+- Each stage fires once.
 - Sets `$global.uaf_hemFayette_explored = true` at stage 2 (the stage that names the project).
 
 ## Stage 1 · Approach
@@ -52,7 +61,7 @@ Options: *Transfer items to or from storage* · *Head to the hangar*
 
 **Illustration 3:** the shuttle in the dim, oversized hangar, the scuffed emblem and dedication on the deck beside its landing gear.
 
-Options: *Store or recover ships* · *Take the shuttle* (existing mod behaviour) · *Return to your flagship*
+Options: *Take the shuttle* · *Go back to the vaults* · *Return to your flagship*
 
 ## Hooks this event sets up
 
@@ -60,10 +69,10 @@ Options: *Store or recover ships* · *Take the shuttle* (existing mod behaviour)
 |---|---|
 | `$global.uaf_hemFayette_explored` | Bar Event 1 emblem text (file 02) |
 | Player owns the shuttle | Shuttle confrontation (file 02) |
-| Player stores ships here | "John Starsector" bar banter (file 04) |
-| The brass nameplate | Could become a quest item returned to Inari (see missing-quests list) |
+| Player left cargo or the shuttle | They drift beside the station after the visit |
+| The brass nameplate | Given back to Inari after paying her debts: +10 relationship (file 03) |
 
-## Open questions
+## Settled questions
 
-- The existing description ("Domain-era ... O'Neill cylinder") must be rewritten to match this.
-- Should the "clearance code" in the shuttle log be Inari's own officer code? It would let a later scene confirm she flew it out herself.
+- The old "Domain-era O'Neill cylinder" description is gone with the old entity; the new station has its own text.
+- The clearance code in the shuttle log is Inari's: at the confrontation she says "its last flight log was mine".

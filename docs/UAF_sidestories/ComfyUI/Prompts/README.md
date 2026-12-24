@@ -6,7 +6,7 @@ Two or three prompt suggestions for every scene, portrait, sprite and icon in th
 
 | File | Covers |
 |---|---|
-| [01-Inari-LaFayette.md](01-Inari-LaFayette.md) | Inari quest files 00–12, the envoy trips, Fleet Comms, every entry of `assets/ASSET-LIST.md` |
+| [01-Inari-LaFayette.md](01-Inari-LaFayette.md) | Inari quest files 00–12, the envoy trips, Fleet Conversations (the Fleet tab), every entry of `assets/ASSET-LIST.md` |
 | [02-Exodus.md](02-Exodus.md) | Exodus side quests 01–05 and the 25 assets of [05-Sector-edits.md](../../Brainstorming/Exodus/05-Sector-edits.md) §6, adjusted to your answers there |
 | [03-Miss-Choco-Lava.md](03-Miss-Choco-Lava.md) | Rena "Miss Choco Lava" Jac-Al: her four mission types, the outfit tiers, Favonius scenes |
 

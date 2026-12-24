@@ -1,10 +1,26 @@
 # 03 · Last Moment Protocol
 
-> Source: story hook 3 (your version). Lore basis: [04-UAF-society.md](../04-UAF-society.md) §4 "Captured Neukos" (military Neukos wipe themselves, but may wait if they expect rescue; TT tears them apart to study). Status: draft event text. Names are placeholders.
+> Source: story hook 3 (your version). Lore basis: [04-UAF-society.md](../04-UAF-society.md) §4 "Captured Neukos" (military Neukos wipe themselves, but may wait if they expect rescue; TT tears them apart to study). Status: **in the game** (UAF Sidestories 0.7.0, 2026-12-24). "In the mod" says what the game does; the event text below it is the longer design draft. Names are placeholders.
 
 ## Summary
 
 A military Neuko officer was captured when her frigate was disabled. Pirates are taking her to sell to Tri-Tachyon researchers. Her protocol says to wipe herself; she is holding it off because she believes someone is coming. The player has a few days to find her. The longer it takes, the closer she comes to the wipe, and the more Tri-Tachyon learns.
+
+## In the mod
+
+- **Start:** the bar on New Aurora or Lunamun, UAF at Welcoming (25+).
+- **30 days.** Varga's crew waits near Ganchab in Caeli, so there is no trail to follow. Rin's beacon changes at 20 and 10 days left. With 15 days left a Tri-Tachyon escort joins Varga.
+- **Varga:** fight him, or buy Rin for 120,000 credits.
+- **The rig:** with 6 or more days left you simply take her home or tell her to let go. Later than that, pulling the cables costs 1 story point.
+
+| Ending | Result | Weeks later |
+|---|---|---|
+| **A** · held | 80,000 credits, +5 UAF, +5 AER-1A | Rin sends the positions of two march wrecks |
+| **A, damaged** · cables pulled | Same reward, gaps in her memory | The same |
+| **B** · wiped | 30,000 credits | Bar scene: Tarr teaches her his coffee again |
+| **C** · too late | −3 UAF | |
+
+Beating the Tri-Tachyon escort costs −5 with them.
 
 ## Characters
 
@@ -19,7 +35,7 @@ A military Neuko officer was captured when her frigate was disabled. Pirates are
 
 - Military bar event on New Aurora or Lunamun, or a UAF military contact mission.
 - Requires UAF rep ≥ Welcoming (they wouldn't trust an outsider otherwise).
-- Starts a **timer of 30 days** (tune for balance). Sets `$global.uaf_lastMoment_started` and `$global.uaf_lastMoment_daysLeft`.
+- Starts a **timer of 30 days** (tune for balance).
 
 ## Stage 1 · The request
 
@@ -90,9 +106,9 @@ Options:
 
 ## Flags
 
-`$global.uaf_lastMoment_started`, `$global.uaf_lastMoment_daysLeft`, `$global.uaf_lastMoment_ending` (A/B/C), `$global.uaf_lastMoment_ttHostile`.
+`$global.uafss_ex_lastMoment` (`none`, `hunt`, `rig`, `done`), `$global.uafss_ex_lastMoment_end` (`A`, `Ad`, `B`, `C`).
 
-## Open questions
+## Settled questions
 
-- Should Ending C feed the "Operation Glass Mirror" idea from the Gemini brainstorm, or a separate TT Neuko-research storyline?
-- Is the 30-day timer the right pace for this mod, or should it be shorter?
+- 30 days stayed.
+- Ending C has no follow-up story yet. "Operation Glass Mirror" is not in the game.

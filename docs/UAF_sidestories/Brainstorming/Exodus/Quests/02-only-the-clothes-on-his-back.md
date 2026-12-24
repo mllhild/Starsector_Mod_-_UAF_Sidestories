@@ -1,10 +1,24 @@
 # 02 · Only the Clothes on His Back
 
-> Source: story hook 2 (your version). Lore basis: [04-UAF-society.md](../04-UAF-society.md) §1 "Who owns them" (middle-class men going into debt for Neukos), "Legal status" (Neukos are property), §4 "Core Worlders" (Vermilion is Independent on paper). Status: draft event text. Names are placeholders.
+> Source: story hook 2 (your version). Lore basis: [04-UAF-society.md](../04-UAF-society.md) §1 "Who owns them" (middle-class men going into debt for Neukos), "Legal status" (Neukos are property), §4 "Core Worlders" (Vermilion is Independent on paper). Status: **in the game** (UAF Sidestories 0.7.0, 2026-12-24). "In the mod" says what the game does; the event text below it is the longer design draft. Names are placeholders.
 
 ## Summary
 
 A clerk went into debt to buy the Neuko he fell in love with. The debt has been sold to collectors, and under UAF law the Neuko is his only asset worth seizing. With collectors at his door, he asks the player to get the two of them off-planet with nothing but the clothes on their backs. The player has to decide where they go, and whether to fight, pay or talk their way past the collectors.
+
+## In the mod
+
+- **Start:** the bar on New Aurora, unless the UAF dislikes you (below −10).
+- **The debt** is 150,000 credits. If the UAF or AER-1A likes you (10+), the Favonius buyer has withdrawn and Corvine takes half.
+- **Destinations:** Vermilion, the nearest Hegemony or Luddic world, or your crew. For the first two a licensed repo fleet waits at New Aurora. Pay it 30,000, fight it (−5 UAF) or hand Hana over.
+
+| Ending | Result | Weeks later |
+|---|---|---|
+| **A** · debt paid | +3 UAF | He pays back 3 × 20,000 (full price) or 15,000 once (half price) |
+| **B** · Vermilion | −2 UAF if you fought the repo ships | Three letters from Hana; the last one marks two wrecks of the Long March |
+| **C** · your crew | +2 crew | Teodor finds 2,000 to 5,000 credits in your books each month, six times. Both are on the [Fleet tab](../../../Fleet-Conversations.md), Ship Crew |
+| **D** · Core World | | 20 days later a mob destroys her; −3 UAF |
+| **E** · handed over | | Teodor still sits at the bar on New Aurora |
 
 ## Characters
 
@@ -19,7 +33,6 @@ A clerk went into debt to buy the Neuko he fell in love with. The debt has been 
 
 - Bar event on New Aurora (or Nur).
 - Player not hostile to the UAF; player has at least one empty passenger berth (or any free crew space).
-- Sets `$global.uaf_cloak_started`.
 
 ## Stage 1 · The bar
 
@@ -90,9 +103,9 @@ Options:
 
 ## Flags
 
-`$global.uaf_cloak_started`, `$global.uaf_cloak_destination` (vermilion/core/fleet), `$global.uaf_cloak_ending` (A-E), `$global.uaf_cloak_foughtRepo`.
+`$global.uafss_ex_cloak` (`none`, `declined`, `getaway`, `done`), `$global.uafss_ex_cloak_end` (`A` to `E`), `$global.uafss_ex_cloak_dest` (`vermilion`, `core`, `fleet`), `$global.uafss_ex_cloak_half`, `$global.uafss_ex_cloak_fought`.
 
-## Open questions
+## Settled questions
 
-- Is Corvine & Daughters a UAF firm, or tied to a noble house the player meets elsewhere (e.g. the Jac-Kal family from the Inari lines)?
-- Should Ending E allow a later rescue or buy-back from the Favonius noble house?
+- Corvine & Daughters is an independent licensed firm. No tie to the Jac-Kals.
+- Ending E has a sad bar scene, but no buy-back.

@@ -1,6 +1,6 @@
 # Ships (hulls)
 
-_Source: installed mod files, UAF v0.8.5 (mod_info.json), game 0.98a-RC5._
+_Source: installed mod files, UAF v0.8.5b (mod_info.json), game 0.98.5a-RC9. Numbers refreshed from 0.8.5; every changed value is listed in [18-changes-0.8.5b.md](18-changes-0.8.5b.md)._
 
 Every hull row in `data/hulls/ship_data.csv`, in file order. Modules (armor sections, pods) are listed too. Name suffixes used by the mod: `(M)` = Military/“Mk” line, `(SP)` = Automata / Neuko AI-crewed elite (`uaf_ai_*`), `(MP)` = Military Prototype, `(YRN)` = Royal November Fleet unique, `(SE)` = Survey/Exploration, `(CY)` = developer-named, `(IRS)`/`(SBR)` = captured variants. These readings are inferred from names and tags, not stated in the files.
 
@@ -8,54 +8,54 @@ Every hull row in `data/hulls/ship_data.csv`, in file order. Modules (armor sect
 
 | Name | ID | Size | Designation | Tech | FP | DP | Hull | Armor | Flux | Diss. | OP | Bays | Speed | Defense | System | Value |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Exoria | uaf_exoria | CRUISER | Carrier | Auroran Tech | 14 | 20 | 5600 | 650 | 6000 | 225 | 120 | 3 | 70 | FRONT | Midway Protocol | 123000 |
+| Exoria | uaf_exoria | CRUISER | Carrier | Auroran Tech | 14 | 18 | 5600 | 650 | 6000 | 225 | 120 | 3 | 70 | FRONT | Midway Protocol | 123000 |
 | Exoria II (SP) | uaf_ai_exoria | CRUISER | Elite Carrier | Advanced Auroran Tech | 16 | 30 | 7850 | 500 | 7500 | 285 | 145 | 4 | 80 | OMNI | Evasive Flare Command I | 205000 |
 | Minoria | uaf_minoria | DESTROYER | Escort Carrier | Auroran Tech | 11 | 12 | 4275 | 370 | 2650 | 200 | 60 | 2 | 85 | FRONT | maneuveringjets | 54500 |
 | Minoria II (SP) | uaf_ai_minoria | DESTROYER | Elite Escort Carrier | Advanced Auroran Tech | 14 | 14 | 5150 | 335 | 3275 | 375 | 80 | 1 | 105 | OMNI | Evasive Flare Command II | 115000 |
 | Minoria (M) | uaf_m_minoria | DESTROYER | Escort Carrier | Auroran Tech | 13 | 13 | 4655 | 475 | 2950 | 245 | 65 | 1 | 90 | FRONT | Midway Protocol | 75750 |
-| Perwira (M) | uaf_m_perwira | FRIGATE | Combat Shuttle | Auroran Tech | 3 | 3 | 910 | 280 | 1600 | 85 | 25 |  | 130 | FRONT | Ship Flare System | 6500 |
-| Perwira II (SP) | uaf_ai_perwira | FRIGATE | Elite Stealth Shuttle | Experimental Auroran Tech | 5 | 6 | 1100 | 160 | 1350 | 90 | 30 |  | 140 | OMNI | Targeting Laser System | 9750 |
+| Perwira (M) | uaf_m_perwira | FRIGATE | Combat Shuttle | Auroran Tech | 2 | 2 | 910 | 280 | 1600 | 85 | 25 |  | 130 | FRONT | Ship Flare System | 6500 |
+| Perwira II (SP) | uaf_ai_perwira | FRIGATE | Elite Stealth Shuttle | Experimental Auroran Tech | 4 | 4 | 1100 | 160 | 1350 | 90 | 30 |  | 140 | OMNI | Targeting Laser System | 9750 |
 | Nakiha | uaf_nakiha | FRIGATE | Frigate Leader | Auroran Tech | 5 | 5 | 1850 | 225 | 2000 | 225 | 50 |  | 130 | FRONT | Ship Flare System | 24200 |
-| Nakiha II (SP) | uaf_ai_nakiha | FRIGATE | Elite Frigate Leader | Advanced Auroran Tech | 7 | 7 | 2250 | 190 | 3000 | 300 | 65 |  | 140 | OMNI | Royal Maneuvering Jets | 45000 |
-| Nakiha (M) | uaf_m_nakiha | FRIGATE | Frigate Leader | Auroran Tech | 6 | 6 | 2000 | 325 | 3200 | 250 | 65 |  | 120 | FRONT | Evasive Maneuvering Jets | 34900 |
+| Nakiha II (SP) | uaf_ai_nakiha | FRIGATE | Elite Frigate Leader | Advanced Auroran Tech | 8 | 8 | 1885 | 190 | 2835 | 230 | 39 |  | 120 | OMNI | Royal Maneuvering Jets | 45000 |
+| Nakiha (M) | uaf_m_nakiha | FRIGATE | Frigate Leader | Auroran Tech | 8 | 8 | 2000 | 265 | 2955 | 250 | 42 |  | 120 | FRONT | Evasive Maneuvering Jets | 34900 |
 | Inazuma | uaf_inazuma | CRUISER | Cruiser | Auroran Tech | 14 | 18 | 8250 | 775 | 10200 | 550 | 145 |  | 70 | FRONT | maneuveringjets | 82500 |
-| Inazuma II (M) | uaf_m_inazuma | CRUISER | Cruiser | Auroran Tech | 16 | 20 | 9200 | 975 | 12850 | 625 | 165 |  | 65 | FRONT | ammofeed | 100050 |
+| Inazuma II (M) | uaf_m_inazuma | CRUISER | Cruiser | Auroran Tech | 16 | 26 | 9200 | 975 | 12850 | 625 | 165 |  | 65 | FRONT | ammofeed | 100050 |
 | Armor Section (M) | uaf_m_inazuma_left_armor | FRIGATE | Port Armor Section | Experimental Auroran Tech | 0 | 0 | 600 | 1500 | 500 | 200 | 0 |  | 0 | NONE |  | 75000 |
 | Armor Section (M) | uaf_m_inazuma_right_armor | FRIGATE | Starboard Armor Section | Experimental Auroran Tech | 0 | 0 | 600 | 1500 | 500 | 200 | 0 |  | 0 | NONE |  | 75000 |
 | Akatsuzuma | uaf_akatsuzuma | CRUISER | Light Cruiser | Auroran Tech | 10 | 15 | 6500 | 750 | 6080 | 420 | 135 |  | 90 | FRONT | microburn | 80000 |
 | Akatsuzuma II (SP) | uaf_ai_akatsuzuma | CRUISER | Elite Light Cruiser | Advanced Auroran Tech | 11 | 18 | 8715 | 550 | 7000 | 450 | 150 |  | 105 | OMNI | Targeting Laser System | 95000 |
-| Lovela | uaf_lovela | FRIGATE | Heavy Frigate | Auroran Tech | 6 | 6 | 2450 | 350 | 2400 | 165 | 55 |  | 120 | FRONT | ammofeed | 8750 |
-| Lovela II (M) | uaf_m_lovela | FRIGATE | Heavy Frigate | Auroran Tech | 7 | 8 | 2000 | 425 | 3050 | 180 | 65 |  | 115 | FRONT | Syncore Ballistic Focus | 10750 |
+| Lovela | uaf_lovela | FRIGATE | Heavy Frigate | Auroran Tech | 8 | 8 | 2450 | 350 | 2400 | 165 | 55 |  | 120 | FRONT | ammofeed | 26500 |
+| Lovela II (M) | uaf_m_lovela | FRIGATE | Heavy Frigate | Auroran Tech | 8 | 8 | 2000 | 255 | 2845 | 180 | 50 |  | 115 | FRONT | Syncore Ballistic Focus | 26500 |
 | Armor Section (S) | uaf_m_lovela_left_armor | FRIGATE | Port Armor Section | Experimental Auroran Tech | 0 | 0 | 500 | 600 | 200 | 200 | 0 |  | 0 | NONE |  | 75000 |
 | Armor Section (S) | uaf_m_lovela_right_armor | FRIGATE | Starboard Armor Section | Experimental Auroran Tech | 0 | 0 | 500 | 600 | 200 | 200 | 0 |  | 0 | NONE |  | 75000 |
-| Lyora (MP) | uaf_lyora_prototype | DESTROYER | Prototype Destroyer | Experimental Auroran Tech | 10 | 16 | 4550 | 550 | 4200 | 280 | 80 |  | 100 | FRONT | Royal Maneuvering Jets | 50000 |
+| Lyora (MP) | uaf_lyora_prototype | DESTROYER | Prototype Destroyer | Experimental Auroran Tech | 16 | 16 | 4550 | 550 | 4200 | 280 | 80 |  | 100 | FRONT | Royal Maneuvering Jets | 50000 |
 | Pr. Super Nakiha (MP) | uaf_super_nakiha_prototype | DESTROYER | Destroyer Leader | Advanced Auroran Tech | 13 | 18 | 4725 | 510 | 4750 | 310 | 100 |  | 110 | FRONT | Dimensional Drift | 66550 |
 | Seiichi (M) | uaf_m_seiichi | DESTROYER | Heavy Destroyer | Auroran Tech | 11 | 12 | 5750 | 600 | 5800 | 300 | 105 |  | 80 | FRONT | Evasive Maneuvering Jets | 50000 |
 | Seiichi Kai (M) | uaf_m_seiichi_kai | DESTROYER | Destroyer Leader | Auroran Tech | 15 | 20 | 6250 | 700 | 6550 | 400 | 135 |  | 58 | FRONT | Rapid Burn Drive | 72750 |
-| Vaharagiri (SP) | uaf_ai_vaharagiri | DESTROYER | Light Destroyer | Advanced Auroran Tech | 10 | 11 | 4500 | 350 | 4000 | 430 | 105 |  | 88 | OMNI | Concord System | 45000 |
-| Vachasya (SP) | uaf_ai_vachasya | DESTROYER | Destroyer Leader | Advanced Auroran Tech | 13 | 14 | 5500 | 400 | 5575 | 500 | 120 |  | 80 | OMNI | Concord System | 85750 |
-| Straffia | uaf_straffia | DESTROYER | Drone Destroyer | Auroran Tech | 9 | 13 | 3750 | 265 | 4200 | 250 | 70 |  | 100 | FRONT | Evasive Maneuvering Jets | 45000 |
+| Vaharagiri (SP) | uaf_ai_vaharagiri | DESTROYER | Light Destroyer | Advanced Auroran Tech | 15 | 15 | 4500 | 350 | 4000 | 430 | 105 |  | 88 | OMNI | Concord System | 45000 |
+| Vachasya (SP) | uaf_ai_vachasya | DESTROYER | Destroyer Leader | Advanced Auroran Tech | 18 | 18 | 5500 | 400 | 5575 | 460 | 105 |  | 80 | OMNI | Concord System | 85750 |
+| Straffia | uaf_straffia | DESTROYER | Drone Destroyer | Auroran Tech | 9 | 11 | 3750 | 265 | 4200 | 250 | 70 |  | 100 | FRONT | Evasive Maneuvering Jets | 45000 |
 | Moraffia | uaf_moraffia | DESTROYER | Drone Destroyer | Auroran Tech | 11 | 15 | 5000 | 300 | 4500 | 280 | 100 | 2 | 70 | FRONT | Missile Rack Accelerator | 55000 |
 | Moraffia II (SE) | uaf_moraffia_ii | DESTROYER | Exploration Ship | Experimental Auroran Tech | 12 | 16 | 4250 | 350 | 4800 | 300 | 110 | 2 | 65 | FRONT | maneuveringjets | 65000 |
-| Sentry (CY/MP) | uaf_cy_sentry | CRUISER | Elite Artillery Cruiser | Experimental Auroran Tech | 24 | 20 | 9400 | 600 | 6000 | 600 | 80 |  | 75 | OMNI | ammofeed | 176000 |
-| Sentry (M) | uaf_m_sentry | CRUISER | Artillery Cruiser | Experimental Auroran Tech | 22 | 16 | 8750 | 800 | 7200 | 750 | 65 |  | 60 | FRONT | ammofeed | 155000 |
+| Sentry (CY/MP) | uaf_cy_sentry | CRUISER | Elite Artillery Cruiser | Experimental Auroran Tech | 16 | 23 | 9400 | 600 | 6000 | 600 | 80 |  | 75 | OMNI | ammofeed | 176000 |
+| Sentry (M) | uaf_m_sentry | CRUISER | Artillery Cruiser | Experimental Auroran Tech | 11 | 16 | 8750 | 800 | 7200 | 750 | 65 |  | 60 | FRONT | ammofeed | 155000 |
 | Rama | uaf_rama_corvette | FRIGATE | Corvette | Auroran Tech | 4 | 5 | 1350 | 320 | 2250 | 150 | 45 |  | 145 | FRONT | Ship Flare System | 16500 |
-| Rama II (SP) | uaf_ai_rama_corvette | FRIGATE | Elite Corvette | Experimental Auroran Tech | 6 | 7 | 1825 | 275 | 3000 | 200 | 60 |  | 160 | OMNI | plasmajets | 55535 |
+| Rama II (SP) | uaf_ai_rama_corvette | FRIGATE | Elite Corvette | Experimental Auroran Tech | 8 | 8 | 1710 | 240 | 2570 | 200 | 44 |  | 110 | OMNI | plasmajets | 55535 |
 | Neuxoria II (SP) | uaf_ai_neuxoria | CAPITAL_SHIP | Elite Fleet Supercarrier | Advanced Auroran Tech | 32 | 60 | 18500 | 1300 | 18000 | 900 | 320 | 6 | 48 | OMNI | Offensive Flare Command | 650000 |
 | Zepporia III (M) | uaf_m_zepporia | CAPITAL_SHIP | Fleet Supercarrier | Auroran Tech | 28 | 55 | 19850 | 2100 | 21500 | 950 | 360 | 5 | 28 | FRONT | Evasive Flare Command II | 645500 |
 | Armor Section (ZS) | uaf_m_zepporia_armor_1 | FRIGATE | Armor Section | Experimental Auroran Tech | 0 | 0 | 700 | 800 | 200 | 200 | 0 |  | 0 | NONE |  | 75000 |
 | Armor Section (L) | uaf_m_zepporia_left_armor | FRIGATE | Armor Section | Experimental Auroran Tech | 0 | 0 | 850 | 1100 | 200 | 200 | 0 |  | 0 | NONE |  | 75000 |
 | Armor Section (L) | uaf_m_zepporia_right_armor | FRIGATE | Armor Section | Experimental Auroran Tech | 0 | 0 | 850 | 1100 | 200 | 200 | 0 |  | 0 | NONE |  | 75000 |
-| Constelyria (SBR) | uaf_sbr_constelyria | CAPITAL_SHIP | Supercarrier | Captured Auroran Tech | 30 | 58 | 14000 | 1500 | 11750 | 1080 | 250 | 5 | 32 | FRONT | recalldevice | 600000 |
+| Constelyria (SBR) | uaf_sbr_constelyria | CAPITAL_SHIP | Supercarrier | Captured Auroran Tech | 30 | 50 | 14000 | 1500 | 11750 | 1080 | 250 | 5 | 32 | FRONT | recalldevice | 600000 |
 | Mooparia (YRN) | uaf_yrn_mooparia | CAPITAL_SHIP | Royal Fleet Supercarrier | Advanced Auroran Tech | 35 | 60 | 18500 | 1750 | 15000 | 850 | 250 | 4 | 35 | OMNI | Offensive Flare Command | 700000 |
 | (module) | uaf_yrn_mooparia_module | FRIGATE | Support Deck Section | Advanced Auroran Tech | 0 | 0 | 7000 | 1000 | 10000 | 1250 | 150 | 4 | 0 | NONE | Evasive Flare Command II | 75000 |
-| Novayu (M) | uaf_novayu | FRIGATE | Frigate | Auroran Tech | 5 | 6 | 1600 | 325 | 1875 | 170 | 50 |  | 125 | FRONT | Missile Rack Accelerator | 20000 |
+| Novayu (M) | uaf_novayu | FRIGATE | Frigate | Auroran Tech | 7 | 7 | 1600 | 325 | 1875 | 170 | 50 |  | 125 | FRONT | Missile Rack Accelerator | 20000 |
 | Rillaru | uaf_rillaru | CAPITAL_SHIP | Battlecruiser | Auroran Tech | 24 | 45 | 11500 | 1050 | 18000 | 1150 | 250 | 1 | 75 | FRONT | maneuveringjets | 320000 |
-| Rillaru II (SP) | uaf_ai_rillaru | CAPITAL_SHIP | Elite Battlecruiser | Advanced Auroran Tech | 30 | 47 | 17575 | 800 | 21555 | 1450 | 290 | 2 | 85 | OMNI | Rim Breaker Jets | 557575 |
+| Rillaru II (SP) | uaf_ai_rillaru | CAPITAL_SHIP | Elite Battlecruiser | Advanced Auroran Tech | 36 | 60 | 17575 | 800 | 21555 | 1210 | 290 | 2 | 66 | OMNI | Rim Breaker Jets | 557575 |
 | Aeria Charlotte (YRN) | uaf_yrn_aeria_charlotte | CAPITAL_SHIP | Royal Battlecruiser | Advanced Auroran Tech | 30 | 50 | 12000 | 1250 | 20000 | 1250 | 270 | 0 | 65 | OMNI | Royal Maneuvering Jets | 950500 |
 | Nonayen (YRN) | uaf_yrn_nonayen | CAPITAL_SHIP | Hybrid Battlecruiser | Nova Drive Yards R&D | 30 | 55 | 16000 | 725 | 19575 | 1100 | 210 | 0 | 50 | FRONT | Targeting Laser System | 850850 |
 | Black Sorceress (SP) | uaf_ai_black_sorceress | CAPITAL_SHIP | Elite Battlecruiser | Advanced Auroran Tech | 32 | 57 | 14575 | 790 | 22200 | 1500 | 300 | 1 | 48 | OMNI | Incantation Sequence | 880880 |
-| Purcellyra (M) | uaf_purcellyra | CAPITAL_SHIP | Missile Battlecruiser | Advanced Auroran Tech | 30 | 55 | 15500 | 1340 | 15750 | 700 | 225 |  | 40 | FRONT | Missile Rack Accelerator | 520000 |
+| Purcellyra (M) | uaf_purcellyra | CAPITAL_SHIP | Missile Battlecruiser | Advanced Auroran Tech | 29 | 48 | 15500 | 1340 | 15750 | 700 | 225 |  | 40 | FRONT | Missile Rack Accelerator | 520000 |
 | Persephone Natasya (YRN) | uaf_yrn_persephone_natasya | CAPITAL_SHIP | Royal Battlecruiser | Advanced Auroran Tech | 32 | 75 | 16750 | 1475 | 24500 | 900 | 260 |  | 50 | OMNI | Missile Rack Accelerator | 1165000 |
 | Songbird (YRN) | uaf_yrn_songbird | CAPITAL_SHIP | Royal Battlecruiser | Advanced Auroran Tech | 32 | 75 | 16750 | 1475 | 24500 | 900 | 260 | 1 | 50 | OMNI | Missile Rack Accelerator | 1165000 |
 | (module) | uaf_yrn_songbird_module_left | FRIGATE | Port Section | Advanced Auroran Tech | 0 | 0 | 7000 | 1000 | 10000 | 300 | 80 | 0 | 0 | NONE | Evasive Flare Command II | 75000 |
@@ -67,13 +67,13 @@ Every hull row in `data/hulls/ship_data.csv`, in file order. Modules (armor sect
 | Procastria (MP) | uaf_procastria_prototype | CRUISER | Prototype Cruiser | Experimental Auroran Tech | 16 | 27 | 16575 | 1150 | 9000 | 550 | 200 |  | 40 | PHASE | Royal Vector Drive | 180800 |
 | Ularaya (MP) | uaf_ularaya_prototype | CRUISER | Prototype Cruiser | Nova Drive Yards R&D | 18 | 24 | 7275 | 795 | 6000 | 550 | 120 | 1 | 75 | OMNI | Mirage Swarm | 200200 |
 | Maisya (SP) | uaf_ai_maisya | CRUISER | Elite Fast Cruiser | Advanced Auroran Tech | 18 | 30 | 11500 | 600 | 9850 | 650 | 155 |  | 90 | OMNI | Syncore Energy Focus | 285000 |
-| Sunami (MP) | uaf_sunami_prototype | CRUISER | Prototype ASTL Cruiser | Experimental Auroran Tech | 15 | 20 | 5850 | 600 | 6000 | 420 | 130 | 2 | 65 | OMNI | fastmissileracks | 145575 |
-| Shinoria | uaf_shinoria | CRUISER | Aviation Cruiser | Auroran Tech | 15 | 20 | 7000 | 525 | 6500 | 350 | 150 | 2 | 70 | FRONT | Offensive Flare Command | 133000 |
-| Shinoria II (M) | uaf_m_shinoria | CRUISER | Aviation Cruiser | Auroran Tech | 17 | 24 | 6890 | 775 | 8000 | 420 | 180 | 1 | 55 | FRONT | Offensive Flare Command | 187575 |
+| Sunami (MP) | uaf_sunami_prototype | CRUISER | Prototype ASTL Cruiser | Experimental Auroran Tech | 15 | 18 | 5850 | 600 | 6000 | 420 | 130 | 2 | 65 | OMNI | fastmissileracks | 145575 |
+| Shinoria | uaf_shinoria | CRUISER | Aviation Cruiser | Auroran Tech | 15 | 18 | 7000 | 525 | 6500 | 350 | 150 | 2 | 70 | FRONT | Offensive Flare Command | 133000 |
+| Shinoria II (M) | uaf_m_shinoria | CRUISER | Aviation Cruiser | Auroran Tech | 15 | 21 | 6890 | 775 | 8000 | 420 | 180 | 1 | 55 | FRONT | Offensive Flare Command | 187575 |
 | Reisen | uaf_reisen | CAPITAL_SHIP | Battleship | Auroran Tech | 25 | 40 | 11000 | 1325 | 20000 | 1000 | 290 |  | 35 | FRONT | Syncore Ballistic Focus | 325000 |
 | Reisen II (M) | uaf_m_reisen | CAPITAL_SHIP | Battleship | Auroran Tech | 28 | 44 | 15575 | 1560 | 26250 | 900 | 340 |  | 28 | FRONT | Royal Vector Drive | 385755 |
 | Armor Section (M) | uaf_m_reisen_armor | FRIGATE | Armor Section | Experimental Auroran Tech | 0 | 0 | 1100 | 700 | 200 | 200 | 0 |  | 0 | NONE |  | 75000 |
-| Isenoria II (MP) | uaf_m_isenoria | CAPITAL_SHIP | Prototype Battlecarrier | Experimental Auroran Tech | 20 | 47 | 14850 | 1250 | 24800 | 950 | 280 | 1 | 29 | FRONT | Rafflesya Control | 524000 |
+| Isenoria II (MP) | uaf_m_isenoria | CAPITAL_SHIP | Prototype Battlecarrier | Experimental Auroran Tech | 33 | 55 | 14850 | 1250 | 24800 | 950 | 280 | 1 | 29 | FRONT | Rafflesya Control | 524000 |
 | (module) | uaf_m_isenoria_left_hangar | FRIGATE | Port Hangar Section | Experimental Auroran Tech | 0 | 0 | 7000 | 1000 | 10000 | 300 | 80 | 2 | 0 | NONE | Evasive Flare Command II | 75000 |
 | (module) | uaf_m_isenoria_right_hangar | FRIGATE | Starboard Hangar Section | Experimental Auroran Tech | 0 | 0 | 7000 | 1000 | 10000 | 300 | 80 | 2 | 0 | NONE | Evasive Flare Command II | 75000 |
 | Fusoreina II (MP) | uaf_m_fusoreina | CAPITAL_SHIP | Prototype Battleship | Experimental Auroran Tech | 30 | 42 | 14750 | 1175 | 17500 | 600 | 320 |  | 25 | PHASE | Rapid Burn Drive | 421500 |
@@ -87,11 +87,11 @@ Every hull row in `data/hulls/ship_data.csv`, in file order. Modules (armor sect
 | Tsutsumu | uaf_tsutsumu_l | CAPITAL_SHIP | L-Tanker | Auroran Tech | 12 | 15 | 11575 | 1400 | 9500 | 400 | 120 | 1 | 35 | OMNI | burndrive | 86200 |
 | Junyo Delta | uaf_junyo_delta | CAPITAL_SHIP | L-Freighter | Auroran Tech | 15 | 12 | 9000 | 800 | 7500 | 300 | 70 |  | 30 | OMNI | burndrive | 77500 |
 | Miyo Juliet | uaf_miyo_juliet | CRUISER | M-Freighter | Auroran Tech | 8 | 8 | 6500 | 450 | 3000 | 270 | 55 |  | 45 | OMNI | microburn | 42575 |
-| Supolev Alpha | uaf_supolev_alpha | FRIGATE | S-Freighter | Auroran Tech | 4 | 4 | 2000 | 370 | 1500 | 130 | 32 |  | 145 | OMNI | microburn | 8750 |
+| Supolev Alpha | uaf_supolev_alpha | DESTROYER | S-Freighter | Auroran Tech | 6 | 4 | 2500 | 400 | 1800 | 180 | 45 |  | 60 | OMNI | microburn | 22000 |
 | Nebula Bravo (M) | uaf_m_nebula_bravo | CAPITAL_SHIP | L-Freighter | Experimental Auroran Tech | 13 | 15 | 10000 | 700 | 7000 | 375 | 85 | 1 | 36 | OMNI | Rapid Burn Drive | 82000 |
-| Scinaut (SE) | uaf_scinaut_suv | CRUISER | Research Vessel | Auroran Tech | 5 | 8 | 5000 | 500 | 4500 | 300 | 40 | 1 | 65 | FRONT | Ship Flare System | 132000 |
-| Osela (SE) | uaf_osela_suv | DESTROYER | Destroyer | Auroran Tech | 5 | 5 | 2000 | 275 | 2750 | 160 | 70 |  | 80 | OMNI | Ship Flare System | 42575 |
-| Eyeseau (SE) | uaf_eyeseau | CAPITAL_SHIP | Auxillary Vessel | Advanced Auroran Tech | 18 | 32 | 12000 | 600 | 14444 | 850 | 180 | 1 | 35 | OMNI | High Alert Readiness | 275000 |
+| Scinaut (SE) | uaf_scinaut_suv | CRUISER | Research Vessel | Auroran Tech | 5 | 8 | 5000 | 500 | 4500 | 300 | 40 | 1 | 65 | FRONT | Ship Flare System | 44500 |
+| Osela (SE) | uaf_osela_suv | DESTROYER | Destroyer | Auroran Tech | 5 | 5 | 2000 | 275 | 2750 | 160 | 70 |  | 80 | OMNI | Ship Flare System | 22000 |
+| Eyeseau (SE) | uaf_eyeseau | CAPITAL_SHIP | Auxillary Vessel | Advanced Auroran Tech | 18 | 28 | 12000 | 600 | 14444 | 850 | 180 | 1 | 35 | OMNI | High Alert Readiness | 275000 |
 | (module) | uaf_eyeseau_front_ecm | FRIGATE | Bow Jamming Pod | Advanced Auroran Tech | 0 | 0 | 1500 | 1000 | 10800 | 450 | 0 |  | 0 | NONE | Eyeseau Disruptive Pulse | 75000 |
 | (module) | uaf_eyeseau_rear_ecm | FRIGATE | Stern Jamming Pod | Advanced Auroran Tech | 0 | 0 | 1500 | 1500 | 10800 | 450 | 0 |  | 0 | NONE | Eyeseau Disruptive Pulse | 75000 |
 | (module) | uaf_eyeseau_left_tgt | FRIGATE | Port Targeting Pod | Advanced Auroran Tech | 0 | 0 | 800 | 850 | 10800 | 450 | 0 |  | 0 | NONE | Eyeseau Targeting System | 75000 |
@@ -108,9 +108,9 @@ Every hull row in `data/hulls/ship_data.csv`, in file order. Modules (armor sect
 | (module) | uaf_supercap_nvi_left_section | FRIGATE | Port Hangar Section | Advanced Auroran Tech | 0 | 0 | 16500 | 1000 | 10000 | 800 | 180 | 3 | 0 | NONE | Evasive Flare Command II | 75000 |
 | (module) | uaf_supercap_nvi_right_section | FRIGATE | Starboard Hangar Section | Advanced Auroran Tech | 0 | 0 | 16500 | 1000 | 10000 | 800 | 180 | 3 | 0 | NONE | Evasive Flare Command II | 75000 |
 | (module) | uaf_supercap_nvi_ewac_section | FRIGATE | Advanced Support Section | Advanced Auroran Tech | 0 | 0 | 20000 | 850 | 25000 | 800 | 110 | 2 | 0 | NONE | High Alert Readiness | 75000 |
-| Neoyselif Romeo (M) | uaf_neoyselif_romeo | CAPITAL_SHIP | XL-Freighter | Advanced Auroran Tech | 28 | 60 | 20000 | 2000 | 7000 | 750 | 180 | 1 | 55 | PHASE | Rapid Burn Drive | 12000000 |
+| Neoyselif Romeo (M) | uaf_neoyselif_romeo | CAPITAL_SHIP | XL-Freighter | Advanced Auroran Tech | 28 | 60 | 20000 | 2000 | 7000 | 750 | 180 | 1 | 40 | PHASE | Rapid Burn Drive | 480000 |
 | Armor Section (XLM) | uaf_neoyselif_romeo_armor | FRIGATE | Armor Section | Experimental Auroran Tech | 0 | 0 | 2000 | 4000 | 11500 | 850 | 130 | 1 | 0 | NONE |  | 75000 |
-| Cherry Vanguard | uaf_cherry_core | CAPITAL_SHIP | XXL-Hyper Freighter | Advanced Auroran Tech | 100 | 120 | 20000 | 2250 | 22500 | 1800 | 325 | 2 | 35 | OMNI | Melody Burn Drive | 85000000 |
+| Cherry Vanguard | uaf_cherry_core | CAPITAL_SHIP | XXL-Hyper Freighter | Advanced Auroran Tech | 100 | 120 | 20000 | 2250 | 22500 | 1800 | 325 | 2 | 35 | OMNI | Melody Burn Drive | 960000 |
 | (module) | uaf_cherry_center | CRUISER | Center Connector Section | Advanced Auroran Tech | 0 | 0 | 14500 | 2000 | 20000 | 1600 | 200 |  | 0 | FRONT |  | 75000 |
 | (module) | uaf_cherry_port_left | CRUISER | Port Cargo Section | Advanced Auroran Tech | 0 | 0 | 14500 | 2000 | 20000 | 1600 | 200 |  | 0 | FRONT |  | 75000 |
 | (module) | uaf_cherry_port_right | CRUISER | Starboard Cargo Section | Advanced Auroran Tech | 0 | 0 | 14500 | 2000 | 20000 | 1600 | 200 |  | 0 | FRONT |  | 75000 |
@@ -123,29 +123,29 @@ Every hull row in `data/hulls/ship_data.csv`, in file order. Modules (armor sect
 | Super Forlorn II (HB) | uaf_ace_wing_forlorn_hb | FIGHTER | Heavy Fighter | Experimental Auroran Tech |  |  | 900 | 150 | 700 | 100 | 0 |  | 275 | NONE | Compact Flare Launcher |  |
 | Freesia-EX (ASF) | uaf_ace_wing_freesia_x | FIGHTER | Tactical Attacker | Experimental Auroran Tech |  |  | 700 | 200 | 250 | 50 | 0 |  | 250 | NONE | Concord System |  |
 | Menascar II/N (SP) | uaf_wing_ai_menascar_ii | FIGHTER | Nuclear Bomber | Advanced Auroran Tech |  |  | 850 | 225 | 850 | 200 | 0 |  | 305 | NONE | Compact Flare Launcher |  |
-| Petunia (SP) | uaf_wing_ai_petunia | FIGHTER | Heavy Bomber | Advanced Auroran Tech |  |  | 800 | 600 | 1200 | 80 | 0 |  | 120 | FRONT | Compact Flare Launcher |  |
+| Petunia (SP) | uaf_wing_ai_petunia | FIGHTER | Heavy Bomber | Advanced Auroran Tech |  |  | 485 | 365 | 1200 | 80 | 0 |  | 120 | FRONT | Compact Flare Launcher |  |
 | Veronica (SP) | uaf_wing_ai_veronica | FIGHTER | Heavy Attacker | Advanced Auroran Tech |  |  | 700 | 450 | 700 | 140 | 0 |  | 250 | FRONT | Compact Flare Launcher |  |
 | Puterisaya (SP) | uaf_wing_ai_puterisaya | FIGHTER | Gunship | Advanced Auroran Tech |  |  | 1050 | 150 | 2000 | 140 | 0 |  | 225 | OMNI | Ship Flare System |  |
 | Puterakamu (SP) | uaf_wing_ai_puterakamu | FIGHTER | Spearhead Horizon Gunship | Advanced Auroran Tech |  |  | 1150 | 150 | 1000 | 100 | 0 |  | 215 | OMNI | Concord System |  |
-| Alcea (SP) | uaf_wing_ai_alcea | FIGHTER | Medium Bomber | Advanced Auroran Tech |  |  | 500 | 250 | 600 | 150 | 0 |  | 130 | NONE | Compact Flare Launcher |  |
+| Alcea (SP) | uaf_wing_ai_alcea | FIGHTER | Medium Bomber | Advanced Auroran Tech |  |  | 195 | 100 | 600 | 150 | 0 |  | 130 | NONE | Compact Flare Launcher |  |
 | Rosea (SP) | uaf_wing_ai_rosea | FIGHTER | Light Bomber | Advanced Auroran Tech |  |  | 300 | 150 | 400 | 100 | 0 |  | 160 | NONE | Compact Flare Launcher |  |
 | Parang (SP) | uaf_wing_ai_parang | FIGHTER | Rocket Attacker | Advanced Auroran Tech |  |  | 500 | 80 | 1500 | 300 | 0 |  | 225 | NONE | Compact Flare Launcher |  |
-| Exoscar II (SP) | uaf_wing_ai_exoscar_ii | FIGHTER | Torpedo Bomber | Advanced Auroran Tech |  |  | 500 | 100 | 500 | 100 | 0 |  | 300 | NONE | Compact Flare Launcher |  |
+| Exoscar II (SP) | uaf_wing_ai_exoscar_ii | FIGHTER | Torpedo Bomber | Advanced Auroran Tech |  |  | 420 | 85 | 500 | 100 | 0 |  | 300 | NONE | Compact Flare Launcher |  |
 | Nekonyan (SP) | uaf_wing_ai_nekonyan | FIGHTER | Medium Fighter | Advanced Auroran Tech |  |  | 500 | 100 | 700 | 250 | 0 |  | 230 | NONE | Compact Flare Launcher |  |
-| Revere (SP) | uaf_wing_ai_revere | FIGHTER | Gunfighter | Advanced Auroran Tech |  |  | 450 | 80 | 400 | 100 | 0 |  | 250 | NONE |  |  |
+| Revere (SP) | uaf_wing_ai_revere | FIGHTER | Gunfighter | Advanced Auroran Tech |  |  | 345 | 60 | 400 | 100 | 0 |  | 250 | NONE |  |  |
 | Naga (SP) | uaf_wing_ai_naga | FIGHTER | Advanced Fighter | Advanced Auroran Tech |  |  | 750 | 100 | 800 | 120 | 0 |  | 250 | FRONT | Compact Flare Launcher |  |
-| Hyacinth II/N (M) | uaf_wing_m_hyacinth_ii | FIGHTER | Nuclear Bomber | Advanced Auroran Tech |  |  | 1100 | 650 | 1200 | 200 | 0 |  | 110 | FRONT | Compact Flare Launcher |  |
+| Hyacinth II/N (M) | uaf_wing_m_hyacinth_ii | FIGHTER | Nuclear Bomber | Advanced Auroran Tech |  |  | 665 | 395 | 1200 | 200 | 0 |  | 110 | FRONT | Compact Flare Launcher |  |
 | Pengawas (M) | uaf_wing_m_pengawas | FIGHTER | Guardian Gunship | Advanced Auroran Tech |  |  | 750 | 230 | 1500 | 500 | 0 |  | 235 | NONE | Compact Flare Launcher |  |
 | Neoscar (M) | uaf_wing_m_neoscar | FIGHTER | Gunship | Auroran Tech |  |  | 830 | 600 | 1300 | 650 | 0 |  | 230 | NONE | Compact Flare Launcher |  |
-| Menascar I (M) | uaf_wing_m_menascar | FIGHTER | Torpedo Gunship | Auroran Tech |  |  | 850 | 400 | 850 | 200 | 0 |  | 305 | NONE | Compact Flare Launcher |  |
-| Hyacinth (M) | uaf_wing_m_hyacinth | FIGHTER | Heavy Bomber | Auroran Tech |  |  | 1100 | 650 | 1200 | 200 | 0 |  | 110 | FRONT | Compact Flare Launcher |  |
+| Menascar I (M) | uaf_wing_m_menascar | FIGHTER | Torpedo Gunship | Auroran Tech |  |  | 685 | 325 | 850 | 200 | 0 |  | 305 | NONE | Compact Flare Launcher |  |
+| Hyacinth (M) | uaf_wing_m_hyacinth | FIGHTER | Heavy Bomber | Auroran Tech |  |  | 665 | 395 | 1200 | 200 | 0 |  | 110 | FRONT | Compact Flare Launcher |  |
 | Noversky (M) | uaf_wing_m_noversky | FIGHTER | Heavy Attacker | Auroran Tech |  |  | 500 | 500 | 1500 | 250 | 0 |  | 200 | NONE | Compact Flare Launcher |  |
-| Sakurai (M) | uaf_wing_m_sakurai | FIGHTER | Medium Bomber | Auroran Tech |  |  | 400 | 300 | 600 | 150 | 0 |  | 130 | NONE | Compact Flare Launcher |  |
-| Hibiscus (M) | uaf_wing_m_hibiscus | FIGHTER | Light Bomber | Auroran Tech |  |  | 250 | 200 | 400 | 100 | 0 |  | 160 | NONE | Compact Flare Launcher |  |
-| Exoscar (M) | uaf_wing_m_exoscar | FIGHTER | Torpedo Bomber | Auroran Tech |  |  | 450 | 125 | 500 | 100 | 0 |  | 300 | NONE | Compact Flare Launcher |  |
+| Sakurai (M) | uaf_wing_m_sakurai | FIGHTER | Medium Bomber | Auroran Tech |  |  | 155 | 115 | 600 | 150 | 0 |  | 130 | NONE | Compact Flare Launcher |  |
+| Hibiscus (M) | uaf_wing_m_hibiscus | FIGHTER | Light Bomber | Auroran Tech |  |  | 230 | 185 | 400 | 100 | 0 |  | 160 | NONE | Compact Flare Launcher |  |
+| Exoscar (M) | uaf_wing_m_exoscar | FIGHTER | Torpedo Bomber | Auroran Tech |  |  | 375 | 105 | 500 | 100 | 0 |  | 300 | NONE | Compact Flare Launcher |  |
 | Keris (M) | uaf_wing_m_keris | FIGHTER | Rocket Attacker | Auroran Tech |  |  | 440 | 105 | 1500 | 300 | 0 |  | 215 | NONE | Compact Flare Launcher |  |
 | Super Aria (M) | uaf_wing_m_superaria | FIGHTER | Medium Fighter | Auroran Tech |  |  | 600 | 90 | 700 | 150 | 0 |  | 240 | NONE | Compact Flare Launcher |  |
-| Aria (M) | uaf_wing_m_aria | FIGHTER | Light Gunfighter | Auroran Tech |  |  | 490 | 100 | 400 | 100 | 0 |  | 200 | NONE |  |  |
+| Aria (M) | uaf_wing_m_aria | FIGHTER | Light Gunfighter | Auroran Tech |  |  | 330 | 70 | 400 | 100 | 0 |  | 200 | NONE |  |  |
 | Forlorn (M) | uaf_wing_m_forlorn | FIGHTER | Heavy Fighter | Auroran Tech |  |  | 750 | 250 | 200 | 200 | 0 |  | 275 | NONE | Compact Flare Launcher |  |
 | Rafflesya (M) | uaf_wing_m_rafflesya | FIGHTER | Strategic Bomber | Experimental Auroran Tech |  |  | 2350 | 1150 | 1200 | 350 | 0 |  | 100 | NONE | Point Defense Drones |  |
 | Rafflesya II (M) | uaf_wing_m_rafflesya_ii | FIGHTER | Strategic Bomber | Experimental Auroran Tech |  |  | 2350 | 1150 | 1200 | 350 | 0 |  | 100 | NONE | Concord System |  |
@@ -1353,7 +1353,7 @@ Every hull row in `data/hulls/ship_data.csv`, in file order. Modules (armor sect
 ### Machi APA (M) — `uaf_m_machi_apa`
 
 - **Designation:** Troop Transport · **Size:** CRUISER · **Tech:** Auroran Tech
-- **Crew:** 55–970 · **Cargo:** 420 · **Fuel:** 220 · **Max burn:** 7 · **Phase/shield:** OMNI 90°
+- **Crew:** 55–900 · **Cargo:** 250 · **Fuel:** 220 · **Max burn:** 7 · **Phase/shield:** OMNI 90°
 - **Hints/tags:** CIVILIAN, TRANSPORT, UNDER_PARENT / uaf_m_ship_bp
 - **Built-in hullmods:** uaf_auroranEngineering, uaf_militaryGrade, uaf_atmospheric_entry, uaf_ground_support
 - **Variants:** uaf_m_machi_apa_transport “Transport”
@@ -1370,7 +1370,7 @@ Every hull row in `data/hulls/ship_data.csv`, in file order. Modules (armor sect
 ### Sekai — `uaf_sekai_s`
 
 - **Designation:** S-Tanker · **Size:** DESTROYER · **Tech:** Auroran Tech
-- **Crew:** 15–30 · **Cargo:** 15 · **Fuel:** 900 · **Max burn:** 8 · **Phase/shield:** OMNI 90°
+- **Crew:** 15–30 · **Cargo:** 15 · **Fuel:** 1000 · **Max burn:** 8 · **Phase/shield:** OMNI 90°
 - **Hints/tags:** CIVILIAN, TANKER / uaf_ship_bp
 - **Built-in hullmods:** uaf_increased_explosion, uaf_auroranEngineering
 - **Variants:** uaf_sekai_s_standard “Standard”
@@ -1385,7 +1385,7 @@ Every hull row in `data/hulls/ship_data.csv`, in file order. Modules (armor sect
 ### Wo — `uaf_wo_m`
 
 - **Designation:** M-Tanker · **Size:** CRUISER · **Tech:** Auroran Tech
-- **Crew:** 35–50 · **Cargo:** 50 · **Fuel:** 1475 · **Max burn:** 7 · **Phase/shield:** OMNI 120°
+- **Crew:** 35–50 · **Cargo:** 50 · **Fuel:** 1650 · **Max burn:** 7 · **Phase/shield:** OMNI 120°
 - **Hints/tags:** CIVILIAN, TANKER / uaf_ship_bp
 - **Built-in hullmods:** uaf_increased_explosion, uaf_auroranEngineering
 - **Variants:** uaf_wo_m_efficient “Efficient”, uaf_wo_m_expanded “Expanded”
@@ -1444,8 +1444,8 @@ Every hull row in `data/hulls/ship_data.csv`, in file order. Modules (armor sect
 
 ### Supolev Alpha — `uaf_supolev_alpha`
 
-- **Designation:** S-Freighter · **Size:** FRIGATE · **Tech:** Auroran Tech
-- **Crew:** 15–55 · **Cargo:** 225 · **Fuel:** 125 · **Max burn:** 10 · **Phase/shield:** OMNI 90°
+- **Designation:** S-Freighter · **Size:** DESTROYER · **Tech:** Auroran Tech
+- **Crew:** 15–30 · **Cargo:** 500 · **Fuel:** 100 · **Max burn:** 8 · **Phase/shield:** OMNI 90°
 - **Hints/tags:** CIVILIAN, FREIGHTER / uaf_ship_bp
 - **Built-in hullmods:** uaf_auroranEngineering
 - **Variants:** uaf_supolev_alpha_standard “Standard”
@@ -1734,7 +1734,7 @@ Every hull row in `data/hulls/ship_data.csv`, in file order. Modules (armor sect
 ### Cherry Vanguard — `uaf_cherry_core`
 
 - **Designation:** XXL-Hyper Freighter · **Size:** CAPITAL_SHIP · **Tech:** Advanced Auroran Tech
-- **Crew:** 150–1000 · **Cargo:** 35100 · **Fuel:** 3700 · **Max burn:** 6 · **Phase/shield:** OMNI 60°
+- **Crew:** 150–1000 · **Cargo:** 19000 · **Fuel:** 3700 · **Max burn:** 6 · **Phase/shield:** OMNI 60°
 - **Hints/tags:** SHIP_WITH_MODULES,HIDE_IN_CODEX, CIVILIAN, FREIGHTER / uaf_elite_bp, restricted, no_drop, no_drop_salvage, no_dealer, nex_buy_ship_mission_exclude
 - **Built-in hullmods:** uaf_auroranEngineering, uaf_enhanced_pd
 - **Variants:** uaf_cherry_core_elite “Cherry Core”

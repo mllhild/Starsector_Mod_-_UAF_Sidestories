@@ -1,6 +1,6 @@
 # Weapons
 
-_Source: installed mod files, UAF v0.8.5 (mod_info.json), game 0.98a-RC5._
+_Source: installed mod files, UAF v0.8.5b (mod_info.json), game 0.98.5a-RC9. Numbers refreshed from 0.8.5; every changed value is listed in [18-changes-0.8.5b.md](18-changes-0.8.5b.md)._
 
 All rows of `data/weapons/weapon_data.csv`. Size and type come from the matching `.wpn` file.
 
@@ -14,19 +14,19 @@ All rows of `data/weapons/weapon_data.csv`. Size and type come from the matching
 | Medlav 254 Rapid | uaf_medlav_quad | MEDIUM | BALLISTIC | United Aurora Federation | 12 | 800 |  | 140 |  |  | KINETIC | Anti Shield Cannon | kinetic10, uaf_weapon_bp, uaf_m_ship_bp | 2400 |
 | Claris 50 Cannon | uaf_claris_cn | SMALL | BALLISTIC | United Aurora Federation | 5 | 600 |  | 50 | 10 | 20 | KINETIC | Anti Shield Autocannon | kinetic6, uaf_weapon_bp, uaf_ship_bp | 600 |
 | Cantata 50 Cannon | uaf_cantata_cn | SMALL | BALLISTIC | United Aurora Federation | 5 | 600 |  | 40 | 10 | 20 | HIGH_EXPLOSIVE | Anti Armor Autocannon | he6, uaf_weapon_bp, uaf_ship_bp | 600 |
-| Reina I/PD 20 MG | uaf_pd_reina | SMALL | BALLISTIC | United Aurora Federation | 3 | 350 |  | 25 |  |  | FRAGMENTATION | Point Defense Autocannon | pd6, kinetic3, SR, uaf_weapon_bp, uaf_ship_bp | 450 |
+| Reina I/PD 20 MG | uaf_pd_reina | SMALL | BALLISTIC | United Aurora Federation | 4 | 350 |  | 25 |  |  | FRAGMENTATION | Point Defense Autocannon | pd6, kinetic3, SR, uaf_weapon_bp, uaf_ship_bp | 450 |
 | Reina II/PD 30 HMG | uaf_pd_reina_ii | SMALL | BALLISTIC | United Aurora Federation | 4 | 450 |  | 20 |  |  | KINETIC | Heavy Point Defense Autocannon | pd5, kinetic4, SR, uaf_weapon_bp, uaf_ship_bp | 500 |
 | Yokata 155 Howitzer | uaf_yokata_155_cn | SMALL | BALLISTIC | United Aurora Federation | 3 | 600 |  | 125 |  | 10 | HIGH_EXPLOSIVE | Anti Armor Howitzer | he4, SR, uaf_weapon_bp, uaf_ship_bp | 750 |
-| Decorative 12.7 MG | uaf_deco_mg | SMALL | BALLISTIC | United Aurora Federation | 1 | 325 |  | 20 |  | 50 | FRAGMENTATION | Backup Point Defense | pd1, SR, uaf_weapon_bp, uaf_ship_bp | 200 |
+| Decorative 12.7 MG | uaf_deco_mg | SMALL | BALLISTIC | United Aurora Federation | 2 | 325 |  | 20 |  | 50 | FRAGMENTATION | Backup Point Defense | pd1, SR, uaf_weapon_bp, uaf_ship_bp | 200 |
 | Racun APS Pod | uaf_racun_pod | SMALL | BALLISTIC | United Aurora Federation | 2 | 200 |  | 25 | 10 | 200 | FRAGMENTATION | Active Protection System | pd2, uaf_weapon_bp, uaf_ship_bp | 300 |
 | Flare Launcher Pod | uaf_flair_pod | SMALL | BALLISTIC | United Aurora Federation | 2 | 500 |  | 10 |  | 250 | ENERGY | Flare Launcher | pd2, uaf_weapon_bp, uaf_ship_bp | 300 |
 | Catun II E-Railgun Dual | uaf_catun_ii_erg | MEDIUM | ENERGY | United Aurora Federation | 12 | 1000 |  | 225 | 150 |  | ENERGY | Multi Purpose Dual Railgun | energy12, uaf_ai_ship_bp, uaf_weapon_bp | 3250 |
 | Catun III E-Railgun Dual | uaf_catun_iii_erg | LARGE | ENERGY | United Aurora Federation | 24 | 1000 |  | 375 | 250 |  | ENERGY | Multi Purpose Dual Railgun | energy17, uaf_automata_rare_bp, uaf_weapon_bp | 8500 |
 | Edge Type 1 SPC | uaf_edge_type_i | SMALL | ENERGY | United Aurora Federation | 6 | 500 |  | 45 | 20 |  | ENERGY | Disruptive Cannon | energy6, uaf_ai_ship_bp, uaf_weapon_bp | 850 |
 | Edge Type 1 SPC (Overload) | uaf_edge_type_i_overload | SMALL | ENERGY | United Aurora Federation | 6 | 500 |  | 80 | 55 |  | ENERGY | Disruptive Cannon |  | 850 |
-| Edge Type 2 MPC | uaf_edge_type_ii | MEDIUM | ENERGY | United Aurora Federation | 12 | 600 |  | 85 | 25 |  | ENERGY | Disruptive Cannon | energy10, uaf_ai_ship_bp, uaf_weapon_bp | 2650 |
+| Edge Type 2 MPC | uaf_edge_type_ii | MEDIUM | ENERGY | United Aurora Federation | 9 | 600 |  | 85 | 25 |  | ENERGY | Disruptive Cannon | energy10, uaf_ai_ship_bp, uaf_weapon_bp | 2650 |
 | Edge Type 2 MPC (Overload) | uaf_edge_type_ii_overload | MEDIUM | ENERGY | United Aurora Federation | 12 | 600 |  | 170 | 100 |  | ENERGY | Disruptive Cannon |  | 2650 |
-| Edge Type 3 LPC | uaf_edge_type_iii | LARGE | ENERGY | United Aurora Federation | 22 | 800 |  | 205 | 50 |  | ENERGY | Disruptive Cannon | energy19, uaf_automata_rare_bp, uaf_weapon_bp | 4565 |
+| Edge Type 3 LPC | uaf_edge_type_iii | LARGE | ENERGY | United Aurora Federation | 16 | 800 |  | 205 | 50 |  | ENERGY | Disruptive Cannon | energy19, uaf_automata_rare_bp, uaf_weapon_bp | 4565 |
 | Edge Type 3 LPC (Overload) | uaf_edge_type_iii_overload | LARGE | ENERGY | United Aurora Federation | 22 | 800 |  | 345 | 200 |  | ENERGY | Disruptive Cannon |  | 4565 |
 | Edge Type 4 XPC | uaf_edge_type_iv | LARGE | ENERGY | United Aurora Federation | 0 | 900 |  | 450 | 200 |  | ENERGY | Super Disruptive Cannon | energy25 | 20520 |
 | Edge Type 4 XPC (Overload) | uaf_edge_type_iv_overload | LARGE | ENERGY | United Aurora Federation | 0 | 1000 |  | 650 | 600 |  | ENERGY | Super Disruptive Cannon | energy25 | 20520 |
@@ -35,14 +35,14 @@ All rows of `data/weapons/weapon_data.csv`. Size and type come from the matching
 | Axia Type 3 PSC | uaf_axia_type_iii | LARGE | ENERGY | United Aurora Federation | 24 | 800 |  | 480 | 40 |  | ENERGY | Positron Shock Cannon | energy21, no_drop, no_drop_salvage | 7000 |
 | Garuda 808 XLC | uaf_garuda_808_xlc | LARGE | ENERGY | United Aurora Federation | 0 | 1100 |  | 1200 | 600 |  | ENERGY | Shock Cannon | no_drop, no_drop_salvage, restricted | 300000 |
 | Garuda 808 XLC (built-in) | uaf_garuda_808_xlc_bi | LARGE | ENERGY | United Aurora Federation | 0 | 1100 |  | 1500 | 600 |  | ENERGY | Shock Cannon | no_drop, no_drop_salvage, restricted | 300000 |
-| Merupaka I/20 EPD | uaf_merupaka_epd | SMALL | ENERGY | United Aurora Federation | 6 | 450 |  | 18 | 5 |  | ENERGY | Point Defense Autocannon | pd7, energy7, SR, uaf_automata_weapon_bp, uaf_ai_ship_bp | 500 |
+| Merupaka I/20 EPD | uaf_merupaka_epd | SMALL | ENERGY | United Aurora Federation | 8 | 450 |  | 18 | 5 |  | ENERGY | Point Defense Autocannon | pd7, energy7, SR, uaf_automata_weapon_bp, uaf_ai_ship_bp | 500 |
 | Merupaka II/50 EPD | uaf_merupaka_ii_epd | MEDIUM | ENERGY | United Aurora Federation | 12 | 650 |  | 32 | 5 |  | ENERGY | Heavy Defense Autocannon | pd10, energy10, SR, uaf_automata_weapon_bp, uaf_ai_ship_bp | 2000 |
 | Kanshee I/609 SXC | uaf_kanshee_sxc | LARGE | ENERGY | United Aurora Federation | 22 | 800 |  | 700 |  |  | ENERGY | Multi Purpose Cannon (HE) | energy20, LR, uaf_automata_rare_bp, uaf_weapon_bp | 4550 |
 | Kanshee II/609 SXC | uaf_kanshee_ii_sxc | LARGE | ENERGY | United Aurora Federation | 24 | 800 |  | 700 |  |  | ENERGY | Multi Purpose Cannon (HE) | energy22, LR, uaf_automata_rare_bp, uaf_weapon_bp | 6550 |
 | Cyrexa II 452 SXC | uaf_cyrexa_ii_sxc | LARGE | ENERGY | United Aurora Federation | 23 | 800 |  | 370 |  |  | ENERGY | Multi Purpose Cannon (AP) | energy20, LR, uaf_automata_rare_bp, uaf_weapon_bp | 6420 |
 | Cyrexa II/D 608 SXC | uaf_cyrexa_ii_d_sxc | LARGE | ENERGY | United Aurora Federation | 24 | 800 |  | 750 |  |  | ENERGY | Multi Purpose Cannon (AP) | energy22, LR, uaf_automata_rare_bp, uaf_weapon_bp | 8860 |
 | Weiss I Micro Flak | uaf_weiss_flk | SMALL | BALLISTIC | United Aurora Federation | 6 | 400 |  | 50 |  |  | FRAGMENTATION | Point Defense (Suppression) | pd3, uaf_weapon_bp, uaf_standard_rare_bp | 800 |
-| Weiss II POM Rapid Flak | uaf_weiss_ii_pom | MEDIUM | BALLISTIC | United Aurora Federation | 10 | 600 |  | 50 |  |  | FRAGMENTATION | Point Defense (Suppression) | pd6, uaf_prototype_bp | 1200 |
+| Weiss II POM Rapid Flak | uaf_weiss_ii_pom | MEDIUM | BALLISTIC | United Aurora Federation | 15 | 600 |  | 48 |  |  | FRAGMENTATION | Point Defense (Suppression) | pd6, uaf_prototype_bp | 1200 |
 | Weiss II Burst Flak | uaf_weiss_ii_flk | MEDIUM | BALLISTIC | United Aurora Federation | 12 | 600 |  | 200 |  |  | FRAGMENTATION | Point Defense (Area) | pd9, uaf_weapon_bp, uaf_standard_rare_bp | 1550 |
 | Weiss III Cluster Flak | uaf_weiss_iii_flk | LARGE | BALLISTIC | United Aurora Federation | 20 | 750 |  | 250 |  |  | FRAGMENTATION | Point Defense (Directional) | pd16, uaf_weapon_bp, uaf_standard_rare_bp | 5800 |
 | Weiss Split 600 | uaf_weiss_iii_flk_split0 | LARGE | BALLISTIC | United Aurora Federation | 0 | 600 |  | 120 |  |  | ENERGY | Dual-barrel Flak Gun | pd1 | 200 |
@@ -66,16 +66,16 @@ All rows of `data/weapons/weapon_data.csv`. Size and type come from the matching
 | Hikone I/125 Auxillary | uaf_hikone_quad | MEDIUM | BALLISTIC | United Aurora Federation | 8 | 600 |  | 75 |  | 24 | KINETIC | Suppression Autocannon | kinetic9, uaf_weapon_bp, uaf_ship_bp | 1600 |
 | Hikone II/203 Auxillary | uaf_hikone_ii_quad | LARGE | BALLISTIC | United Aurora Federation | 18 | 800 |  | 110 |  | 30 | KINETIC | Suppression Autocannon | kinetic12, uaf_weapon_bp, uaf_standard_rare_bp | 3600 |
 | Enyria 30 CIWS | uaf_enyria_pdx | MEDIUM | BALLISTIC | United Aurora Federation | 12 | 600 |  | 8 | 30 | 225 | ENERGY | Point Defense (Suppression) | utility10, pd10, uaf_weapon_bp, uaf_ai_ship_bp | 6655 |
-| Triyia 30 CIWS | uaf_triyia_pdx | MEDIUM | BALLISTIC | United Aurora Federation | 12 | 600 |  | 12 | 3 | 225 | FRAGMENTATION | Point Defense (Suppression) | utility10, pd10, uaf_weapon_bp, uaf_m_ship_bp | 6655 |
-| Penulisa 50 AS/R | uaf_penulisa_acx | LARGE | BALLISTIC | United Aurora Federation | 20 | 700 |  | 45 |  | 500 | HIGH_EXPLOSIVE | Anti Armor (Suppression) | he19, uaf_weapon_bp, uaf_military_rare_bp | 6655 |
+| Triyia 30 CIWS | uaf_triyia_pdx | MEDIUM | BALLISTIC | United Aurora Federation | 13 | 600 |  | 12 | 3 | 225 | FRAGMENTATION | Point Defense (Suppression) | utility10, pd10, uaf_weapon_bp, uaf_m_ship_bp | 6655 |
+| Penulisa 50 AS/R | uaf_penulisa_acx | LARGE | BALLISTIC | United Aurora Federation | 22 | 700 |  | 40 |  | 500 | HIGH_EXPLOSIVE | Anti Armor (Suppression) | he19, uaf_weapon_bp, uaf_military_rare_bp | 6655 |
 | Precisia 304 (built-in) | uaf_precisia_dual | MEDIUM | ENERGY | United Aurora Federation |  | 825 |  | 100 | 50 |  | ENERGY | General Purpose | kinetic10, LR, no_drop, no_bp_drop, no_drop_salvage, restricted, no_dealer | 2500 |
 | Ivory 254/SG (built-in) | uaf_ivory_shotgun | MEDIUM | ENERGY | United Aurora Federation |  | 600 |  | 95 | 50 | 16 | HIGH_EXPLOSIVE | General Purpose | frag10, LR, no_drop, no_bp_drop, no_drop_salvage, restricted, no_dealer | 2500 |
 | Rotan 452 (built-in) | uaf_rotan_452_cn | LARGE | BALLISTIC | United Aurora Federation | 18 | 900 |  | 680 |  |  | FRAGMENTATION | Artillery Cannon | strike10, LR, no_drop, no_bp_drop, no_drop_salvage, restricted, no_dealer | 4210 |
 | Cyrexa Single Experimental | uaf_cyrexa_single | MEDIUM | BALLISTIC | United Aurora Federation | 25 | 900 |  | 450 |  | 15 | KINETIC | General Purpose | kinetic20, LR, no_drop, no_drop_salvage, restricted | 14210 |
 | Cyrexa Improved Experimental | uaf_cyrexa_single_experimental | MEDIUM | BALLISTIC | United Aurora Federation | 25 | 1250 |  | 450 |  | 15 | KINETIC | General Purpose | kinetic20, LR, no_drop, no_drop_salvage, restricted | 14210 |
-| Tona I/S 125 Railgun | uaf_tona_i | SMALL | BALLISTIC | United Aurora Federation | 7 | 700 |  | 130 | 160 |  | KINETIC | Anti Shield Railgun | kinetic7, LR, uaf_weapon_bp, uaf_m_ship_bp | 1000 |
-| Tona II/M 254 Railgun | uaf_tona_ii | MEDIUM | BALLISTIC | United Aurora Federation | 13 | 1000 |  | 300 | 300 |  | KINETIC | Anti Shield Railgun | kinetic14, LR, uaf_weapon_bp, uaf_m_ship_bp | 2300 |
-| Tona III/L 452 Railgun | uaf_tona_iii | LARGE | BALLISTIC | United Aurora Federation | 23 | 1100 |  | 600 | 600 |  | KINETIC | Anti Shield Railgun | kinetic21, LR, uaf_weapon_bp, uaf_military_rare_bp | 6000 |
+| Tona I/S 125 Railgun | uaf_tona_i | SMALL | BALLISTIC | United Aurora Federation | 5 | 700 |  | 130 | 160 |  | KINETIC | Anti Shield Railgun | kinetic7, LR, uaf_weapon_bp, uaf_m_ship_bp | 1000 |
+| Tona II/M 254 Railgun | uaf_tona_ii | MEDIUM | BALLISTIC | United Aurora Federation | 11 | 1000 |  | 300 | 300 |  | KINETIC | Anti Shield Railgun | kinetic14, LR, uaf_weapon_bp, uaf_m_ship_bp | 2300 |
+| Tona III/L 452 Railgun | uaf_tona_iii | LARGE | BALLISTIC | United Aurora Federation | 21 | 1100 |  | 600 | 600 |  | KINETIC | Anti Shield Railgun | kinetic21, LR, uaf_weapon_bp, uaf_military_rare_bp | 6000 |
 | Tona IV/XL 608 (built-in) | uaf_tona_iv | LARGE | BALLISTIC | United Aurora Federation | 0 | 1450 |  | 2150 | 600 | 10 | KINETIC | Anti Capital Railgun | no_drop, no_drop_salvage, no_dealer, restricted | 145000 |
 | Tona IV/XL 608 | uaf_sentry_gun | LARGE | BALLISTIC | United Aurora Federation | 0 | 1450 |  | 2200 | 600 |  | KINETIC | Anti Capital Railgun | no_drop, no_drop_salvage, no_dealer, restricted | 145000 |
 | Tona IV/XL 608 Shell | uaf_sentry_gun_shell_case | SMALL | SYSTEM | United Aurora Federation | 0 | 10000 |  | 10 |  |  | KINETIC |  | no_drop, no_drop_salvage, restricted | 1 |
@@ -95,14 +95,14 @@ All rows of `data/weapons/weapon_data.csv`. Size and type come from the matching
 | Exoscar/ASM Pod (M) | uaf_exoscar_torpedo_med | MEDIUM | MISSILE | United Aurora Federation | 11 | 1500 |  | 875 |  | 8 | HIGH_EXPLOSIVE | Anti Ship Torpedo | strike10, rocket6, uaf_missile_bp, uaf_ship_bp | 5000 |
 | Exoscar/AASM Rack (L) | uaf_exoscar_torpedo_large | LARGE | MISSILE | United Aurora Federation | 18 | 1500 |  | 875 |  | 8 | HIGH_EXPLOSIVE | Anti Ship Torpedo | strike10, rocket6, uaf_missile_bp, uaf_standard_rare_bp | 10500 |
 | Exoscar/AASM Launcher (S) | uaf_exoscar_torpedo_base_shield | SMALL | MISSILE | United Aurora Federation | 5 | 1500 |  | 750 |  | 3 | HIGH_EXPLOSIVE | Anti Ship Torpedo | strike7, rocket7, uaf_missile_bp, uaf_m_ship_bp | 4300 |
-| Vocal SRM Pod (S) | uaf_vocal_s_srm | SMALL | MISSILE | United Aurora Federation | 5 | 1000 |  | 100 |  | 60 | HIGH_EXPLOSIVE | Suppression Missile | utility4, missile4, uaf_missile_bp, uaf_ship_bp | 650 |
-| Vocal SRM Pod (M) | uaf_vocal_m_srm | MEDIUM | MISSILE | United Aurora Federation | 8 | 1000 |  | 100 |  | 120 | HIGH_EXPLOSIVE | Suppression Missile | utility8, missile8, uaf_missile_bp, uaf_standard_rare_bp | 3500 |
+| Vocal SRM Pod (S) | uaf_vocal_s_srm | SMALL | MISSILE | United Aurora Federation | 5 | 1000 |  | 100 |  | 39 | HIGH_EXPLOSIVE | Suppression Missile | utility4, missile4, uaf_missile_bp, uaf_ship_bp | 650 |
+| Vocal SRM Pod (M) | uaf_vocal_m_srm | MEDIUM | MISSILE | United Aurora Federation | 8 | 1000 |  | 100 |  | 73 | HIGH_EXPLOSIVE | Suppression Missile | utility8, missile8, uaf_missile_bp, uaf_standard_rare_bp | 3500 |
 | Vocal SRM Pod (L) | uaf_vocal_l_srm | LARGE | MISSILE | United Aurora Federation | 16 | 1000 |  | 100 |  | 360 | HIGH_EXPLOSIVE | Suppression Missile | utility14, missile14, uaf_missile_bp, uaf_standard_rare_bp | 6000 |
 | Clemente MRM Launcher (S) | uaf_clemente_base | SMALL | MISSILE | United Aurora Federation | 5 | 1200 |  | 500 |  | 4 | HIGH_EXPLOSIVE | Anti Ship Missile | missile3, strike3, uaf_missile_bp, uaf_ship_bp | 800 |
 | Clemente MRM (Built-in) | uaf_clemente_nakiha | SMALL | MISSILE | United Aurora Federation | 0 | 1200 |  | 500 |  | 8 | HIGH_EXPLOSIVE | Anti Ship Missile | missile1, strike1, no_drop, no_drop_salvage | 400 |
 | Clemente MRM Pod (M) | uaf_clemente_s_mrm_double | MEDIUM | MISSILE | United Aurora Federation | 10 | 1200 |  | 500 |  | 8 | HIGH_EXPLOSIVE | Anti Ship Missile | missile3, strike3, uaf_missile_bp, uaf_standard_rare_bp | 4000 |
-| Typhoon Launcher (S) | uaf_typhoon_s_sasm | SMALL | MISSILE | United Aurora Federation | 3 | 1500 |  | 5000 |  | 2 | FRAGMENTATION | Anti Ship Torpedo | strike8, rocket3, uaf_missile_bp, uaf_ship_bp | 800 |
-| Typhoon Dual Pod (L) | uaf_typhoon_l_sasm | LARGE | MISSILE | United Aurora Federation | 22 | 1500 |  | 5000 |  | 6 | FRAGMENTATION | Anti Ship Torpedo | strike8, rocket3, uaf_missile_bp, uaf_standard_rare_bp | 4500 |
+| Typhoon Launcher (S) | uaf_typhoon_s_sasm | SMALL | MISSILE | United Aurora Federation | 4 | 1500 |  | 4000 |  | 2 | FRAGMENTATION | Anti Ship Torpedo | strike8, rocket3, uaf_missile_bp, uaf_ship_bp | 800 |
+| Typhoon Dual Pod (L) | uaf_typhoon_l_sasm | LARGE | MISSILE | United Aurora Federation | 22 | 1500 |  | 4000 |  | 6 | FRAGMENTATION | Anti Ship Torpedo | strike8, rocket3, uaf_missile_bp, uaf_standard_rare_bp | 4500 |
 | Swaras MLRS (M) | uaf_swaras_m_mlrs | MEDIUM | MISSILE | United Aurora Federation | 15 | 2000 |  | 125 | 100 | 80 | KINETIC | Multi-Purpose Rocket | missile15, strike15, uaf_weapon_bp, uaf_m_ship_bp | 2650 |
 | Swaras MLRS (L) | uaf_swaras_l_mlrs | LARGE | MISSILE | United Aurora Federation | 23 | 2500 |  | 175 | 100 | 180 | KINETIC | Multi-Purpose Rocket | missile19, strike19, uaf_weapon_bp, uaf_military_rare_bp | 6000 |
 | Chorus AAM (S) | uaf_chorus_s_amm | SMALL | MISSILE | United Aurora Federation | 5 | 1000 |  | 150 | 50 | 16 | FRAGMENTATION | Point Defense (Guided) | utility8, missile6, uaf_missile_bp, uaf_military_rare_bp | 2000 |
@@ -113,22 +113,22 @@ All rows of `data/weapons/weapon_data.csv`. Size and type come from the matching
 | Meitou Chorus II AAMX (Built-in) | uaf_meitou_chorus_nt_ii | LARGE | MISSILE | United Aurora Federation | 17 | 2200 |  | 375 | 50 | 32 | FRAGMENTATION | Point Defense (Guided) | utility8, missile12 | 10000 |
 | Minirest ASM Launcher (L) | uaf_minirest_asm_l | LARGE | MISSILE | United Aurora Federation | 20 | 3500 |  | 800 |  | 12 | HIGH_EXPLOSIVE | Multi-Stage Cruise Missile | utility13, missile10, uaf_missile_bp, uaf_military_rare_bp | 7000 |
 | Minirest ASM Launcher (System) | uaf_minirest_ss | LARGE | MISSILE | United Aurora Federation | 0 | 3500 |  | 800 |  | 12 | HIGH_EXPLOSIVE | Multi-Stage Cruise Missile | utility13, missile0, no_drop, no_drop_salvage | 900 |
-| Minibreve Alter | uaf_minibreve_emp | SMALL | MISSILE | United Aurora Federation | 8 | 1500 |  | 3250 |  | 2 | ENERGY | Strike Cruise Missile (WMD) | strike8, rocket4, uaf_missile_bp, uaf_standard_rare_bp | 10000 |
-| Minibreve Launcher (S) | uaf_minibreve_tnt_s | SMALL | MISSILE | United Aurora Federation | 8 | 1500 |  | 3250 |  | 2 | ENERGY | Strike Cruise Missile (WMD) | strike8, rocket4, uaf_missile_bp, uaf_standard_rare_bp | 10000 |
-| Minibreve Pod (M) | uaf_minibreve_tnt_m | MEDIUM | MISSILE | United Aurora Federation | 20 | 1500 |  | 3250 |  | 4 | ENERGY | Strike Cruise Missile (WMD) | strike12, rocket8, uaf_missile_bp, uaf_military_rare_bp | 25000 |
+| Minibreve Alter | uaf_minibreve_emp | SMALL | MISSILE | United Aurora Federation | 7 | 1500 |  | 3250 |  | 2 | ENERGY | Strike Cruise Missile (WMD) | strike8, rocket4, uaf_missile_bp, uaf_standard_rare_bp | 10000 |
+| Minibreve Launcher (S) | uaf_minibreve_tnt_s | SMALL | MISSILE | United Aurora Federation | 7 | 1500 |  | 3250 |  | 2 | ENERGY | Strike Cruise Missile (WMD) | strike8, rocket4, uaf_missile_bp, uaf_standard_rare_bp | 10000 |
+| Minibreve Pod (M) | uaf_minibreve_tnt_m | MEDIUM | MISSILE | United Aurora Federation | 12 | 1500 |  | 3250 |  | 4 | ENERGY | Strike Cruise Missile (WMD) | strike12, rocket8, uaf_missile_bp, uaf_military_rare_bp | 25000 |
 | Semibreve Launcher (L) | uaf_semibreve_base | LARGE | MISSILE | United Aurora Federation | 35 | 3500 |  | 3950 |  | 2 | ENERGY | Nuclear Torpedo (WMD) | strike8, rocket8, uaf_missile_bp, uaf_military_rare_bp | 154500 |
 | Semibreve Launcher Sub (L) | uaf_semibreve_sub | LARGE | MISSILE | United Aurora Federation | 35 | 3500 |  | 3950 |  | 2 | ENERGY | Nuclear Torpedo (WMD) | no_drop, no_drop_salvage, restricted | 154500 |
 | Meitou Semibreve Pod (XL) | uaf_semibreve_guided | LARGE | MISSILE | United Aurora Federation | 35 | 3500 |  | 6000 |  | 2 | ENERGY | Nuclear Cruise Missile (WMD) | strike8, rocket8, uaf_missile_bp, uaf_military_rare_bp | 154500 |
 | Clarinet HE/MIRV (Built-in) | uaf_clarinet_mirv | SMALL | MISSILE | United Aurora Federation | 0 | 3500 |  | 700 |  | 10 | HIGH_EXPLOSIVE | Cluster Missile (HE) | missile8, strike8, he8, no_drop, no_drop_salvage, restricted | 0 |
-| Clarinet HE/MIRV Launcher (S) | uaf_clarinet_mirv_small | SMALL | MISSILE | United Aurora Federation | 6 | 3500 |  | 700 |  | 10 | HIGH_EXPLOSIVE | Cluster Missile (HE) | missile8, strike8, he8, uaf_ship_bp | 1000 |
-| Clarinet HE/MIRV Pod (M) | uaf_clarinet_mirv_medium | MEDIUM | MISSILE | United Aurora Federation | 13 | 3500 |  | 700 |  | 12 | HIGH_EXPLOSIVE | Cluster Missile (HE) | missile8, strike8, he8, uaf_ship_bp | 2500 |
+| Clarinet HE/MIRV Launcher (S) | uaf_clarinet_mirv_small | SMALL | MISSILE | United Aurora Federation | 6 | 3500 |  | 700 |  | 6 | HIGH_EXPLOSIVE | Cluster Missile (HE) | missile8, strike8, he8, uaf_ship_bp | 1000 |
+| Clarinet HE/MIRV Pod (M) | uaf_clarinet_mirv_medium | MEDIUM | MISSILE | United Aurora Federation | 13 | 3500 |  | 700 |  | 9 | HIGH_EXPLOSIVE | Cluster Missile (HE) | missile8, strike8, he8, uaf_ship_bp | 2500 |
 | Clarinet HE/MIRV Rack (L) | uaf_clarinet_mirv_large | LARGE | MISSILE | United Aurora Federation | 22 | 3500 |  | 700 |  | 16 | HIGH_EXPLOSIVE | Cluster Missile (HE) | missile8, strike8, he8, uaf_standard_rare_bp | 8500 |
 | Clarinet MIRV Sub | uaf_clarinet_mirv_sub | SMALL | MISSILE | United Aurora Federation | 5 | 3500 |  | 40 | 40 |  | HIGH_EXPLOSIVE | High Explosive Warhead | no_drop, no_drop_salvage, restricted | 0 |
-| Oboe KE/MIRV Launcher (S) | uaf_oboe_mirv_small | SMALL | MISSILE | United Aurora Federation | 6 | 3500 |  | 700 |  | 8 | KINETIC | Cluster Missile (KE) | missile8, strike8, kinetic8, uaf_ship_bp | 1000 |
+| Oboe KE/MIRV Launcher (S) | uaf_oboe_mirv_small | SMALL | MISSILE | United Aurora Federation | 6 | 3500 |  | 700 |  | 5 | KINETIC | Cluster Missile (KE) | missile8, strike8, kinetic8, uaf_ship_bp | 1000 |
 | Oboe KE/MIRV Pod (M) | uaf_oboe_mirv_medium | MEDIUM | MISSILE | United Aurora Federation | 13 | 3500 |  | 700 |  | 12 | KINETIC | Cluster Missile (KE) | missile8, strike8, kinetic8, uaf_ship_bp | 2500 |
 | Oboe KE/MIRV Rack (L) | uaf_oboe_mirv_large | LARGE | MISSILE | United Aurora Federation | 23 | 3500 |  | 700 |  | 16 | KINETIC | Cluster Missile (KE) | missile8, strike8, kinetic8, uaf_standard_rare_bp | 8500 |
 | Oboe MIRV Sub | uaf_oboe_mirv_sub | SMALL | MISSILE | United Aurora Federation | 0 | 1500 |  | 500 |  |  | KINETIC | Kinetic Warhead | no_drop, no_drop_salvage, restricted | 0 |
-| Amazoch KE/MIRV Launcher (S) | uaf_amazoch_s_asrm_single | SMALL | MISSILE | United Aurora Federation | 5 | 1500 |  | 1500 |  | 8 | KINETIC | Cluster Missile (KE) | strike5, missile5, uaf_missile_bp, uaf_ship_bp | 900 |
+| Amazoch KE/MIRV Launcher (S) | uaf_amazoch_s_asrm_single | SMALL | MISSILE | United Aurora Federation | 5 | 1500 |  | 1500 |  | 5 | KINETIC | Cluster Missile (KE) | strike5, missile5, uaf_missile_bp, uaf_ship_bp | 900 |
 | Amazoch KE/MIRV Pod (M) | uaf_amazoch_light_asrm_dual | MEDIUM | MISSILE | United Aurora Federation | 13 | 1500 |  | 1000 |  | 12 | KINETIC | Cluster Missile (KE) | strike5, missile5, uaf_missile_bp, uaf_standard_rare_bp | 2500 |
 | Amazoch KE/MIRV Rack (L) | uaf_amazoch_l_rack | LARGE | MISSILE | United Aurora Federation | 22 | 1500 |  | 1500 |  | 16 | KINETIC | Cluster Missile (KE) | strike5, missile5, uaf_missile_bp, uaf_standard_rare_bp | 8500 |
 | Amazoch MIRV | uaf_amazoch_s_asrm_single_sub | SMALL | MISSILE | United Aurora Federation | 3 | 1500 |  | 500 |  | 4 | KINETIC | Kinetic Warhead | no_drop, no_drop_salvage, restricted | 900 |
@@ -179,7 +179,7 @@ All rows of `data/weapons/weapon_data.csv`. Size and type come from the matching
 | GSB Class III | uaf_fw_gsb_class_iii | SMALL | BALLISTIC | United Aurora Federation | 0 | 2200 |  | 800 |  | 2 | KINETIC | Suppression (Shield) | kinetic0, no_drop, no_drop_salvage, no_dealer, no_sell | 750 |
 | GSB Class II | uaf_fw_gsb_class_ii | SMALL | BALLISTIC | United Aurora Federation | 0 | 2200 |  | 550 |  | 2 | KINETIC | Suppression (Shield) | kinetic0, no_drop, no_drop_salvage, no_dealer, no_sell | 750 |
 | GSB Class I | uaf_fw_gsb_class_i | SMALL | BALLISTIC | United Aurora Federation | 0 | 2200 |  | 300 |  | 2 | KINETIC | Suppression (Shield) | kinetic0, no_drop, no_drop_salvage, no_dealer, no_sell | 750 |
-| #AWP Class I | uaf_fw_awp_class_i | SMALL | BALLISTIC | United Aurora Federation | 8 | 2300 |  | 5000 |  | 2 | HIGH_EXPLOSIVE | Anti-Station (WMD) | he0, no_drop, no_drop_salvage | 1250 |
+| AWP Class I | uaf_fw_awp_class_i | SMALL | BALLISTIC | United Aurora Federation | 8 | 500 |  | 6000 |  | 1 | HIGH_EXPLOSIVE | Anti-Station (WMD) | missile1, he1, no_drop, no_drop_salvage, no_dealer, no_sell | 1250 |
 | AWP Class I | uaf_fw_awp_class_i | SMALL | BALLISTIC | United Aurora Federation | 8 | 500 |  | 6000 |  | 1 | HIGH_EXPLOSIVE | Anti-Station (WMD) | missile1, he1, no_drop, no_drop_salvage, no_dealer, no_sell | 1250 |
 | AWP Class I | uaf_fw_awp_class_i_revamped | SMALL | BALLISTIC | United Aurora Federation | 8 | 500 |  | 6000 |  | 2 | HIGH_EXPLOSIVE | Anti-Station (WMD) | missile1, he1, no_drop, no_drop_salvage, no_dealer, no_sell | 1250 |
 | Minibreve Class I | uaf_fw_minibreve | MEDIUM | MISSILE | United Aurora Federation | 25 | 1500 |  | 2850 | 250 | 1 | ENERGY | Tactical Nuclear Missile (WMD) | strike8, rocket3, no_drop, no_drop_salvage, no_dealer, no_sell | 25000 |

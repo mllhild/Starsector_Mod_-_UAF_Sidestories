@@ -1,10 +1,30 @@
 # 05 · Ears, Tails and Bounties
 
-> Source: story hook 5 (your version). Lore basis: [04-UAF-society.md](../04-UAF-society.md) §3 "Who the Aurorans are" (animal-eared Aurorans, futanari as a third gender) and "The organ ban" (pirates hunted Aurorans for these features, then abducted futanari; the UAF banned all organ trade). Status: draft event text. Names are placeholders. Kept non-graphic on purpose.
+> Source: story hook 5 (your version). Lore basis: [04-UAF-society.md](../04-UAF-society.md) §3 "Who the Aurorans are" (animal-eared Aurorans, futanari as a third gender) and "The organ ban" (pirates hunted Aurorans for these features, then abducted futanari; the UAF banned all organ trade). Status: **in the game** (UAF Sidestories 0.7.0, 2026-12-24). "In the mod" says what the game does; the event text below it is the longer design draft. Names are placeholders. Kept non-graphic on purpose.
 
 ## Summary
 
 Aurorans are disappearing from Favonius: vacationers with animal ears and tails, and futanari. A pirate crew is hunting them to sell to Core World collectors and flesh-traders. Favonius Security asks the player to find where the captives are held and get them out before they are sold. The player investigates, picks how to raid the holding site, and decides what to do with the pirate leader and his list of buyers.
+
+## In the mod
+
+- **Start:** the bar on Favonius, unless the UAF dislikes you (below −10).
+- **One lead is enough:** the scrap brokers at Los Scrapyard (10,000 credits, or a fleet of 80+ points to scare them) or Alexandra's security on Nur (free). Either reveals the hollow mining station in Aoi.
+
+| Approach | Needs | Captives saved (of 8) | Halloran |
+|---|---|---|---|
+| Assault | Beat his crew, then 30+ marines (3 to 10 lost) | 8 within 15 days, else 5 | Caught |
+| Pose as a buyer | 1 story point | 8 | Caught half the time |
+| Sneak in | Nothing | 4 | Escapes |
+
+Pay is 8,000 credits per captive.
+
+| Halloran | Result | Weeks later |
+|---|---|---|
+| Tried on Favonius | +5 UAF | Life on a penal moon |
+| Let go for his buyer list (ending **B**) | +3 UAF | He is back near Favonius with a new crew; beating him pays 50,000 and +3 UAF |
+| Executed | +3 UAF, −5 pirates | Quiet on the outer islands |
+| Sold to the Hegemony | +3 UAF, 30,000 credits | Hanged, Favonius not mentioned |
 
 ## Characters
 
@@ -20,7 +40,6 @@ Aurorans are disappearing from Favonius: vacationers with animal ears and tails,
 
 - Favonius bar event or Favonius Security mission board.
 - Requires the player not to be hostile to the UAF.
-- Sets `$global.uaf_earsTails_started`.
 
 ## Stage 1 · Missing tourists
 
@@ -91,9 +110,9 @@ Options:
 
 ## Flags
 
-`$global.uaf_earsTails_started`, `$global.uaf_earsTails_saved` (number), `$global.uaf_earsTails_halloran` (tried/freed/executed/sold), `$global.uaf_earsTails_hasBuyerList`.
+`$global.uafss_ex_ears` (`none`, `leads`, `site`, `cells`, `done`), `$global.uafss_ex_ears_end` (`A`, `B`), `$global.uafss_ex_ears_saved`, `$global.uafss_ex_ears_approach`, `$global.uafss_ex_ears_halloran` (`tried`, `freed`, `executed`, `sold`, `escaped`), `$global.uafss_ex_ears_hasBuyerList`.
 
-## Open questions
+## Settled questions
 
-- Should the shipped-out captives (and Kit's brother) be a sequel, perhaps into a Core World or Tri-Tachyon black site?
-- Are Halloran's crew Kanta's pirates or an outside crew renting Kanta's territory?
+- The three shipped-out captives and Kit's brother are not in the game. The buyer list is stored for a sequel.
+- Halloran flies pirate colours and pays in Kanta's scrip.
