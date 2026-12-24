@@ -1,9 +1,12 @@
-# Inari "Masoko" LaFayette: quest lines (draft)
+# Inari "Masoko" LaFayette: quest lines
 
-This folder splits the Gemini brainstorming session into one file per quest or event and drafts each one in a common format. The source is [Gemini Conversation Nr. 1](../Gemini%20Conversation%20Nr.%201.md), which stays untouched. A [working copy](../Gemini%20Conversation%20Nr.%201%20-%20working%20copy.md) sits next to it for notes and edits.
+**Current with UAF Sidestories 0.7.0 (2026-12-24).** All thirteen files are in the game. Each has a section "In the mod" with the numbers and rules the game uses; the event text below it is the design draft. Not every branch has been played through yet.
+
+This folder splits the Gemini brainstorming session into one file per quest or event. The source is [Gemini Conversation Nr. 1](../Gemini%20Conversation%20Nr.%201.md), which stays untouched. A [working copy](../Gemini%20Conversation%20Nr.%201%20-%20working%20copy.md) sits next to it for notes and edits.
 
 - Flowchart: [Inari-questlines.canvas](../Inari-questlines.canvas) (open in Obsidian)
-- Gaps and ideas: [Missing quests and player choices](../Missing-quests-and-player-choices.md)
+- Gaps, your answers and what became of them: [Missing quests and player choices](../Missing-quests-and-player-choices.md)
+- Talking to Inari aboard your ships: [Fleet Conversations](../../../Fleet-Conversations.md)
 
 Where the Gemini session revised itself (for example the station backstory went through three versions), the files use the **latest** version and say so.
 
@@ -15,7 +18,7 @@ Where the Gemini session revised itself (for example the station backstory went 
 | 01 | [Exploring the abandoned station](01-exploration-abandoned-station.md) | Four-part first visit to the station above New Aurora | 220–292 |
 | 02 | [Bar Event 1: the first contract](02-bar-event-1-first-contract.md) | First meeting, trade or smuggling contract, emblem reveal, shuttle confrontation | 298–397 |
 | 03 | [The ruin spiral](03-ruin-spiral.md) | Second-chance contract, final spiral, Final Mercy | 314–321, 399–409 |
-| 04 | [Contact importance track](04-contact-importance-track.md) | Very Low to High tiers, bar loop, how each tier is reached or lost | 324–328, 411–421, 503–508 |
+| 04 | [Contact importance track](04-contact-importance-track.md) | Importance tiers, greetings, jobs, **Connections**, contract negotiations, trips with Inari, the mansion | 324–328, 411–421, 503–508 |
 | 05 | [Upgrade Chain 1: Black-market gamble](05-upgrade-chain-1-black-market.md) | Missions 1A–1C and the Chain 1 failure | 432–472, 533–555 |
 | 06 | [Upgrade Chain 2: Back into Auroran politics](06-upgrade-chain-2-auroran-politics.md) | Missions 2A–2C, first and second failure, breakdown recruitment | 474–501, 557–614 |
 | 07 | [Upgrade Chain 3: Entiaris governorship](07-upgrade-chain-3-entiaris-governorship.md) | Conquest, poisoned-chalice appointment, governing, conquest failure | 33–52, 84–108, 631–635, 704–713 |
@@ -27,42 +30,51 @@ Where the Gemini session revised itself (for example the station backstory went 
 
 ## Inari's states at a glance
 
-| State | Where she is | Contact | How she gets there |
-|---|---|---|---|
-| Unmet | Any UAF bar (mostly New Aurora, Aoi) | none | Start |
-| Contact, Very Low | UAF bars | trade, smuggling | Second-chance contract succeeded, or Chain 2 failed once |
-| Contact, Low | UAF bars | trade, smuggling | Bar Event 1 succeeded, or Chain 1 done from Very Low |
-| Contact, Medium | UAF bars, later New Aurora | trade, smuggling, military | Chains 1 and 2 done, or rescued from pirate-held Entiaris while it was UAF |
-| Governor of Entiaris, High | Entiaris | high-value supply and stabilisation | UAF conquers Entiaris while she is Medium |
-| Player administrator | Player colony | — | 50+ (never governed) or 80+ (governed Entiaris), plus a free colony; or other routes in file 10 |
-| Player officer | Player fleet | — | Chain 2 failed twice; level 1 officer or "Become yours" |
-| Player crew | Player fleet (+1 crew) | — | Final Mercy, or the crew-berth offer |
-| Prisoner | Entiaris prison, or a UAF stockade | — | Entiaris falls, the player conquers it, or Chain 1 collapses |
-| Dead | — | — | Released or ransomed after the player conquers Entiaris (treason execution), or the Fox Pelt branch |
+| State | Where she is | How she gets there |
+|---|---|---|
+| Unmet | New Aurora bar | Start |
+| Contact, Very Low | New Aurora | Second-chance contract, debts paid, or Chain 2 failed once |
+| Contact, Low | New Aurora | Bar Event 1, or Chain 1 done from Very Low |
+| Contact, Medium | New Aurora | Chain 2 done, or rescued from a UAF-held Entiaris that fell |
+| Governor of Entiaris, High | Entiaris | The UAF takes Entiaris while she is Medium |
+| Player administrator | Your colony, still a contact there | 50+, or 80+ as governor, or the other routes in file 10 |
+| Officer or partner | Your fleet | Chain 2 failed twice |
+| Crew | Your fleet | Final Mercy, or the crew berth |
+| Dismissed | Nia's place on Vermilion, Medium, no jobs | You let her go (−50) |
+| Prisoner / captive | Entiaris prison | Entiaris falls / you conquer it |
+| Stockade or stranded | New Aurora or Entiaris | Chain 1 failed |
+| Dead or gone | | A named ending |
 
-## Suggested global flags
+## Named endings
 
-These are naming suggestions for `rules.csv` / scripts, not code that exists. They make the flowchart easier to implement.
+"Betraying Snitch" (05), "Betrayer" (06), "Fox 177013" (03), "Fox between feral dogs", "Defeated Fox", "Independent Fox" and "Fox Pelt Mantle" (09).
+
+## Global flags
+
+Read them in game with the console command `ss_flags`.
 
 | Flag | Values |
 |---|---|
-| `$global.uaf_inari_state` | `unmet`, `contact`, `downtrodden`, `ruined`, `prisoner`, `governor`, `admin`, `officer`, `crew`, `partner`, `dead` |
-| `$global.uaf_inari_importance` | `VERY_LOW`, `LOW`, `MEDIUM`, `HIGH` (vanilla `PersonImportance`) |
-| `$global.uaf_inari_fail_bar1`, `$global.uaf_inari_fail_chain2` | count of failures |
-| `$global.uaf_inari_shuttle` | `untouched`, `taken_payment`, `taken_salvage`, `returned` |
-| `$global.uaf_inari_repPenalty` | `0.7` after the salvage claim (−30 % on future gains) |
-| `$global.uaf_inari_governedEntiaris` | true once she has held Entiaris (unlocks the Stability +1 admin skill) |
-| `$global.uaf_hemFayette_explored` | true after part 2 of the station event |
+| `$global.uafss_inari_state` | `unmet`, `bar1`, `downtrodden`, `second_chance`, `second_chance_job`, `contact`, `ruined`, `vanished`, `stockade`, `stranded`, `breakdown`, `governor`, `prisoner`, `captive`, `admin`, `officer`, `partner`, `crew`, `dead`, `gone` |
+| `$global.uafss_inari_imp` | `VERY_LOW`, `LOW`, `MEDIUM`, `HIGH` |
+| `$global.uafss_inari_conn` | Connections, 0 to 500 |
+| `$global.uafss_inari_chain` | active upgrade chain, 0 to 3 |
+| `$global.uafss_inari_failBar1`, `$global.uafss_inari_failChain2` | count of failures |
+| `$global.uafss_inari_shuttle` | `player`, `kept`, `returned` |
+| `$global.uafss_inari_repPenalty` | true after the salvage claim (−30 % on later gains) |
+| `$global.uafss_inari_governedEntiaris` | true once she has held Entiaris |
+| `$global.uafss_inari_aboard` | true while she travels as your passenger |
+| `$global.uafss_inari_ending` | name of the ending, if any |
+| `$global.uafss_q_<quest>` | `active`, `done`, `complete`, `failed` |
+| `$global.uaf_hemFayette_explored` | true after stage 2 of the station visit |
 
-## Continuity notes (check before writing final text)
+Test commands: `ss_setrelation inari 80`, `ss_setconnections 70`, `ss_flags`, `ss_where`.
 
-1. **Spelling.** The game spells the planet **Entiaris** (`uaf_ryoko`). Gemini wrote "Entaris". These drafts use Entiaris.
-2. **The in-game station description contradicts the new lore.** The entity `uaf_abandoned_decom_space_habitat` (the Decommissioned Space Habitat in Aoi) is described as "a Domain-era space station loosely resembling a centuries-outdated O'Neill cylinder, abandoned long before the UAF's arrival". The Hem Fayette retcon needs that text rewritten, and probably a new name for the entity.
-3. **Old Inari dialogue is still in rules.csv.** `UAFDefaultInariFirstGreeting` and the rows after it present Hem Fayette as a finished station city in Stjarna, with Inari as "leading administrator and the main ruling house of the Stjarna Sector" and "House LaFayette Genetics". Stjarna was removed in UAF 0.8. Those rows need to go or be rewritten. Her gift option (350 pretzels and croissants) can stay and fits her "bar" era.
-4. **Entiaris canon fits this story well.** Per descriptions.csv, Entiaris was one of the first UAF colonies; refugees were governed by Federation officers only, miners revolted with backing from Kanta's pirates, and the UAF abandoned it. Inari being sent to hold it is a natural "repeat of the old mistake" test (see file 07).
-5. **Nur hires mercenaries.** Canon says the UAF polices Nur with hired mercenaries. That is a ready source for the "hired Auroran mercenaries" in Chain 2 and Hem Fayette.
-6. **Which Queen?** Gemini wrote "The Queen (AER-1A / Robo Queen)". In the mod these are two characters: Queen Aeria Charlotte Yuki (the Permaisuri, New Aurora) and AER-1A (the Roboqueen). The Limen Abyssi sale should go through Aeria. Gemini also wrote "Lunamen"; the moon is **Lunamun**.
-7. **Shuttle.** The UAF shuttle in the station's hangar is part of the mod. If it is a Perwira, its description ("popular among older Auroran naval officers") suits Inari. Confirm the hull id.
-8. **Officer level 6.** Vanilla officers cap at level 5 unless the player has the Officer Training skill. File 10 needs a different threshold or a note.
-9. **Stable points of Limen Abyssi.** `Starsystem South of UAF.md` says 1 base stable point (+2 from the quest); Gemini says 0 (+2).
-10. **Player gender.** Gemini writes "his crew", "he". Starsector lets the player pick; final text should use "Captain" / "you".
+## Continuity notes
+
+1. **Spelling.** The game spells the planet **Entiaris** (`uaf_ryoko`) and the moon **Lunamun**. Gemini wrote "Entaris" and "Lunamen".
+2. **The old Inari rows in the UAF mod's rules.csv** still show Hem Fayette as a finished city in Stjarna. They stay, because that mod isn't yours to change. This Inari is a separate character with her own id and assets.
+3. **Entiaris canon fits.** It was one of the first UAF colonies; miners revolted with backing from Kanta's pirates and the UAF abandoned it. Inari's appointment repeats that test.
+4. **Nur hires mercenaries** in canon, which is where the Chain 2 fleets come from.
+5. **The Queen** who sells Limen Abyssi is Aeria Charlotte Yuki (the Permaisuri), not AER-1A (the Roboqueen).
+6. **Player gender.** The text assumes a male captain for now. A portrait table with gender and race comes later.

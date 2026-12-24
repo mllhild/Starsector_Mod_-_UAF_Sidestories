@@ -6,7 +6,7 @@ This page lists what was found online, the version history pieced together from 
 
 | Tag | Source | Date / version | Access notes |
 |---|---|---|---|
-| [GF] | Installed mod files, `mods/UAF` | UAF 0.8.5 (mod_info.json), game 0.98a-RC5 | Full |
+| [GF] | Installed mod files, `mods/UAF` | UAF 0.8.5, refreshed for 0.8.5b (mod_info.json), game 0.98.5a-RC9 | Full |
 | [GF-rules] | `data/campaign/rules.csv` | same | Full transcript in `dialogue/` |
 | [SAVE] | User save `save_KuroHild_6457902711960643579` | played on 0.8.5 | Read-only parse |
 | [WEB-F0] | Fractal Softworks forum, UAF thread OP (topic 12709), stored/cached copy | 0.75d era | The live forum was blocked (Cloudflare and proxy); only cached pages were readable |
@@ -41,6 +41,7 @@ This page lists what was found online, the version history pieced together from 
 | 2025-01-24 | — | Nonayen | [WEB-P] |
 | 2026-02-22 | 0.84c | “Automata Major Patch” | [WEB-P] |
 | current | 0.84c1 / 0.8.5 | Forum title “[0.98.5a-rc9][WIP] United Aurora Federation 0.84c1”. The installed `mod_info.json` says **0.8.5** | [WEB-F], [GF] |
+| 2026-12-19 | 0.8.5b | Balance pass against vanilla 0.98.5a; see [18-changes-0.8.5b.md](18-changes-0.8.5b.md). No dialogue or text changes | [GF] |
 
 ## Patreon lore posts (titles and dates)
 

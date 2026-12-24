@@ -4,7 +4,7 @@ This is a raw collection of everything about the Starsector mod **United Aurora 
 
 **Contradictions are kept on purpose.** Retcons, removed content and conflicting spellings are all listed side by side with their source. Nothing has been sorted into canon or non-canon.
 
-- Installed mod: UAF **0.8.5** (`mod_info.json`), for Starsector **0.98a-RC5**.
+- Installed mod: UAF **0.8.5b** (`mod_info.json`), for Starsector **0.98.5a-RC9**. Built from 0.8.5 and refreshed for 0.8.5b on 2026-12-24: only ship, variant, weapon and wing numbers changed ([list](18-changes-0.8.5b.md)).
 - Credits: “CY / Milkydromeda, assisted by the UAF community. Coded by Vermy, Kaysaar and Mayu. Sound by Yimie and Shigure.”
 - Requires LazyLib, MagicLib and Ashlib. Forum thread id 12709.
 
@@ -29,13 +29,14 @@ This is a raw collection of everything about the Starsector mod **United Aurora 
 | 15 | [15-quests-and-events.md](15-quests-and-events.md) | All missions and dialogue quests, the rules.csv section map, unlock conditions | GF-rules + web |
 | 16 | [16-web-sources-and-retcons.md](16-web-sources-and-retcons.md) | Source register, version history, Patreon post list, **contradiction table**, gaps | web |
 | 17 | [17-changelog-in-mod.md](17-changelog-in-mod.md) | The mod's own `update_log_new.txt`, verbatim | GF |
+| 18 | [18-changes-0.8.5b.md](18-changes-0.8.5b.md) | Every listed number that 0.8.5b changed, old and new | GF |
 | — | [dialogue/rules-transcript.md](dialogue/rules-transcript.md) | Full readable transcript of `rules.csv` (all dialogue, with conditions and developer notes) | GF |
 
 ## Source tags
 
 | Tag | Meaning |
 |---|---|
-| **[GF]** | Installed game files, UAF 0.8.5 (`mods/UAF`) |
+| **[GF]** | Installed game files, UAF 0.8.5b (`mods/UAF`) |
 | **[GF-rules]** | `data/campaign/rules.csv` |
 | **[SAVE]** | The user's save `save_KuroHild_6457902711960643579` (used for code-generated systems, markets and NPCs) |
 | **[WEB-F…]** | Fractal Softworks forum thread 12709 (cached copies only) |

@@ -1,18 +1,28 @@
 # 11 · Charter of the Outer Veil: buying Limen Abyssi
 
-> Source: Gemini lines 770–851 (user rules at 772–799) and 911–984. Related: `Brainstorming/Starsystem South of UAF.md`. Status: draft quest outline with discovery hooks.
+> Source: Gemini lines 770–851 (user rules at 772–799) and 911–984. Related: `Brainstorming/Starsystem South of UAF.md`. Status: **in the game** (UAF Sidestories 0.7.0, 2026-12-24). The section "In the mod" says what the game does; the event text below it is the design draft, and the game uses shorter versions of it.
 
 ## Summary
 
 The UAF claims three systems: **Caeli**, **Aoi** and **Limen Abyssi**. With a UAF commission the player can settle them freely, and Inari joins easily at good relationship. Without a commission, a well-connected player can **buy Limen Abyssi**, the empty dwarf system south of Aoi, from the Crown through Inari, Alexandra and Nia.
 
+## In the mod
+
+- **Limen Abyssi** is generated south to south-west of Aoi: a brown dwarf, an airless rock, a gas giant with belts at L4 and L5, and **0 stable points**.
+- The bar rumour appears in UAF bars at UAF standing 50 or with 1,000,000 credits on hand.
+- The charter needs: no commission, Inari and Alexandra together 100, Nia 50, the Queen 50, UAF 90, 2,000,000 credits and 2 story points. Until then Inari's option is greyed out and its tooltip lists what is missing.
+- **Steps:** Inari drafts the deed, Nia backs it at Vermilion, Queen Aeria Charlotte signs it on New Aurora.
+- **Asteroid Field Cleanup:** 500,000 credits, 200 heavy machinery and 300 supplies for **+2 stable points**.
+- As governor of Entiaris Inari has her own lines when you buy the system and when you settle it ("Welcome, southern neighbour.").
+- The Exodus part of the mod clears a narrow lane through the hyperspace clouds from here to Caeli and on to Aoi ([Sector edits](../../Exodus/05-Sector-edits.md)).
+
 ## The system
 
 | | |
 |---|---|
-| Star | Brown dwarf or white dwarf |
+| Star | Brown dwarf |
 | Planets | 1 airless rocky world (hazard 150–175 %); 1 gas giant with asteroid fields at L4 and L5 |
-| Stable points | Base **1** (user note) or **0** (Gemini), +2 from [Asteroid Field Cleanup] |
+| Stable points | **0**, +2 from [Asteroid Field Cleanup] |
 | Owner | UAF claim, never developed |
 
 ## Part 1 · Discovery hooks
@@ -58,9 +68,9 @@ Effect: intel entry noting Limen Abyssi is an undeveloped UAF claim and that wel
 - Result: **+2 stable points** (comm relay, sensor array, nav buoy).
 - If Inari is administrator: turning a neglected dwarf into a self-sufficient frontier hub beats arguing over budgets in New Aurora.
 
-## Open questions
+## Settled questions
 
-- "The Queen": Aeria Charlotte (the Permaisuri, New Aurora) or AER-1A (the Roboqueen)? Gemini mixed them; Aeria fits a land sale.
-- Inari's relationship counts toward 100 combined. If she is a crew member or ruined, can she still draft the deed? Suggest: needs her as contact, administrator, officer or partner.
-- Are Limen Abyssi and Hem Fayette (file 12) exclusive or can the player do both?
-- What can the player do in Caeli and Aoi without a commission? The brainstorm says it triggers friction and fleets but gives no quest.
+- The seller is Queen Aeria Charlotte, the Permaisuri.
+- Inari has to be in a state where she still talks business; a ruined or dead Inari can't draft the deed.
+- Limen Abyssi and Hem Fayette don't exclude each other.
+- Nothing was added for uncommissioned settling in Caeli or Aoi.

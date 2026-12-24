@@ -13,6 +13,28 @@ flowchart LR
   C -->|"4 · clear lane"| A["Aoi"]
 ```
 
+## What the mod built
+
+*UAF Sidestories 0.7.0, 2026-12-24. The plan and your answers below are unchanged.*
+
+| Section | In the game |
+|---|---|
+| 1 · Rift system | **Columba** (placeholder name), on the north-eastern rim: the Rift, the Automata fleet "Rift Watch" (back 90 days after it is destroyed), the Black Site Ruins in heavy picked-over debris, the Crossing Memorial, and a warning buoy in hyperspace |
+| 1 · Hidden market | **Changed:** there is no market. The ruins are an abandoned station where a few Observers live and talk to you |
+| 1 · AER-1A mission | "Echoes at the Edge", see [Quests](Quests/README.md) |
+| 2 · Nexuses | Every rim system along the march with a habitable food world, no faction market and no Remnant station: 60 % intact, 40 % damaged. Rim systems without farmland can get one over any habitable world |
+| 2 · Rim distance | **Changed:** measured from the outermost systems, because the generator leaves about 10,000 empty units before the Abyss, so "within 5,000 units" matched almost nothing |
+| 2 · Buoys and battle sites | Some Nexus systems have a navigation buoy with a short log, some a UAF and Remnant wreck site by a jump point or asteroid field |
+| 3 · The trail | Wrecks in gravity wells and in hyperspace, crates, sealed ships, mining outposts, denser toward the southern rim |
+| 3 · Logs | 13 short march logs in order along the route, collected in the "Long March" intel. The lost scout is **Kite-3** |
+| 3 · Sealed ships | Vanilla sleeper-pod salvage. Pirate-commissioned captains and anyone who saturation-bombed a world can take organs instead |
+| 3 · Survivors | Forty people on one Nexus world, see [Quests](Quests/README.md) |
+| 4 · Clear lanes | One narrow lane through added cloud banks, Limen Abyssi to Caeli to Aoi |
+
+**Colony sizes:** a new game sets every UAF market to size 4 and New Aurora to size 5, and they can't grow past that.
+
+**Finding it all when testing:** `ss_exodus_sites` puts every site in the Fleet log, `ss_exodus_list` prints them with coordinates, `ss_where` shows where you are on the march.
+
 ---
 
 ## 1. The Rift system (where the UAF arrived)
