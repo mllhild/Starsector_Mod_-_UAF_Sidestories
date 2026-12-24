@@ -10,13 +10,15 @@ import uafss.exodus.ExodusManager;
 import uafss.exodus.ExodusQuests;
 import uafss.exodus.ExodusSiteIntel;
 import uafss.exodus.RiftSystem;
+import uafss.exodus.WreckQuests;
 
 /**
  * Console Commands: "ss_exodus_start [quest]" resets an Exodus quest so it can start again, and starts it where it
- * has no bar event (cook spawns the Kestrela next to you, aer starts the AER-1A mission). No argument lists stages.
+ * has no bar event (cook spawns the Kestrela next to you, aer starts the AER-1A mission, the wreck quests place their wreck). No argument lists stages.
  */
 public class ExodusStart implements BaseCommand {
-    static final String[] QUESTS = {"aer", "cook", "cloak", "lastMoment", "auditor", "ears", "survivors"};
+    static final String[] QUESTS = {"aer", "cook", "cloak", "lastMoment", "auditor", "ears", "survivors",
+            "lark", "sealed", "hoard", "song", "return"};
 
     @Override
     public CommandResult runCommand(String args, CommandContext context) {
@@ -29,7 +31,8 @@ public class ExodusStart implements BaseCommand {
             StringBuilder sb = new StringBuilder("Exodus quest stages:\n");
             for (String q : QUESTS) sb.append("  ").append(q).append(": ").append(ExodusQuests.stage(q)).append("\n");
             sb.append("Usage: ss_exodus_start <quest>. Bar events: cloak (New Aurora, UAF -10+), lastMoment (New Aurora or Lunamun, UAF 25+), "
-                    + "auditor (Vermilion, UAF 10+), ears (Favonius, UAF -10+).");
+                    + "auditor (Vermilion, UAF 10+), ears (Favonius, UAF -10+). "
+                    + "The wreck quests (lark, sealed, hoard, song, return) start at once and mark their wreck.");
             Console.showMessage(sb.toString());
             return CommandResult.SUCCESS;
         }
@@ -59,6 +62,15 @@ public class ExodusStart implements BaseCommand {
                 p.getMemoryWithoutUpdate().set("$uafss_survivors", true);
                 if (!ExodusSiteIntel.has(p.getId())) Global.getSector().getIntelManager().addIntel(new ExodusSiteIntel(p.getId(), "survivors", "Crash survivors on " + p.getName()), true);
                 Console.showMessage("Survivors are waiting on " + p.getName() + " (" + p.getContainingLocation().getName() + ").");
+                break;
+            case "lark":
+            case "sealed":
+            case "hoard":
+            case "song":
+            case "return":
+                WreckQuests.reset(mgr, q);
+                WreckQuests.start(mgr, q, "half", null);
+                Console.showMessage(q + " started. Its wreck is marked on the map; see the intel screen.");
                 break;
             default:
                 Console.showMessage(q + " reset; its bar event is available again.");

@@ -7,6 +7,8 @@ java_ex = open('src/uafss/rulecmd/UAFSSEx.java', encoding='utf-8').read()
 actions_ex = set(re.findall(r'case "([^"]+)":', java_ex))
 java_rs = open('src/uafss/rulecmd/UAFSSRescue.java', encoding='utf-8').read()
 actions_rs = set(re.findall(r'case "([^"]+)":', java_rs))
+java_wreck = open('src/uafss/rulecmd/UAFSSWreck.java', encoding='utf-8').read()
+actions_wreck = set(re.findall(r'case "([^"]+)":', java_wreck))
 settings = json.load(open('data/config/settings.json'))
 ills = set(settings['graphics']['illustrations'])
 ids_java = open('src/uafss/UAFSS_Ids.java', encoding='utf-8').read()
@@ -34,6 +36,9 @@ for r in rows:
         if line.startswith('UAFSSRescue '):
             parts = line.split()
             if parts[1] not in actions_rs: errors.append('%s: unknown UAFSSRescue action %s' % (rid, parts[1]))
+        if line.startswith('UAFSSWreck '):
+            parts = line.split()
+            if parts[1] not in actions_wreck: errors.append('%s: unknown UAFSSWreck action %s' % (rid, parts[1]))
         if line.startswith('BeginConversation') and line.split()[1] not in people: errors.append(rid + ': unknown person in BeginConversation')
     for b in re.findall(r'AddBarEvent (\S+)', r['script']):
         offered.setdefault(b, rid)

@@ -81,7 +81,8 @@ public final class DebugInfo {
         Collections.sort(quests);
         b.append("Inari quests open: ").append(quests.isEmpty() ? "none" : String.join(", ", quests)).append("\n");
         b.append("Exodus stages: ");
-        for (String q : new String[]{"aer", "cook", "cloak", "lastMoment", "auditor", "ears", "survivors"}) {
+        for (String q : new String[]{"aer", "cook", "cloak", "lastMoment", "auditor", "ears", "survivors",
+                "lark", "sealed", "hoard", "song", "return"}) {
             b.append(q).append("=").append(UAFSS_Util.getStr("uafss_ex_" + q, "none"));
             String end = UAFSS_Util.getStr("uafss_ex_" + q + "_end", "");
             if (!end.isEmpty()) b.append("(").append(end).append(")");

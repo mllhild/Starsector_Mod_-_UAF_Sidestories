@@ -1,6 +1,6 @@
 # Exodus side quests
 
-**Current with UAF Sidestories 0.7.0 (2026-12-24).** All five are in the game, with one more ending for the cook and small follow-ups weeks after each quest. Flowchart: [Exodus-quests.canvas](../Exodus-quests.canvas).
+**Current with UAF Sidestories 0.8.0 (2026-12-24).** All of them are in the game, with one more ending for the cook and small follow-ups weeks after each quest. Flowchart: [Exodus-quests.canvas](../Exodus-quests.canvas).
 
 Built on the story hooks from [04-UAF-society.md](../04-UAF-society.md), using the hook versions you rewrote. Format follows the [Inari quest drafts](../../Inari_LaFayette/Quests/README.md): summary, what the mod does, characters, trigger, stages with event text and options, endings, flags, settled questions. All names are placeholders.
 
@@ -11,6 +11,7 @@ Built on the story hooks from [04-UAF-society.md](../04-UAF-society.md), using t
 | 03 | [Last Moment Protocol](03-last-moment-protocol.md) | A captured military Neuko holds off her wipe, waiting for rescue | Caeli fringe, near Ganchab |
 | 04 | [The Auditor's Assistant](04-the-auditors-assistant.md) | An Iron Shell auditor's export Neuko faces a Hegemony inspection | Vermilion, then an Iron Shell station |
 | 05 | [Ears, Tails and Bounties](05-ears-tails-and-bounties.md) | Pirates hunting animal-eared and futanari Aurorans; rescue mission | Favonius, Los Scrapyard, Nur, the Aoi fringe |
+| 06 | [The wreck quests](06-the-wreck-quests.md) | Five quests about people who want something back from the march's wrecks: relatives, looters and the Return | New Aurora, Nur, Los Scrapyard, Vermilion, Lunamun, then the march |
 | 07 | [The missing Neukos](07-the-missing-neukos.md) | Six rescues for AER-1A: Neukos captured by the Hegemony, Tri-Tachyon and the Luddic Church (0.9.0) | Lunamun, then the captors' space |
 
 Flags follow `$global.uafss_ex_<quest>` for the stage and `$global.uafss_ex_<quest>_end` for the ending. `ss_exodus_start <quest>` in the console starts one over.
