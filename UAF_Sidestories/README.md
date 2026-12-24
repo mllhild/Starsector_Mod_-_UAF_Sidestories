@@ -46,9 +46,10 @@ The Sector now shows how the UAF got from the rift to Aoi (design: `docs/UAF_sid
 | The Quartermaster's Hoard | Los Scrapyard bar. Loot a supply ship the starving fleet had to leave behind, for half the haul or a bought map that was sold twice. |
 | The Singing Ship | Vermilion bar. Break a pirate siege around a wreck whose Neuko watch is still holding until relieved. The cruiser can be yours. |
 | The Long Way Back | Lunamun bar, UAF Favorable. Take a Tri-Tachyon drive core from a wreck at the Abyss for the Return, the Observers or Tri-Tachyon. |
+| The missing Neukos | Six rescues for AER-1A (relationship 25+), offered one at a time: Neukos captured by the Hegemony, Tri-Tachyon and the Luddic Church, two quests each. Catch the prison convoy or break into the holding station; threaten the captors, make a deal, or fight. Lose them and the UAF's relationship with that faction drops by 50, to -75 or worse, and a punitive expedition sails on New Aurora. |
 | Lore audit | Kana's description is now the rumour version (issue 21). |
 
-Console Commands: `ss_exodus_sites [all|kind|logs|clear]` puts every Exodus site in the Fleet log tab; `ss_exodus_list [all|kind|hyper]` lists them with coordinates; `ss_where` shows where you are; `ss_flags [filter]` prints every questline flag; `ss_exodus_start [quest]` resets a quest (cook spawns the Kestrela next to you, aer starts the AER-1A mission, and lark, sealed, hoard, song and return start at once and mark their wreck).
+Console Commands: `ss_exodus_sites [all|kind|logs|clear]` puts every Exodus site in the Fleet log tab; `ss_exodus_list [all|kind|hyper]` lists them with coordinates; `ss_where` shows where you are; `ss_flags [filter]` prints every questline flag; `ss_exodus_start [quest]` resets a quest (cook spawns the Kestrela next to you, aer starts the AER-1A mission, and lark, sealed, hoard, song and return start at once and mark their wreck); `ss_rescue [quest|recover|fail]` starts or ends one of the Neuko rescues.
 
 ## Balance tweaks (0.5.0)
 
@@ -75,7 +76,7 @@ data/campaign/market_conditions.csv
 data/characters/skills/           Inari's admin skills and Sultry Fox
 data/config/settings.json         graphics and the rule command package
 src/uafss/                        Java sources (see below)
-tools/gen_rules.py                all dialogue (Exodus dialogue in tools/gen_exodus.py and gen_exodus_wrecks.py)
+tools/gen_rules.py                all dialogue (Exodus dialogue in tools/gen_exodus.py, gen_exodus_wrecks.py and gen_rescue.py)
 tools/check_rules.py              static checks for rules.csv
 ```
 
@@ -91,6 +92,7 @@ tools/check_rules.py              static checks for rules.csv
 | `world/HemFayette`, `world/LimenAbyssi` | The station and the system. |
 | `exodus/RiftSystem`, `exodus/LongMarch`, `exodus/Rim` | The rift system; Nexuses, trail, logs and clear lanes along the march. |
 | `exodus/ExodusQuests`, `exodus/ExodusManager` | Exodus quests, their fleets and daily tick. |
+| `exodus/NeukoRescue`, `rulecmd/UAFSSRescue` | AER-1A's Neuko rescues and their rule command; dialogue in `tools/gen_rescue.py`. |
 | `exodus/WreckQuests`, `rulecmd/UAFSSWreck` | The five wreck quests (lark, sealed, hoard, song, return) and their rule command. |
 | `fleetcomms/SidestoryConversations` | Adds this mod's people to the Fleet tab of the Fleet Conversations mod. |
 | `nex/NexBridge` | Direct calls into Nexerelin, loaded only when it is enabled (the game forbids reflection in mods). |
@@ -108,6 +110,10 @@ python tools/check_rules.py
 `build.sh` needs a JDK 17 or newer and compiles against the game's own jars with `--release 17` (and against Nexerelin's jar if it is installed, otherwise the stand-ins in `stubs/`). It builds Fleet Conversations first.
 
 ## Changes
+
+**0.9.0** (existing saves work)
+- Six new quests from AER-1A: recover Neukos captured by the Hegemony (Chain of Custody, Exhibit A), Tri-Tachyon (Finders, Keepers; Reverse Engineering) and the Luddic Church (The Pyre Ship, The Drowned Choir). Failing one wrecks the relationship between the UAF and that faction and brings a punitive expedition to New Aurora.
+- Console Commands: `ss_rescue [quest|recover|fail]`; `ss_flags` shows the rescues.
 
 **0.8.1** (bug fixes)
 - Governing missions on Entiaris now really weaken a Nexerelin rebellion. The game blocked the old code (a SecurityException in starsector.log), so nothing happened.

@@ -5,6 +5,8 @@ java = open('src/uafss/rulecmd/UAFSS.java', encoding='utf-8').read()
 actions = set(re.findall(r'case "([^"]+)":', java))
 java_ex = open('src/uafss/rulecmd/UAFSSEx.java', encoding='utf-8').read()
 actions_ex = set(re.findall(r'case "([^"]+)":', java_ex))
+java_rs = open('src/uafss/rulecmd/UAFSSRescue.java', encoding='utf-8').read()
+actions_rs = set(re.findall(r'case "([^"]+)":', java_rs))
 java_wreck = open('src/uafss/rulecmd/UAFSSWreck.java', encoding='utf-8').read()
 actions_wreck = set(re.findall(r'case "([^"]+)":', java_wreck))
 settings = json.load(open('data/config/settings.json'))
@@ -31,6 +33,9 @@ for r in rows:
         if line.startswith('UAFSSEx '):
             parts = line.split()
             if parts[1] not in actions_ex: errors.append('%s: unknown UAFSSEx action %s' % (rid, parts[1]))
+        if line.startswith('UAFSSRescue '):
+            parts = line.split()
+            if parts[1] not in actions_rs: errors.append('%s: unknown UAFSSRescue action %s' % (rid, parts[1]))
         if line.startswith('UAFSSWreck '):
             parts = line.split()
             if parts[1] not in actions_wreck: errors.append('%s: unknown UAFSSWreck action %s' % (rid, parts[1]))
