@@ -115,7 +115,7 @@ public final class ExodusQuests {
     /** People who only appear in Exodus scenes. Created on first use with a fixed portrait. */
     public static PersonAPI person(String key) {
         String id = "uafss_ex_" + key;
-        if (Global.getSector().getImportantPeople().getData(id) != null) return Global.getSector().getImportantPeople().getPerson(id);
+        if (UAFSS_Util.person(id) != null) return UAFSS_Util.person(id);
         String first = key, last = "", faction = UAFSS_Ids.UAF, portrait = null, rank = Ranks.CITIZEN, post = Ranks.POST_CITIZEN;
         FullName.Gender g = FullName.Gender.FEMALE;
         switch (key) {
@@ -138,6 +138,13 @@ public final class ExodusQuests {
             case "observer": first = "Observer"; last = "Seven"; faction = RiftSystem.AUTOMATA; post = Ranks.POST_OFFICER; break;
             case "survivor": first = "Mireille"; last = "Aoba"; post = Ranks.POST_CITIZEN; break;
         }
+        return scenePerson(key, first, last, g, faction, rank, post, portrait);
+    }
+
+    /** The scene person with this key, created on first use; portrait null keeps a random one from the faction. */
+    static PersonAPI scenePerson(String key, String first, String last, FullName.Gender g, String faction, String rank, String post, String portrait) {
+        String id = "uafss_ex_" + key;
+        if (UAFSS_Util.person(id) != null) return UAFSS_Util.person(id);
         if (Global.getSector().getFaction(faction) == null) faction = UAFSS_Ids.UAF;
         PersonAPI p = Global.getSector().getFaction(faction).createRandomPerson(g);
         p.setId(id);
@@ -159,6 +166,7 @@ public final class ExodusQuests {
         cloakTick();
         guardTick();
         Aftermath.tick(mgr);
+        WreckQuests.tick();
     }
 
     private static void guardTick() {
@@ -492,16 +500,7 @@ public final class ExodusQuests {
     }
 
     private static void releaseRepo(ExodusManager mgr) {
-        CampaignFleetAPI repo = mgr.fleet("repo");
-        if (repo != null) {
-            repo.getMemoryWithoutUpdate().unset(MemFlags.MEMORY_KEY_MAKE_HOSTILE);
-            repo.getMemoryWithoutUpdate().unset(MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE);
-            repo.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_NON_HOSTILE, true);
-            Misc.makeUnimportant(repo, "uafss_ex_cloak");
-            repo.clearAssignments();
-            Misc.giveStandardReturnToSourceAssignments(repo, true);
-        }
-        mgr.forget("repo", false);
+        mgr.release("repo", "uafss_ex_cloak");
     }
 
     public static void cloakHandOver(ExodusManager mgr, TextPanelAPI text) {
@@ -897,6 +896,9 @@ public final class ExodusQuests {
                 break;
             case "aerTT":
                 UAFSS_Util.setFlag("uafss_ex_aer_ttBeaten", true);
+                break;
+            default:
+                WreckQuests.onDefeated(role);
                 break;
         }
     }
