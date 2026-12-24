@@ -41,9 +41,14 @@ The Sector now shows how the UAF got from the rift to Aoi (design: `docs/UAF_sid
 | Last Moment Protocol | New Aurora or Lunamun bar, UAF Welcoming. 30 days to catch Varga's pirates near Ganchab before Rin wipes herself; a Tri-Tachyon escort joins at day 15. |
 | The Auditor's Assistant | Vermilion bar, UAF Favorable. Courier a Neuko maintenance kit to Iron Shell (or the largest Hegemony military world) past Luddic zealots, then sit through a COMSEC inspection. |
 | Ears, Tails and Bounties | Favonius bar. Follow a lead at Los Scrapyard or Nur, then raid Halloran's holding station in Aoi: assault, pose as a buyer or sneak in. |
+| No Scout Left Behind | New Aurora bar. Find the lead ship of Scout Group Lark past a Remnant ordo, then decide who hears that the flagship did get her last message. |
+| Row Nine | Nur bar. Reach a sealed ship before organ traders empty her, bring 31 sleepers home, and tell a miner what happened to his wife. |
+| The Quartermaster's Hoard | Los Scrapyard bar. Loot a supply ship the starving fleet had to leave behind, for half the haul or a bought map that was sold twice. |
+| The Singing Ship | Vermilion bar. Break a pirate siege around a wreck whose Neuko watch is still holding until relieved. The cruiser can be yours. |
+| The Long Way Back | Lunamun bar, UAF Favorable. Take a Tri-Tachyon drive core from a wreck at the Abyss for the Return, the Observers or Tri-Tachyon. |
 | Lore audit | Kana's description is now the rumour version (issue 21). |
 
-Console Commands: `ss_exodus_sites [all|kind|logs|clear]` puts every Exodus site in the Fleet log tab; `ss_exodus_list [all|kind|hyper]` lists them with coordinates; `ss_where` shows where you are; `ss_flags [filter]` prints every questline flag; `ss_exodus_start [quest]` resets a quest (cook spawns the Kestrela next to you, aer starts the AER-1A mission).
+Console Commands: `ss_exodus_sites [all|kind|logs|clear]` puts every Exodus site in the Fleet log tab; `ss_exodus_list [all|kind|hyper]` lists them with coordinates; `ss_where` shows where you are; `ss_flags [filter]` prints every questline flag; `ss_exodus_start [quest]` resets a quest (cook spawns the Kestrela next to you, aer starts the AER-1A mission, and lark, sealed, hoard, song and return start at once and mark their wreck).
 
 ## Balance tweaks (0.5.0)
 
@@ -70,7 +75,7 @@ data/campaign/market_conditions.csv
 data/characters/skills/           Inari's admin skills and Sultry Fox
 data/config/settings.json         graphics and the rule command package
 src/uafss/                        Java sources (see below)
-tools/gen_rules.py                all dialogue (Exodus dialogue in tools/gen_exodus.py)
+tools/gen_rules.py                all dialogue (Exodus dialogue in tools/gen_exodus.py and gen_exodus_wrecks.py)
 tools/check_rules.py              static checks for rules.csv
 ```
 
@@ -86,6 +91,7 @@ tools/check_rules.py              static checks for rules.csv
 | `world/HemFayette`, `world/LimenAbyssi` | The station and the system. |
 | `exodus/RiftSystem`, `exodus/LongMarch`, `exodus/Rim` | The rift system; Nexuses, trail, logs and clear lanes along the march. |
 | `exodus/ExodusQuests`, `exodus/ExodusManager` | Exodus quests, their fleets and daily tick. |
+| `exodus/WreckQuests`, `rulecmd/UAFSSWreck` | The five wreck quests (lark, sealed, hoard, song, return) and their rule command. |
 | `fleetcomms/SidestoryConversations` | Adds this mod's people to the Fleet tab of the Fleet Conversations mod. |
 | `balance/SectorBalance`, `balance/MarketTweaks`, `balance/BalanceConditions` | New-game balance changes, market helpers and the `cstm_*` market conditions. |
 | `rulecmd/UAFSSEx` | Rule command for the Exodus dialogue (`UAFSSEx <action> ...`), written by `tools/gen_exodus.py`. |
@@ -101,6 +107,10 @@ python tools/check_rules.py
 `build.sh` needs a JDK 17 or newer and compiles against the game's own jars with `--release 17`. It builds Fleet Conversations first.
 
 ## Changes
+
+**0.8.0** (existing saves work)
+- Five new Exodus quests about people who want something back from the wrecks of the Long March: No Scout Left Behind, Row Nine, The Quartermaster's Hoard, The Singing Ship and The Long Way Back (see "Exodus" above). They are offered 15 to 90 days into the game, or as soon as you have found one march log. Each has a fight at the wreck, a choice that changes the ending, and a follow-up 30 days later.
+- Console: `ss_exodus_start lark|sealed|hoard|song|return` starts one at once.
 
 **0.7.0** (existing saves work)
 - Fleet Comms is now a separate mod, Fleet Conversations, which this mod requires. It has its own "Fleet" tab in the intel screen and no longer shows under Contacts.
