@@ -104,7 +104,7 @@ python tools/check_rules.py
 
 ## Changes
 
-**0.8.0** (existing saves work)
+**0.9.0** (existing saves work)
 - Six new quests from AER-1A: recover Neukos captured by the Hegemony (Chain of Custody, Exhibit A), Tri-Tachyon (Finders, Keepers; Reverse Engineering) and the Luddic Church (The Pyre Ship, The Drowned Choir). Failing one wrecks the relationship between the UAF and that faction and brings a punitive expedition to New Aurora.
 - Console Commands: `ss_rescue [quest|recover|fail]`; `ss_flags` shows the rescues.
 

@@ -1,6 +1,6 @@
-# 06 · The missing Neukos
+# 07 · The missing Neukos
 
-> Source: your task list of 2026-12-24 (items 3 and 4). Lore basis: [04-UAF-society.md](../04-UAF-society.md) §4 "Captured Neukos" and [02-AER-1A-personality.md](../02-AER-1A-personality.md). Status: **in the game** (UAF Sidestories 0.8.0, 2026-12-24), not yet tested in game. Names, prices and numbers are placeholders.
+> Source: your task list of 2026-12-24 (items 3 and 4). Lore basis: [04-UAF-society.md](../04-UAF-society.md) §4 "Captured Neukos" and [02-AER-1A-personality.md](../02-AER-1A-personality.md). Status: **in the game** (UAF Sidestories 0.9.0, 2026-12-24), not yet tested in game. Names, prices and numbers are placeholders.
 
 ## Summary
 

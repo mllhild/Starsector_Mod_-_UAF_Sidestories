@@ -11,7 +11,7 @@ Built on the story hooks from [04-UAF-society.md](../04-UAF-society.md), using t
 | 03 | [Last Moment Protocol](03-last-moment-protocol.md) | A captured military Neuko holds off her wipe, waiting for rescue | Caeli fringe, near Ganchab |
 | 04 | [The Auditor's Assistant](04-the-auditors-assistant.md) | An Iron Shell auditor's export Neuko faces a Hegemony inspection | Vermilion, then an Iron Shell station |
 | 05 | [Ears, Tails and Bounties](05-ears-tails-and-bounties.md) | Pirates hunting animal-eared and futanari Aurorans; rescue mission | Favonius, Los Scrapyard, Nur, the Aoi fringe |
-| 06 | [The missing Neukos](06-the-missing-neukos.md) | Six rescues for AER-1A: Neukos captured by the Hegemony, Tri-Tachyon and the Luddic Church (0.8.0) | Lunamun, then the captors' space |
+| 07 | [The missing Neukos](07-the-missing-neukos.md) | Six rescues for AER-1A: Neukos captured by the Hegemony, Tri-Tachyon and the Luddic Church (0.9.0) | Lunamun, then the captors' space |
 
 Flags follow `$global.uafss_ex_<quest>` for the stage and `$global.uafss_ex_<quest>_end` for the ending. `ss_exodus_start <quest>` in the console starts one over.
 
