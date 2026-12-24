@@ -16,7 +16,7 @@ Copy the `UAF_Sidestories` and `Fleet_Conversations` folders into `Starsector/mo
 | 02 Bar Event 1 | Trade pitch if you have freighters, smuggling pitch for small fleets, a pointer to Nia and Alexandra otherwise. Emblem reveal, shuttle confrontation (1A/1B/1C), early return for UAF-commissioned captains, declines with a 60-day cooldown. |
 | 03 Ruin spiral | Cooldown, second-chance contract, three glimpses, Final Mercy, paying her debts (500,000 + 5 SP, with the nameplate scene), walking away ("Fox 177013"). |
 | 04 Contact track | Very Low to High importance. Job board (trade, smuggling, pick-up smuggling, bounty by fleet, contract negotiations; offers last 30 days) scaled by her Connections. Greetings by relationship (Vengeful to Adoring), gifts, small talk, the LaFayette mansion. |
-| Connections | Inari's network, 0 to 100. More Connections: more jobs at once (1 to 3), bigger and more valuable cargo, more and stronger raiders. Upgrade chains open at 20, 45 and 70. Sources: contract negotiations (+5/+6), trips with Inari to Nia (15+), Alexandra (30+) and Miss Choco Lava (50+) for +12 each, normal jobs (+1), one-time introductions through your trade contacts (+2 to +12), Hem Fayette (+10 Phase 1, +25 restored), buying back the mansion (+10). |
+| Connections | Inari's network, from 0 up (no cap at 100). More Connections: more jobs at once (1 to 5), bigger and more valuable cargo, more and stronger raiders. Upgrade chains open at 20, 45 and 70. Sources: contract negotiations (+5/+6), trips with Inari to Nia (15+), Alexandra (30+) and Miss Choco Lava (50+) for +12 each, normal jobs (+1), one-time introductions through your trade contacts (+2 to +12), Hem Fayette (+10 Phase 1, +25 restored), buying back the mansion (+10). |
 | 05, 06, 07 Upgrade chains | Chain 1 (1A to 1C, thief negotiation), Chain 2 (2A to 2C, logs and the convoy, the Jac-Kal bribe), Chain 3 (the Entiaris strike), with every failure branch from the design and the answers file. |
 | 08, 09 Entiaris | Governor missions (relief convoy, bounty, garrison for Steady Hand), capture by pirates and rescue (bribe, raid, reconquest), player conquest (swap sides, three release choices, ransom, the mantle and its consequences). |
 | 10 Recruitment | Administrator (50+, 80+ resignation, "Owner", rescued), officer, partner (Sultry Fox, no salary), crew; officer level 6+ can become an administrator. |
@@ -95,6 +95,7 @@ tools/check_rules.py              static checks for rules.csv
 | `exodus/NeukoRescue`, `rulecmd/UAFSSRescue` | AER-1A's Neuko rescues and their rule command; dialogue in `tools/gen_rescue.py`. |
 | `exodus/WreckQuests`, `rulecmd/UAFSSWreck` | The five wreck quests (lark, sealed, hoard, song, return) and their rule command. |
 | `fleetcomms/SidestoryConversations` | Adds this mod's people to the Fleet tab of the Fleet Conversations mod. |
+| `nex/NexBridge` | Direct calls into Nexerelin, loaded only when it is enabled (the game forbids reflection in mods). |
 | `balance/SectorBalance`, `balance/MarketTweaks`, `balance/BalanceConditions` | New-game balance changes, market helpers and the `cstm_*` market conditions. |
 | `rulecmd/UAFSSEx` | Rule command for the Exodus dialogue (`UAFSSEx <action> ...`), written by `tools/gen_exodus.py`. |
 
@@ -106,13 +107,27 @@ python tools/gen_rules.py
 python tools/check_rules.py
 ```
 
-`build.sh` needs a JDK 17 or newer and compiles against the game's own jars with `--release 17`. It builds Fleet Conversations first.
+`build.sh` needs a JDK 17 or newer and compiles against the game's own jars with `--release 17` (and against Nexerelin's jar if it is installed, otherwise the stand-ins in `stubs/`). It builds Fleet Conversations first.
 
 ## Changes
 
 **0.9.0** (existing saves work)
 - Six new quests from AER-1A: recover Neukos captured by the Hegemony (Chain of Custody, Exhibit A), Tri-Tachyon (Finders, Keepers; Reverse Engineering) and the Luddic Church (The Pyre Ship, The Drowned Choir). Failing one wrecks the relationship between the UAF and that faction and brings a punitive expedition to New Aurora.
 - Console Commands: `ss_rescue [quest|recover|fail]`; `ss_flags` shows the rescues.
+
+**0.8.1** (bug fixes)
+- Governing missions on Entiaris now really weaken a Nexerelin rebellion. The game blocked the old code (a SecurityException in starsector.log), so nothing happened.
+- Inari's fourth and fifth simultaneous jobs (Connections past 100) no longer replace the first one.
+- Inari's returned salary (partner, or at Hem Fayette) is paid once a month instead of twice.
+- The Cook's Command: losing the Kestrela in battle could crash the game. An unanswered distress call can come again after 20 days instead of blocking the quest, the quest ends if she disappears on the way, and the objective points back at her once the raiders are gone.
+- Last Moment Protocol: buying Rin left the encounter with Varga's fleet unfinished.
+- Exodus options such as "Bring the survivors ashore", and three from the new wreck quests, no longer show up while you talk to people at that market.
+- Ships stored in Hem Fayette's vaults are kept when it becomes a colony.
+- Entiaris: Inari is freed when you take the colony that holds her prisoner, or when the UAF does. If the colony falls while she governs it, she is taken prisoner whoever the game lists as its administrator by then.
+- Limen Abyssi cleanup: with the credits but not the cargo, she tells you what is missing instead of a "no rule found" error.
+- Passing patrols no longer hunt down quest targets, which finished your job (and paid you) while you were elsewhere.
+- `ss_exodus_start` resets everything about a quest: flags, fleets, listening posts, intel. A restarted AER-1A mission could not be finished before.
+- The report option no longer shows twice after the Jac-Kal convoy, and the portrait goes away after the Auditor's inspection.
 
 **0.8.0** (existing saves work)
 - Five new Exodus quests about people who want something back from the wrecks of the Long March: No Scout Left Behind, Row Nine, The Quartermaster's Hoard, The Singing Ship and The Long Way Back (see "Exodus" above). They are offered 15 to 90 days into the game, or as soon as you have found one march log. Each has a fight at the wreck, a choice that changes the ending, and a follow-up 30 days later.

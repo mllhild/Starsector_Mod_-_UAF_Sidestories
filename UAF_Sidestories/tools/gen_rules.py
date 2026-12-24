@@ -544,7 +544,7 @@ R("uafss_cIntroduce", "DialogOptionSelected", "UAFSS optionStarts uafss_intro_",
 R("uafss_cJobAccept", "DialogOptionSelected", "UAFSS optionStarts uafss_job_", ["UAFSS acceptJob", "FireAll UAFSSInariOpts"],
   """"Pleasure doing business." She stamps the chit with her signet.""")
 R("uafss_optReport", "UAFSSInariOpts", ["UAFSS anyJobDone"], "", "", [("uafss_c_report", "Report the finished jobs and contracts")])
-R("uafss_optReportConvoy", "UAFSSInariOpts", ["UAFSS quest convoy done"], "", "", [("uafss_c_report", "Report on the Jac-Kal convoy")])
+R("uafss_optReportConvoy", "UAFSSInariOpts", ["UAFSS quest convoy done", "!UAFSS anyJobDone"], "", "", [("uafss_c_report", "Report on the Jac-Kal convoy")])
 R("uafss_cReport", "DialogOptionSelected", opt("uafss_c_report"), ["UAFSS reportAll", "FireAll UAFSSInariOpts"],
   """She skims the confirmation and transfers your pay without haggling. "Reliable as ever.\"""")
 
@@ -1186,6 +1186,10 @@ R("uafss_cCleanup", "DialogOptionSelected", [opt("uafss_c_cleanup"), "UAFSS cred
   """Salvage crews scrub the L4 and L5 belts. Within months Limen Abyssi has room for a comm relay, a sensor array and a nav buoy (+2 stable locations).""")
 R("uafss_cCleanupPoor", "DialogOptionSelected", [opt("uafss_c_cleanup"), "!UAFSS credits 500000"], "FireAll UAFSSInariOpts",
   "You need 500,000 credits, 200 heavy machinery and 300 supplies.")
+R("uafss_cCleanupNoMachinery", "DialogOptionSelected", [opt("uafss_c_cleanup"), "UAFSS credits 500000", "!UAFSS cargo heavy_machinery 200"], "FireAll UAFSSInariOpts",
+  "The crews need 200 heavy machinery in your cargo hold before they can start.")
+R("uafss_cCleanupNoSupplies", "DialogOptionSelected", [opt("uafss_c_cleanup"), "UAFSS credits 500000", "UAFSS cargo heavy_machinery 200", "!UAFSS cargo supplies 300"], "FireAll UAFSSInariOpts",
+  "The crews need 300 supplies in your cargo hold before they can start.")
 
 # =====================================================================================================
 comment("--- 1.12 / 1.13 / 2.5 / 2.8 / 2.9 / 2.10: Nia and Alexandra")

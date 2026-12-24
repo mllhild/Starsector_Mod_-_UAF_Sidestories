@@ -158,11 +158,11 @@ The crew are in the mess. They had food for years and air for three weeks. They 
       "Quill's cutter takes its half. Her loadmaster looks at the discs. \"She'll buy those off you too,\" he says. \"There are collectors.\"", [LEAVE])
     R("uafss_wqHoardTakePaid", "DialogOptionSelected", [opt("uafss_wq_hoardTake"), "$global.uafss_ex_hoard_paid"], W + "hoardBoarded",
       "It takes your crew a full day. A message arrives from Quill: no hard feelings about the page, and if you find any march relics, she knows collectors.", [LEAVE])
-    R("uafss_wqHoardHomeOpt", "PopulateOptions", [X + "at newAurora", X + "stage hoard tags"], "", "",
+    R("uafss_wqHoardHomeOpt", "PopulateOptions", ["$menuState == main", X + "at newAurora", X + "stage hoard tags"], "", "",
       [("uafss_wq_hoardA", "Bring the Minori's identity discs home")])
     R("uafss_wqHoardA", "DialogOptionSelected", opt("uafss_wq_hoardA"), [W + "finish hoard A", "FireAll PopulateOptions"],
       "The clerk at the registry reads the first disc, and then the second. By the tenth, the whole office has stood up.")
-    R("uafss_wqHoardSellOpt", "PopulateOptions", [X + "at scrapyard", X + "stage hoard tags"], "", "",
+    R("uafss_wqHoardSellOpt", "PopulateOptions", ["$menuState == main", X + "at scrapyard", X + "stage hoard tags"], "", "",
       [("uafss_wq_hoardB", "Sell the Minori's identity discs to Yara Quill (25,000 credits)")])
     R("uafss_wqHoardB", "DialogOptionSelected", opt("uafss_wq_hoardB"), [W + "show quill", W + "finish hoard B", "FireAll PopulateOptions"],
       "Quill weighs the bag in one hand. \"Two hundred and twelve. Complete set.\" She doesn't meet your eye when she says it.")
@@ -257,7 +257,7 @@ She lowers her voice. "The TTS Halcyon ran from the first battle at the rift and
     R("uafss_wqReturnB", "DialogOptionSelected", opt("uafss_wq_returnB"), W + "finish return B",
       "The Observer walks around the core twice. \"If they are wrong, the rift closes. If they are right, someone goes through it.\" She rests a hand on the casing. \"We will keep it. We are good at keeping things.\"",
       [LEAVE])
-    R("uafss_wqReturnTTOpt", "PopulateOptions", [W + "atFaction tritachyon", X + "stage return core"], "", "",
+    R("uafss_wqReturnTTOpt", "PopulateOptions", ["$menuState == main", W + "atFaction tritachyon", X + "stage return core"], "", "",
       [("uafss_wq_returnC", "Sell the Halcyon's drive core back to Tri-Tachyon (150,000 credits)")])
     R("uafss_wqReturnC", "DialogOptionSelected", opt("uafss_wq_returnC"), [W + "finish return C", "FireAll PopulateOptions"],
       "The executive signs without haggling. It occurs to you that you should have asked for more, and that they'd have paid it.")

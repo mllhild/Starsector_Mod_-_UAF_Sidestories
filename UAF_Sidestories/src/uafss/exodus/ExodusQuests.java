@@ -17,6 +17,8 @@ import uafss.UAFSS_Ids;
 import uafss.UAFSS_Util;
 import uafss.intel.StoryLogIntel;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 
 /**
@@ -60,6 +62,56 @@ public final class ExodusQuests {
         UAFSS_Util.stamp("exEnd_" + q);
         ExodusQuestIntel i = intel(q);
         if (i != null) i.finish(outcome, success, text);
+    }
+
+    /** Testing (ss_exodus_start): puts quest q back to its start, with every flag, fleet, entity and intel entry gone. */
+    public static void reset(ExodusManager mgr, String q) {
+        if (Arrays.asList(WreckQuests.ALL).contains(q)) WreckQuests.reset(mgr, q); // first: it finds the wreck by its flag
+        ExodusQuestIntel i = intel(q);
+        if (i != null) {
+            if (i.mapEntity() != null) Misc.makeUnimportant(i.mapEntity(), "uafss_ex_" + q);
+            i.endImmediately();
+        }
+        String[] prefixes = {q}, roles = {}, entities = {};
+        switch (q) {
+            case AER:
+                roles = new String[]{"aerTT"};
+                entities = new String[]{"uafss_aer_post_1", "uafss_aer_post_2", "uafss_aer_post_3"};
+                break;
+            case COOK:
+                roles = new String[]{"kestrela", "cookRaiders", "kestrelaPatrol"};
+                break;
+            case CLOAK:
+                prefixes = new String[]{q, "teodor"};
+                roles = new String[]{"repo"};
+                break;
+            case LAST:
+                prefixes = new String[]{q, "lm_", "tarr"};
+                roles = new String[]{"varga", "vargaTT"};
+                break;
+            case AUDITOR:
+                prefixes = new String[]{"aud"};
+                roles = new String[]{"auditorPath"};
+                pf().getCargo().removeCommodity(KIT, pf().getCargo().getCommodityQuantity(KIT));
+                break;
+            case EARS:
+                roles = new String[]{"halloran", "halloran2"};
+                entities = new String[]{"uafss_ears_site"};
+                break;
+            default:
+                break;
+        }
+        for (String key : new ArrayList<>(UAFSS_Util.mem().getKeys())) {
+            for (String p : prefixes) if (key.startsWith("$uafss_ex_" + p)) UAFSS_Util.mem().unset(key);
+        }
+        UAFSS_Util.clearStamp("exEnd_" + q);
+        for (String r : roles) mgr.forget(r, true);
+        for (String id : entities) {
+            SectorEntityToken e = entity(id);
+            if (e != null) e.getContainingLocation().removeEntity(e);
+            ExodusData.get().remove(id);
+        }
+        setStage(q, "none");
     }
 
     static CampaignFleetAPI pf() {
@@ -375,9 +427,24 @@ public final class ExodusQuests {
 
     private static void cookTick(ExodusManager mgr) {
         String s = stage(COOK);
-        if (!"escort".equals(s)) return;
         CampaignFleetAPI f = mgr.fleet("kestrela");
-        if (f == null) return;
+        if ("hail".equals(s) && f == null) {
+            // nobody answered and she limped home on her own: the call can come again in 20 days
+            setStage(COOK, "none");
+            UAFSS_Util.stamp("exStart");
+            return;
+        }
+        if (!"escort".equals(s)) return;
+        if (f == null) {
+            end(COOK, "C", "The Kestrela never reached New Aurora. In the bars they say a cook captained a destroyer for six days.", false, null);
+            return;
+        }
+        if (UAFSS_Util.flag("uafss_ex_cook_raiders") && !UAFSS_Util.flag("uafss_ex_cook_raidersGone")
+                && (UAFSS_Util.flag("uafss_ex_cook_won") || mgr.fleet("cookRaiders") == null)) {
+            UAFSS_Util.setFlag("uafss_ex_cook_raidersGone", true);
+            ExodusQuestIntel q = intel(COOK);
+            if (q != null) q.update("The way is clear. See the Kestrela home to New Aurora.", f, null);
+        }
         if (!UAFSS_Util.flag("uafss_ex_cook_raiders") && UAFSS_Util.daysSince("cookEscort") >= 1.5f) {
             UAFSS_Util.setFlag("uafss_ex_cook_raiders", true);
             CampaignFleetAPI r = makeFleet(Factions.PIRATES, FleetTypes.PATROL_MEDIUM, "Wreck Hunters", scaledFP(45f), 0.6f);

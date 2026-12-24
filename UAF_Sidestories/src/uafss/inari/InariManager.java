@@ -6,7 +6,6 @@ import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.econ.Industry;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.listeners.ColonyPlayerHostileActListener;
-import com.fs.starfarer.api.campaign.listeners.EconomyTickListener;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.Submarkets;
@@ -373,7 +372,7 @@ public class InariManager implements EveryFrameScript {
         public void reportBattleOccurred(CampaignFleetAPI fleet, CampaignFleetAPI primaryWinner, BattleAPI battle) {}
     }
 
-    public static class Listener extends BaseCampaignEventListener implements ColonyPlayerHostileActListener, EconomyTickListener {
+    public static class Listener extends BaseCampaignEventListener implements ColonyPlayerHostileActListener {
         public Listener() { super(false); }
 
         /** The brass nameplate is a keepsake: anything but storage hands it straight back. */
@@ -430,9 +429,7 @@ public class InariManager implements EveryFrameScript {
         @Override
         public void reportSaturationBombardmentFinished(InteractionDialogAPI dialog, MarketAPI market, MarketCMD.TempData actionData) { raided(market); }
 
-        @Override
-        public void reportEconomyTick(int iterIndex) {}
-
+        /** Called through CampaignEventListener. Don't add EconomyTickListener: the game would call this twice a month. */
         @Override
         public void reportEconomyMonthEnd() {
             PersonAPI inari = UAFSS_Util.inari();
