@@ -309,17 +309,17 @@ Skill icons replace base-game placeholders: keep them flat, single motif, readab
 - **A:** `no humans, icon, flat design, fox tail curling around a heart, pink and gold, centered, dark background`
 - **B:** `no humans, icon, fox face silhouette with a winking eye, lipstick red, minimal, black background`
 
-#### Fleet Comms "Passengers" · `placeholders/comms_passengers.png` (NEW)
+#### Fleet Conversations "Passengers" · `placeholders/comms_passengers.png` (NEW)
 LoRA: `IL-uaf-wp-000200` @0.6
 - **A:** `1girl, portrait, mature female, civilian, travel coat, cabin passenger, holding a ticket, polite smile, ship corridor background`
 - **B:** `multiple girls, 2girls, 1boy, portrait group, passengers in a starship lounge, luggage, window with stars`
 
-#### Fleet Comms "Administrators" · `placeholders/comms_admins.png` (NEW)
+#### Fleet Conversations "Administrators" · `placeholders/comms_admins.png` (NEW)
 LoRA: `IL-uaf-wp-000200` @0.7
 - **A:** `humanoid robot, mecha musume, cat ear headphones, 1girl, portrait, office uniform, glasses, holding tablet, colonial office, black background`
 - **B:** `1girl, portrait, mature female, administrator, blazer, headset, holographic spreadsheet, calm, black background`
 
-#### Fleet Comms officers and crew · `portraits/comms_officers.png`, `portraits/comms_crew.png` (existing)
+#### Fleet Conversations officers and crew · `portraits/comms_officers.png`, `portraits/comms_crew.png` (existing)
 LoRA: `IL-uaf-wp-000200` @0.7
 - **A (officers):** `humanoid robot, mecha musume, cat ear headphones, 1girl, portrait, military uniform, peaked cap, salute, black background`
 - **B (crew):** `humanoid robot, mecha musume, cat ear headphones, 1girl, portrait, work coveralls, wrench, smile, black background`

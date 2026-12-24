@@ -1,10 +1,32 @@
 # 09 · The player takes Entiaris from the UAF
 
-> Source: Gemini lines 659–685 (user rules) and 733–762. Status: draft. Contains the darkest branch of the line (Fox Pelt Mantle).
+> Source: Gemini lines 659–685 (user rules) and 733–762. Status: **in the game** (UAF Sidestories 0.7.0, 2026-12-24). Contains the darkest branch of the line (Fox Pelt Mantle).
 
 ## Summary
 
 If Inari is the UAF governor of Entiaris and the player takes the colony, the outcome depends on how. **Buying** it hands her over as an administrator who teasingly calls the player "Owner". **Conquering** it puts her in the colony prison, where the player decides her fate.
+
+## In the mod
+
+The game looks at whether you are hostile to the UAF when Entiaris becomes yours while Inari governs it.
+
+- **Not hostile** (bought, or handed over): she becomes its administrator and calls you **"Owner"**.
+- **Hostile:** she is your prisoner. Entiaris gets the option to visit the former governor.
+
+| Choice | Needs | Result |
+|---|---|---|
+| Swap sides | Relationship 90, 2 story points | Your administrator, with Steady Hand |
+| Release on Entiaris | | The pirates find her: **"Fox between feral dogs"** |
+| Send to New Aurora | | **"Defeated Fox"**: executed 14 to 21 days later if she was ever your contact, otherwise she vanishes into an office |
+| A frigate with an independent crew | | She reaches Vermilion with Nia's help: **"Independent Fox"** |
+| Ransom | | 300,000 credits, then the execution |
+| Fox Pelt Mantle | Pirate or Luddic Path commission | She is killed and you hold the mantle |
+
+**The mantle**
+
+- To the **Queen:** the Royal Guard comes for you in the *Aeria Charlotte*.
+- To **Kanta:** Kanta's Protection.
+- **Either way:** permanent hostility with the UAF, every UAF contact lost, and vengeance fleets after 7 days. A fleet that reaches one of your colonies shrinks it by one size, or decivilises it at size 3 or below. Ending **"Fox Pelt Mantle"**.
 
 ## Path A · Buying Entiaris
 

@@ -1,10 +1,26 @@
 # 01 · The Cook's Command
 
-> Source: story hook 1 (your version). Lore basis: [04-UAF-society.md](../04-UAF-society.md) §1 "Legal status" (crews electing a Neuko captain) and "Memory, resale and inheritance". Status: draft event text. Names are placeholders.
+> Source: story hook 1 (your version). Lore basis: [04-UAF-society.md](../04-UAF-society.md) §1 "Legal status" (crews electing a Neuko captain) and "Memory, resale and inheritance". Status: **in the game** (UAF Sidestories 0.7.0, 2026-12-24). "In the mod" says what the game does; the event text below it is the longer design draft. Names are placeholders.
 
 ## Summary
 
 A UAF destroyer limps out of a battle with its captain and first officer dead. The crew has elected the captain's Neuko to command. She was his cook, his property and his beloved, and she has no idea how to run a warship. The player escorts the ship home, helps her through one more fight, and then speaks at the naval hearing that decides whether she keeps the command or goes back to the captain's family.
+
+## In the mod
+
+- **Start:** a random distress call while you are in Aoi or Caeli, from 20 days into the game, unless the UAF dislikes you (below −10).
+- **The hail:** escort her, send 30 supplies and repair crews first, or refuse. Your advice picks her combat personality.
+- **On the way:** after a day and a half the Wreck Hunters attack. Lose the *Kestrela* and the quest ends.
+- **The hearing:** in the bar on New Aurora. "Let her keep the ship" and "I'd take her into my fleet" need the raiders beaten or the UAF at Welcoming.
+
+| Ending | Result | Weeks later |
+|---|---|---|
+| **A** · keeps command | +5 UAF, 40,000 credits | The *Kestrela* patrols Aoi with Sumire in command |
+| **B** · goes home with Ilse | +5 UAF, 20 pastries | Ilse sends 10 more and a second recipe card |
+| **C** · lost | −2 UAF | A badly shaped rice ball on the memorial plaque |
+| **D** · joins your fleet | 50,000 credits to the Merrow estate, +2 UAF. Sumire is a level 1 Neuko AI core and never leaves her ship | A letter from Ilse. Talk to her on the [Fleet tab](../../../Fleet-Conversations.md), Officers |
+
+If you ask Sumire what she wants, Ilse decides: she lets her stay if you sent supplies or advised Cautious or Steady.
 
 ## Characters
 
@@ -21,7 +37,7 @@ A UAF destroyer limps out of a battle with its captain and first officer dead. T
 - Player is in Aoi or Caeli, or in hyperspace within a few light-years of them.
 - Player is not hostile to the UAF.
 - Spawns a damaged UAF destroyer (UAFS *Kestrela*, any Auroran destroyer hull) with a distress beacon and 2-3 escorting frigates, all at low CR.
-- One-time event. Sets `$global.uaf_cookCommand_started`.
+- One-time event.
 
 ## Stage 1 · The hail
 
@@ -86,9 +102,9 @@ Options:
 
 ## Flags
 
-`$global.uaf_cookCommand_started`, `$global.uaf_cookCommand_personality` (cautious/steady/aggressive/reckless), `$global.uaf_cookCommand_ending` (A/B/C).
+`$global.uafss_ex_cook` (`none`, `hail`, `escort`, `hearing`, `done`), `$global.uafss_ex_cook_end` (`A` to `D`, `refused`), `$global.uafss_ex_cook_personality`, `$global.uafss_ex_cook_supplied`, `$global.uafss_ex_cook_won`.
 
-## Open questions
+## Settled questions
 
-- Should Sumire be offered to the player later (e.g. if Ilse can't afford the estate's debts), or is that too close to hook 2?
-- Is a Courtesan-class Neuko right, or should a cook be a delta-core Neuko? A delta can't plausibly command a destroyer, so a Courtesan felt better.
+- Offering Sumire to the player became ending D.
+- She is a Courtesan-class Neuko (UAF Courtesan core; a gamma core if that item is missing).

@@ -1,8 +1,8 @@
 # In-mod changelog (`update_log_new.txt`)
 
-_Source: installed mod files, UAF v0.8.5 (mod_info.json), game 0.98a-RC5._
+_Source: installed mod files, UAF v0.8.5b (mod_info.json), game 0.98.5a-RC9._
 
-Copied verbatim from the file that ships with the mod (file date 2024-03-06). It covers 2020 onward. Later versions (0.75–0.84c / 0.8.5) are covered from web sources in `16-web-sources-and-retcons.md`.
+Copied verbatim from the file that ships with the mod (file date 2026-12-20). It covers 2020 onward and now ends with 0.8.5b. Later versions (0.75–0.84c / 0.8.5) are covered from web sources in `16-web-sources-and-retcons.md`.
 
 ```text
 30/07/2020 - ver 0.0.1a
@@ -957,4 +957,27 @@ Nerfed effects of confectionary market income multiplier to be 50% less of what 
 -More fixes implemented
 
 
+
+19/12/2026
+
+-Marked compatible with Starsector 0.98.5a-RC9 (no code or data changes were needed)
+
+19/12/2026 - ver 0.8.5b
+
+-Balance pass against vanilla Starsector 0.98.5a (details per ship, weapon and wing in docs/balance of the development repository)
+-Ships: deployment points, supplies/month, fleet points, shield efficiency and upkeep, peak CR time and base value brought in line with vanilla hulls of the same size and cost; most Automata (SP) hulls now cost more DP
+-Vachasya and Rillaru II: stat cuts on top of their DP increase
+-Fighters: wing OP raised up to the vanilla maximum for their role; over-durable wings had craft hull and armor reduced
+-Weapons: OP, ammo and damage changes for weapons well above their vanilla peers
+-Clarinet S, Oboe S and Oboe M now use their own MIRV projectiles, so their changes no longer affect other launchers
+-Stock variants pushed over their OP budget had flux vents and capacitors trimmed
+-Playtest fixes:
+-Minibreve S, Minibreve M and Minibreve Alter now fire unguided rockets; both Minibreve launchers deal the same damage per missile, and OP is down from 8 to 7 (S, Alter) and from 20 to 12 (M)
+-Semibreve and Minibreve launchers now show no tracking in their description
+-Nakiha (M), Nakiha II (SP), Rama II (SP) and Lovela II (M) are back to 8 DP, with their stats reduced to match; their stock variants were refitted
+-Osela (SE) base value set to 22000
+-Gatling guns partly reverted after more testing: Penulisa 50 AS/R OP 28 to 22 and damage per shot 32 to 40; Triyia 30 CIWS OP 15 to 13
+-Typhoon torpedoes now deal 4000 damage from both launchers: Typhoon Launcher (S) 3615 to 4000, Typhoon Dual Pod (L) 5000 to 4000
+-Logistics ships reviewed against vanilla civilian ships by cargo, fuel and crew per supply and fuel cost: Sekai fuel 900 to 1000; Wo fuel 1475 to 1650; Machi APA cargo 420 to 250, max crew 970 to 900; Neoyselif Romeo speed 55 to 40; Cherry Vanguard cargo 35100 to 19000
+-Supolev Alpha is now a destroyer freighter to match its sprite: 6 DP, cargo 650, hull 2500, armor 400, 45 OP, speed 60, burn 8 (full list in docs/balance/issue-11.md)
 ```

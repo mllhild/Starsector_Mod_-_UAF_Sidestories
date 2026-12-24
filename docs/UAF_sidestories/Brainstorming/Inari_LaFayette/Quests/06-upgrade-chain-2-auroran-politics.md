@@ -1,16 +1,32 @@
 # 06 · Upgrade Chain 2: back into Auroran politics
 
-> Source: Gemini lines 474–501 (missions), 557–614 (failures and breakdown; user rules at 520–526). Status: draft mission chain.
+> Source: Gemini lines 474–501 (missions), 557–614 (failures and breakdown; user rules at 520–526). Status: **in the game** (UAF Sidestories 0.7.0, 2026-12-24). The section "In the mod" says what the game does; the event text below it is the design draft, and the game uses shorter versions of it.
 
 ## Summary
 
-Calculated, political and combative. Inari uses military supply contracts to rebuild leverage in the UAF while her rivals hire Auroran mercenaries to keep her down. Completing the chain (after Chain 1) raises her to **Medium**, which positions her for the Entiaris governorship.
+Calculated, political and combative. Inari uses military supply contracts to rebuild leverage in the UAF while her rivals hire Auroran mercenaries to keep her down. Completing the chain raises her to **Medium**, which positions her for the Entiaris governorship.
 
 Failing once drops her to **Very Low**. Failing a second time breaks her; she begs to leave UAF space with the player.
 
+## In the mod
+
+- **Opens** at 45 Connections for a Low contact. Chain 1 is not required.
+
+| Mission | Task | Time | Pay |
+|---|---|---|---|
+| **2A** · Quiet Requisition | Bring 80 heavy armaments and 300 supplies to Commander Tamsin Rhee on Nur | 60 days | 110,000 |
+| **2B** · Contracted Deniability | Destroy Noa Kestrel's mercenary wing near Nur. The wreck holds manifest logs | 60 days | 120,000 |
+| **2C** · Ledger of Rivals | Priority freight to Nova Drive Yards. Hired Ambushers wait on the way | 45 days | 220,000 |
+| Optional · The Jac-Kal Convoy | Opens when you give Inari the logs: destroy a convoy with 120 heavy armaments and 120 drugs | 60 days | 60,000 |
+
+- **Done:** +15 relationship, **Medium** importance.
+- **The bribe:** at the 2C destination Count Zor Jac-Kal offers 300,000 credits to dump the cargo. Taking it is the ending **"Betrayer"** (−50 Inari, −20 UAF, −5 Independents, −50 Nia, −50 Alexandra, all three lost as contacts).
+- **First failure:** Very Low importance and Chain 2 locked. Finish Chain 1 again to unlock it.
+- **Second failure:** the breakdown below. You can also answer "Not now"; she waits.
+
 ## Requirements
 
-- Inari is a Low contact and Chain 1 is complete (see file 04 on ordering).
+- Inari is a Low contact with 45 Connections or more.
 - Not currently locked by a first failure (see below).
 
 ## Mission 2A · "Quiet Requisition"
@@ -69,12 +85,12 @@ Lore tie-in: canon says the UAF polices **Nur** with hired mercenaries. These ca
 |---|---|---|---|
 | **1 · Officer** | "You're still an officer, Inari, even if the UAF is too blind to see it. Take a bridge commission in my fleet and we'll start fresh." | Ears perk up, a radiant smile through tears, a crisp salute: "You won't regret giving me a second chance." | Level 1 officer, normal salary. `state = officer` |
 | **2 · Crew berth** | "I don't have an officer billet open, but if you just need a berth off-world, you can sign on with the crew." | Shoulders slump; she'd hoped for more. "A bunk on a flying ship beats a gutter on New Aurora. Thank you, Captain." | +1 crew. `state = crew` |
-| **3 · "Become mine"** (relationship 80+) | "Forget the UAF, forget contracts, forget rank. Stay with me, belong to me, and I'll never let anyone touch you again." | A deep blush, then her old sultry smile, softer and more genuine: "Possessive, aren't you, Captain? Very well. My name, my ledger, and my tail are all yours now." | Level 1 officer, **no salary**, unique skill **Sultry Fox** (+15 % combat readiness). `state = partner` |
+| **3 · "Become mine"** (relationship 80+) | "Forget the UAF, forget contracts, forget rank. Stay with me, belong to me, and I'll never let anyone touch you again." | A deep blush, then her old sultry smile, softer and more genuine: "Possessive, aren't you, Captain? Very well. My name, my ledger, and my tail are all yours now." | Level 1 officer, **no salary**, unique skill **Sultry Fox** (+15 % maximum combat readiness on her ship). `state = partner` |
 
 What each choice means for Entiaris and for Hem Fayette is in files 10 and 12.
 
-## Open questions
+## Settled questions
 
-- 2B's recovered logs: who are the rivals, and what can the player do with the proof (expose, blackmail, hand to Inari, sell back)? Nothing uses them yet except file 12.
-- +15 % CR from an officer skill is very strong in vanilla terms; consider fleet-wide +5 % or ship-only +15 %.
-- Can the player refuse all three options? What happens to her then?
+- The rivals are Count Zor Jac-Kal and Countess Seraphine Jac-Kal. The logs open the convoy job; their payment orders come back in [file 12](12-hem-fayette-reconstruction.md).
+- Sultry Fox is +15 % maximum combat readiness **on her own ship only**.
+- "Not now" leaves her in the bar, so no choice is forced.

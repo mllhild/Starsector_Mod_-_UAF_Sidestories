@@ -2,6 +2,30 @@
 
 Gaps found while splitting the Gemini session into [Quests/](Quests/README.md). Each item says where it plugs in. Priorities are a suggestion: **A** = the line doesn't work without it, **B** = a clear gap a player will notice, **C** = nice to have.
 
+> **Status, 2026-12-24 (UAF Sidestories 0.7.0):** every answer below is in the game. Your text is unchanged; this list only says where each item ended up and what differs.
+
+| Item | In the game |
+|---|---|
+| 0 Fleet dialogue contacts | Now its own mod, [Fleet Conversations](../../Fleet-Conversations.md): a **Fleet** tab instead of three contacts, plus an Administrators channel |
+| 1.1 Entiaris invasion | [07](Quests/07-upgrade-chain-3-entiaris-governorship.md). Your sentence stopped at "switches hands to"; the game gives the colony to the **UAF** |
+| 1.2 Governing missions, 2.11 marines | [07](Quests/07-upgrade-chain-3-entiaris-governorship.md), with the +2 and +20 % caps and Steady Hand |
+| 1.3 Rivals | Count Zor and Countess Seraphine Jac-Kal, [06](Quests/06-upgrade-chain-2-auroran-politics.md) and [12](Quests/12-hem-fayette-reconstruction.md) |
+| 1.4 No storage, 1.5 nameplate | [01](Quests/01-exploration-abandoned-station.md), [03](Quests/03-ruin-spiral.md) |
+| 1.6, 2.13 Release options | [09](Quests/09-player-takes-entiaris.md) |
+| 1.7 Very High, 1.8 no conquest, 1.9 hidden route | As you decided, [04](Quests/04-contact-importance-track.md) |
+| 1.10 Officer scenes, 1.13 crew Inari | Fleet tab, Officers and Ship Crew |
+| 1.11 Docking message | [02](Quests/02-bar-event-1-first-contract.md) |
+| 1.12 Nia, Miss Choco Lava | Nia reacts to contact, importance, deletion, debts, crew, betrayal and dismissal. Miss Choco Lava is one of the three trips with Inari |
+| 2.1 to 2.4 Bar Event 1 | [02](Quests/02-bar-event-1-first-contract.md) |
+| 2.5, 2.6 Chain 1 | [05](Quests/05-upgrade-chain-1-black-market.md) |
+| 2.7, 2.8 Chain 2 | [06](Quests/06-upgrade-chain-2-auroran-politics.md). The bribe comes at the 2C destination |
+| 2.9, 2.10 Ruin spiral | [03](Quests/03-ruin-spiral.md) |
+| 2.12 Mantle | [09](Quests/09-player-takes-entiaris.md). Simplified: a vengeance fleet that reaches a colony shrinks it by one size, or decivilises it at size 3 or below |
+| 2.14, 2.15 Hem Fayette and Limen Abyssi | [12](Quests/12-hem-fayette-reconstruction.md), [11](Quests/11-limen-abyssi-charter.md) |
+| 3.7 Chain order | **Changed later:** the 5 quest points were replaced by Connections (20, 45, 70), [04](Quests/04-contact-importance-track.md#connections). A Low contact can still skip Chain 1 |
+
+**Still open:** the table that links player portraits to gender and race (3.8).
+
 ## 0. New Mechanics
 The mod, at the start of the game adds two contacts:
 1. Officers

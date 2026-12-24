@@ -1,6 +1,6 @@
 # 00 · Backstory: the ghost of Hem Fayette
 
-> Source: Gemini lines 24–213 (three revisions). This file keeps the **latest** version (lines 175–213) and notes what changed. Status: draft lore, not a quest.
+> Source: Gemini lines 24–213 (three revisions). This file keeps the **latest** version (lines 175–213) and notes what changed. Status: canon backstory, used by UAF Sidestories 0.7.0 (2026-12-24).
 
 ## Summary
 
@@ -35,8 +35,14 @@ Inari Masoko LaFayette was a rising logistics officer who tried to build a priva
 | v3 (lines 120–162) | Abandoned; *ordinary spacers* use it as a free warehouse | User: no other fleet uses abandoned stations; only the player is that reckless |
 | **v4 (lines 175–213)** | Abandoned and avoided; only the player uses it | Current |
 
-## Open questions
+## Settled in the mod
 
-- Is "Stjarna Garrison Administrative Command" still a valid name now that Stjarna is removed? A neutral alternative: "Aoi Garrison Logistics Command".
-- How long ago was the project shelved? File 01 implies the shuttle was left "after construction was halted"; Inari's age and the UAF's time in the sector bound this.
-- File 12 adds that her **late father** drew the original plans and that the bankruptcy audit was falsified. Decide if that belongs in the base backstory.
+- The station is the mod's own. On game start the UAF habitat above New Aurora is deleted and **Hem Fayette** is placed there. After the first visit it stores nothing, so the "John Starsector uses it as a free warehouse" joke only holds for that visit.
+- Inari lives on New Aurora when her story starts, in a rented room above a noodle shop. The family lost its **mansion** on the cliffs to the same debts; see [04](04-contact-importance-track.md#the-lafayette-mansion).
+- Her rivals have names: Admiral **Count Zor Jac-Kal**, who blocked the shipyard funding, and **Countess Seraphine Jac-Kal**, who leads the court clique.
+- The late father and the falsified audit belong to [file 12](12-hem-fayette-reconstruction.md) ("Blueprints in the Dust", "Ghosts of the Ledger").
+
+## Still open
+
+- "Stjarna Garrison Administrative Command" still names a system UAF 0.8 removed. The mod's dialogue does not use the name.
+- No date is given for when the project was shelved.

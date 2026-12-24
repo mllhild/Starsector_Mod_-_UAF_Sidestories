@@ -1,16 +1,34 @@
 # 02 · Bar Event 1: the first contract
 
-> Source: Gemini lines 298–397 (user rules at 298–312). Status: draft bar event with dialogue.
+> Source: Gemini lines 298–397 (user rules at 298–312). Status: **in the game** (UAF Sidestories 0.7.0, 2026-12-24). The section "In the mod" says what the game does; the event text below it is the design draft, and the game uses shorter versions of it.
 
 ## Summary
 
 The player meets Inari, drunk and flirtatious, in a UAF bar. She offers a **trade** contract (player has civilian cargo ships) or a **smuggling** contract (small fleet). The House LaFayette emblem is visible in the illustration but not mentioned until the contract is signed. On return, if the player has her abandoned shuttle, she confronts them about it. Success makes her a **Low** importance contact.
 
+## In the mod
+
+- Inari is always in the bar on **New Aurora** at the start.
+- **Trade** (45 days, 32,000 credits) if you have civilian freighters, **smuggling** (45 days, 45,000, transponder off) if the fleet is small. If neither fits she points you to Nia or Alexandra.
+- A **UAF-commissioned** captain who has the shuttle can give it back at the signing (+25).
+- Declining, politely or rudely (−5), starts a 60-day cooldown. A second decline sends her into the [ruin spiral](03-ruin-spiral.md).
+
+| Outcome | Pay | Relationship |
+|---|---|---|
+| 1A · take the shuttle as payment | none | ±0 |
+| 1B · right of salvage | full | −20, later gains −30 % |
+| 1C · return it | full + 50 % of the shuttle's value | +15 |
+| 2 · no shuttle in the fleet | full | +10 |
+
+- All four make her a **Low** contact. She arrives as a potential contact that you develop in the Contacts tab.
+- If you had the shuttle and sold or stored it, she finds out after three jobs and asks for an explanation: right of salvage, or its value comes out of her next payments.
+- If you returned it, a short message greets you when you dock where she is.
+
 ## Trigger and requirements
 
-- Any UAF-owned market with a bar; player not hostile to the UAF.
-- `$global.uaf_inari_state == unmet`.
-- Branch A if the fleet has at least one civilian cargo hull; Branch B if the fleet is small (suggested: total DP or fleet points under a threshold). If both apply, prefer A. If neither applies, see the missing-quests list.
+- The bar on New Aurora; player not hostile to the UAF.
+- `$global.uafss_inari_state == unmet`.
+- Branch A if the fleet has at least one civilian cargo hull; Branch B if the fleet is small (suggested: total DP or fleet points under a threshold). If both apply, A wins. If neither applies, she suggests Nia or Alexandra.
 
 ## Flow
 
@@ -28,7 +46,7 @@ The player meets Inari, drunk and flirtatious, in a UAF bar. She offers a **trad
 
 > "Small signature, fast engines, and you don't look like the type to ask awkward questions at customs. Sit down, darling, let me pour you something strong. I have a delicate little shipment that needs to slip past a few overly curious inspectors."
 
-Options: *Hear her out* · *Decline politely* · *Decline rudely* (see open questions)
+Options: *Hear her out* · *Decline politely* · *Decline rudely*
 
 ### Signing (the emblem reveal)
 
@@ -65,13 +83,12 @@ The contract starts as a standard delivery or smuggling mission with a time limi
 
 Goes to [the ruin spiral](03-ruin-spiral.md) (cooldown, then the second-chance contract).
 
-## Suggested flags
+## Flags
 
-`$global.uaf_inari_state = contact`, `$global.uaf_inari_importance = LOW`, `$global.uaf_inari_shuttle`, `$global.uaf_inari_repPenalty`.
+`$global.uafss_inari_state` (`bar1`, then `contact`), `$global.uafss_inari_imp` = `LOW`, `$global.uafss_inari_shuttle` (`player`, `kept`, `returned`), `$global.uafss_inari_repPenalty`.
 
-## Open questions
+## Settled questions
 
-- What if the player declines? Suggest: she re-offers after a cooldown, with a sulky line, up to N times.
-- 1A gives no relationship gain at all while Outcome 2 gives +10; intended?
-- In 1B she calls the player "Lieutenant"; that reads as a slip, since the player is not UAF rank. Maybe the player calls *her* "Lieutenant" instead.
-- If the player sold or lost the shuttle before returning, there is no confrontation. Should she find out later?
+- Declining: see above, 60 days, then a second decline counts as a failure.
+- 1A gives no relationship on purpose; you keep a ship instead of the pay.
+- A shuttle sold or stored before the report is found out later, after three jobs.

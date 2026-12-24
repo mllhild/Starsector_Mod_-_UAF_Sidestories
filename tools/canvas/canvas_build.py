@@ -6,7 +6,7 @@ def hid(s): return hashlib.sha1(s.encode()).hexdigest()[:16]
 nodes = list(base['nodes']); edges = list(base['edges'])
 taken = {n['id'] for n in nodes}
 legend = ("# UAF dialogue flow (all quest lines)\n"
-  "Generated from UAF v0.8.5 `rules.csv`. Each box links to its event file in `uaf-compendium/quests/`.\n\n"
+  "Generated from UAF v0.8.5 `rules.csv` (0.8.5b has the same file). Each box links to its event file in `uaf-compendium/quests/`.\n\n"
   "- Green: entry point (game trigger + the conditions that must be true)\n"
   "- Plain boxes: events (rules). Arrow labels are the option text the player picks\n"
   "- Cyan ⚙: script call (FireBest/FireAll) that runs one of the rules below it without a player choice\n"

@@ -1,10 +1,23 @@
 # 04 · The Auditor's Assistant
 
-> Source: story hook 4 (your version). Lore basis: [04-UAF-society.md](../04-UAF-society.md) §4 "Outsiders owning Neukos" (export models, Iron Shell bought some for accounting and coffee) and "What visitors see"; [timeline](../01-Exodus-timeline.md) step 42 (delta cores are Hegemony-legal, better Neukos hidden among them). [Mod] Iron Shell is "the diplomatic middleman" between the UAF and the Hegemony, and the Queen wants to meet Kim Quy. Status: draft event text. Names are placeholders.
+> Source: story hook 4 (your version). Lore basis: [04-UAF-society.md](../04-UAF-society.md) §4 "Outsiders owning Neukos" (export models, Iron Shell bought some for accounting and coffee) and "What visitors see"; [timeline](../01-Exodus-timeline.md) step 42 (delta cores are Hegemony-legal, better Neukos hidden among them). [Mod] Iron Shell is "the diplomatic middleman" between the UAF and the Hegemony, and the Queen wants to meet Kim Quy. Status: **in the game** (UAF Sidestories 0.7.0, 2026-12-24). "In the mod" says what the game does; the event text below it is the longer design draft. Names are placeholders.
 
 ## Summary
 
 An Iron Shell auditor owns an export-model Neuko who keeps his books and makes the best coffee on the station. A Hegemony COMSEC inspector arrives convinced she is something more than a legal delta core. The player, delivering her maintenance kit from the UAF Embassy at Vermilion, is caught between the auditor, the inspector, the officers who have grown fond of her, and the question of what she really is.
+
+## In the mod
+
+- **Start:** the bar on Vermilion, UAF at Favorable (10+). You carry a real item, the maintenance kit.
+- **Destination:** an Iron Shell market if that mod is installed, otherwise the largest Hegemony world with a military base. Sister Mael's Faithful, a Luddic Path fleet, hunt you there.
+- **The inspection:** the Colonel and the junior clerks add support; the chaplain adds support if you argue with her and suspicion if you stay silent.
+- **The result:** "she's legal" and silence give ending A with more support than suspicion, otherwise B. A 20,000 bribe always gives A.
+
+| Ending | Result | Weeks later |
+|---|---|---|
+| **A** · cleared | 40,000 credits, +3 UAF, +3 Iron Shell or Hegemony | Pim finds 15,000 credits of overcharged port fees, and your bribe |
+| **B** · further testing | 20,000 credits, +3 Hegemony | Pim is back, a little quieter; +2 UAF |
+| **C** · confiscated | +5 Hegemony, −5 UAF | News: the exchange program is suspended, Kael resigned |
 
 ## Characters
 
@@ -20,7 +33,6 @@ An Iron Shell auditor owns an export-model Neuko who keeps his books and makes t
 
 - Player is at Vermilion with UAF rep ≥ Favorable (or has an Iron Shell connection).
 - UAF Embassy clerk offers a courier job: deliver a sealed maintenance kit to an Iron Shell station (or any Hegemony market if Iron Shell isn't installed).
-- Sets `$global.uaf_auditor_started`.
 
 ## Stage 1 · The delivery
 
@@ -88,9 +100,9 @@ The player chooses how to close it:
 
 ## Flags
 
-`$global.uaf_auditor_started`, `$global.uaf_auditor_support`, `$global.uaf_auditor_suspicion`, `$global.uaf_auditor_ending` (A/B/C).
+`$global.uafss_ex_auditor` (`none`, `deliver`, `inspection`, `done`), `$global.uafss_ex_auditor_end` (`A` to `C`), `$global.uafss_ex_aud_sup`, `$global.uafss_ex_aud_sus`, `$global.uafss_ex_auditor_bribed`.
 
-## Open questions
+## Settled questions
 
-- If the Iron Shell mod isn't installed, should this fall back to a Hegemony market, or be disabled?
-- Should a hidden flag confirm Pim's true tier for a much later AER-1A scene?
+- Without Iron Shell the quest falls back to a Hegemony world.
+- No flag says what Pim really is. It stays ambiguous.
