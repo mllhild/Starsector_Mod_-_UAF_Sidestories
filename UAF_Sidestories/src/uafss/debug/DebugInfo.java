@@ -11,6 +11,7 @@ import com.fs.starfarer.api.util.Misc;
 import org.lwjgl.util.vector.Vector2f;
 import uafss.UAFSS_Util;
 import uafss.exodus.ExodusData;
+import uafss.exodus.NeukoRescue;
 import uafss.exodus.Rim;
 import uafss.exodus.RiftSystem;
 import uafss.inari.Connections;
@@ -85,6 +86,11 @@ public final class DebugInfo {
             String end = UAFSS_Util.getStr("uafss_ex_" + q + "_end", "");
             if (!end.isEmpty()) b.append("(").append(end).append(")");
             b.append(" ");
+        }
+        b.append("\nNeuko rescues: ");
+        for (String q : NeukoRescue.SPECS.keySet()) {
+            String end = UAFSS_Util.getStr("uafss_ex_" + q + "_end", "");
+            b.append(q).append("=").append(UAFSS_Util.getStr("uafss_ex_" + q, "none")).append(end.isEmpty() ? "" : "(" + end + ")").append(" ");
         }
         b.append("\n");
         return b.toString();

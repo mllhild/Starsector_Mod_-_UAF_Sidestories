@@ -159,6 +159,7 @@ public final class ExodusQuests {
         cloakTick();
         guardTick();
         Aftermath.tick(mgr);
+        NeukoRescue.tick(mgr);
     }
 
     private static void guardTick() {
@@ -867,6 +868,10 @@ public final class ExodusQuests {
     }
 
     static void onDefeated(ExodusManager mgr, String role, CampaignFleetAPI fleet) {
+        if (role.startsWith("rs")) {
+            NeukoRescue.onDefeated(mgr, role, fleet);
+            return;
+        }
         switch (role) {
             case "kestrela":
                 if ("escort".equals(stage(COOK)) || "hail".equals(stage(COOK))) {

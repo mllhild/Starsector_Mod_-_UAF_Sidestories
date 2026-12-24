@@ -41,9 +41,10 @@ The Sector now shows how the UAF got from the rift to Aoi (design: `docs/UAF_sid
 | Last Moment Protocol | New Aurora or Lunamun bar, UAF Welcoming. 30 days to catch Varga's pirates near Ganchab before Rin wipes herself; a Tri-Tachyon escort joins at day 15. |
 | The Auditor's Assistant | Vermilion bar, UAF Favorable. Courier a Neuko maintenance kit to Iron Shell (or the largest Hegemony military world) past Luddic zealots, then sit through a COMSEC inspection. |
 | Ears, Tails and Bounties | Favonius bar. Follow a lead at Los Scrapyard or Nur, then raid Halloran's holding station in Aoi: assault, pose as a buyer or sneak in. |
+| The missing Neukos | Six rescues for AER-1A (relationship 25+), offered one at a time: Neukos captured by the Hegemony, Tri-Tachyon and the Luddic Church, two quests each. Catch the prison convoy or break into the holding station; threaten the captors, make a deal, or fight. Lose them and the UAF's relationship with that faction drops by 50, to -75 or worse, and a punitive expedition sails on New Aurora. |
 | Lore audit | Kana's description is now the rumour version (issue 21). |
 
-Console Commands: `ss_exodus_sites [all|kind|logs|clear]` puts every Exodus site in the Fleet log tab; `ss_exodus_list [all|kind|hyper]` lists them with coordinates; `ss_where` shows where you are; `ss_flags [filter]` prints every questline flag; `ss_exodus_start [quest]` resets a quest (cook spawns the Kestrela next to you, aer starts the AER-1A mission).
+Console Commands: `ss_exodus_sites [all|kind|logs|clear]` puts every Exodus site in the Fleet log tab; `ss_exodus_list [all|kind|hyper]` lists them with coordinates; `ss_where` shows where you are; `ss_flags [filter]` prints every questline flag; `ss_exodus_start [quest]` resets a quest (cook spawns the Kestrela next to you, aer starts the AER-1A mission); `ss_rescue [quest|recover|fail]` starts or ends one of the Neuko rescues.
 
 ## Balance tweaks (0.5.0)
 
@@ -70,7 +71,7 @@ data/campaign/market_conditions.csv
 data/characters/skills/           Inari's admin skills and Sultry Fox
 data/config/settings.json         graphics and the rule command package
 src/uafss/                        Java sources (see below)
-tools/gen_rules.py                all dialogue (Exodus dialogue in tools/gen_exodus.py)
+tools/gen_rules.py                all dialogue (Exodus: tools/gen_exodus.py, Neuko rescues: tools/gen_rescue.py)
 tools/check_rules.py              static checks for rules.csv
 ```
 
@@ -86,6 +87,7 @@ tools/check_rules.py              static checks for rules.csv
 | `world/HemFayette`, `world/LimenAbyssi` | The station and the system. |
 | `exodus/RiftSystem`, `exodus/LongMarch`, `exodus/Rim` | The rift system; Nexuses, trail, logs and clear lanes along the march. |
 | `exodus/ExodusQuests`, `exodus/ExodusManager` | Exodus quests, their fleets and daily tick. |
+| `exodus/NeukoRescue`, `rulecmd/UAFSSRescue` | AER-1A's Neuko rescues and their rule command; dialogue in `tools/gen_rescue.py`. |
 | `fleetcomms/SidestoryConversations` | Adds this mod's people to the Fleet tab of the Fleet Conversations mod. |
 | `balance/SectorBalance`, `balance/MarketTweaks`, `balance/BalanceConditions` | New-game balance changes, market helpers and the `cstm_*` market conditions. |
 | `rulecmd/UAFSSEx` | Rule command for the Exodus dialogue (`UAFSSEx <action> ...`), written by `tools/gen_exodus.py`. |
@@ -101,6 +103,10 @@ python tools/check_rules.py
 `build.sh` needs a JDK 17 or newer and compiles against the game's own jars with `--release 17`. It builds Fleet Conversations first.
 
 ## Changes
+
+**0.8.0** (existing saves work)
+- Six new quests from AER-1A: recover Neukos captured by the Hegemony (Chain of Custody, Exhibit A), Tri-Tachyon (Finders, Keepers; Reverse Engineering) and the Luddic Church (The Pyre Ship, The Drowned Choir). Failing one wrecks the relationship between the UAF and that faction and brings a punitive expedition to New Aurora.
+- Console Commands: `ss_rescue [quest|recover|fail]`; `ss_flags` shows the rescues.
 
 **0.7.0** (existing saves work)
 - Fleet Comms is now a separate mod, Fleet Conversations, which this mod requires. It has its own "Fleet" tab in the intel screen and no longer shows under Contacts.

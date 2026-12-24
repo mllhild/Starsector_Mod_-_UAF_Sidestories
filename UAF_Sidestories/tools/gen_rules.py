@@ -1294,6 +1294,10 @@ R("uafss_cOffAdmin", "DialogOptionSelected", opt("uafss_c_offAdmin"), ["UAFSS of
 import gen_exodus  # noqa: E402
 gen_exodus.build(R, comment, opt)
 
+# AER-1A's Neuko rescue quests (Hegemony, Tri-Tachyon, Luddic Church).
+import gen_rescue  # noqa: E402
+gen_rescue.build(R, comment, opt)
+
 
 # =====================================================================================================
 def write():
