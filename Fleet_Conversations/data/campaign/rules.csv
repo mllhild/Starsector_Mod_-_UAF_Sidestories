@@ -1,0 +1,7 @@
+id,trigger,conditions,script,text,options,notes
+"#Fleet Conversations: the Fleet tab of the intel screen",,,,,,
+fleetconv_open,FleetConvOpen,,FleetConv open,,,
+fleetconv_back,DialogOptionSelected,$option == fleetconv_back,FleetConv open,,,
+fleetconv_close,DialogOptionSelected,$option == fleetconv_close,DismissDialog,,,
+fleetconv_officer,DialogOptionSelected,FleetConv optionStarts fleetconv_off_,FleetConv officer,,,
+fleetconv_admin,DialogOptionSelected,FleetConv optionStarts fleetconv_adm_,FleetConv admin,,,

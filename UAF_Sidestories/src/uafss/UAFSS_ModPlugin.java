@@ -2,8 +2,10 @@ package uafss;
 
 import com.fs.starfarer.api.BaseModPlugin;
 import com.fs.starfarer.api.Global;
+import fleetconv.FleetConversations;
 import uafss.balance.SectorBalance;
 import uafss.fleetcomms.FleetCommsIntel;
+import uafss.fleetcomms.SidestoryConversations;
 import uafss.inari.InariManager;
 import uafss.inari.InariStory;
 import uafss.people.UAFSS_People;
@@ -18,6 +20,7 @@ public class UAFSS_ModPlugin extends BaseModPlugin {
         if (!Global.getSettings().getModManager().isModEnabled(UAFSS_Ids.UAF)) {
             throw new RuntimeException("UAF Sidestories needs the United Aurora Federation mod (id \"uaf\").");
         }
+        FleetConversations.register(new SidestoryConversations());
     }
 
     @Override
@@ -37,7 +40,7 @@ public class UAFSS_ModPlugin extends BaseModPlugin {
     public void onGameLoad(boolean newGame) {
         if (!UAFSS_Util.flag("uafss_setupDone")) setup(false);
         InariManager.ensure();
-        FleetCommsIntel.ensure();
+        FleetCommsIntel.removeOld();
         if (!UAFSS_Util.flag("uafss_exodusDone")) uafss.exodus.ExodusSector.generate();
         uafss.exodus.ExodusManager.ensure();
         uafss.exodus.ExodusSector.applyLoreFixes();

@@ -2,11 +2,11 @@
 
 A Starsector 0.98.5a mod that adds side stories to the United Aurora Federation (UAF) mod. The first story follows **Inari LaFayette**, a fox-eared UAF logistics officer of a fallen noble house, and **Hem Fayette**, her family's half-built station above New Aurora.
 
-Requires the UAF mod (and its own requirements). Nexerelin is optional: with it, the Entiaris strike asks you to invade; without it, you break the station and raid the spaceport and Entiaris surrenders to the UAF.
+Requires the UAF mod (and its own requirements) and the Fleet Conversations mod (`Fleet_Conversations` in this repository). Nexerelin is optional: with it, the Entiaris strike asks you to invade; without it, you break the station and raid the spaceport and Entiaris surrenders to the UAF.
 
 ## Install
 
-Copy the `UAF_Sidestories` folder into `Starsector/mods/` and enable it after UAF. Works on a new game; on an existing save it sets itself up the first time the save loads (anything you stored in the old UAF habitat above New Aurora is moved to New Aurora's storage).
+Copy the `UAF_Sidestories` and `Fleet_Conversations` folders into `Starsector/mods/` and enable both, along with UAF. Works on a new game; on an existing save it sets itself up the first time the save loads (anything you stored in the old UAF habitat above New Aurora is moved to New Aurora's storage).
 
 ## What's in it
 
@@ -22,7 +22,7 @@ Copy the `UAF_Sidestories` folder into `Starsector/mods/` and enable it after UA
 | 10 Recruitment | Administrator (50+, 80+ resignation, "Owner", rescued), officer, partner (Sultry Fox, no salary), crew; officer level 6+ can become an administrator. |
 | 11 Limen Abyssi | New system south of Aoi (brown dwarf, airless rock, gas giant with L4/L5 belts, 0 stable points), bar rumour, the charter through Inari, Nia and the Permaisuri, the cleanup project (+2 stable points). |
 | 12 Hem Fayette | Charter (buy for 2M or inherit as partner with debt collectors), Phase 1 stockpile in the station's vaults, Phase 2 construction, colony starts at size 2 and is capped at size 4, Blueprints in the Dust, Ghosts of the Ledger, Sanctions & Sabotage, the plaque, Inari as its administrator at half pay. |
-| New mechanics | Fleet Comms intel entry with Officers, Ship Crew and Passengers channels. Nia and Alexandra react to what happens to Inari. |
+| New mechanics | Inari and people from the Exodus quests can be talked to on the intel screen's Fleet tab (Fleet Conversations mod). Nia and Alexandra react to what happens to Inari. |
 
 ## Exodus (0.4.0)
 
@@ -86,6 +86,7 @@ tools/check_rules.py              static checks for rules.csv
 | `world/HemFayette`, `world/LimenAbyssi` | The station and the system. |
 | `exodus/RiftSystem`, `exodus/LongMarch`, `exodus/Rim` | The rift system; Nexuses, trail, logs and clear lanes along the march. |
 | `exodus/ExodusQuests`, `exodus/ExodusManager` | Exodus quests, their fleets and daily tick. |
+| `fleetcomms/SidestoryConversations` | Adds this mod's people to the Fleet tab of the Fleet Conversations mod. |
 | `balance/SectorBalance`, `balance/MarketTweaks`, `balance/BalanceConditions` | New-game balance changes, market helpers and the `cstm_*` market conditions. |
 | `rulecmd/UAFSSEx` | Rule command for the Exodus dialogue (`UAFSSEx <action> ...`), written by `tools/gen_exodus.py`. |
 
@@ -97,9 +98,12 @@ python tools/gen_rules.py
 python tools/check_rules.py
 ```
 
-`build.sh` needs a JDK 17 or newer and compiles against the game's own jars with `--release 17`.
+`build.sh` needs a JDK 17 or newer and compiles against the game's own jars with `--release 17`. It builds Fleet Conversations first.
 
 ## Changes
+
+**0.7.0** (existing saves work)
+- Fleet Comms is now a separate mod, Fleet Conversations, which this mod requires. It has its own "Fleet" tab in the intel screen and no longer shows under Contacts.
 
 **0.6.0** (test feedback 3, issue 25; start a new game for the Exodus fixes)
 - Debugging: `ss_flags [filter]` prints the questline state and every `$uafss` flag and variable; `ss_where` shows your system and local coordinates or hyperspace coordinates, the distance to the Abyss and your place on the Long March; `ss_exodus_list [all|kind|hyper]` lists every spawned derelict, wreck, debris field and other Exodus site with its coordinates. All three also write to starsector.log. Fleet log entries from `ss_exodus_sites` now show coordinates.

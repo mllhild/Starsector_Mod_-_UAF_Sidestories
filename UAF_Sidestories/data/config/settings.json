@@ -4,8 +4,7 @@
   ],
   "graphics": {
     "uafss": {
-      "emblem": "graphics/uafss/icons/house_lafayette_emblem.png",
-      "comms": "graphics/uafss/portraits/comms_officers.png"
+      "emblem": "graphics/uafss/icons/house_lafayette_emblem.png"
     },
     "illustrations": {
       "uafss_commodore_briefing_1": "graphics/uafss/illustrations/commodore_briefing_1.png",

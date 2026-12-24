@@ -39,7 +39,7 @@ for r in rows:
             parts = o.split(':', 2)
             if len(parts) < 3: errors.append(rid + ': bad option ' + o)
             else: offered.setdefault(parts[1], rid)
-vanilla = {'backToBar', 'cutCommLink', 'retire_gracefullyConfirm'}
+vanilla = {'backToBar', 'cutCommLink', 'retire_gracefullyConfirm', 'fleetconv_back', 'fleetconv_close'}
 for oid, rid in offered.items():
     if oid not in selected and oid not in vanilla and oid not in ('uafss_deliverBlocked', 'uafss_pickupBlocked', 'uafss_negoMeetBlocked'):
         errors.append('option %s (offered in %s) has no handler' % (oid, rid))

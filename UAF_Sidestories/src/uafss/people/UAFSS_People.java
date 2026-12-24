@@ -55,16 +55,6 @@ public final class UAFSS_People {
         make(UAFSS_Ids.SURVEY_PILOT, "Dace", "Morrow", FullName.Gender.FEMALE, UAFSS_Ids.UAF,
                 Ranks.SPACE_ENSIGN, Ranks.POST_SPACER, P + "survey_pilot.png", PersonImportance.VERY_LOW);
 
-        // Fleet dialogue "contacts": they live on the player's flagship and are opened from the Fleet Comms intel.
-        make(UAFSS_Ids.COMMS_OFFICERS, "Officers'", "Wardroom", FullName.Gender.FEMALE, Factions.PLAYER,
-                Ranks.CITIZEN, Ranks.POST_OFFICER, P + "comms_officers.png", PersonImportance.VERY_LOW);
-        make(UAFSS_Ids.COMMS_CREW, "Ship's", "Crew", FullName.Gender.MALE, Factions.PLAYER,
-                Ranks.CITIZEN, Ranks.POST_SPACER, P + "comms_crew.png", PersonImportance.VERY_LOW);
-        make(UAFSS_Ids.COMMS_PASSENGERS, "Passenger", "Quarters", FullName.Gender.FEMALE, Factions.PLAYER,
-                Ranks.CITIZEN, Ranks.POST_CITIZEN, "graphics/uafss/placeholders/comms_passengers.png", PersonImportance.VERY_LOW);
-        make(UAFSS_Ids.COMMS_ADMINS, "Colonial", "Office", FullName.Gender.FEMALE, Factions.PLAYER,
-                Ranks.CITIZEN, Ranks.POST_ADMINISTRATOR, "graphics/uafss/placeholders/comms_admins.png", PersonImportance.VERY_LOW);
-
         UAFSS_Util.log.info("UAFSS: people created, " + ip.getPeopleCopy().size() + " important people in sector");
     }
 

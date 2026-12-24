@@ -351,7 +351,7 @@ uafss_bdMineSel,DialogOptionSelected,$option == uafss_bd_mine,"UAFSS recruit par
 UAFSS image inari_smirk","A deep blush, then her old sultry smile, softer and more genuine than you've ever seen it.
 
 ""Possessive, aren't you, Captain? Very well. My name, my ledger, and my tail are all yours now.""",100:backToBar:Return to the bar,
-"#--- 04 Contact hub: bar, comm link and fleet comms all lead to UAFSSInariGreet",,,,,,
+"#--- 04 Contact hub: bar, comm link and Fleet tab all lead to UAFSSInariGreet",,,,,,
 uafss_barInariContact,AddBarEvents,"UAFSS inariHere
 UAFSS state contact","AddBarEvent uafss_inari_talk ""Join Inari LaFayette at her booth"" ""Inari LaFayette has her usual booth, a glass in one hand and a datapad in the other.""",,,
 uafss_inariTalkBar,DialogOptionSelected,$option == uafss_inari_talk,"$global.uafss_ctx = bar
@@ -474,7 +474,7 @@ uafss_leaveComm,DialogOptionSelected,"$option == uafss_c_leave
 $global.uafss_ctx == comm","ShowDefaultVisual
 EndConversation",,,
 uafss_leaveFleet,DialogOptionSelected,"$option == uafss_c_leave
-$global.uafss_ctx == fleet",UAFSS commsOpen,,,
+$global.uafss_ctx == fleet",FleetConv open,,,
 uafss_optJobs,UAFSSInariOpts,"!$global.uafss_inari_noMissions
 UAFSS state contact governor
 UAFSS rel -24",,,10:uafss_c_jobs:Ask if she has work,
@@ -1332,17 +1332,12 @@ $global.uafss_alexandra_cold
 uafss_alexaSel_cold,DialogOptionSelected,$option == uafss_alexa_cold,"UAFSS removeVanillaContact uaf_alexandra
 $global.uafss_alexa_seen_cold = true
 FireAll PopulateOptions","""Nobody likes a snitch, Captain. Or a betrayer. I'll keep this professional and short.""",,
-"#--- Fleet Comms (officers, administrators, crew, passengers) and Inari aboard",,,,,,
-uafss_commsOpen,UAFSSFleetCommsOpen,,UAFSS commsOpen,,,
-uafss_commsClose,DialogOptionSelected,$option == uafss_comms_close,DismissDialog,,,
-uafss_commsBack,DialogOptionSelected,$option == uafss_comms_back,UAFSS commsOpen,,,
-uafss_commsOfficer,DialogOptionSelected,UAFSS optionStarts uafss_off_,UAFSS commsOfficer,,,
-uafss_commsAdmin,DialogOptionSelected,UAFSS optionStarts uafss_adm_,UAFSS commsAdmin,,,
+#--- Fleet tab (Fleet Conversations mod; options offered by fleetcomms/SidestoryConversations) and Inari aboard,,,,,,
 uafss_commsInari,DialogOptionSelected,$option == uafss_comms_inari,"$global.uafss_ctx = fleet
 UAFSS inariVisual false
 FireBest UAFSSInariGreet",,,
-uafss_commsInariCrew,DialogOptionSelected,$option == uafss_comms_inariCrew,UAFSS image inari_sleepy,"""The fox? Hard worker,"" the bosun says. ""Keeps to herself. Doesn't drink anymore, which is more than I can say for the rest of second shift. Sometimes she stands at the observation port when we pass Aurora space. Never says anything.""","10:uafss_comms_back:Back
-100:uafss_comms_close:Close the channel",
+uafss_commsInariCrew,DialogOptionSelected,$option == uafss_comms_inariCrew,UAFSS image inari_sleepy,"""The fox? Hard worker,"" the bosun says. ""Keeps to herself. Doesn't drink anymore, which is more than I can say for the rest of second shift. Sometimes she stands at the observation port when we pass Aurora space. Never says anything.""","10:fleetconv_back:Back
+100:fleetconv_close:Close the channel",
 uafss_greetOfficer,UAFSSInariGreet,UAFSS state officer,FireAll UAFSSInariOpts,"""Captain."" Inari answers from the bridge of her ship, crisp and professional. ""Ready when you are.""",,
 uafss_greetPartner,UAFSSInariGreet,UAFSS state partner,FireAll UAFSSInariOpts,"""There you are."" Inari's smile on the screen is for you alone. ""I was starting to think you'd forgotten whose tail you own.""",,
 uafss_greetOwner,UAFSSInariGreet,"UAFSS state admin
@@ -1799,11 +1794,11 @@ $global.uafss_ex_lastMoment_end == B
 uafss_exTarr,DialogOptionSelected,$option == uafss_ex_tarr,"UAFSSEx show rin
 $global.uafss_ex_tarrSeen = true","""One sugar,"" Rin reads from the notebook, very seriously, ""and he pretends not to like it."" Tarr nods at you over her head. He looks tired, and not unhappy.",100:backToBar:Return to the bar,
 uafss_exCommsTeodor,DialogOptionSelected,$option == uafss_comms_teodor,"UAFSSEx show hana
-UAFSSEx commsLine teodor",,"10:uafss_comms_back:Back
-100:uafss_comms_close:Close the channel",
+UAFSSEx commsLine teodor",,"10:fleetconv_back:Back
+100:fleetconv_close:Close the channel",
 uafss_exCommsSurvivors,DialogOptionSelected,$option == uafss_comms_survivors,"UAFSSEx show survivor
-UAFSSEx commsLine survivors",,"10:uafss_comms_back:Back
-100:uafss_comms_close:Close the channel",
+UAFSSEx commsLine survivors",,"10:fleetconv_back:Back
+100:fleetconv_close:Close the channel",
 uafss_exCommsSumire,DialogOptionSelected,$option == uafss_comms_sumire,"UAFSSEx show sumire
-UAFSSEx commsLine sumire",,"10:uafss_comms_back:Back
-100:uafss_comms_close:Close the channel",
+UAFSSEx commsLine sumire",,"10:fleetconv_back:Back
+100:fleetconv_close:Close the channel",

@@ -478,8 +478,8 @@ Her claws have scored the table edge. "The UAF banned the organ trade because of
       "\"One sugar,\" Rin reads from the notebook, very seriously, \"and he pretends not to like it.\" Tarr nods at you over her head. He looks tired, and not unhappy.",
       [BACK_BAR])
 
-    # crew and officers on Fleet Comms
-    COMMS_END = [("uafss_comms_back", "Back"), ("uafss_comms_close", "Close the channel")]
+    # crew and officers on the Fleet tab
+    COMMS_END = [("fleetconv_back", "Back"), ("fleetconv_close", "Close the channel")]
     R("uafss_exCommsTeodor", "DialogOptionSelected", opt("uafss_comms_teodor"), [X + "show hana", X + "commsLine teodor"], "", COMMS_END)
     R("uafss_exCommsSurvivors", "DialogOptionSelected", opt("uafss_comms_survivors"), [X + "show survivor", X + "commsLine survivors"], "", COMMS_END)
     R("uafss_exCommsSumire", "DialogOptionSelected", opt("uafss_comms_sumire"), [X + "show sumire", X + "commsLine sumire"], "", COMMS_END)

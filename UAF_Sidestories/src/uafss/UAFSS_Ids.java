@@ -51,14 +51,10 @@ public final class UAFSS_Ids {
     public static final String CREDITOR_ENVOY = "uafss_creditor_envoy";
     public static final String SURVEY_PILOT = "uafss_survey_pilot";
     public static final String RENA = "uafss_rena_jacal";                   // "Miss Choco Lava", governor of Favonius
-    public static final String COMMS_OFFICERS = "uafss_comms_officers";
-    public static final String COMMS_CREW = "uafss_comms_crew";
-    public static final String COMMS_PASSENGERS = "uafss_comms_passengers";
 
     // ---- commodities (nonecon quest items) ----
     public static final String C_DOMAIN_PARTS = "parts";
     public static final String COND_NEX_REBELLION = "nex_rebellion_condition";
-    public static final String COMMS_ADMINS = "uafss_comms_admins";
     public static final String W_SEMIBREVE = "uaf_semibreve_base";
     public static final String C_NAMEPLATE = "uafss_brass_nameplate";
     public static final String C_MANTLE = "uafss_fox_pelt_mantle";
