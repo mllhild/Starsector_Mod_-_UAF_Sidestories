@@ -8,7 +8,7 @@ A UAF destroyer limps out of a battle with its captain and first officer dead. T
 
 ## In the mod
 
-- **Start:** a random distress call while you are in Aoi or Caeli, from 20 days into the game, unless the UAF dislikes you (below −10).
+- **Start:** a random distress call while you are in Aoi or Caeli, from 20 days into the game, unless the UAF dislikes you (below −10). Leave the call unanswered and it can come again 20 days after she limps off (0.7.1).
 - **The hail:** escort her, send 30 supplies and repair crews first, or refuse. Your advice picks her combat personality.
 - **On the way:** after a day and a half the Wreck Hunters attack. Lose the *Kestrela* and the quest ends.
 - **The hearing:** in the bar on New Aurora. "Let her keep the ship" and "I'd take her into my fleet" need the raiders beaten or the UAF at Welcoming.

@@ -602,7 +602,7 @@ public final class InariStory {
         }
     }
 
-    /** Her normal jobs run under the ids job, job2 and job3 (more Connections, more at once). */
+    /** Her normal jobs run under the ids job, job2 ... job5 (more Connections, more at once). */
     public static boolean isJob(InariQuestIntel q) {
         return q != null && q.questId.startsWith("job");
     }
@@ -614,7 +614,7 @@ public final class InariStory {
     }
 
     public static String freeJobId() {
-        for (String id : new String[]{"job", "job2", "job3"}) if (InariQuestIntel.get(id) == null) return id;
+        for (String id : new String[]{"job", "job2", "job3", "job4", "job5"}) if (InariQuestIntel.get(id) == null) return id;
         return "job";
     }
 
@@ -835,14 +835,10 @@ public final class InariStory {
             ru.counter(points, "Inari LaFayette's governance");
             if (text != null) UAFSS_Util.info(text, "Entiaris: recent unrest " + before + " -> " + ru.getPenalty() + ".");
         }
-        if (ent.hasCondition(UAFSS_Ids.COND_NEX_REBELLION)) {
+        if (UAFSS_Util.isNex() && ent.hasCondition(UAFSS_Ids.COND_NEX_REBELLION)) {
             try {
-                Class<?> c = Class.forName("exerelin.campaign.intel.rebellion.RebellionIntel");
-                Object reb = c.getMethod("getOngoingEvent", MarketAPI.class).invoke(null, ent);
-                if (reb != null) {
-                    float govt = (Float) c.getMethod("getGovtStrength").invoke(reb);
-                    c.getMethod("setGovtStrength", float.class).invoke(reb, govt * (1f + 0.25f * points) + 5f * points);
-                    if (text != null) UAFSS_Util.info(text, "Entiaris: the government's hold against the rebellion grows.");
+                if (uafss.nex.NexBridge.strengthenGovernment(ent, points) && text != null) {
+                    UAFSS_Util.info(text, "Entiaris: the government's hold against the rebellion grows.");
                 }
             } catch (Throwable t) {
                 UAFSS_Util.log.warn("UAFSS: could not weaken the Entiaris rebellion", t);
@@ -879,15 +875,20 @@ public final class InariStory {
         if (inari == null) return;
         MarketAPI ent = UAFSS_Util.entiaris();
         UAFSS_Util.log.info("UAFSS: Entiaris " + oldOwner + " -> " + newOwner + ", Inari " + state());
-        boolean adminThere = ent != null && ent.getAdmin() == inari;
+        // The transfer may already have replaced her as administrator, so her last known colony counts too.
+        MarketAPI runs = adminMarket();
+        boolean adminThere = ent != null && (ent.getAdmin() == inari || (runs == null && currentMarket() == ent));
 
         if (UAFSS_Ids.UAF.equals(newOwner)) {
             InariQuestIntel strike = InariQuestIntel.get("strike");
             if (strike != null && InariQuestIntel.ACTIVE.equals(strike.status)) {
                 strike.objectiveComplete(null);
-            } else if (stateIs("prisoner") && "uaf".equals(UAFSS_Util.getStr("uafss_prisonerOf", ""))) {
+            } else if (stateIs("captive") || (stateIs("prisoner") && "uaf".equals(UAFSS_Util.getStr("uafss_prisonerOf", "")))) {
                 appointGovernor(null);
                 news("Entiaris retaken", "The UAF retook Entiaris. Inari was found in the cells and reinstated as governor.");
+            } else if (stateIs("prisoner")) {
+                rescuePrisoner(null);
+                news("Entiaris retaken", "The UAF retook Entiaris and found Inari in the cells. She is free, and back in your service as an administrator.");
             } else {
                 onEntiarisTakenByUaf(null);
             }
@@ -913,13 +914,16 @@ public final class InariStory {
                 becomePlayerAdmin(true, null);
                 ent.setAdmin(inari);
                 news("Entiaris retaken", "Inari was found in the cells and is back at her desk on Entiaris.");
+            } else if (stateIs("prisoner")) {
+                rescuePrisoner(null);
+                news("Entiaris", "Your people opened the cells on Entiaris and found its former governor. Inari LaFayette is free and on her way home to New Aurora.");
             }
             return;
         }
 
         // pirates or anyone else
-        if ((stateIs("governor") && adminThere) || (stateIs("admin") && adminThere)) {
-            UAFSS_Util.setStr("uafss_prisonerOf", stateIs("governor") ? "uaf" : "player");
+        if (stateIs("governor") || stateIs("captive") || (stateIs("admin") && adminThere)) {
+            UAFSS_Util.setStr("uafss_prisonerOf", stateIs("admin") ? "player" : "uaf");
             UAFSS_Util.removeFromPlayerService(inari);
             removeAdminFrom(ent);
             InariContactIntel.end(true);

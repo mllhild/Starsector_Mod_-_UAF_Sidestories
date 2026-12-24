@@ -20,7 +20,6 @@ import org.apache.log4j.Logger;
 import org.lwjgl.util.vector.Vector2f;
 
 import java.awt.Color;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -360,6 +359,8 @@ public final class UAFSS_Util {
         m.set(MemFlags.MEMORY_KEY_NO_REP_IMPACT, true);
         m.set(MemFlags.MEMORY_KEY_LOW_REP_IMPACT, true);
         m.set(MemFlags.FLEET_IGNORES_OTHER_FLEETS, true);
+        // passing patrols leave quest targets to the player
+        m.set(MemFlags.FLEET_IGNORED_BY_OTHER_FLEETS, true);
         m.set(MemFlags.MEMORY_KEY_MISSION_IMPORTANT, true);
         Misc.makeImportant(fleet, reason);
     }
@@ -367,28 +368,11 @@ public final class UAFSS_Util {
     // ------------------------------------------------------------------ market ownership
 
     /**
-     * Hands a market to another faction. Uses Nexerelin's SectorManager.transferMarket when Nexerelin is
-     * enabled, otherwise a minimal vanilla transfer.
+     * Hands a market to another faction, without Nexerelin (with it, markets change hands through its invasions).
      */
     public static void transferMarket(MarketAPI market, String newFactionId) {
         if (market == null) return;
         String old = market.getFactionId();
-        if (isNex()) {
-            try {
-                Class<?> sm = Global.getSettings().getScriptClassLoader().loadClass("exerelin.campaign.SectorManager");
-                for (Method method : sm.getMethods()) {
-                    if (!method.getName().equals("transferMarket")) continue;
-                    Class<?>[] p = method.getParameterTypes();
-                    if (p.length == 7) {
-                        method.invoke(null, market, Global.getSector().getFaction(newFactionId),
-                                Global.getSector().getFaction(old), false, false, new ArrayList<String>(), 0f);
-                        return;
-                    }
-                }
-            } catch (Throwable t) {
-                log.warn("UAFSS: Nexerelin transferMarket failed, falling back to vanilla transfer", t);
-            }
-        }
         market.setFactionId(newFactionId);
         if (market.getPrimaryEntity() != null) market.getPrimaryEntity().setFaction(newFactionId);
         for (SectorEntityToken e : market.getConnectedEntities()) e.setFaction(newFactionId);

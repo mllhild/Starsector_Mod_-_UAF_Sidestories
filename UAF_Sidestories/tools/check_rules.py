@@ -32,6 +32,9 @@ for r in rows:
         if line.startswith('BeginConversation') and line.split()[1] not in people: errors.append(rid + ': unknown person in BeginConversation')
     for b in re.findall(r'AddBarEvent (\S+)', r['script']):
         offered.setdefault(b, rid)
+    # PopulateOptions also fires in conversations with people, so a market option must ask for the market's main menu
+    if r['trigger'] == 'PopulateOptions' and not re.search(r'^\$(menuState|id|isPerson)\b', r['conditions'], re.M):
+        errors.append(rid + ': PopulateOptions without $menuState == main or a person condition')
     m = re.match(r'\$option == (\S+)', r['conditions'])
     if r['trigger'] == 'DialogOptionSelected' and m: selected.add(m.group(1))
     for o in r['options'].split('\n'):

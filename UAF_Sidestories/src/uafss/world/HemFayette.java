@@ -132,7 +132,7 @@ public final class HemFayette {
         Global.getSector().getEconomy().addMarket(market, true);
         if (kept != null) {
             ((StoragePlugin) market.getSubmarket(Submarkets.SUBMARKET_STORAGE).getPlugin()).setPlayerPaidToUnlock(true);
-            market.getSubmarket(Submarkets.SUBMARKET_STORAGE).getCargo().addAll(kept);
+            market.getSubmarket(Submarkets.SUBMARKET_STORAGE).getCargo().addAll(kept, true); // stored ships too
         }
         market.reapplyConditions();
         market.reapplyIndustries();
