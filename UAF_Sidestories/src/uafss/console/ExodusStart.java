@@ -40,10 +40,9 @@ public class ExodusStart implements BaseCommand {
         for (String s : QUESTS) if (s.equalsIgnoreCase(a)) q = s;
         if (q == null) return CommandResult.BAD_SYNTAX;
         ExodusManager mgr = ExodusManager.ensure();
-        ExodusQuests.setStage(q, "none");
+        ExodusQuests.reset(mgr, q);
         switch (q) {
             case "cook":
-                mgr.forget("kestrela", true);
                 ExodusQuests.spawnKestrela(mgr);
                 Console.showMessage("The UAFS Kestrela is next to you. Open a comm link with her fleet.");
                 break;
@@ -68,7 +67,6 @@ public class ExodusStart implements BaseCommand {
             case "hoard":
             case "song":
             case "return":
-                WreckQuests.reset(mgr, q);
                 WreckQuests.start(mgr, q, "half", null);
                 Console.showMessage(q + " started. Its wreck is marked on the map; see the intel screen.");
                 break;

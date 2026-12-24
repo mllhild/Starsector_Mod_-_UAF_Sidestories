@@ -17,7 +17,15 @@ if [ -f "$CONSOLE_JAR" ]; then CP="$CP$(winpath "$CONSOLE_JAR")$SEP"; fi
 # Fleet Conversations (this repository), which the Fleet tab dialogue uses. Built first.
 bash "$HERE/../Fleet_Conversations/build.sh" "$GAME"
 CP="$CP$(winpath "$HERE/../Fleet_Conversations/jars/Fleet_Conversations.jar")$SEP"
+# Nexerelin (optional at run time, see src/uafss/nex): its jar if installed, otherwise the stand-ins in stubs/
+NEX_JAR="$GAME/mods/Nexerelin/jars/ExerelinCore.jar"
 cd "$HERE"
+if [ -f "$NEX_JAR" ]; then CP="$CP$(winpath "$NEX_JAR")$SEP"; else
+  rm -rf build/stubs; mkdir -p build/stubs
+  find stubs -name "*.java" > build/stubs.txt
+  MSYS_NO_PATHCONV=1 javac --release 17 -encoding UTF-8 -nowarn -cp "$CP" -d build/stubs @build/stubs.txt
+  CP="$CP$(winpath "$HERE/build/stubs")$SEP"
+fi
 OUT="build/classes"
 rm -rf "$OUT"; mkdir -p "$OUT"
 if [ -f "$CONSOLE_JAR" ]; then find src -name "*.java" > build/sources.txt; else find src -name "*.java" -not -path "*/console/*" > build/sources.txt; fi

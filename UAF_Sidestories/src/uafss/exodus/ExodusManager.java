@@ -96,10 +96,14 @@ public class ExodusManager implements EveryFrameScript, FleetEventListener {
         return f;
     }
 
+    /**
+     * Stops tracking a quest fleet. The listener stays attached (without a role it does nothing): this can run while
+     * the game is looping over the fleet's listeners, and removing one there throws a ConcurrentModificationException.
+     */
     public void forget(String role, boolean despawn) {
         CampaignFleetAPI f = fleets.remove(role);
         if (f == null) return;
-        f.removeEventListener(this);
+        f.getMemoryWithoutUpdate().unset("$uafss_exRole");
         if (despawn && f.isAlive()) f.despawn();
     }
 

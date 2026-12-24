@@ -5,6 +5,7 @@ import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
+import com.fs.starfarer.api.impl.campaign.FleetInteractionDialogPluginImpl;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.util.Misc;
 import uafss.UAFSS_Ids;
@@ -126,6 +127,13 @@ public class UAFSSEx extends BaseCommandPlugin {
                 }
                 case "setStage":                     // setStage quest stage
                     ExodusQuests.setStage(a1, a2);
+                    return true;
+                case "closeScene":                   // closes the dialog; inside a fleet encounter, ends that encounter first
+                    if (dialog == null) return true;
+                    if (dialog.getPlugin() instanceof FleetInteractionDialogPluginImpl) {
+                        ((FleetInteractionDialogPluginImpl) dialog.getPlugin()).cleanUpBattle();
+                    }
+                    dialog.dismiss();
                     return true;
                 case "pay":                          // pay n
                     ExodusQuests.credits(-(int) f(a1), text);

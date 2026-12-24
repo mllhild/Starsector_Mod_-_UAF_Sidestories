@@ -59,4 +59,8 @@ public class ExodusData {
         sites.add(s);
         return s;
     }
+
+    public void remove(String entityId) {
+        sites.removeIf(s -> entityId.equals(s.entityId));
+    }
 }
