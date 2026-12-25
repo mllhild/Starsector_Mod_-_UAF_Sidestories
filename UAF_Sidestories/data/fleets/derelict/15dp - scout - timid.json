@@ -1,0 +1,11 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "picket_Assault", "count": 1},  # Picket, 3 DP each
+    {"variant": "sentry_FS",      "count": 2},  # Sentry, 3 DP each
+    {"variant": "warden_Defense", "count": 2}   # Warden, 3 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 3.5
+}

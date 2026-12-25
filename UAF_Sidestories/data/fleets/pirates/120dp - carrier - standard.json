@@ -1,0 +1,15 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "condor_Attack",               "count": 3},  # Condor, 10 DP each
+    {"variant": "condor_Strike",               "count": 3},  # Condor, 10 DP each
+    {"variant": "colossus3_Pirate",            "count": 2},  # Colossus Mk.III, 8 DP each
+    {"variant": "falcon_p_Strike",             "count": 1},  # Falcon (P), 20 DP each
+    {"variant": "manticore_pirates_Assault",   "count": 1},  # Manticore (P), 12 DP each
+    {"variant": "cerberus_d_pirates_Standard", "count": 1},  # Cerberus (P), 4 DP each
+    {"variant": "wolf_d_pirates_Attack",       "count": 2}   # Wolf (P), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 5, "averageLevel": 4},
+  "averageSMods": 0,
+  "averageDMods": 2.25
+}

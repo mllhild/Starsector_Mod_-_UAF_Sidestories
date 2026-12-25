@@ -1,0 +1,12 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "condor_Attack",              "count": 1},  # Condor, 10 DP each
+    {"variant": "condor_Strike",              "count": 1},  # Condor, 10 DP each
+    {"variant": "wolf_d_pirates_Attack",      "count": 1},  # Wolf (P), 4 DP each
+    {"variant": "hound_d_pirates_Overdriven", "count": 2}   # Hound (P), 3 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 2.75
+}

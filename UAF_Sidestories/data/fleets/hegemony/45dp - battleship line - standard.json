@@ -1,0 +1,10 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "onslaught_Standard",    "count": 1},  # Onslaught, 40 DP each
+    {"variant": "wolf_hegemony_Assault", "count": 1}   # Wolf (H), 5 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 1
+}

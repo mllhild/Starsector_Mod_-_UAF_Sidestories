@@ -1,0 +1,12 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "retribution_Standard", "count": 1},  # Retribution, 35 DP each
+    {"variant": "eradicator_Support",   "count": 1},  # Eradicator, 22 DP each
+    {"variant": "mule_Standard",        "count": 2},  # Mule, 7 DP each
+    {"variant": "vanguard_Outdated",    "count": 1}   # Vanguard, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

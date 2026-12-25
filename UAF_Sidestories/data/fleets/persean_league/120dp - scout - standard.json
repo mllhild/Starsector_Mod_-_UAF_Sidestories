@@ -1,0 +1,16 @@
+{
+  "dp": 121,
+  "ships": [
+    {"variant": "falcon_Attack",       "count": 2},  # Falcon, 14 DP each
+    {"variant": "falcon_CS",           "count": 2},  # Falcon, 14 DP each
+    {"variant": "hammerhead_Balanced", "count": 2},  # Hammerhead, 10 DP each
+    {"variant": "hammerhead_Elite",    "count": 2},  # Hammerhead, 10 DP each
+    {"variant": "brawler_Assault",     "count": 1},  # Brawler, 5 DP each
+    {"variant": "brawler_Elite",       "count": 1},  # Brawler, 5 DP each
+    {"variant": "vigilance_Standard",  "count": 2},  # Vigilance, 5 DP each
+    {"variant": "vigilance_AP",        "count": 1}   # Vigilance, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0.5
+}

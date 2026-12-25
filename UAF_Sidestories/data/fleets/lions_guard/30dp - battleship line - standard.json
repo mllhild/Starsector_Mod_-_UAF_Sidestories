@@ -1,0 +1,10 @@
+{
+  "dp": 29,
+  "ships": [
+    {"variant": "eagle_LG_Assault",       "count": 1},  # Eagle (LG), 20 DP each
+    {"variant": "hammerhead_LG_Balanced", "count": 1}   # Hammerhead (LG), 9 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

@@ -1,0 +1,13 @@
+{
+  "dp": 121,
+  "ships": [
+    {"variant": "falcon_CS",          "count": 2},  # Falcon, 14 DP each
+    {"variant": "falcon_Escort",      "count": 2},  # Falcon, 14 DP each
+    {"variant": "hammerhead_Support", "count": 4},  # Hammerhead, 10 DP each
+    {"variant": "brawler_Support",    "count": 2},  # Brawler, 5 DP each
+    {"variant": "vigilance_FS",       "count": 3}   # Vigilance, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0.5
+}

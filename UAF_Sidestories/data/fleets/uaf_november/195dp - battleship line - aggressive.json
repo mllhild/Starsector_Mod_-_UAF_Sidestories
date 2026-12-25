@@ -1,0 +1,13 @@
+{
+  "dp": 196,
+  "ships": [
+    {"variant": "uaf_purcellyra_spearhead", "count": 1},  # Purcellyra (M), 48 DP each
+    {"variant": "uaf_purcellyra_strike",    "count": 1},  # Purcellyra (M), 48 DP each
+    {"variant": "uaf_m_reisen_assault",     "count": 1},  # Reisen II (M), 44 DP each
+    {"variant": "uaf_m_seniraja_assault",   "count": 1},  # Seniraja II (M), 32 DP each
+    {"variant": "uaf_m_seiichi_assault",    "count": 2}   # Seiichi (M), 12 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 5},
+  "averageSMods": 1.5,
+  "averageDMods": 0
+}

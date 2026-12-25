@@ -1,0 +1,14 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "rampart_Standard",   "count": 3},  # Rampart, 15 DP each
+    {"variant": "bastillon_Standard", "count": 4},  # Bastillon, 6 DP each
+    {"variant": "berserker_Assault",  "count": 4},  # Berserker, 6 DP each
+    {"variant": "picket_Assault",     "count": 3},  # Picket, 3 DP each
+    {"variant": "sentry_FS",          "count": 3},  # Sentry, 3 DP each
+    {"variant": "warden_Defense",     "count": 3}   # Warden, 3 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 4, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 2.75
+}

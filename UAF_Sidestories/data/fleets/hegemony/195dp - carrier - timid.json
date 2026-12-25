@@ -1,0 +1,18 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "legion_Escort",       "count": 1},  # Legion, 40 DP each
+    {"variant": "legion_FS",           "count": 1},  # Legion, 40 DP each
+    {"variant": "mora_Support",        "count": 2},  # Mora, 20 DP each
+    {"variant": "condor_Support",      "count": 1},  # Condor, 10 DP each
+    {"variant": "dominator_XIV_Elite", "count": 1},  # Dominator (XIV), 25 DP each
+    {"variant": "falcon_xiv_Escort",   "count": 1},  # Falcon (XIV), 14 DP each
+    {"variant": "enforcer_CS",         "count": 1},  # Enforcer, 9 DP each
+    {"variant": "enforcer_Escort",     "count": 1},  # Enforcer, 9 DP each
+    {"variant": "lasher_CS",           "count": 1},  # Lasher, 4 DP each
+    {"variant": "lasher_PD",           "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 10, "averageLevel": 5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.75
+}

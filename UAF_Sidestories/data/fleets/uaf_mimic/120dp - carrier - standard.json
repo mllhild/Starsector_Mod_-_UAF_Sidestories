@@ -1,0 +1,15 @@
+{
+  "dp": 121,
+  "ships": [
+    {"variant": "uaf_m_zepporia_superiority", "count": 1},  # Zepporia III (M), 55 DP each
+    {"variant": "uaf_minoria_superiority",    "count": 1},  # Minoria, 12 DP each
+    {"variant": "uaf_minoria_attacker",       "count": 1},  # Minoria, 12 DP each
+    {"variant": "uaf_inazuma_standard",       "count": 1},  # Inazuma, 18 DP each
+    {"variant": "uaf_m_seiichi_standard",     "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_novayu_standard",        "count": 1},  # Novayu (M), 7 DP each
+    {"variant": "uaf_rama_corvette_standard", "count": 1}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 1
+}

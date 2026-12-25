@@ -1,0 +1,12 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "executor_Standard", "count": 3},  # Executor, 50 DP each
+    {"variant": "eagle_LG_Support",  "count": 1},  # Eagle (LG), 20 DP each
+    {"variant": "falcon_LG_CS",      "count": 1},  # Falcon (LG), 14 DP each
+    {"variant": "sunder_LG_CS",      "count": 1}   # Sunder (LG), 11 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4.5},
+  "averageSMods": 1.5,
+  "averageDMods": 0
+}

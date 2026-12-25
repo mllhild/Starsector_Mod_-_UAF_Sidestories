@@ -1,0 +1,12 @@
+{
+  "dp": 44,
+  "ships": [
+    {"variant": "falcon_p_Strike",           "count": 1},  # Falcon (P), 20 DP each
+    {"variant": "manticore_pirates_Support", "count": 1},  # Manticore (P), 12 DP each
+    {"variant": "vanguard_pirates_Attack",   "count": 1},  # Vanguard (P), 4 DP each
+    {"variant": "wolf_d_pirates_Attack",     "count": 2}   # Wolf (P), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

@@ -1,0 +1,12 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "uaf_exoria_attacker",      "count": 1},  # Exoria, 18 DP each
+    {"variant": "uaf_minoria_attacker",     "count": 1},  # Minoria, 12 DP each
+    {"variant": "uaf_osela_suv_standard",   "count": 1},  # Osela (SE), 5 DP each
+    {"variant": "uaf_rama_corvette_raider", "count": 2}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0.25
+}

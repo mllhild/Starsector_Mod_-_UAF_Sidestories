@@ -1,0 +1,10 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "uaf_lovela_assault", "count": 1},  # Lovela, 8 DP each
+    {"variant": "uaf_novayu_assault", "count": 1}   # Novayu (M), 7 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 0.25
+}

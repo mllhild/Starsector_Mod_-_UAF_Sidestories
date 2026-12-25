@@ -1,0 +1,12 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "falcon_p_Strike",           "count": 1},  # Falcon (P), 20 DP each
+    {"variant": "enforcer_d_pirates_Strike", "count": 1},  # Enforcer (P), 9 DP each
+    {"variant": "shrike_p_Attack",           "count": 1},  # Shrike (P), 8 DP each
+    {"variant": "wolf_d_pirates_Attack",     "count": 2}   # Wolf (P), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

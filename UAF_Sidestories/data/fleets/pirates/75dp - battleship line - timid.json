@@ -1,0 +1,11 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "atlas2_Standard",           "count": 2},  # Atlas Mk.II, 24 DP each
+    {"variant": "eradicator_pirates_Attack", "count": 1},  # Eradicator (P), 18 DP each
+    {"variant": "enforcer_d_pirates_Strike", "count": 1}   # Enforcer (P), 9 DP each
+  ],
+  "officers": {"type": "human", "count": 3, "averageLevel": 3.5},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

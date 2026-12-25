@@ -1,0 +1,11 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "odyssey_Balanced", "count": 2},  # Odyssey, 45 DP each
+    {"variant": "anubis_Standard",  "count": 1},  # Anubis, 18 DP each
+    {"variant": "medusa_Attack",    "count": 1}   # Medusa, 12 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 4},
+  "averageSMods": 1.25,
+  "averageDMods": 0
+}

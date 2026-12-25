@@ -1,0 +1,12 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "colossus2_Pather",      "count": 2},  # Colossus Mk.II, 9 DP each
+    {"variant": "enforcer_Balanced",     "count": 1},  # Enforcer, 9 DP each
+    {"variant": "brawler_pather_Raider", "count": 1},  # Brawler (LP), 8 DP each
+    {"variant": "condor_Attack",         "count": 1}   # Condor, 10 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

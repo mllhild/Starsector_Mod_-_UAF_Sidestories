@@ -1,0 +1,10 @@
+{
+  "dp": 31,
+  "ships": [
+    {"variant": "uaf_cy_sentry_prototype", "count": 1},  # Sentry (CY/MP), 23 DP each
+    {"variant": "uaf_m_nakiha_multirole",  "count": 1}   # Nakiha (M), 8 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

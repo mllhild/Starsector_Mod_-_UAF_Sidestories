@@ -1,0 +1,15 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "uaf_akatsuzuma_support",       "count": 2},  # Akatsuzuma, 15 DP each
+    {"variant": "uaf_akatsuzuma_suppressor",    "count": 1},  # Akatsuzuma, 15 DP each
+    {"variant": "uaf_novayu_escort",            "count": 3},  # Novayu (M), 7 DP each
+    {"variant": "uaf_novayu_suppressor",        "count": 2},  # Novayu (M), 7 DP each
+    {"variant": "uaf_nakiha_suppressor",        "count": 3},  # Nakiha, 5 DP each
+    {"variant": "uaf_rama_corvette_suppressor", "count": 3},  # Rama, 5 DP each
+    {"variant": "uaf_rama_corvette_tactical",   "count": 2}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 1
+}

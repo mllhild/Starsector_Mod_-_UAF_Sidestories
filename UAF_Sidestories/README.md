@@ -111,6 +111,12 @@ python tools/check_rules.py
 
 ## Changes
 
+**0.10.0** (existing saves work)
+
+- Fleet designs: `data/fleets` holds 1,776 hand-editable enemy fleets for 15 factions, by size, type and behaviour. Quest code picks one by the player's fleet size (`fleets/FleetLibrary`). See `data/fleets/README.md`. The existing quests do not use them yet.
+- `tools/check_fleets.py` checks the fleet files against the installed game.
+- Console Commands: `ss_fleet [faction], [type], [behaviour], [size]` spawns one to fight.
+
 **0.9.0** (existing saves work)
 - Six new quests from AER-1A: recover Neukos captured by the Hegemony (Chain of Custody, Exhibit A), Tri-Tachyon (Finders, Keepers; Reverse Engineering) and the Luddic Church (The Pyre Ship, The Drowned Choir). Failing one wrecks the relationship between the UAF and that faction and brings a punitive expedition to New Aurora.
 - Console Commands: `ss_rescue [quest|recover|fail]`; `ss_flags` shows the rescues.

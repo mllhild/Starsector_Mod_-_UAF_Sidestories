@@ -1,0 +1,17 @@
+{
+  "dp": 196,
+  "ships": [
+    {"variant": "prometheus2_Standard",         "count": 2},  # Prometheus Mk.II, 30 DP each
+    {"variant": "eradicator_Assault",           "count": 1},  # Eradicator, 22 DP each
+    {"variant": "eradicator_Overdriven",        "count": 1},  # Eradicator, 22 DP each
+    {"variant": "manticore_luddic_path_Strike", "count": 2},  # Manticore (LP), 14 DP each
+    {"variant": "venture_pather_Attack",        "count": 1},  # Venture (LP), 14 DP each
+    {"variant": "brawler_pather_Raider",        "count": 2},  # Brawler (LP), 8 DP each
+    {"variant": "condor_Attack",                "count": 2},  # Condor, 10 DP each
+    {"variant": "condor_Strike",                "count": 1},  # Condor, 10 DP each
+    {"variant": "cerberus_luddic_path_Attack",  "count": 1}   # Cerberus (LP), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0,
+  "averageDMods": 2
+}

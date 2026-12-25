@@ -1,0 +1,11 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "uaf_akatsuzuma_support", "count": 1},  # Akatsuzuma, 15 DP each
+    {"variant": "uaf_m_seiichi_escort",   "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_exoria_strategic",   "count": 1}   # Exoria, 18 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 1
+}

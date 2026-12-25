@@ -1,0 +1,13 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "eradicator_Assault",  "count": 1},  # Eradicator, 22 DP each
+    {"variant": "hammerhead_Balanced", "count": 1},  # Hammerhead, 10 DP each
+    {"variant": "wolf_Assault",        "count": 1},  # Wolf, 5 DP each
+    {"variant": "lasher_Standard",     "count": 1},  # Lasher, 4 DP each
+    {"variant": "lasher_Assault",      "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

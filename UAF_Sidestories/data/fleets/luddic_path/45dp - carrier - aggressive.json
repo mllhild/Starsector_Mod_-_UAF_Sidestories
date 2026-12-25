@@ -1,0 +1,12 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "condor_Attack",              "count": 2},  # Condor, 10 DP each
+    {"variant": "condor_Strike",              "count": 1},  # Condor, 10 DP each
+    {"variant": "enforcer_Assault",           "count": 1},  # Enforcer, 9 DP each
+    {"variant": "gremlin_luddic_path_Strike", "count": 1}   # Gremlin (LP), 6 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

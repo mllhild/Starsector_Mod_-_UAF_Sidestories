@@ -1,0 +1,11 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "conquest_Standard",  "count": 2},  # Conquest, 40 DP each
+    {"variant": "eagle_Balanced",     "count": 1},  # Eagle, 20 DP each
+    {"variant": "hammerhead_Support", "count": 2}   # Hammerhead, 10 DP each
+  ],
+  "officers": {"type": "human", "count": 5, "averageLevel": 4},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

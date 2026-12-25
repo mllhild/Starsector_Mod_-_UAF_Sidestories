@@ -1,0 +1,10 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "uaf_reisen_standard",        "count": 1},  # Reisen, 40 DP each
+    {"variant": "uaf_rama_corvette_standard", "count": 1}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 1
+}

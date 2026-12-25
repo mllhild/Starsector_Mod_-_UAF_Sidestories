@@ -1,0 +1,17 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "heron_Attack",         "count": 1},  # Heron, 20 DP each
+    {"variant": "heron_Strike",         "count": 1},  # Heron, 20 DP each
+    {"variant": "drover_Strike",        "count": 1},  # Drover, 12 DP each
+    {"variant": "drover_Support",       "count": 1},  # Drover, 12 DP each
+    {"variant": "gemini_Standard",      "count": 1},  # Gemini, 9 DP each
+    {"variant": "eagle_LG_Assault",     "count": 1},  # Eagle (LG), 20 DP each
+    {"variant": "sunder_LG_Assault",    "count": 1},  # Sunder (LG), 11 DP each
+    {"variant": "brawler_LG_Elite",     "count": 2},  # Brawler (LG), 4 DP each
+    {"variant": "centurion_LG_Assault", "count": 2}   # Centurion (LG), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 5, "averageLevel": 4},
+  "averageSMods": 1.25,
+  "averageDMods": 0
+}

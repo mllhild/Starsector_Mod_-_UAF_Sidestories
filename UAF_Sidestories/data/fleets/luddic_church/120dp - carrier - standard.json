@@ -1,0 +1,17 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "mora_Assault",                  "count": 2},  # Mora, 20 DP each
+    {"variant": "mora_Strike",                   "count": 1},  # Mora, 20 DP each
+    {"variant": "condor_Attack",                 "count": 1},  # Condor, 10 DP each
+    {"variant": "condor_Strike",                 "count": 1},  # Condor, 10 DP each
+    {"variant": "venture_Balanced",              "count": 1},  # Venture, 14 DP each
+    {"variant": "manticore_Balanced",            "count": 1},  # Manticore, 12 DP each
+    {"variant": "lasher_luddic_church_Standard", "count": 1},  # Lasher (LC), 4 DP each
+    {"variant": "vanguard_Attack",               "count": 1},  # Vanguard, 4 DP each
+    {"variant": "hound_luddic_church_Standard",  "count": 2}   # Hound (LC), 3 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

@@ -1,0 +1,18 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "conquest_Elite",        "count": 2},  # Conquest, 40 DP each
+    {"variant": "champion_Assault",      "count": 1},  # Champion, 25 DP each
+    {"variant": "eradicator_Assault",    "count": 1},  # Eradicator, 22 DP each
+    {"variant": "eradicator_Overdriven", "count": 1},  # Eradicator, 22 DP each
+    {"variant": "medusa_Attack",         "count": 1},  # Medusa, 12 DP each
+    {"variant": "hammerhead_Elite",      "count": 1},  # Hammerhead, 10 DP each
+    {"variant": "hammerhead_Overdriven", "count": 1},  # Hammerhead, 10 DP each
+    {"variant": "wolf_Assault",          "count": 1},  # Wolf, 5 DP each
+    {"variant": "wolf_Overdriven",       "count": 1},  # Wolf, 5 DP each
+    {"variant": "lasher_Assault",        "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0.5,
+  "averageDMods": 0.75
+}

@@ -1,0 +1,18 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "conquest_Standard",   "count": 1},  # Conquest, 40 DP each
+    {"variant": "conquest_Elite",      "count": 1},  # Conquest, 40 DP each
+    {"variant": "eagle_Balanced",      "count": 1},  # Eagle, 20 DP each
+    {"variant": "eagle_Assault",       "count": 1},  # Eagle, 20 DP each
+    {"variant": "apogee_Balanced",     "count": 1},  # Apogee, 18 DP each
+    {"variant": "sunder_Assault",      "count": 1},  # Sunder, 11 DP each
+    {"variant": "hammerhead_Balanced", "count": 1},  # Hammerhead, 10 DP each
+    {"variant": "mora_Assault",        "count": 1},  # Mora, 20 DP each
+    {"variant": "drover_Strike",       "count": 1},  # Drover, 12 DP each
+    {"variant": "lasher_Standard",     "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0.5,
+  "averageDMods": 0.75
+}

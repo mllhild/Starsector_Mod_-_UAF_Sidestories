@@ -1,0 +1,10 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "champion_Assault",   "count": 1},  # Champion, 25 DP each
+    {"variant": "vigilance_Standard", "count": 1}   # Vigilance, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0.25,
+  "averageDMods": 0.5
+}

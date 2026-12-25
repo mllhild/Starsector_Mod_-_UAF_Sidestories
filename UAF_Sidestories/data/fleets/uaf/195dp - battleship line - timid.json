@@ -1,0 +1,15 @@
+{
+  "dp": 196,
+  "ships": [
+    {"variant": "uaf_rillaru_suppressor",       "count": 2},  # Rillaru, 45 DP each
+    {"variant": "uaf_m_reisen_suppressor",      "count": 1},  # Reisen II (M), 44 DP each
+    {"variant": "uaf_inazuma_support",          "count": 1},  # Inazuma, 18 DP each
+    {"variant": "uaf_akatsuzuma_support",       "count": 1},  # Akatsuzuma, 15 DP each
+    {"variant": "uaf_m_seiichi_escort",         "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_seiichi_suppressor",     "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_rama_corvette_suppressor", "count": 1}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 8, "averageLevel": 4.5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.25
+}

@@ -1,0 +1,10 @@
+{
+  "dp": 46,
+  "ships": [
+    {"variant": "guardian_Standard", "count": 1},  # Guardian, 40 DP each
+    {"variant": "warden_Defense",    "count": 2}   # Warden, 3 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 3
+}

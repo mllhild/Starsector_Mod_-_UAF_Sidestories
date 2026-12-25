@@ -1,0 +1,10 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "uaf_ai_exoria_bomber",      "count": 1},  # Exoria II (SP), 30 DP each
+    {"variant": "uaf_ai_vaharagiri_assault", "count": 1}   # Vaharagiri (SP), 15 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 2, "averageLevel": 4},
+  "averageSMods": 0.75,
+  "averageDMods": 0
+}

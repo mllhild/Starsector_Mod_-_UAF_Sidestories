@@ -1,0 +1,10 @@
+{
+  "dp": 16,
+  "ships": [
+    {"variant": "scarab_Experimental", "count": 1},  # Scarab, 8 DP each
+    {"variant": "shrike_Support",      "count": 1}   # Shrike, 8 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 0
+}

@@ -1,0 +1,12 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "falcon_LG_Attack",     "count": 2},  # Falcon (LG), 14 DP each
+    {"variant": "hammerhead_LG_Elite",  "count": 3},  # Hammerhead (LG), 9 DP each
+    {"variant": "brawler_LG_Elite",     "count": 3},  # Brawler (LG), 4 DP each
+    {"variant": "centurion_LG_Assault", "count": 2}   # Centurion (LG), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 3, "averageLevel": 3.5},
+  "averageSMods": 1,
+  "averageDMods": 0
+}

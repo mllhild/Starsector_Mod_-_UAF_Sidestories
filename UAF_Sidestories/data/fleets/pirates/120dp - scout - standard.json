@@ -1,0 +1,15 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "falcon_p_Strike",            "count": 2},  # Falcon (P), 20 DP each
+    {"variant": "afflictor_d_pirates_Strike", "count": 1},  # Afflictor (P), 9 DP each
+    {"variant": "shrike_p_Attack",            "count": 5},  # Shrike (P), 8 DP each
+    {"variant": "shade_d_pirates_Assault",    "count": 3},  # Shade (P), 6 DP each
+    {"variant": "wolf_d_pirates_Attack",      "count": 1},  # Wolf (P), 4 DP each
+    {"variant": "hound_d_pirates_Standard",   "count": 2},  # Hound (P), 3 DP each
+    {"variant": "hound_d_pirates_Overdriven", "count": 1}   # Hound (P), 3 DP each
+  ],
+  "officers": {"type": "human", "count": 5, "averageLevel": 4},
+  "averageSMods": 0,
+  "averageDMods": 2.25
+}

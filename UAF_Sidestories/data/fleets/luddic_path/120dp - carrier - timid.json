@@ -1,0 +1,12 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "condor_Support",        "count": 8},  # Condor, 10 DP each
+    {"variant": "eradicator_Support",    "count": 1},  # Eradicator, 22 DP each
+    {"variant": "hammerhead_Support",    "count": 1},  # Hammerhead, 10 DP each
+    {"variant": "brawler_pather_Raider", "count": 1}   # Brawler (LP), 8 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0,
+  "averageDMods": 2.25
+}

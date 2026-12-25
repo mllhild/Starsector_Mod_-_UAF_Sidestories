@@ -1,0 +1,11 @@
+{
+  "dp": 77,
+  "ships": [
+    {"variant": "fulgent_Support", "count": 5},  # Fulgent, 10 DP each
+    {"variant": "glimmer_Support", "count": 3},  # Glimmer, 5 DP each
+    {"variant": "lumen_Standard",  "count": 3}   # Lumen, 4 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 5, "averageLevel": 5},
+  "averageSMods": 0,
+  "averageDMods": 0.5
+}

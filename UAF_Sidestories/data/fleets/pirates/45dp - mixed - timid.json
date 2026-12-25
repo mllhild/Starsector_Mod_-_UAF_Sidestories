@@ -1,0 +1,13 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "venture_p_Pirate",          "count": 1},  # Venture (P), 14 DP each
+    {"variant": "enforcer_d_pirates_Strike", "count": 1},  # Enforcer (P), 9 DP each
+    {"variant": "condor_Support",            "count": 1},  # Condor, 10 DP each
+    {"variant": "colossus3_Pirate",          "count": 1},  # Colossus Mk.III, 8 DP each
+    {"variant": "wolf_d_pirates_Attack",     "count": 1}   # Wolf (P), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

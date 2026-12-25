@@ -1,0 +1,11 @@
+{
+  "dp": 31,
+  "ships": [
+    {"variant": "uaf_m_shinoria_attacker", "count": 1},  # Shinoria II (M), 21 DP each
+    {"variant": "uaf_m_nakiha_raider",     "count": 1},  # Nakiha (M), 8 DP each
+    {"variant": "uaf_m_perwira_harasser",  "count": 1}   # Perwira (M), 2 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

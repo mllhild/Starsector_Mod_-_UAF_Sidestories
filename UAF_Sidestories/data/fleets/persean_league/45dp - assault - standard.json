@@ -1,0 +1,12 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "champion_Assault",    "count": 1},  # Champion, 25 DP each
+    {"variant": "hammerhead_Balanced", "count": 1},  # Hammerhead, 10 DP each
+    {"variant": "brawler_Assault",     "count": 1},  # Brawler, 5 DP each
+    {"variant": "brawler_Elite",       "count": 1}   # Brawler, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0.5
+}

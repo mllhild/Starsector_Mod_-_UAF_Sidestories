@@ -1,0 +1,13 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "uaf_ai_rillaru_standard",      "count": 1},  # Rillaru II (SP), 60 DP each
+    {"variant": "uaf_ai_akatsuzuma_suppressor", "count": 1},  # Akatsuzuma II (SP), 18 DP each
+    {"variant": "uaf_ai_exoria_escort",         "count": 1},  # Exoria II (SP), 30 DP each
+    {"variant": "uaf_ai_nakiha_tactical",       "count": 1},  # Nakiha II (SP), 8 DP each
+    {"variant": "uaf_ai_perwira_suppressor",    "count": 1}   # Perwira II (SP), 4 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 5, "averageLevel": 5},
+  "averageSMods": 1.25,
+  "averageDMods": 0
+}

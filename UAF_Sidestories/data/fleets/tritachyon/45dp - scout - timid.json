@@ -1,0 +1,11 @@
+{
+  "dp": 44,
+  "ships": [
+    {"variant": "shrike_Support", "count": 2},  # Shrike, 8 DP each
+    {"variant": "tempest_Attack", "count": 2},  # Tempest, 8 DP each
+    {"variant": "omen_PD",        "count": 2}   # Omen, 6 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.75,
+  "averageDMods": 0
+}

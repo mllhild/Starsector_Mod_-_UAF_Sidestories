@@ -1,0 +1,13 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "uaf_m_reisen_assault",     "count": 1},  # Reisen II (M), 44 DP each
+    {"variant": "uaf_inazuma_assault",      "count": 2},  # Inazuma, 18 DP each
+    {"variant": "uaf_m_seiichi_assault",    "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_exoria_attacker",      "count": 1},  # Exoria, 18 DP each
+    {"variant": "uaf_rama_corvette_raider", "count": 2}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0.25
+}

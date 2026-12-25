@@ -1,0 +1,9 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "rampart_Standard", "count": 2}   # Rampart, 15 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 3.25
+}

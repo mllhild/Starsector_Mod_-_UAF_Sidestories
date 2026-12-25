@@ -1,0 +1,15 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "uaf_rillaru_suppressor",       "count": 2},  # Rillaru, 45 DP each
+    {"variant": "uaf_lillaru_support",          "count": 1},  # Lillaru, 22 DP each
+    {"variant": "uaf_inazuma_support",          "count": 1},  # Inazuma, 18 DP each
+    {"variant": "uaf_inazuma_suppressor",       "count": 1},  # Inazuma, 18 DP each
+    {"variant": "uaf_lyora_prototype_standard", "count": 2},  # Lyora (MP), 16 DP each
+    {"variant": "uaf_lovela_suppression",       "count": 1},  # Lovela, 8 DP each
+    {"variant": "uaf_novayu_escort",            "count": 1}   # Novayu (M), 7 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.25
+}

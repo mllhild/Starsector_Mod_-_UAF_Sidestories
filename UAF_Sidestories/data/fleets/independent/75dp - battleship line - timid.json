@@ -1,0 +1,11 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "legion_Escort",      "count": 1},  # Legion, 40 DP each
+    {"variant": "champion_Escort",    "count": 1},  # Champion, 25 DP each
+    {"variant": "hammerhead_Support", "count": 1}   # Hammerhead, 10 DP each
+  ],
+  "officers": {"type": "human", "count": 3, "averageLevel": 3.5},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

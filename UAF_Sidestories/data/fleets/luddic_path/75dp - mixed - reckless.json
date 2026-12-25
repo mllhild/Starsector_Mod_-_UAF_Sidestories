@@ -1,0 +1,15 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "eradicator_Assault",       "count": 1},  # Eradicator, 22 DP each
+    {"variant": "venture_pather_Attack",    "count": 1},  # Venture (LP), 14 DP each
+    {"variant": "enforcer_Assault",         "count": 1},  # Enforcer, 9 DP each
+    {"variant": "enforcer_Elite",           "count": 1},  # Enforcer, 9 DP each
+    {"variant": "brawler_pather_Raider",    "count": 1},  # Brawler (LP), 8 DP each
+    {"variant": "condor_Attack",            "count": 1},  # Condor, 10 DP each
+    {"variant": "hound_luddic_path_Attack", "count": 1}   # Hound (LP), 3 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

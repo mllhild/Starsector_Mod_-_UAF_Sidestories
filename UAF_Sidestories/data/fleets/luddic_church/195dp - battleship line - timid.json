@@ -1,0 +1,12 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "invictus_Support",     "count": 2},  # Invictus, 60 DP each
+    {"variant": "retribution_Standard", "count": 1},  # Retribution, 35 DP each
+    {"variant": "venture_Balanced",     "count": 2},  # Venture, 14 DP each
+    {"variant": "manticore_Support",    "count": 1}   # Manticore, 12 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4.5},
+  "averageSMods": 0.5,
+  "averageDMods": 0.75
+}

@@ -1,0 +1,11 @@
+{
+  "dp": 31,
+  "ships": [
+    {"variant": "uaf_ai_vaharagiri_assault", "count": 1},  # Vaharagiri (SP), 15 DP each
+    {"variant": "uaf_ai_nakiha_assault",     "count": 1},  # Nakiha II (SP), 8 DP each
+    {"variant": "uaf_ai_nakiha_edgerunner",  "count": 1}   # Nakiha II (SP), 8 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 1, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

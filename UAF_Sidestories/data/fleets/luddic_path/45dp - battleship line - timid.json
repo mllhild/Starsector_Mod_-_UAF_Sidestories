@@ -1,0 +1,11 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "prometheus2_Standard",      "count": 1},  # Prometheus Mk.II, 30 DP each
+    {"variant": "sunder_CS",                 "count": 1},  # Sunder, 11 DP each
+    {"variant": "lasher_luddic_path_Raider", "count": 1}   # Lasher (LP), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

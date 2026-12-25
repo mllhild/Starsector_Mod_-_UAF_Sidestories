@@ -1,0 +1,10 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "conquest_Standard", "count": 1},  # Conquest, 40 DP each
+    {"variant": "vigilance_FS",      "count": 1}   # Vigilance, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0.5
+}

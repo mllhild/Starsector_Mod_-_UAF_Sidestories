@@ -1,0 +1,10 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "enforcer_Assault",           "count": 1},  # Enforcer, 9 DP each
+    {"variant": "gremlin_luddic_path_Strike", "count": 1}   # Gremlin (LP), 6 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 3
+}

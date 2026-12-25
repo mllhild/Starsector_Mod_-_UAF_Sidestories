@@ -1,0 +1,16 @@
+{
+  "dp": 196,
+  "ships": [
+    {"variant": "paragon_Escort",  "count": 1},  # Paragon, 60 DP each
+    {"variant": "astral_Attack",   "count": 1},  # Astral, 50 DP each
+    {"variant": "fury_Support",    "count": 1},  # Fury, 20 DP each
+    {"variant": "anubis_Standard", "count": 1},  # Anubis, 18 DP each
+    {"variant": "medusa_CS",       "count": 1},  # Medusa, 12 DP each
+    {"variant": "medusa_PD",       "count": 1},  # Medusa, 12 DP each
+    {"variant": "shrike_Support",  "count": 1},  # Shrike, 8 DP each
+    {"variant": "tempest_Attack",  "count": 2}   # Tempest, 8 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 1.5,
+  "averageDMods": 0
+}

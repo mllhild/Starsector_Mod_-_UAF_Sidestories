@@ -1,0 +1,15 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "executor_Standard",  "count": 2},  # Executor, 50 DP each
+    {"variant": "eagle_Balanced",     "count": 1},  # Eagle, 20 DP each
+    {"variant": "falcon_CS",          "count": 1},  # Falcon, 14 DP each
+    {"variant": "hammerhead_Support", "count": 2},  # Hammerhead, 10 DP each
+    {"variant": "heron_Attack",       "count": 1},  # Heron, 20 DP each
+    {"variant": "drover_Support",     "count": 1},  # Drover, 12 DP each
+    {"variant": "gemini_Standard",    "count": 1}   # Gemini, 9 DP each
+  ],
+  "officers": {"type": "human", "count": 7, "averageLevel": 4.5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.5
+}

@@ -1,0 +1,14 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "conquest_Standard",  "count": 1},  # Conquest, 40 DP each
+    {"variant": "eagle_Support",      "count": 1},  # Eagle, 20 DP each
+    {"variant": "falcon_CS",          "count": 1},  # Falcon, 14 DP each
+    {"variant": "sunder_CS",          "count": 1},  # Sunder, 11 DP each
+    {"variant": "hammerhead_Support", "count": 2},  # Hammerhead, 10 DP each
+    {"variant": "brawler_Support",    "count": 3}   # Brawler, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0.5
+}

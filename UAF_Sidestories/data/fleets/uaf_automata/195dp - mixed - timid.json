@@ -1,0 +1,17 @@
+{
+  "dp": 194,
+  "ships": [
+    {"variant": "uaf_ai_rillaru_standard",       "count": 1},  # Rillaru II (SP), 60 DP each
+    {"variant": "uaf_ai_akatsuzuma_suppressor",  "count": 1},  # Akatsuzuma II (SP), 18 DP each
+    {"variant": "uaf_ai_akatsuzuma_tactical",    "count": 1},  # Akatsuzuma II (SP), 18 DP each
+    {"variant": "uaf_ai_exoria_escort",          "count": 1},  # Exoria II (SP), 30 DP each
+    {"variant": "uaf_ai_vaharagiri_support",     "count": 1},  # Vaharagiri (SP), 15 DP each
+    {"variant": "uaf_ai_vaharagiri_tactical",    "count": 1},  # Vaharagiri (SP), 15 DP each
+    {"variant": "uaf_ai_nakiha_tactical",        "count": 2},  # Nakiha II (SP), 8 DP each
+    {"variant": "uaf_ai_rama_corvette_tactical", "count": 1},  # Rama II (SP), 8 DP each
+    {"variant": "uaf_ai_minoria_patrol",         "count": 1}   # Minoria II (SP), 14 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 10, "averageLevel": 6},
+  "averageSMods": 1.5,
+  "averageDMods": 0
+}

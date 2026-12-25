@@ -1,0 +1,16 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "falcon_xiv_Elite",          "count": 3},  # Falcon (XIV), 14 DP each
+    {"variant": "enforcer_Assault",          "count": 3},  # Enforcer, 9 DP each
+    {"variant": "enforcer_Elite",            "count": 2},  # Enforcer, 9 DP each
+    {"variant": "wolf_hegemony_Assault",     "count": 3},  # Wolf (H), 5 DP each
+    {"variant": "lasher_Assault",            "count": 1},  # Lasher, 4 DP each
+    {"variant": "lasher_Overdriven",         "count": 1},  # Lasher, 4 DP each
+    {"variant": "hound_hegemony_Standard",   "count": 2},  # Hound (H), 3 DP each
+    {"variant": "kite_hegemony_Interceptor", "count": 2}   # Kite (H), 2 DP each
+  ],
+  "officers": {"type": "human", "count": 8, "averageLevel": 5},
+  "averageSMods": 0.5,
+  "averageDMods": 1
+}

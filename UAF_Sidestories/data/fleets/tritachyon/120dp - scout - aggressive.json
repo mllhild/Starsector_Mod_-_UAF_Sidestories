@@ -1,0 +1,14 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "fury_Attack",         "count": 2},  # Fury, 20 DP each
+    {"variant": "medusa_Attack",       "count": 2},  # Medusa, 12 DP each
+    {"variant": "scarab_Experimental", "count": 1},  # Scarab, 8 DP each
+    {"variant": "shade_Assault",       "count": 1},  # Shade, 8 DP each
+    {"variant": "shrike_Attack",       "count": 2},  # Shrike, 8 DP each
+    {"variant": "tempest_Attack",      "count": 3}   # Tempest, 8 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 1.25,
+  "averageDMods": 0
+}

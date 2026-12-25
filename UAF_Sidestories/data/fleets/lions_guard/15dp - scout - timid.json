@@ -1,0 +1,10 @@
+{
+  "dp": 16,
+  "ships": [
+    {"variant": "brawler_LG_Elite",     "count": 2},  # Brawler (LG), 4 DP each
+    {"variant": "centurion_LG_Assault", "count": 2}   # Centurion (LG), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 0
+}

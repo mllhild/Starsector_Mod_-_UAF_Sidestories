@@ -1,0 +1,10 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "uaf_ai_minoria_patrol",  "count": 1},  # Minoria II (SP), 14 DP each
+    {"variant": "uaf_ai_nakiha_tactical", "count": 2}   # Nakiha II (SP), 8 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 1, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

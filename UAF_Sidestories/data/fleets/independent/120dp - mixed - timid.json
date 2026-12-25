@@ -1,0 +1,17 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "onslaught_Standard", "count": 1},  # Onslaught, 40 DP each
+    {"variant": "apogee_Balanced",    "count": 1},  # Apogee, 18 DP each
+    {"variant": "mora_Support",       "count": 1},  # Mora, 20 DP each
+    {"variant": "enforcer_CS",        "count": 1},  # Enforcer, 9 DP each
+    {"variant": "enforcer_Escort",    "count": 1},  # Enforcer, 9 DP each
+    {"variant": "condor_Support",     "count": 1},  # Condor, 10 DP each
+    {"variant": "wolf_CS",            "count": 1},  # Wolf, 5 DP each
+    {"variant": "wolf_PD",            "count": 1},  # Wolf, 5 DP each
+    {"variant": "lasher_CS",          "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

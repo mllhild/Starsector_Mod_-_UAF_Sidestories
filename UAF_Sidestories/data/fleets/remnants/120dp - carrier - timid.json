@@ -1,0 +1,13 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "scintilla_Support", "count": 6},  # Scintilla, 12 DP each
+    {"variant": "brilliant_Support", "count": 1},  # Brilliant, 25 DP each
+    {"variant": "fulgent_Support",   "count": 1},  # Fulgent, 10 DP each
+    {"variant": "glimmer_Support",   "count": 1},  # Glimmer, 5 DP each
+    {"variant": "lumen_Standard",    "count": 2}   # Lumen, 4 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 8, "averageLevel": 5},
+  "averageSMods": 0,
+  "averageDMods": 0.5
+}

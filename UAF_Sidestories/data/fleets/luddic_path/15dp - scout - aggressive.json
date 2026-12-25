@@ -1,0 +1,10 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "gremlin_luddic_path_Strike", "count": 2},  # Gremlin (LP), 6 DP each
+    {"variant": "hound_luddic_path_Attack",   "count": 1}   # Hound (LP), 3 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 3
+}

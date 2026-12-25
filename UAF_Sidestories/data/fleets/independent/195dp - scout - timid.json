@@ -1,0 +1,17 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "falcon_CS",      "count": 6},  # Falcon, 14 DP each
+    {"variant": "medusa_CS",      "count": 2},  # Medusa, 12 DP each
+    {"variant": "medusa_PD",      "count": 2},  # Medusa, 12 DP each
+    {"variant": "shrike_Support", "count": 2},  # Shrike, 8 DP each
+    {"variant": "tempest_Attack", "count": 2},  # Tempest, 8 DP each
+    {"variant": "omen_PD",        "count": 1},  # Omen, 6 DP each
+    {"variant": "vigilance_FS",   "count": 2},  # Vigilance, 5 DP each
+    {"variant": "wolf_CS",        "count": 2},  # Wolf, 5 DP each
+    {"variant": "wolf_PD",        "count": 1}   # Wolf, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0.5,
+  "averageDMods": 0.75
+}

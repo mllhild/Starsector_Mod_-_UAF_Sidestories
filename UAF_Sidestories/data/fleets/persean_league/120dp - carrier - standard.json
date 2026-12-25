@@ -1,0 +1,15 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "heron_Attack",       "count": 2},  # Heron, 20 DP each
+    {"variant": "heron_Strike",       "count": 1},  # Heron, 20 DP each
+    {"variant": "drover_Strike",      "count": 1},  # Drover, 12 DP each
+    {"variant": "drover_Support",     "count": 1},  # Drover, 12 DP each
+    {"variant": "eagle_Balanced",     "count": 1},  # Eagle, 20 DP each
+    {"variant": "sunder_Assault",     "count": 1},  # Sunder, 11 DP each
+    {"variant": "vigilance_Standard", "count": 1}   # Vigilance, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0.5
+}

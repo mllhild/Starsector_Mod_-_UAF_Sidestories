@@ -1,0 +1,12 @@
+{
+  "dp": 76,
+  "ships": [
+    {"variant": "uaf_m_seniraja_standard",    "count": 1},  # Seniraja II (M), 32 DP each
+    {"variant": "uaf_m_seiichi_kai_standard", "count": 1},  # Seiichi Kai (M), 20 DP each
+    {"variant": "uaf_m_nakiha_multirole",     "count": 2},  # Nakiha (M), 8 DP each
+    {"variant": "uaf_m_nakiha_standard",      "count": 1}   # Nakiha (M), 8 DP each
+  ],
+  "officers": {"type": "human", "count": 5, "averageLevel": 4},
+  "averageSMods": 1,
+  "averageDMods": 0
+}

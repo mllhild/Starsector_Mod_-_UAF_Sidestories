@@ -1,0 +1,11 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "uaf_inazuma_standard", "count": 1},  # Inazuma, 18 DP each
+    {"variant": "uaf_novayu_standard",  "count": 1},  # Novayu (M), 7 DP each
+    {"variant": "uaf_nakiha_multirole", "count": 1}   # Nakiha, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0.25,
+  "averageDMods": 0.25
+}

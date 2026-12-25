@@ -1,0 +1,10 @@
+{
+  "dp": 29,
+  "ships": [
+    {"variant": "eagle_xiv_Elite",  "count": 1},  # Eagle (XIV), 20 DP each
+    {"variant": "enforcer_Assault", "count": 1}   # Enforcer, 9 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 4},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

@@ -1,0 +1,11 @@
+{
+  "dp": 31,
+  "ships": [
+    {"variant": "anubis_Standard",             "count": 1},  # Anubis, 18 DP each
+    {"variant": "shrike_Support",              "count": 1},  # Shrike, 8 DP each
+    {"variant": "brawler_tritachyon_Standard", "count": 1}   # Brawler (TT), 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

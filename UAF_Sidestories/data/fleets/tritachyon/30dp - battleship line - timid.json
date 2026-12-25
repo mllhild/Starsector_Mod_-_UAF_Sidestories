@@ -1,0 +1,9 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "aurora_Support", "count": 1}   # Aurora, 30 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

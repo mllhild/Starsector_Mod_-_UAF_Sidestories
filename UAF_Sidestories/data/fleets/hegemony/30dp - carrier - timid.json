@@ -1,0 +1,11 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "condor_Support",   "count": 2},  # Condor, 10 DP each
+    {"variant": "wolf_hegemony_CS", "count": 1},  # Wolf (H), 5 DP each
+    {"variant": "wolf_hegemony_PD", "count": 1}   # Wolf (H), 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 4},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

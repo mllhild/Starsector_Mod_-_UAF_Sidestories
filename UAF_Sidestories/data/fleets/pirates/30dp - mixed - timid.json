@@ -1,0 +1,11 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "eradicator_pirates_Attack",   "count": 1},  # Eradicator (P), 18 DP each
+    {"variant": "buffalo2_FS",                 "count": 1},  # Buffalo Mk.II, 4 DP each
+    {"variant": "cerberus_d_pirates_Shielded", "count": 2}   # Cerberus (P), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 2.75
+}

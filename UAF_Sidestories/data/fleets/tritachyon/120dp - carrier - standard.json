@@ -1,0 +1,14 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "astral_Attack",   "count": 1},  # Astral, 50 DP each
+    {"variant": "drover_Strike",   "count": 1},  # Drover, 12 DP each
+    {"variant": "drover_Support",  "count": 1},  # Drover, 12 DP each
+    {"variant": "anubis_Standard", "count": 1},  # Anubis, 18 DP each
+    {"variant": "medusa_Attack",   "count": 1},  # Medusa, 12 DP each
+    {"variant": "tempest_Attack",  "count": 2}   # Tempest, 8 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 1.25,
+  "averageDMods": 0
+}

@@ -1,0 +1,15 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "conquest_Standard",   "count": 1},  # Conquest, 40 DP each
+    {"variant": "conquest_Elite",      "count": 1},  # Conquest, 40 DP each
+    {"variant": "onslaught_Standard",  "count": 1},  # Onslaught, 40 DP each
+    {"variant": "onslaught_Elite",     "count": 1},  # Onslaught, 40 DP each
+    {"variant": "falcon_Attack",       "count": 1},  # Falcon, 14 DP each
+    {"variant": "sunder_Assault",      "count": 1},  # Sunder, 11 DP each
+    {"variant": "hammerhead_Balanced", "count": 1}   # Hammerhead, 10 DP each
+  ],
+  "officers": {"type": "human", "count": 7, "averageLevel": 4.5},
+  "averageSMods": 0.5,
+  "averageDMods": 0.75
+}

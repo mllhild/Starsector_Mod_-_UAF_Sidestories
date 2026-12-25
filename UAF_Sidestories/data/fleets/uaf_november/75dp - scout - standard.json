@@ -1,0 +1,13 @@
+{
+  "dp": 74,
+  "ships": [
+    {"variant": "uaf_m_seiichi_standard", "count": 2},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_seiichi_assault",  "count": 2},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_nakiha_multirole", "count": 2},  # Nakiha (M), 8 DP each
+    {"variant": "uaf_m_nakiha_standard",  "count": 1},  # Nakiha (M), 8 DP each
+    {"variant": "uaf_m_perwira_standard", "count": 1}   # Perwira (M), 2 DP each
+  ],
+  "officers": {"type": "human", "count": 5, "averageLevel": 4},
+  "averageSMods": 1,
+  "averageDMods": 0
+}

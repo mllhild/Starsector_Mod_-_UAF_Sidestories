@@ -1,0 +1,10 @@
+{
+  "dp": 29,
+  "ships": [
+    {"variant": "dominator_AntiCV", "count": 1},  # Dominator, 25 DP each
+    {"variant": "lasher_CS",        "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 4},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

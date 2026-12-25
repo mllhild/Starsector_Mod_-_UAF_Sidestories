@@ -1,0 +1,16 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "conquest_Standard",  "count": 2},  # Conquest, 40 DP each
+    {"variant": "champion_Escort",    "count": 1},  # Champion, 25 DP each
+    {"variant": "eradicator_Support", "count": 2},  # Eradicator, 22 DP each
+    {"variant": "medusa_CS",          "count": 1},  # Medusa, 12 DP each
+    {"variant": "hammerhead_Support", "count": 2},  # Hammerhead, 10 DP each
+    {"variant": "wolf_CS",            "count": 1},  # Wolf, 5 DP each
+    {"variant": "wolf_PD",            "count": 1},  # Wolf, 5 DP each
+    {"variant": "lasher_CS",          "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0.5,
+  "averageDMods": 0.75
+}

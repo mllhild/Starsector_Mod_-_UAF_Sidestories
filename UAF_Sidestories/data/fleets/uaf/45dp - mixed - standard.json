@@ -1,0 +1,13 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "uaf_inazuma_standard",    "count": 1},  # Inazuma, 18 DP each
+    {"variant": "uaf_minoria_superiority", "count": 1},  # Minoria, 12 DP each
+    {"variant": "uaf_nakiha_multirole",    "count": 1},  # Nakiha, 5 DP each
+    {"variant": "uaf_osela_suv_standard",  "count": 1},  # Osela (SE), 5 DP each
+    {"variant": "uaf_osela_suv_command",   "count": 1}   # Osela (SE), 5 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0.25
+}

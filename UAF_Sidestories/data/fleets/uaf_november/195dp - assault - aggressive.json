@@ -1,0 +1,14 @@
+{
+  "dp": 196,
+  "ships": [
+    {"variant": "uaf_m_fusoreina_assault", "count": 1},  # Fusoreina II (MP), 42 DP each
+    {"variant": "uaf_m_fusoreina_raider",  "count": 1},  # Fusoreina II (MP), 42 DP each
+    {"variant": "uaf_m_seniraja_assault",  "count": 1},  # Seniraja II (M), 32 DP each
+    {"variant": "uaf_m_seniraja_raider",   "count": 1},  # Seniraja II (M), 32 DP each
+    {"variant": "uaf_m_seiichi_assault",   "count": 2},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_nakiha_raider",     "count": 3}   # Nakiha (M), 8 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 5},
+  "averageSMods": 1.5,
+  "averageDMods": 0
+}

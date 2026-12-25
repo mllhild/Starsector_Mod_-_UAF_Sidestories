@@ -1,0 +1,13 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "uaf_exoria_strategic",         "count": 2},  # Exoria, 18 DP each
+    {"variant": "uaf_minoria_superiority",      "count": 1},  # Minoria, 12 DP each
+    {"variant": "uaf_m_seiichi_escort",         "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_rama_corvette_suppressor", "count": 2},  # Rama, 5 DP each
+    {"variant": "uaf_rama_corvette_tactical",   "count": 1}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 0.5,
+  "averageDMods": 1
+}

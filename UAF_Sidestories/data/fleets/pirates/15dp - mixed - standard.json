@@ -1,0 +1,11 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "enforcer_d_pirates_Strike",  "count": 1},  # Enforcer (P), 9 DP each
+    {"variant": "hound_d_pirates_Standard",   "count": 1},  # Hound (P), 3 DP each
+    {"variant": "hound_d_pirates_Overdriven", "count": 1}   # Hound (P), 3 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 3
+}

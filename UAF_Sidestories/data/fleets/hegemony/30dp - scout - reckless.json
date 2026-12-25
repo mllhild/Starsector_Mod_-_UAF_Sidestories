@@ -1,0 +1,13 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "enforcer_Assault",        "count": 1},  # Enforcer, 9 DP each
+    {"variant": "wolf_hegemony_Assault",   "count": 2},  # Wolf (H), 5 DP each
+    {"variant": "lasher_Assault",          "count": 1},  # Lasher, 4 DP each
+    {"variant": "lasher_Overdriven",       "count": 1},  # Lasher, 4 DP each
+    {"variant": "hound_hegemony_Standard", "count": 1}   # Hound (H), 3 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 4},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

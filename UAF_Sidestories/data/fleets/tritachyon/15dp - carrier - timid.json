@@ -1,0 +1,10 @@
+{
+  "dp": 14,
+  "ships": [
+    {"variant": "shrike_Support", "count": 1},  # Shrike, 8 DP each
+    {"variant": "omen_PD",        "count": 1}   # Omen, 6 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 0
+}

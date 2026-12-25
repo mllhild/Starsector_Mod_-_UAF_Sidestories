@@ -1,0 +1,13 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "atlas2_Standard",           "count": 6},  # Atlas Mk.II, 24 DP each
+    {"variant": "eradicator_pirates_Attack", "count": 1},  # Eradicator (P), 18 DP each
+    {"variant": "venture_p_Pirate",          "count": 1},  # Venture (P), 14 DP each
+    {"variant": "manticore_pirates_Support", "count": 1},  # Manticore (P), 12 DP each
+    {"variant": "mule_d_pirates_Smuggler",   "count": 1}   # Mule (P), 7 DP each
+  ],
+  "officers": {"type": "human", "count": 7, "averageLevel": 4.5},
+  "averageSMods": 0,
+  "averageDMods": 2
+}

@@ -1,0 +1,13 @@
+{
+  "dp": 119,
+  "ships": [
+    {"variant": "hammerhead_Elite",           "count": 4},  # Hammerhead, 10 DP each
+    {"variant": "hammerhead_Overdriven",      "count": 4},  # Hammerhead, 10 DP each
+    {"variant": "gremlin_luddic_path_Strike", "count": 3},  # Gremlin (LP), 6 DP each
+    {"variant": "lasher_luddic_path_Raider",  "count": 3},  # Lasher (LP), 4 DP each
+    {"variant": "hound_luddic_path_Attack",   "count": 3}   # Hound (LP), 3 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0,
+  "averageDMods": 2.25
+}

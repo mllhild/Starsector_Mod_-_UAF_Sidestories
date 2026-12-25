@@ -1,0 +1,14 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "uaf_exoria_attacker",      "count": 1},  # Exoria, 18 DP each
+    {"variant": "uaf_exoria_bomber",        "count": 1},  # Exoria, 18 DP each
+    {"variant": "uaf_minoria_attacker",     "count": 1},  # Minoria, 12 DP each
+    {"variant": "uaf_moraffia_standard",    "count": 1},  # Moraffia, 15 DP each
+    {"variant": "uaf_novayu_assault",       "count": 1},  # Novayu (M), 7 DP each
+    {"variant": "uaf_rama_corvette_raider", "count": 1}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 0.5,
+  "averageDMods": 0.25
+}

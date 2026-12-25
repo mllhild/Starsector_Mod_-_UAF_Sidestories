@@ -1,0 +1,14 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "eradicator_Support",          "count": 1},  # Eradicator, 22 DP each
+    {"variant": "sunder_CS",                   "count": 1},  # Sunder, 11 DP each
+    {"variant": "hammerhead_Support",          "count": 1},  # Hammerhead, 10 DP each
+    {"variant": "brawler_pather_Raider",       "count": 1},  # Brawler (LP), 8 DP each
+    {"variant": "condor_Support",              "count": 2},  # Condor, 10 DP each
+    {"variant": "cerberus_luddic_path_Attack", "count": 1}   # Cerberus (LP), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

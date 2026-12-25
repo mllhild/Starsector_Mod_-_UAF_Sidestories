@@ -1,0 +1,15 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "uaf_rillaru_standard",       "count": 1},  # Rillaru, 45 DP each
+    {"variant": "uaf_inazuma_standard",       "count": 1},  # Inazuma, 18 DP each
+    {"variant": "uaf_akatsuzuma_raider",      "count": 1},  # Akatsuzuma, 15 DP each
+    {"variant": "uaf_m_seiichi_standard",     "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_shinoria_superiority",   "count": 1},  # Shinoria, 18 DP each
+    {"variant": "uaf_novayu_standard",        "count": 1},  # Novayu (M), 7 DP each
+    {"variant": "uaf_rama_corvette_standard", "count": 1}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0.25
+}

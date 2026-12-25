@@ -1,0 +1,17 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "uaf_m_reisen_standard",   "count": 1},  # Reisen II (M), 44 DP each
+    {"variant": "uaf_reisen_standard",     "count": 1},  # Reisen, 40 DP each
+    {"variant": "uaf_seniraja_standard",   "count": 1},  # Seniraja, 26 DP each
+    {"variant": "uaf_seniraja_assault",    "count": 1},  # Seniraja, 26 DP each
+    {"variant": "uaf_straffia_standard",   "count": 1},  # Straffia, 11 DP each
+    {"variant": "uaf_straffia_defense",    "count": 1},  # Straffia, 11 DP each
+    {"variant": "uaf_exoria_superiority",  "count": 1},  # Exoria, 18 DP each
+    {"variant": "uaf_novayu_standard",     "count": 1},  # Novayu (M), 7 DP each
+    {"variant": "uaf_minoria_superiority", "count": 1}   # Minoria, 12 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.25
+}

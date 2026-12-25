@@ -1,0 +1,11 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "uaf_inazuma_assault",   "count": 2},  # Inazuma, 18 DP each
+    {"variant": "uaf_m_seiichi_assault", "count": 2},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_nakiha_assault",    "count": 3}   # Nakiha, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 0.5,
+  "averageDMods": 0.25
+}

@@ -1,0 +1,14 @@
+{
+  "dp": 196,
+  "ships": [
+    {"variant": "uaf_m_seiichi_standard", "count": 7},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_seiichi_assault",  "count": 6},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_lovela_multirole", "count": 1},  # Lovela II (M), 8 DP each
+    {"variant": "uaf_m_lovela_standard",  "count": 1},  # Lovela II (M), 8 DP each
+    {"variant": "uaf_m_nakiha_multirole", "count": 2},  # Nakiha (M), 8 DP each
+    {"variant": "uaf_m_nakiha_standard",  "count": 1}   # Nakiha (M), 8 DP each
+  ],
+  "officers": {"type": "human", "count": 10, "averageLevel": 5},
+  "averageSMods": 1.5,
+  "averageDMods": 0
+}

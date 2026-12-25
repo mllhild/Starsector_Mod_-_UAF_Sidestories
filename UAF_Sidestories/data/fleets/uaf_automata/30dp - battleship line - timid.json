@@ -1,0 +1,9 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "uaf_ai_maisya_aegis", "count": 1}   # Maisya (SP), 30 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 1, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

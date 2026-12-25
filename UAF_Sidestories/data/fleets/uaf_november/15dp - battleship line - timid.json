@@ -1,0 +1,10 @@
+{
+  "dp": 14,
+  "ships": [
+    {"variant": "uaf_m_seiichi_escort",     "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_perwira_suppressor", "count": 1}   # Perwira (M), 2 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 0
+}

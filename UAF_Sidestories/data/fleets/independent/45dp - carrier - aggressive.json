@@ -1,0 +1,13 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "heron_Attack",      "count": 1},  # Heron, 20 DP each
+    {"variant": "condor_Attack",     "count": 1},  # Condor, 10 DP each
+    {"variant": "mule_Standard",     "count": 1},  # Mule, 7 DP each
+    {"variant": "centurion_Assault", "count": 1},  # Centurion, 4 DP each
+    {"variant": "lasher_Assault",    "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

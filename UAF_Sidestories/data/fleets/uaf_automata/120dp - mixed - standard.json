@@ -1,0 +1,13 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "uaf_ai_rillaru_standard",    "count": 1},  # Rillaru II (SP), 60 DP each
+    {"variant": "uaf_ai_maisya_standard",     "count": 1},  # Maisya (SP), 30 DP each
+    {"variant": "uaf_ai_nakiha_standard",     "count": 1},  # Nakiha II (SP), 8 DP each
+    {"variant": "uaf_ai_nakiha_assault",      "count": 1},  # Nakiha II (SP), 8 DP each
+    {"variant": "uaf_ai_minoria_superiority", "count": 1}   # Minoria II (SP), 14 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 5, "averageLevel": 5},
+  "averageSMods": 1.25,
+  "averageDMods": 0
+}

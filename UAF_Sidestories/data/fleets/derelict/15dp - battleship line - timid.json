@@ -1,0 +1,10 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "bastillon_Standard", "count": 2},  # Bastillon, 6 DP each
+    {"variant": "warden_Defense",     "count": 1}   # Warden, 3 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 3.5
+}

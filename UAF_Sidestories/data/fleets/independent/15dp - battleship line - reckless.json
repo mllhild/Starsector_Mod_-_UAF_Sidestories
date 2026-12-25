@@ -1,0 +1,10 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "sunder_Assault", "count": 1},  # Sunder, 11 DP each
+    {"variant": "lasher_Assault", "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 1.25
+}

@@ -1,0 +1,12 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "prometheus2_Standard",         "count": 1},  # Prometheus Mk.II, 30 DP each
+    {"variant": "eradicator_Assault",           "count": 1},  # Eradicator, 22 DP each
+    {"variant": "manticore_luddic_path_Strike", "count": 1},  # Manticore (LP), 14 DP each
+    {"variant": "enforcer_Balanced",            "count": 1}   # Enforcer, 9 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

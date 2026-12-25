@@ -1,0 +1,10 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "hammerhead_Balanced", "count": 1},  # Hammerhead, 10 DP each
+    {"variant": "vigilance_Standard",  "count": 1}   # Vigilance, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 0.5
+}

@@ -1,0 +1,13 @@
+{
+  "dp": 196,
+  "ships": [
+    {"variant": "paragon_Elite",    "count": 1},  # Paragon, 60 DP each
+    {"variant": "odyssey_Balanced", "count": 2},  # Odyssey, 45 DP each
+    {"variant": "aurora_Balanced",  "count": 1},  # Aurora, 30 DP each
+    {"variant": "shrike_Attack",    "count": 1},  # Shrike, 8 DP each
+    {"variant": "shrike_Support",   "count": 1}   # Shrike, 8 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4.5},
+  "averageSMods": 1.5,
+  "averageDMods": 0
+}
