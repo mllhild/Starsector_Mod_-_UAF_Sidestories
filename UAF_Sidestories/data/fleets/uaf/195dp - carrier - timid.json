@@ -1,0 +1,16 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "uaf_m_zepporia_strategic", "count": 2},  # Zepporia III (M), 55 DP each
+    {"variant": "uaf_exoria_strategic",     "count": 1},  # Exoria, 18 DP each
+    {"variant": "uaf_inazuma_support",      "count": 1},  # Inazuma, 18 DP each
+    {"variant": "uaf_akatsuzuma_support",   "count": 1},  # Akatsuzuma, 15 DP each
+    {"variant": "uaf_moraffia_command",     "count": 1},  # Moraffia, 15 DP each
+    {"variant": "uaf_osela_suv_command",    "count": 1},  # Osela (SE), 5 DP each
+    {"variant": "uaf_novayu_escort",        "count": 1},  # Novayu (M), 7 DP each
+    {"variant": "uaf_novayu_suppressor",    "count": 1}   # Novayu (M), 7 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.25
+}

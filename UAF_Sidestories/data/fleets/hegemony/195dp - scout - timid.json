@@ -1,0 +1,15 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "falcon_xiv_Escort",       "count": 7},  # Falcon (XIV), 14 DP each
+    {"variant": "enforcer_CS",             "count": 4},  # Enforcer, 9 DP each
+    {"variant": "enforcer_Escort",         "count": 4},  # Enforcer, 9 DP each
+    {"variant": "wolf_hegemony_CS",        "count": 2},  # Wolf (H), 5 DP each
+    {"variant": "wolf_hegemony_PD",        "count": 1},  # Wolf (H), 5 DP each
+    {"variant": "lasher_CS",               "count": 1},  # Lasher, 4 DP each
+    {"variant": "hound_hegemony_Standard", "count": 2}   # Hound (H), 3 DP each
+  ],
+  "officers": {"type": "human", "count": 10, "averageLevel": 5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.75
+}

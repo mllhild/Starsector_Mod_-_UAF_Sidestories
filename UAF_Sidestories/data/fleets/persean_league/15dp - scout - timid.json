@@ -1,0 +1,10 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "brawler_Support", "count": 1},  # Brawler, 5 DP each
+    {"variant": "vigilance_FS",    "count": 2}   # Vigilance, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 0.5
+}

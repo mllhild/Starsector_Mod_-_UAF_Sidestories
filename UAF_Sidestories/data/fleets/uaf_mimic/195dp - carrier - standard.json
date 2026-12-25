@@ -1,0 +1,17 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "uaf_m_zepporia_superiority",   "count": 1},  # Zepporia III (M), 55 DP each
+    {"variant": "uaf_m_zepporia_assault",       "count": 1},  # Zepporia III (M), 55 DP each
+    {"variant": "uaf_exoria_superiority",       "count": 1},  # Exoria, 18 DP each
+    {"variant": "uaf_inazuma_standard",         "count": 1},  # Inazuma, 18 DP each
+    {"variant": "uaf_akatsuzuma_raider",        "count": 1},  # Akatsuzuma, 15 DP each
+    {"variant": "uaf_lyora_prototype_standard", "count": 1},  # Lyora (MP), 16 DP each
+    {"variant": "uaf_m_lovela_multirole",       "count": 1},  # Lovela II (M), 8 DP each
+    {"variant": "uaf_rama_corvette_standard",   "count": 1},  # Rama, 5 DP each
+    {"variant": "uaf_rama_corvette_raider",     "count": 1}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.75
+}

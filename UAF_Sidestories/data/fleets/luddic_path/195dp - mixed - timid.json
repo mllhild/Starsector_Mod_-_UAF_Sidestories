@@ -1,0 +1,15 @@
+{
+  "dp": 194,
+  "ships": [
+    {"variant": "prometheus2_Standard",  "count": 3},  # Prometheus Mk.II, 30 DP each
+    {"variant": "eradicator_Support",    "count": 1},  # Eradicator, 22 DP each
+    {"variant": "venture_pather_Attack", "count": 1},  # Venture (LP), 14 DP each
+    {"variant": "hammerhead_Support",    "count": 1},  # Hammerhead, 10 DP each
+    {"variant": "enforcer_CS",           "count": 1},  # Enforcer, 9 DP each
+    {"variant": "enforcer_Escort",       "count": 1},  # Enforcer, 9 DP each
+    {"variant": "condor_Support",        "count": 4}   # Condor, 10 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0,
+  "averageDMods": 2
+}

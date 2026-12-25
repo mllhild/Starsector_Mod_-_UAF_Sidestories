@@ -1,0 +1,15 @@
+{
+  "dp": 74,
+  "ships": [
+    {"variant": "eradicator_Assault", "count": 1},  # Eradicator, 22 DP each
+    {"variant": "venture_Balanced",   "count": 1},  # Venture, 14 DP each
+    {"variant": "manticore_Assault",  "count": 1},  # Manticore, 12 DP each
+    {"variant": "condor_Attack",      "count": 1},  # Condor, 10 DP each
+    {"variant": "buffalo2_FS",        "count": 1},  # Buffalo Mk.II, 4 DP each
+    {"variant": "vanguard_Attack",    "count": 2},  # Vanguard, 4 DP each
+    {"variant": "vanguard_Strike",    "count": 1}   # Vanguard, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

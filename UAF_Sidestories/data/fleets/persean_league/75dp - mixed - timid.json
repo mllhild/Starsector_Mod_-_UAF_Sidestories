@@ -1,0 +1,12 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "champion_Escort", "count": 1},  # Champion, 25 DP each
+    {"variant": "sunder_CS",       "count": 1},  # Sunder, 11 DP each
+    {"variant": "drover_Support",  "count": 2},  # Drover, 12 DP each
+    {"variant": "vigilance_FS",    "count": 3}   # Vigilance, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 0.5,
+  "averageDMods": 0.5
+}

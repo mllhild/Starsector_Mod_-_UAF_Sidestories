@@ -1,0 +1,12 @@
+{
+  "dp": 31,
+  "ships": [
+    {"variant": "falcon_xiv_Elite",  "count": 1},  # Falcon (XIV), 14 DP each
+    {"variant": "enforcer_Balanced", "count": 1},  # Enforcer, 9 DP each
+    {"variant": "lasher_Standard",   "count": 1},  # Lasher, 4 DP each
+    {"variant": "lasher_Assault",    "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 4},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

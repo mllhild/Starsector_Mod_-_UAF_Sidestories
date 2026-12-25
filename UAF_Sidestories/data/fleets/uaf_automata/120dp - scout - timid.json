@@ -1,0 +1,13 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "uaf_ai_akatsuzuma_suppressor",  "count": 1},  # Akatsuzuma II (SP), 18 DP each
+    {"variant": "uaf_ai_akatsuzuma_tactical",    "count": 1},  # Akatsuzuma II (SP), 18 DP each
+    {"variant": "uaf_ai_nakiha_tactical",        "count": 3},  # Nakiha II (SP), 8 DP each
+    {"variant": "uaf_ai_rama_corvette_tactical", "count": 6},  # Rama II (SP), 8 DP each
+    {"variant": "uaf_ai_perwira_suppressor",     "count": 3}   # Perwira II (SP), 4 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 8, "averageLevel": 5},
+  "averageSMods": 1.25,
+  "averageDMods": 0
+}

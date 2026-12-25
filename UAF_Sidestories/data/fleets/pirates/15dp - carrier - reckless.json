@@ -1,0 +1,11 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "condor_Attack",              "count": 1},  # Condor, 10 DP each
+    {"variant": "hound_d_pirates_Overdriven", "count": 1},  # Hound (P), 3 DP each
+    {"variant": "mudskipper2_Hellbore",       "count": 1}   # Mudskipper Mk.II, 2 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 3
+}

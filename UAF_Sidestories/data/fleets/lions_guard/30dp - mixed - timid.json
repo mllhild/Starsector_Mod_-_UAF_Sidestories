@@ -1,0 +1,11 @@
+{
+  "dp": 31,
+  "ships": [
+    {"variant": "falcon_LG_CS",           "count": 1},  # Falcon (LG), 14 DP each
+    {"variant": "hammerhead_LG_Balanced", "count": 1},  # Hammerhead (LG), 9 DP each
+    {"variant": "brawler_LG_Elite",       "count": 2}   # Brawler (LG), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

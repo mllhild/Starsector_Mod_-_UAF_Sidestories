@@ -1,0 +1,15 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "astral_Attack",  "count": 1},  # Astral, 50 DP each
+    {"variant": "astral_Elite",   "count": 1},  # Astral, 50 DP each
+    {"variant": "drover_Support", "count": 2},  # Drover, 12 DP each
+    {"variant": "doom_Support",   "count": 1},  # Doom, 35 DP each
+    {"variant": "medusa_CS",      "count": 1},  # Medusa, 12 DP each
+    {"variant": "shrike_Support", "count": 1},  # Shrike, 8 DP each
+    {"variant": "tempest_Attack", "count": 2}   # Tempest, 8 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 1.5,
+  "averageDMods": 0
+}

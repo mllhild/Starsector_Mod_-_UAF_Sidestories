@@ -1,0 +1,11 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "apogee_Balanced", "count": 1},  # Apogee, 18 DP each
+    {"variant": "mule_Standard",   "count": 1},  # Mule, 7 DP each
+    {"variant": "wolf_Assault",    "count": 1}   # Wolf, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 1
+}

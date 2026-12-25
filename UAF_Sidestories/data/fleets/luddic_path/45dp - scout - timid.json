@@ -1,0 +1,13 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "hammerhead_Support",         "count": 2},  # Hammerhead, 10 DP each
+    {"variant": "gremlin_luddic_path_Strike", "count": 2},  # Gremlin (LP), 6 DP each
+    {"variant": "lasher_luddic_path_Raider",  "count": 2},  # Lasher (LP), 4 DP each
+    {"variant": "hound_luddic_path_Attack",   "count": 1},  # Hound (LP), 3 DP each
+    {"variant": "kite_luddic_path_Raider",    "count": 1}   # Kite (LP), 2 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

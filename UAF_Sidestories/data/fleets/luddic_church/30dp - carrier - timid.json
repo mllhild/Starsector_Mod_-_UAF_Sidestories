@@ -1,0 +1,11 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "condor_Support",               "count": 2},  # Condor, 10 DP each
+    {"variant": "vanguard_Outdated",            "count": 1},  # Vanguard, 4 DP each
+    {"variant": "hound_luddic_church_Standard", "count": 2}   # Hound (LC), 3 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 1
+}

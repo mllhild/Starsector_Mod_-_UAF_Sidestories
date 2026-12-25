@@ -1,0 +1,9 @@
+{
+  "dp": 16,
+  "ships": [
+    {"variant": "tempest_Attack", "count": 2}   # Tempest, 8 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 0
+}

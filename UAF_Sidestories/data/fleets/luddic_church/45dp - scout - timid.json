@@ -1,0 +1,13 @@
+{
+  "dp": 46,
+  "ships": [
+    {"variant": "manticore_Support",             "count": 2},  # Manticore, 12 DP each
+    {"variant": "cerberus_Hardened",             "count": 1},  # Cerberus, 4 DP each
+    {"variant": "cerberus_Shielded",             "count": 1},  # Cerberus, 4 DP each
+    {"variant": "lasher_luddic_church_Standard", "count": 2},  # Lasher (LC), 4 DP each
+    {"variant": "hound_luddic_church_Standard",  "count": 2}   # Hound (LC), 3 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

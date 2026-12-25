@@ -1,0 +1,17 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "conquest_Elite",    "count": 2},  # Conquest, 40 DP each
+    {"variant": "champion_Assault",  "count": 1},  # Champion, 25 DP each
+    {"variant": "eagle_Assault",     "count": 1},  # Eagle, 20 DP each
+    {"variant": "falcon_Attack",     "count": 2},  # Falcon, 14 DP each
+    {"variant": "sunder_Assault",    "count": 1},  # Sunder, 11 DP each
+    {"variant": "sunder_Overdriven", "count": 1},  # Sunder, 11 DP each
+    {"variant": "hammerhead_Elite",  "count": 1},  # Hammerhead, 10 DP each
+    {"variant": "brawler_Assault",   "count": 1},  # Brawler, 5 DP each
+    {"variant": "brawler_Elite",     "count": 1}   # Brawler, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.5
+}

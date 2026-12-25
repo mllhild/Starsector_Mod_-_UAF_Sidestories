@@ -1,0 +1,11 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "falcon_Attack",    "count": 1},  # Falcon, 14 DP each
+    {"variant": "hammerhead_Elite", "count": 1},  # Hammerhead, 10 DP each
+    {"variant": "monitor_Escort",   "count": 1}   # Monitor, 6 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0.25,
+  "averageDMods": 0.5
+}

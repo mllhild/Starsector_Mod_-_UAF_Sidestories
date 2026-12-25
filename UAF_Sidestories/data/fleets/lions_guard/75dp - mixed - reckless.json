@@ -1,0 +1,12 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "eagle_LG_Assault",  "count": 2},  # Eagle (LG), 20 DP each
+    {"variant": "sunder_LG_Assault", "count": 1},  # Sunder (LG), 11 DP each
+    {"variant": "drover_Strike",     "count": 1},  # Drover, 12 DP each
+    {"variant": "brawler_LG_Elite",  "count": 3}   # Brawler (LG), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 3, "averageLevel": 3.5},
+  "averageSMods": 1,
+  "averageDMods": 0
+}

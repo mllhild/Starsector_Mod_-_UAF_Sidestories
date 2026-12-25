@@ -1,0 +1,10 @@
+{
+  "dp": 16,
+  "ships": [
+    {"variant": "shrike_p_Attack",       "count": 1},  # Shrike (P), 8 DP each
+    {"variant": "wolf_d_pirates_Attack", "count": 2}   # Wolf (P), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 3
+}

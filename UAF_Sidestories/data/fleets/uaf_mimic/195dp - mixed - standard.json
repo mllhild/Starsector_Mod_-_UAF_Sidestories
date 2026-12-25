@@ -1,0 +1,18 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "uaf_m_reisen_standard",      "count": 1},  # Reisen II (M), 44 DP each
+    {"variant": "uaf_reisen_standard",        "count": 1},  # Reisen, 40 DP each
+    {"variant": "uaf_cy_sentry_prototype",    "count": 2},  # Sentry (CY/MP), 23 DP each
+    {"variant": "uaf_m_seiichi_standard",     "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_seiichi_assault",      "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_novayu_standard",        "count": 1},  # Novayu (M), 7 DP each
+    {"variant": "uaf_minoria_superiority",    "count": 1},  # Minoria, 12 DP each
+    {"variant": "uaf_minoria_attacker",       "count": 1},  # Minoria, 12 DP each
+    {"variant": "uaf_rama_corvette_standard", "count": 1},  # Rama, 5 DP each
+    {"variant": "uaf_rama_corvette_raider",   "count": 1}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.75
+}

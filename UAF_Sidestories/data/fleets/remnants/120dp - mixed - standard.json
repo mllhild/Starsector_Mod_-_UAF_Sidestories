@@ -1,0 +1,15 @@
+{
+  "dp": 119,
+  "ships": [
+    {"variant": "nova_Standard",     "count": 1},  # Nova, 40 DP each
+    {"variant": "apex_Standard",     "count": 1},  # Apex, 30 DP each
+    {"variant": "fulgent_Assault",   "count": 1},  # Fulgent, 10 DP each
+    {"variant": "scintilla_Strike",  "count": 1},  # Scintilla, 12 DP each
+    {"variant": "scintilla_Support", "count": 1},  # Scintilla, 12 DP each
+    {"variant": "glimmer_Assault",   "count": 2},  # Glimmer, 5 DP each
+    {"variant": "glimmer_Support",   "count": 1}   # Glimmer, 5 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 8, "averageLevel": 5},
+  "averageSMods": 0,
+  "averageDMods": 0.5
+}

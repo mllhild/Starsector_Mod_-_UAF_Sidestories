@@ -1,0 +1,10 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "sunder_LG_Assault", "count": 1},  # Sunder (LG), 11 DP each
+    {"variant": "brawler_LG_Elite",  "count": 1}   # Brawler (LG), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 0
+}

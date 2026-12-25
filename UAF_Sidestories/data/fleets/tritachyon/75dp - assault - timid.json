@@ -1,0 +1,12 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "fury_Support",    "count": 2},  # Fury, 20 DP each
+    {"variant": "hyperion_Attack", "count": 1},  # Hyperion, 15 DP each
+    {"variant": "medusa_CS",       "count": 1},  # Medusa, 12 DP each
+    {"variant": "shrike_Support",  "count": 1}   # Shrike, 8 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 1,
+  "averageDMods": 0
+}

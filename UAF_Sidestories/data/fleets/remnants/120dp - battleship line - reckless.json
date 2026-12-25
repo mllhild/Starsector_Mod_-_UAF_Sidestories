@@ -1,0 +1,11 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "nova_Attack",     "count": 2},  # Nova, 40 DP each
+    {"variant": "apex_Assault",    "count": 1},  # Apex, 30 DP each
+    {"variant": "fulgent_Assault", "count": 1}   # Fulgent, 10 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 4, "averageLevel": 5},
+  "averageSMods": 0,
+  "averageDMods": 0.5
+}

@@ -1,0 +1,18 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "uaf_akatsuzuma_raider",      "count": 3},  # Akatsuzuma, 15 DP each
+    {"variant": "uaf_akatsuzuma_support",     "count": 3},  # Akatsuzuma, 15 DP each
+    {"variant": "uaf_straffia_standard",      "count": 3},  # Straffia, 11 DP each
+    {"variant": "uaf_straffia_defense",       "count": 3},  # Straffia, 11 DP each
+    {"variant": "uaf_novayu_standard",        "count": 1},  # Novayu (M), 7 DP each
+    {"variant": "uaf_novayu_assault",         "count": 1},  # Novayu (M), 7 DP each
+    {"variant": "uaf_nakiha_multirole",       "count": 1},  # Nakiha, 5 DP each
+    {"variant": "uaf_nakiha_standard",        "count": 1},  # Nakiha, 5 DP each
+    {"variant": "uaf_rama_corvette_standard", "count": 2},  # Rama, 5 DP each
+    {"variant": "uaf_rama_corvette_raider",   "count": 1}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.25
+}

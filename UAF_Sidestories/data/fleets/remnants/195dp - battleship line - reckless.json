@@ -1,0 +1,13 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "radiant_Assault", "count": 1},  # Radiant, 60 DP each
+    {"variant": "nova_Attack",     "count": 2},  # Nova, 40 DP each
+    {"variant": "apex_Assault",    "count": 1},  # Apex, 30 DP each
+    {"variant": "fulgent_Assault", "count": 2},  # Fulgent, 10 DP each
+    {"variant": "glimmer_Assault", "count": 1}   # Glimmer, 5 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 7, "averageLevel": 6},
+  "averageSMods": 0,
+  "averageDMods": 0.5
+}

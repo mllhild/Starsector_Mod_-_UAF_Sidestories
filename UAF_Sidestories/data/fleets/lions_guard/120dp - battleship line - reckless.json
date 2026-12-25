@@ -1,0 +1,10 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "executor_Elite",   "count": 2},  # Executor, 50 DP each
+    {"variant": "eagle_LG_Assault", "count": 1}   # Eagle (LG), 20 DP each
+  ],
+  "officers": {"type": "human", "count": 3, "averageLevel": 4},
+  "averageSMods": 1.25,
+  "averageDMods": 0
+}

@@ -1,0 +1,14 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "uaf_ai_neuxoria_bomber",  "count": 1},  # Neuxoria II (SP), 60 DP each
+    {"variant": "uaf_ai_neuxoria_strike",  "count": 1},  # Neuxoria II (SP), 60 DP each
+    {"variant": "uaf_ai_minoria_attacker", "count": 1},  # Minoria II (SP), 14 DP each
+    {"variant": "uaf_ai_lillaru_assault",  "count": 1},  # Lillaru II (SP), 35 DP each
+    {"variant": "uaf_ai_vachasya_assault", "count": 1},  # Vachasya (SP), 18 DP each
+    {"variant": "uaf_ai_nakiha_assault",   "count": 1}   # Nakiha II (SP), 8 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 6, "averageLevel": 6},
+  "averageSMods": 1.5,
+  "averageDMods": 0
+}

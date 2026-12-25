@@ -1,0 +1,11 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "rampart_Standard",  "count": 2},  # Rampart, 15 DP each
+    {"variant": "berserker_Assault", "count": 2},  # Berserker, 6 DP each
+    {"variant": "picket_Assault",    "count": 1}   # Picket, 3 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 3
+}

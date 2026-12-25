@@ -1,0 +1,10 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "nova_Standard",   "count": 1},  # Nova, 40 DP each
+    {"variant": "glimmer_Support", "count": 1}   # Glimmer, 5 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 2, "averageLevel": 4},
+  "averageSMods": 0,
+  "averageDMods": 0.5
+}

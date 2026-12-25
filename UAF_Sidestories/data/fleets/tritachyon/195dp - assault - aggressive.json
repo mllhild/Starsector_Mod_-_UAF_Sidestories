@@ -1,0 +1,15 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "odyssey_Balanced", "count": 2},  # Odyssey, 45 DP each
+    {"variant": "aurora_Assault",   "count": 1},  # Aurora, 30 DP each
+    {"variant": "fury_Attack",      "count": 1},  # Fury, 20 DP each
+    {"variant": "hyperion_Attack",  "count": 1},  # Hyperion, 15 DP each
+    {"variant": "medusa_Attack",    "count": 2},  # Medusa, 12 DP each
+    {"variant": "shrike_Attack",    "count": 1},  # Shrike, 8 DP each
+    {"variant": "tempest_Attack",   "count": 1}   # Tempest, 8 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 1.5,
+  "averageDMods": 0
+}

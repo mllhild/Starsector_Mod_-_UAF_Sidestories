@@ -1,0 +1,14 @@
+{
+  "dp": 121,
+  "ships": [
+    {"variant": "uaf_m_reisen_suppressor",     "count": 1},  # Reisen II (M), 44 DP each
+    {"variant": "uaf_m_inazuma_suppressor",    "count": 1},  # Inazuma II (M), 26 DP each
+    {"variant": "uaf_m_seiichi_escort",        "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_sunami_prototype_patrol", "count": 1},  # Sunami (MP), 18 DP each
+    {"variant": "uaf_m_nakiha_suppressor",     "count": 1},  # Nakiha (M), 8 DP each
+    {"variant": "uaf_m_minoria_patrol",        "count": 1}   # Minoria (M), 13 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 5},
+  "averageSMods": 1.25,
+  "averageDMods": 0
+}

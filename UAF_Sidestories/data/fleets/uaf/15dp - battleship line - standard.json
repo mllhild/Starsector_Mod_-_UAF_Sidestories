@@ -1,0 +1,11 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "uaf_osela_suv_standard",     "count": 1},  # Osela (SE), 5 DP each
+    {"variant": "uaf_osela_suv_command",      "count": 1},  # Osela (SE), 5 DP each
+    {"variant": "uaf_rama_corvette_standard", "count": 1}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 0.25
+}

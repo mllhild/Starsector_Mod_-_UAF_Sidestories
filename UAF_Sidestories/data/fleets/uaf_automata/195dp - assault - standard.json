@@ -1,0 +1,16 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "uaf_ai_rillaru_standard",    "count": 1},  # Rillaru II (SP), 60 DP each
+    {"variant": "uaf_ai_maisya_standard",     "count": 1},  # Maisya (SP), 30 DP each
+    {"variant": "uaf_ai_maisya_aegis",        "count": 1},  # Maisya (SP), 30 DP each
+    {"variant": "uaf_ai_vachasya_standard",   "count": 1},  # Vachasya (SP), 18 DP each
+    {"variant": "uaf_ai_vachasya_assault",    "count": 1},  # Vachasya (SP), 18 DP each
+    {"variant": "uaf_ai_vaharagiri_standard", "count": 1},  # Vaharagiri (SP), 15 DP each
+    {"variant": "uaf_ai_nakiha_standard",     "count": 2},  # Nakiha II (SP), 8 DP each
+    {"variant": "uaf_ai_nakiha_assault",      "count": 1}   # Nakiha II (SP), 8 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 9, "averageLevel": 6},
+  "averageSMods": 1.5,
+  "averageDMods": 0
+}

@@ -1,0 +1,11 @@
+{
+  "dp": 77,
+  "ships": [
+    {"variant": "uaf_m_fusoreina_standard", "count": 1},  # Fusoreina II (MP), 42 DP each
+    {"variant": "uaf_cy_sentry_prototype",  "count": 1},  # Sentry (CY/MP), 23 DP each
+    {"variant": "uaf_m_seiichi_standard",   "count": 1}   # Seiichi (M), 12 DP each
+  ],
+  "officers": {"type": "human", "count": 3, "averageLevel": 4},
+  "averageSMods": 1,
+  "averageDMods": 0
+}

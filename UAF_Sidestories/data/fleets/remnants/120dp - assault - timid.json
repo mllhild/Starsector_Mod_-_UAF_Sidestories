@@ -1,0 +1,12 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "nova_Standard",     "count": 1},  # Nova, 40 DP each
+    {"variant": "brilliant_Support", "count": 2},  # Brilliant, 25 DP each
+    {"variant": "fulgent_Support",   "count": 2},  # Fulgent, 10 DP each
+    {"variant": "glimmer_Support",   "count": 2}   # Glimmer, 5 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 7, "averageLevel": 5},
+  "averageSMods": 0,
+  "averageDMods": 0.5
+}

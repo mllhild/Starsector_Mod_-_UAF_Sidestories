@@ -1,0 +1,11 @@
+{
+  "dp": 196,
+  "ships": [
+    {"variant": "guardian_Standard", "count": 4},  # Guardian, 40 DP each
+    {"variant": "rampart_Standard",  "count": 2},  # Rampart, 15 DP each
+    {"variant": "berserker_Assault", "count": 1}   # Berserker, 6 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 6, "averageLevel": 3.5},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

@@ -1,0 +1,10 @@
+{
+  "dp": 16,
+  "ships": [
+    {"variant": "uaf_m_nakiha_multirole", "count": 1},  # Nakiha (M), 8 DP each
+    {"variant": "uaf_m_nakiha_standard",  "count": 1}   # Nakiha (M), 8 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 0
+}

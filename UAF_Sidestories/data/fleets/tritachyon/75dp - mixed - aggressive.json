@@ -1,0 +1,12 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "doom_Attack",    "count": 1},  # Doom, 35 DP each
+    {"variant": "medusa_Attack",  "count": 1},  # Medusa, 12 DP each
+    {"variant": "tempest_Attack", "count": 2},  # Tempest, 8 DP each
+    {"variant": "drover_Strike",  "count": 1}   # Drover, 12 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 1,
+  "averageDMods": 0
+}

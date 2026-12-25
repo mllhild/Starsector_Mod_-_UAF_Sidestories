@@ -1,0 +1,13 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "eradicator_Assault",           "count": 1},  # Eradicator, 22 DP each
+    {"variant": "eradicator_Overdriven",        "count": 1},  # Eradicator, 22 DP each
+    {"variant": "manticore_luddic_path_Strike", "count": 1},  # Manticore (LP), 14 DP each
+    {"variant": "enforcer_Assault",             "count": 1},  # Enforcer, 9 DP each
+    {"variant": "brawler_pather_Raider",        "count": 1}   # Brawler (LP), 8 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

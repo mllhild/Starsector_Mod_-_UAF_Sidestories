@@ -1,0 +1,13 @@
+{
+  "dp": 46,
+  "ships": [
+    {"variant": "dominator_AntiCV",  "count": 1},  # Dominator, 25 DP each
+    {"variant": "enforcer_CS",       "count": 1},  # Enforcer, 9 DP each
+    {"variant": "centurion_Assault", "count": 1},  # Centurion, 4 DP each
+    {"variant": "lasher_CS",         "count": 1},  # Lasher, 4 DP each
+    {"variant": "lasher_PD",         "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 3, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 1
+}

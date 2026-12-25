@@ -1,0 +1,11 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "wolf_hegemony_Assault",     "count": 2},  # Wolf (H), 5 DP each
+    {"variant": "hound_hegemony_Standard",   "count": 1},  # Hound (H), 3 DP each
+    {"variant": "kite_hegemony_Interceptor", "count": 1}   # Kite (H), 2 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 1.25
+}

@@ -1,0 +1,15 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "retribution_Standard",          "count": 1},  # Retribution, 35 DP each
+    {"variant": "eradicator_Support",            "count": 1},  # Eradicator, 22 DP each
+    {"variant": "manticore_Support",             "count": 1},  # Manticore, 12 DP each
+    {"variant": "mora_Support",                  "count": 2},  # Mora, 20 DP each
+    {"variant": "lasher_luddic_church_Standard", "count": 1},  # Lasher (LC), 4 DP each
+    {"variant": "vanguard_Outdated",             "count": 1},  # Vanguard, 4 DP each
+    {"variant": "hound_luddic_church_Standard",  "count": 1}   # Hound (LC), 3 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

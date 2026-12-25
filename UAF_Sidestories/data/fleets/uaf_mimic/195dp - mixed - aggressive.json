@@ -1,0 +1,15 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "uaf_reisen_assault",       "count": 2},  # Reisen, 40 DP each
+    {"variant": "uaf_lillaru_assault",      "count": 1},  # Lillaru, 22 DP each
+    {"variant": "uaf_inazuma_assault",      "count": 2},  # Inazuma, 18 DP each
+    {"variant": "uaf_m_seiichi_assault",    "count": 2},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_shinoria_attacker",    "count": 1},  # Shinoria, 18 DP each
+    {"variant": "uaf_nakiha_assault",       "count": 1},  # Nakiha, 5 DP each
+    {"variant": "uaf_rama_corvette_raider", "count": 2}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.75
+}

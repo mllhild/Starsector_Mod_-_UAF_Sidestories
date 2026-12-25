@@ -1,0 +1,11 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "brilliant_Standard", "count": 1},  # Brilliant, 25 DP each
+    {"variant": "fulgent_Assault",    "count": 1},  # Fulgent, 10 DP each
+    {"variant": "glimmer_Assault",    "count": 2}   # Glimmer, 5 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 3, "averageLevel": 4},
+  "averageSMods": 0,
+  "averageDMods": 0.5
+}

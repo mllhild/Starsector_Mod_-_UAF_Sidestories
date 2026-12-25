@@ -1,0 +1,9 @@
+{
+  "dp": 48,
+  "ships": [
+    {"variant": "atlas2_Standard", "count": 2}   # Atlas Mk.II, 24 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 2.5
+}

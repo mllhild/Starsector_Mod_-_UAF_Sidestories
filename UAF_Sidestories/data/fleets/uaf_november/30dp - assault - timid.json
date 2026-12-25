@@ -1,0 +1,10 @@
+{
+  "dp": 28,
+  "ships": [
+    {"variant": "uaf_m_seiichi_escort",    "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_nakiha_suppressor", "count": 2}   # Nakiha (M), 8 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

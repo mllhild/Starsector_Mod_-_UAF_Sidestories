@@ -1,0 +1,12 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "uaf_akatsuzuma_support",  "count": 1},  # Akatsuzuma, 15 DP each
+    {"variant": "uaf_straffia_defense",    "count": 1},  # Straffia, 11 DP each
+    {"variant": "uaf_novayu_escort",       "count": 1},  # Novayu (M), 7 DP each
+    {"variant": "uaf_minoria_superiority", "count": 1}   # Minoria, 12 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0.25
+}

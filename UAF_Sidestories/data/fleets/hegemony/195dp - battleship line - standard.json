@@ -1,0 +1,14 @@
+{
+  "dp": 194,
+  "ships": [
+    {"variant": "legion_Assault",      "count": 1},  # Legion, 40 DP each
+    {"variant": "legion_Escort",       "count": 1},  # Legion, 40 DP each
+    {"variant": "onslaught_Standard",  "count": 1},  # Onslaught, 40 DP each
+    {"variant": "onslaught_Elite",     "count": 1},  # Onslaught, 40 DP each
+    {"variant": "dominator_XIV_Elite", "count": 1},  # Dominator (XIV), 25 DP each
+    {"variant": "enforcer_Balanced",   "count": 1}   # Enforcer, 9 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.75
+}

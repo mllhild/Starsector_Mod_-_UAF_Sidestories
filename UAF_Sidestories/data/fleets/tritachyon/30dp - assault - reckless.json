@@ -1,0 +1,10 @@
+{
+  "dp": 28,
+  "ships": [
+    {"variant": "fury_Attack",    "count": 1},  # Fury, 20 DP each
+    {"variant": "tempest_Attack", "count": 1}   # Tempest, 8 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

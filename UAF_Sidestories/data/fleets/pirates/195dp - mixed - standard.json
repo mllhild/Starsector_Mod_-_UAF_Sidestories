@@ -1,0 +1,21 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "atlas2_Standard",               "count": 3},  # Atlas Mk.II, 24 DP each
+    {"variant": "falcon_p_Strike",               "count": 1},  # Falcon (P), 20 DP each
+    {"variant": "eradicator_pirates_Attack",     "count": 1},  # Eradicator (P), 18 DP each
+    {"variant": "eradicator_pirates_Overdriven", "count": 1},  # Eradicator (P), 18 DP each
+    {"variant": "manticore_pirates_Assault",     "count": 1},  # Manticore (P), 12 DP each
+    {"variant": "manticore_pirates_Support",     "count": 1},  # Manticore (P), 12 DP each
+    {"variant": "condor_Attack",                 "count": 1},  # Condor, 10 DP each
+    {"variant": "condor_Strike",                 "count": 1},  # Condor, 10 DP each
+    {"variant": "cerberus_d_pirates_Standard",   "count": 1},  # Cerberus (P), 4 DP each
+    {"variant": "colossus3_Pirate",              "count": 1},  # Colossus Mk.III, 8 DP each
+    {"variant": "vanguard_pirates_Attack",       "count": 1},  # Vanguard (P), 4 DP each
+    {"variant": "vanguard_pirates_Strike",       "count": 1},  # Vanguard (P), 4 DP each
+    {"variant": "hound_d_pirates_Standard",      "count": 1}   # Hound (P), 3 DP each
+  ],
+  "officers": {"type": "human", "count": 7, "averageLevel": 4.5},
+  "averageSMods": 0,
+  "averageDMods": 2
+}

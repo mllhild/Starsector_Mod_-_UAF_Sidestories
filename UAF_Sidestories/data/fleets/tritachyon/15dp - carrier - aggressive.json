@@ -1,0 +1,9 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "brawler_tritachyon_Standard", "count": 3}   # Brawler (TT), 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 0
+}

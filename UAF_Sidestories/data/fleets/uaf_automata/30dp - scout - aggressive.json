@@ -1,0 +1,13 @@
+{
+  "dp": 32,
+  "ships": [
+    {"variant": "uaf_ai_nakiha_assault",           "count": 1},  # Nakiha II (SP), 8 DP each
+    {"variant": "uaf_ai_rama_corvette_assault",    "count": 1},  # Rama II (SP), 8 DP each
+    {"variant": "uaf_ai_rama_corvette_edgerunner", "count": 1},  # Rama II (SP), 8 DP each
+    {"variant": "uaf_ai_perwira_assault",          "count": 1},  # Perwira II (SP), 4 DP each
+    {"variant": "uaf_ai_perwira_strike",           "count": 1}   # Perwira II (SP), 4 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 1, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

@@ -1,0 +1,11 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "colossus2_Pather",      "count": 2},  # Colossus Mk.II, 9 DP each
+    {"variant": "brawler_pather_Raider", "count": 1},  # Brawler (LP), 8 DP each
+    {"variant": "buffalo2_FS",           "count": 1}   # Buffalo Mk.II, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 2.75
+}

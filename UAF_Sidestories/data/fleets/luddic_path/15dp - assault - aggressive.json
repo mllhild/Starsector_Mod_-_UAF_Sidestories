@@ -1,0 +1,10 @@
+{
+  "dp": 14,
+  "ships": [
+    {"variant": "hammerhead_Elite",          "count": 1},  # Hammerhead, 10 DP each
+    {"variant": "lasher_luddic_path_Raider", "count": 1}   # Lasher (LP), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 3
+}

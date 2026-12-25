@@ -1,0 +1,11 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "eagle_Balanced",  "count": 1},  # Eagle, 20 DP each
+    {"variant": "eagle_Assault",   "count": 1},  # Eagle, 20 DP each
+    {"variant": "brawler_Assault", "count": 1}   # Brawler, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0.5
+}

@@ -1,0 +1,11 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "falcon_Attack",  "count": 1},  # Falcon, 14 DP each
+    {"variant": "sunder_Assault", "count": 1},  # Sunder, 11 DP each
+    {"variant": "vigilance_AP",   "count": 1}   # Vigilance, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0.25,
+  "averageDMods": 0.5
+}

@@ -1,0 +1,13 @@
+{
+  "dp": 76,
+  "ships": [
+    {"variant": "guardian_Standard",  "count": 1},  # Guardian, 40 DP each
+    {"variant": "rampart_Standard",   "count": 1},  # Rampart, 15 DP each
+    {"variant": "bastillon_Standard", "count": 1},  # Bastillon, 6 DP each
+    {"variant": "berserker_Assault",  "count": 2},  # Berserker, 6 DP each
+    {"variant": "warden_Defense",     "count": 1}   # Warden, 3 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 3, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 3
+}

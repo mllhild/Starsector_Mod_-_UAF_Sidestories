@@ -1,0 +1,12 @@
+{
+  "dp": 44,
+  "ships": [
+    {"variant": "mora_Support",     "count": 1},  # Mora, 20 DP each
+    {"variant": "condor_Support",   "count": 1},  # Condor, 10 DP each
+    {"variant": "enforcer_CS",      "count": 1},  # Enforcer, 9 DP each
+    {"variant": "wolf_hegemony_CS", "count": 1}   # Wolf (H), 5 DP each
+  ],
+  "officers": {"type": "human", "count": 3, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 1
+}

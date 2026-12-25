@@ -1,0 +1,12 @@
+{
+  "dp": 121,
+  "ships": [
+    {"variant": "invictus_Support",     "count": 1},  # Invictus, 60 DP each
+    {"variant": "retribution_Standard", "count": 1},  # Retribution, 35 DP each
+    {"variant": "eradicator_Support",   "count": 1},  # Eradicator, 22 DP each
+    {"variant": "buffalo2_FS",          "count": 1}   # Buffalo Mk.II, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 4},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

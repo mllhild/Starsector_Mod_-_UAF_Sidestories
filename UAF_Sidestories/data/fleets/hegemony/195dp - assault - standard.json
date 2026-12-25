@@ -1,0 +1,18 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "onslaught_xiv_Elite", "count": 1},  # Onslaught (XIV), 45 DP each
+    {"variant": "onslaught_Standard",  "count": 1},  # Onslaught, 40 DP each
+    {"variant": "dominator_AntiCV",    "count": 1},  # Dominator, 25 DP each
+    {"variant": "dominator_Assault",   "count": 1},  # Dominator, 25 DP each
+    {"variant": "enforcer_Balanced",   "count": 1},  # Enforcer, 9 DP each
+    {"variant": "enforcer_Assault",    "count": 1},  # Enforcer, 9 DP each
+    {"variant": "enforcer_XIV_Elite",  "count": 2},  # Enforcer (XIV), 9 DP each
+    {"variant": "centurion_Assault",   "count": 3},  # Centurion, 4 DP each
+    {"variant": "lasher_Standard",     "count": 2},  # Lasher, 4 DP each
+    {"variant": "lasher_Assault",      "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 10, "averageLevel": 5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.75
+}

@@ -1,0 +1,14 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "eagle_Assault",    "count": 1},  # Eagle, 20 DP each
+    {"variant": "falcon_Attack",    "count": 1},  # Falcon, 14 DP each
+    {"variant": "sunder_Assault",   "count": 1},  # Sunder, 11 DP each
+    {"variant": "heron_Attack",     "count": 1},  # Heron, 20 DP each
+    {"variant": "vigilance_AP",     "count": 1},  # Vigilance, 5 DP each
+    {"variant": "vigilance_Strike", "count": 1}   # Vigilance, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 0.5,
+  "averageDMods": 0.5
+}

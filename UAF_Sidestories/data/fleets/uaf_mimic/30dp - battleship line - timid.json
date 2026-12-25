@@ -1,0 +1,10 @@
+{
+  "dp": 31,
+  "ships": [
+    {"variant": "uaf_seniraja_escort",          "count": 1},  # Seniraja, 26 DP each
+    {"variant": "uaf_rama_corvette_suppressor", "count": 1}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

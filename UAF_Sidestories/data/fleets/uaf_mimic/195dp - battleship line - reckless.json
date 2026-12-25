@@ -1,0 +1,15 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "uaf_rillaru_assault",        "count": 1},  # Rillaru, 45 DP each
+    {"variant": "uaf_rillaru_frontline",      "count": 1},  # Rillaru, 45 DP each
+    {"variant": "uaf_m_reisen_assault",       "count": 1},  # Reisen II (M), 44 DP each
+    {"variant": "uaf_inazuma_assault",        "count": 1},  # Inazuma, 18 DP each
+    {"variant": "uaf_lyora_prototype_strike", "count": 1},  # Lyora (MP), 16 DP each
+    {"variant": "uaf_akatsuzuma_raider",      "count": 1},  # Akatsuzuma, 15 DP each
+    {"variant": "uaf_m_seiichi_assault",      "count": 1}   # Seiichi (M), 12 DP each
+  ],
+  "officers": {"type": "human", "count": 7, "averageLevel": 4.5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.75
+}

@@ -1,0 +1,10 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "heron_Attack",                "count": 1},  # Heron, 20 DP each
+    {"variant": "brawler_tritachyon_Standard", "count": 2}   # Brawler (TT), 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

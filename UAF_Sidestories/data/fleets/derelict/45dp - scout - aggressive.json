@@ -1,0 +1,13 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "bastillon_Standard", "count": 2},  # Bastillon, 6 DP each
+    {"variant": "berserker_Assault",  "count": 2},  # Berserker, 6 DP each
+    {"variant": "picket_Assault",     "count": 2},  # Picket, 3 DP each
+    {"variant": "sentry_FS",          "count": 2},  # Sentry, 3 DP each
+    {"variant": "warden_Defense",     "count": 3}   # Warden, 3 DP each
+  ],
+  "officers": {"type": "ai_core", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 3
+}

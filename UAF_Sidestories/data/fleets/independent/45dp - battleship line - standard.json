@@ -1,0 +1,10 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "conquest_Standard", "count": 1},  # Conquest, 40 DP each
+    {"variant": "wolf_Assault",      "count": 1}   # Wolf, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

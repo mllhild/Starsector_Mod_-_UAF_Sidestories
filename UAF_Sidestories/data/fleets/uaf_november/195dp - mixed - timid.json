@@ -1,0 +1,16 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "uaf_m_fusoreina_suppressor",  "count": 1},  # Fusoreina II (MP), 42 DP each
+    {"variant": "uaf_m_fusoreina_tactical",    "count": 1},  # Fusoreina II (MP), 42 DP each
+    {"variant": "uaf_m_seniraja_suppressor",   "count": 1},  # Seniraja II (M), 32 DP each
+    {"variant": "uaf_m_seiichi_escort",        "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_seiichi_suppressor",    "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_shinoria_defense",      "count": 1},  # Shinoria II (M), 21 DP each
+    {"variant": "uaf_sunami_prototype_patrol", "count": 1},  # Sunami (MP), 18 DP each
+    {"variant": "uaf_m_nakiha_suppressor",     "count": 2}   # Nakiha (M), 8 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 5},
+  "averageSMods": 1.5,
+  "averageDMods": 0
+}

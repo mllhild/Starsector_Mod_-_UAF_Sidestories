@@ -1,0 +1,16 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "onslaught_Standard", "count": 1},  # Onslaught, 40 DP each
+    {"variant": "eagle_Balanced",     "count": 1},  # Eagle, 20 DP each
+    {"variant": "falcon_Attack",      "count": 1},  # Falcon, 14 DP each
+    {"variant": "medusa_Attack",      "count": 1},  # Medusa, 12 DP each
+    {"variant": "heron_Attack",       "count": 1},  # Heron, 20 DP each
+    {"variant": "wolf_Assault",       "count": 1},  # Wolf, 5 DP each
+    {"variant": "wolf_CS",            "count": 1},  # Wolf, 5 DP each
+    {"variant": "lasher_Standard",    "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

@@ -1,0 +1,11 @@
+{
+  "dp": 29,
+  "ships": [
+    {"variant": "hammerhead_LG_Balanced", "count": 1},  # Hammerhead (LG), 9 DP each
+    {"variant": "brawler_LG_Elite",       "count": 3},  # Brawler (LG), 4 DP each
+    {"variant": "centurion_LG_Assault",   "count": 2}   # Centurion (LG), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0
+}

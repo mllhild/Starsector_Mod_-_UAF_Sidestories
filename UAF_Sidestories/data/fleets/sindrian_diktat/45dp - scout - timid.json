@@ -1,0 +1,12 @@
+{
+  "dp": 44,
+  "ships": [
+    {"variant": "hammerhead_Support", "count": 2},  # Hammerhead, 10 DP each
+    {"variant": "brawler_Assault",    "count": 2},  # Brawler, 5 DP each
+    {"variant": "brawler_Elite",      "count": 2},  # Brawler, 5 DP each
+    {"variant": "centurion_Assault",  "count": 1}   # Centurion, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0.5
+}

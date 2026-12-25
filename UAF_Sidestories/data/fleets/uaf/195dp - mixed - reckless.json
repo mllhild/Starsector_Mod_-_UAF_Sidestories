@@ -1,0 +1,15 @@
+{
+  "dp": 196,
+  "ships": [
+    {"variant": "uaf_rillaru_assault",      "count": 1},  # Rillaru, 45 DP each
+    {"variant": "uaf_reisen_assault",       "count": 1},  # Reisen, 40 DP each
+    {"variant": "uaf_seniraja_assault",     "count": 1},  # Seniraja, 26 DP each
+    {"variant": "uaf_akatsuzuma_raider",    "count": 2},  # Akatsuzuma, 15 DP each
+    {"variant": "uaf_straffia_standard",    "count": 2},  # Straffia, 11 DP each
+    {"variant": "uaf_shinoria_attacker",    "count": 1},  # Shinoria, 18 DP each
+    {"variant": "uaf_rama_corvette_raider", "count": 3}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 9, "averageLevel": 4.5},
+  "averageSMods": 0.75,
+  "averageDMods": 0.25
+}

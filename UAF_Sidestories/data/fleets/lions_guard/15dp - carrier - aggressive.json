@@ -1,0 +1,10 @@
+{
+  "dp": 16,
+  "ships": [
+    {"variant": "drover_Strike",    "count": 1},  # Drover, 12 DP each
+    {"variant": "brawler_LG_Elite", "count": 1}   # Brawler (LG), 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 0
+}

@@ -1,0 +1,13 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "uaf_inazuma_assault",      "count": 2},  # Inazuma, 18 DP each
+    {"variant": "uaf_m_seiichi_assault",    "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_minoria_attacker",     "count": 1},  # Minoria, 12 DP each
+    {"variant": "uaf_nakiha_assault",       "count": 2},  # Nakiha, 5 DP each
+    {"variant": "uaf_rama_corvette_raider", "count": 1}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 0.5,
+  "averageDMods": 1
+}

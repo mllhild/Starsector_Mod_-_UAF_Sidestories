@@ -1,0 +1,13 @@
+{
+  "dp": 46,
+  "ships": [
+    {"variant": "uaf_straffia_defense",         "count": 2},  # Straffia, 11 DP each
+    {"variant": "uaf_novayu_escort",            "count": 1},  # Novayu (M), 7 DP each
+    {"variant": "uaf_novayu_suppressor",        "count": 1},  # Novayu (M), 7 DP each
+    {"variant": "uaf_rama_corvette_suppressor", "count": 1},  # Rama, 5 DP each
+    {"variant": "uaf_rama_corvette_tactical",   "count": 1}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.5,
+  "averageDMods": 0.25
+}

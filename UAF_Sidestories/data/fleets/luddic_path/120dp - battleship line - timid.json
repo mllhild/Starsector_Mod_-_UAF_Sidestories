@@ -1,0 +1,11 @@
+{
+  "dp": 121,
+  "ships": [
+    {"variant": "prometheus2_Standard", "count": 3},  # Prometheus Mk.II, 30 DP each
+    {"variant": "eradicator_Support",   "count": 1},  # Eradicator, 22 DP each
+    {"variant": "enforcer_CS",          "count": 1}   # Enforcer, 9 DP each
+  ],
+  "officers": {"type": "human", "count": 5, "averageLevel": 4},
+  "averageSMods": 0,
+  "averageDMods": 2.25
+}

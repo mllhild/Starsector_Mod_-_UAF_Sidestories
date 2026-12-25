@@ -1,0 +1,10 @@
+{
+  "dp": 14,
+  "ships": [
+    {"variant": "gemini_Standard", "count": 1},  # Gemini, 9 DP each
+    {"variant": "brawler_Assault", "count": 1}   # Brawler, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 0.5
+}

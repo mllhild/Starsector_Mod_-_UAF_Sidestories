@@ -1,0 +1,10 @@
+{
+  "dp": 15,
+  "ships": [
+    {"variant": "uaf_nakiha_assault",       "count": 1},  # Nakiha, 5 DP each
+    {"variant": "uaf_rama_corvette_raider", "count": 2}   # Rama, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 2},
+  "averageSMods": 0,
+  "averageDMods": 0.25
+}

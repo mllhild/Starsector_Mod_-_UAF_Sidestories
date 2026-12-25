@@ -1,0 +1,11 @@
+{
+  "dp": 44,
+  "ships": [
+    {"variant": "uaf_ai_akatsuzuma_standard", "count": 1},  # Akatsuzuma II (SP), 18 DP each
+    {"variant": "uaf_ai_akatsuzuma_assault",  "count": 1},  # Akatsuzuma II (SP), 18 DP each
+    {"variant": "uaf_ai_nakiha_standard",     "count": 1}   # Nakiha II (SP), 8 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 3, "averageLevel": 4},
+  "averageSMods": 0.75,
+  "averageDMods": 0
+}

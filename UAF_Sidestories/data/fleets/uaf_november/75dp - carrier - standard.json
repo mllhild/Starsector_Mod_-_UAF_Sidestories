@@ -1,0 +1,14 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "uaf_m_shinoria_superiority", "count": 1},  # Shinoria II (M), 21 DP each
+    {"variant": "uaf_m_minoria_superiority",  "count": 1},  # Minoria (M), 13 DP each
+    {"variant": "uaf_m_minoria_attacker",     "count": 1},  # Minoria (M), 13 DP each
+    {"variant": "uaf_m_seiichi_standard",     "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_nakiha_multirole",     "count": 1},  # Nakiha (M), 8 DP each
+    {"variant": "uaf_m_nakiha_standard",      "count": 1}   # Nakiha (M), 8 DP each
+  ],
+  "officers": {"type": "human", "count": 5, "averageLevel": 4},
+  "averageSMods": 1,
+  "averageDMods": 0
+}

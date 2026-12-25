@@ -1,0 +1,9 @@
+{
+  "dp": 14,
+  "ships": [
+    {"variant": "uaf_ai_minoria_attacker", "count": 1}   # Minoria II (SP), 14 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 0
+}

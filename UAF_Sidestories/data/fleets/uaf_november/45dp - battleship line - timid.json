@@ -1,0 +1,9 @@
+{
+  "dp": 44,
+  "ships": [
+    {"variant": "uaf_m_reisen_suppressor", "count": 1}   # Reisen II (M), 44 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 4},
+  "averageSMods": 0.75,
+  "averageDMods": 0
+}

@@ -1,0 +1,10 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "uaf_ai_rillaru_assault",    "count": 1},  # Rillaru II (SP), 60 DP each
+    {"variant": "uaf_ai_vaharagiri_assault", "count": 1}   # Vaharagiri (SP), 15 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 2, "averageLevel": 5},
+  "averageSMods": 1,
+  "averageDMods": 0
+}

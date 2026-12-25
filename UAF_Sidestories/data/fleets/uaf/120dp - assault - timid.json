@@ -1,0 +1,14 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "uaf_rillaru_suppressor",   "count": 1},  # Rillaru, 45 DP each
+    {"variant": "uaf_inazuma_support",      "count": 1},  # Inazuma, 18 DP each
+    {"variant": "uaf_inazuma_suppressor",   "count": 1},  # Inazuma, 18 DP each
+    {"variant": "uaf_m_seiichi_escort",     "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_seiichi_suppressor", "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_nakiha_suppressor",    "count": 3}   # Nakiha, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 0.5,
+  "averageDMods": 0.25
+}

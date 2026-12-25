@@ -1,0 +1,12 @@
+{
+  "dp": 30,
+  "ships": [
+    {"variant": "drover_Support",    "count": 1},  # Drover, 12 DP each
+    {"variant": "gemini_Standard",   "count": 1},  # Gemini, 9 DP each
+    {"variant": "brawler_Assault",   "count": 1},  # Brawler, 5 DP each
+    {"variant": "centurion_Assault", "count": 1}   # Centurion, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0.25,
+  "averageDMods": 0.5
+}

@@ -1,0 +1,13 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "aurora_Balanced",             "count": 1},  # Aurora, 30 DP each
+    {"variant": "medusa_Attack",               "count": 1},  # Medusa, 12 DP each
+    {"variant": "heron_Attack",                "count": 1},  # Heron, 20 DP each
+    {"variant": "tempest_Attack",              "count": 1},  # Tempest, 8 DP each
+    {"variant": "brawler_tritachyon_Standard", "count": 1}   # Brawler (TT), 5 DP each
+  ],
+  "officers": {"type": "human", "count": 4, "averageLevel": 3.5},
+  "averageSMods": 1,
+  "averageDMods": 0
+}

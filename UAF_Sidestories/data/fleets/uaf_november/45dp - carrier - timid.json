@@ -1,0 +1,12 @@
+{
+  "dp": 46,
+  "ships": [
+    {"variant": "uaf_m_minoria_patrol",    "count": 1},  # Minoria (M), 13 DP each
+    {"variant": "uaf_m_minoria_strategic", "count": 1},  # Minoria (M), 13 DP each
+    {"variant": "uaf_m_seiichi_escort",    "count": 1},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_nakiha_suppressor", "count": 1}   # Nakiha (M), 8 DP each
+  ],
+  "officers": {"type": "human", "count": 3, "averageLevel": 4},
+  "averageSMods": 0.75,
+  "averageDMods": 0
+}

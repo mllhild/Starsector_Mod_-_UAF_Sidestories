@@ -1,0 +1,12 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "uaf_ai_exoria_escort",      "count": 1},  # Exoria II (SP), 30 DP each
+    {"variant": "uaf_ai_minoria_patrol",     "count": 1},  # Minoria II (SP), 14 DP each
+    {"variant": "uaf_ai_vaharagiri_support", "count": 1},  # Vaharagiri (SP), 15 DP each
+    {"variant": "uaf_ai_nakiha_tactical",    "count": 2}   # Nakiha II (SP), 8 DP each
+  ],
+  "officers": {"type": "neuko_core", "count": 5, "averageLevel": 5},
+  "averageSMods": 1,
+  "averageDMods": 0
+}

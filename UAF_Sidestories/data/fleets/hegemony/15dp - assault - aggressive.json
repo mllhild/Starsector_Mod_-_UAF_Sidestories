@@ -1,0 +1,11 @@
+{
+  "dp": 16,
+  "ships": [
+    {"variant": "centurion_Assault", "count": 2},  # Centurion, 4 DP each
+    {"variant": "lasher_Assault",    "count": 1},  # Lasher, 4 DP each
+    {"variant": "lasher_Overdriven", "count": 1}   # Lasher, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 1, "averageLevel": 3},
+  "averageSMods": 0,
+  "averageDMods": 1.25
+}

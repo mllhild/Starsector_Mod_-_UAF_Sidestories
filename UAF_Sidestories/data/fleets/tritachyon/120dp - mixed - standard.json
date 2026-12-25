@@ -1,0 +1,14 @@
+{
+  "dp": 121,
+  "ships": [
+    {"variant": "odyssey_Balanced", "count": 1},  # Odyssey, 45 DP each
+    {"variant": "aurora_Balanced",  "count": 1},  # Aurora, 30 DP each
+    {"variant": "medusa_Attack",    "count": 1},  # Medusa, 12 DP each
+    {"variant": "heron_Attack",     "count": 1},  # Heron, 20 DP each
+    {"variant": "tempest_Attack",   "count": 1},  # Tempest, 8 DP each
+    {"variant": "omen_PD",          "count": 1}   # Omen, 6 DP each
+  ],
+  "officers": {"type": "human", "count": 6, "averageLevel": 4},
+  "averageSMods": 1.25,
+  "averageDMods": 0
+}

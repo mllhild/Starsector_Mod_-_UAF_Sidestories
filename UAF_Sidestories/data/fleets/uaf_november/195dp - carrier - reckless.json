@@ -1,0 +1,15 @@
+{
+  "dp": 195,
+  "ships": [
+    {"variant": "uaf_m_zepporia_assault",  "count": 1},  # Zepporia III (M), 55 DP each
+    {"variant": "uaf_m_shinoria_attacker", "count": 2},  # Shinoria II (M), 21 DP each
+    {"variant": "uaf_m_minoria_attacker",  "count": 1},  # Minoria (M), 13 DP each
+    {"variant": "uaf_m_minoria_strike",    "count": 1},  # Minoria (M), 13 DP each
+    {"variant": "uaf_m_seniraja_assault",  "count": 1},  # Seniraja II (M), 32 DP each
+    {"variant": "uaf_m_seiichi_assault",   "count": 2},  # Seiichi (M), 12 DP each
+    {"variant": "uaf_m_lovela_assault",    "count": 2}   # Lovela II (M), 8 DP each
+  ],
+  "officers": {"type": "human", "count": 10, "averageLevel": 5},
+  "averageSMods": 1.5,
+  "averageDMods": 0
+}

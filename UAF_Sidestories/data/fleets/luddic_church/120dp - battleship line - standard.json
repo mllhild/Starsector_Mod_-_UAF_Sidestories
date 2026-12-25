@@ -1,0 +1,13 @@
+{
+  "dp": 120,
+  "ships": [
+    {"variant": "invictus_Standard",    "count": 1},  # Invictus, 60 DP each
+    {"variant": "retribution_Standard", "count": 1},  # Retribution, 35 DP each
+    {"variant": "venture_Balanced",     "count": 1},  # Venture, 14 DP each
+    {"variant": "mule_Standard",        "count": 1},  # Mule, 7 DP each
+    {"variant": "buffalo2_FS",          "count": 1}   # Buffalo Mk.II, 4 DP each
+  ],
+  "officers": {"type": "human", "count": 5, "averageLevel": 4},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

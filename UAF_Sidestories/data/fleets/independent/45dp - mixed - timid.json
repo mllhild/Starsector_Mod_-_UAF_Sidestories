@@ -1,0 +1,13 @@
+{
+  "dp": 45,
+  "ships": [
+    {"variant": "falcon_CS",      "count": 1},  # Falcon, 14 DP each
+    {"variant": "enforcer_CS",    "count": 1},  # Enforcer, 9 DP each
+    {"variant": "drover_Support", "count": 1},  # Drover, 12 DP each
+    {"variant": "vigilance_FS",   "count": 1},  # Vigilance, 5 DP each
+    {"variant": "wolf_CS",        "count": 1}   # Wolf, 5 DP each
+  ],
+  "officers": {"type": "human", "count": 2, "averageLevel": 3},
+  "averageSMods": 0.25,
+  "averageDMods": 1
+}

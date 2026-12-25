@@ -1,0 +1,11 @@
+{
+  "dp": 75,
+  "ships": [
+    {"variant": "executor_Standard", "count": 1},  # Executor, 50 DP each
+    {"variant": "falcon_CS",         "count": 1},  # Falcon, 14 DP each
+    {"variant": "sunder_CS",         "count": 1}   # Sunder, 11 DP each
+  ],
+  "officers": {"type": "human", "count": 3, "averageLevel": 3.5},
+  "averageSMods": 0.5,
+  "averageDMods": 0.5
+}
